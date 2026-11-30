@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Way Forward Eagle Pass | Zero-Tax-Cost Community Resilience</title>
+  <meta name="description" content="Flood-safe crossings, blackout-proof hospitals & 911 centers, and $0–$15/month community solar for Maverick County—built with $0.00 local tax increase." />
+  <style>
+    :root {
+      --bg: #0b1220; --surface: #121c2e; --surface-2: #18253d;
+      --border: rgba(255, 255, 255, 0.1); --text: #f3f6fb; --muted: #a6b4cc;
+      --accent: #38bdf8; --gold: #f59e0b; --green: #10b981; --radius: 16px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+    a { color: var(--accent); text-decoration: none; }
+    .container { max-width: 1160px; margin: 0 auto; padding: 0 20px; }
+    html[data-lang="en"] .es { display: none !important; }
+    html[data-lang="es"] .en { display: none !important; }
+    header { position: sticky; top: 0; z-index: 50; background: rgba(11, 18, 32, 0.94); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; padding: 14px 20px; max-width: 1160px; margin: 0 auto; gap: 12px; }
+    .brand { display: flex; flex-direction: column; }
+    .brand-title { font-weight: 850; font-size: 1.05rem; color: #fff; }
+    .brand-sub { font-size: 0.75rem; color: var(--accent); font-weight: 600; }
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+    .lang-btn { background: var(--surface-2); color: #fff; border: 1px solid var(--border); padding: 7px 13px; border-radius: 999px; font-weight: 700; font-size: 0.8rem; cursor: pointer; }
+    .btn-primary { background: linear-gradient(135deg, #0284c7, #2563eb); color: #fff; font-weight: 700; font-size: 0.85rem; padding: 10px 18px; border-radius: 999px; border: none; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+    .btn-outline { background: transparent; color: #fff; font-weight: 700; font-size: 0.85rem; padding: 10px 18px; border-radius: 999px; border: 1px solid var(--border); cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+    .hero { padding: 54px 0 38px; text-align: center; }
+    .pill { display: inline-block; padding: 6px 14px; border-radius: 999px; background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(16, 185, 129, 0.35); color: #6ee7b7; font-size: 0.78rem; font-weight: 700; margin-bottom: 18px; }
+    .hero h1 { font-size: clamp(1.9rem, 4.2vw, 3.1rem); line-height: 1.15; font-weight: 850; max-width: 900px; margin: 0 auto 18px; }
+    .hero p { font-size: 1.05rem; color: var(--muted); max-width: 760px; margin: 0 auto 28px; }
+    .hero-ctas { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-bottom: 34px; }
+    .trust-grid, .progress-grid, .facts-grid, .plan-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; text-align: left; }
+    .trust-card, .prog-step, .fact-card, .plan-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; }
+    .trust-num { font-size: 1.45rem; font-weight: 850; color: var(--accent); margin-bottom: 4px; }
+    .trust-label, .prog-step p, .fact-card p, .plan-card p { font-size: 0.88rem; color: var(--muted); }
+    .progress-grid { margin-top: 18px; }
+    .prog-step.done { border-color: rgba(16, 185, 129, 0.5); }
+    .prog-step.active { border-color: rgba(56, 189, 248, 0.65); background: var(--surface-2); }
+    .prog-tag, .fact-badge, .plan-pill { font-size: 0.7rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 6px; display: inline-block; padding: 3px 9px; border-radius: 999px; background: rgba(245, 158, 11, 0.14); color: #fcd34d; }
+    .prog-step.done .prog-tag { color: #6ee7b7; background: rgba(16, 185, 129, 0.14); }
+    .prog-step.active .prog-tag, .plan-pill { color: #38bdf8; background: rgba(56, 189, 248, 0.14); }
+    section { padding: 44px 0; }
+    .sec-head { margin-bottom: 24px; }
+    .sec-kicker { color: var(--gold); font-size: 0.78rem; font-weight: 800; letter-spacing: 0.8px; text-transform: uppercase; margin-bottom: 6px; }
+    .sec-head h2 { font-size: clamp(1.5rem, 3vw, 2.15rem); font-weight: 850; margin-bottom: 8px; }
+    .sec-head p { color: var(--muted); max-width: 780px; }
+    .plan-guarantee { font-size: 0.8rem; font-weight: 700; color: #6ee7b7; border-top: 1px solid var(--border); padding-top: 10px; margin-top: 10px; }
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 22px; }
+    .filter-btn { background: var(--surface); color: var(--muted); border: 1px solid var(--border); padding: 8px 15px; border-radius: 999px; font-size: 0.82rem; font-weight: 700; cursor: pointer; }
+    .filter-btn.active, .filter-btn:hover { background: rgba(56, 189, 248, 0.16); color: #fff; border-color: var(--accent); }
+    .slider-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 22px; }
+    .station-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; }
+    .station-card.hidden { display: none; }
+    .ba-wrap { position: relative; width: 100%; aspect-ratio: 16 / 10; overflow: hidden; user-select: none; touch-action: pan-y; background: #070c16; }
+    .ba-wrap img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+    .ba-after { clip-path: inset(0 0 0 50%); }
+    .ba-divider { position: absolute; top: 0; bottom: 0; left: 50%; width: 2px; background: #fff; pointer-events: none; }
+    .ba-knob { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 38px; height: 38px; border-radius: 50%; background: #0f172a; border: 2px solid #fff; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 0.82rem; font-weight: 800; pointer-events: none; }
+    .ba-tag { position: absolute; top: 10px; padding: 4px 10px; border-radius: 999px; font-size: 0.7rem; font-weight: 800; pointer-events: none; }
+    .tag-today { left: 10px; background: rgba(15, 23, 42, 0.9); color: #e2e8f0; }
+    .tag-forward { right: 10px; background: rgba(2, 132, 199, 0.94); color: #fff; }
+    .ba-range { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: ew-resize; }
+    .station-body { padding: 18px; flex: 1; display: flex; flex-direction: column; }
+    .status-pill { display: inline-block; align-self: flex-start; font-size: 0.68rem; font-weight: 800; padding: 4px 10px; border-radius: 999px; margin-bottom: 10px; background: rgba(245, 158, 11, 0.14); color: #fcd34d; }
+    .station-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+    .station-top h3 { font-size: 1.05rem; font-weight: 800; }
+    .info-btn { flex-shrink: 0; padding: 6px 12px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--accent); color: var(--accent); font-weight: 800; font-size: 0.76rem; cursor: pointer; white-space: nowrap; }
+    .info-drawer { display: none; margin-top: 14px; padding: 14px; border-radius: 12px; background: var(--surface-2); border: 1px solid rgba(56, 189, 248, 0.32); font-size: 0.83rem; color: #e2e8f0; }
+    .info-drawer.open { display: block; }
+    .info-row { padding: 7px 0; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    .info-row:last-child { border-bottom: none; }
+    .info-tag { display: block; font-size: 0.69rem; font-weight: 800; text-transform: uppercase; margin-bottom: 2px; }
+    .tag-geo { color: #c4b5fd; } .tag-qty { color: #38bdf8; } .tag-why { color: #fcd34d; } .tag-gold { color: #f472b6; } .tag-cost { color: #6ee7b7; }
+    .calc-box, .founder-box { display: grid; grid-template-columns: 1.3fr 1fr; gap: 22px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; margin-bottom: 24px; }
+    @media (max-width: 800px) { .calc-box, .founder-box { grid-template-columns: 1fr; } }
+    .calc-slider { width: 100%; accent-color: #10b981; margin: 12px 0; }
+    .calc-results { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .calc-stat { background: rgba(11, 18, 32, 0.7); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+    .calc-stat span { display: block; font-size: 0.74rem; color: var(--muted); }
+    .calc-stat strong { font-size: 1.25rem; color: #6ee7b7; font-weight: 850; }
+    .anon-callout { background: rgba(56, 189, 248, 0.08); border-left: 3px solid var(--accent); padding: 12px; border-radius: 8px; font-size: 0.86rem; margin-top: 12px; }
+    .cred-panel { background: var(--surface-2); border: 1px solid var(--border); border-radius: 14px; padding: 18px; }
+    .cred-item { padding: 9px 0; border-bottom: 1px solid var(--border); }
+    .cred-item:last-child { border-bottom: none; }
+    .cred-title { font-size: 0.74rem; text-transform: uppercase; color: var(--gold); font-weight: 800; }
+    .faq-grid, .action-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+    .faq-card, .action-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; display: flex; flex-direction: column; justify-content: space-between; }
+    .gate-banner { background: linear-gradient(135deg, #13223b, #0f172a); border: 1px solid rgba(56, 189, 248, 0.35); border-radius: var(--radius); padding: 26px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px; }
+        <article class="station-card" data-cat="flood">
+          <div class="ba-wrap" data-demo="true">
+            <img src="assets/riverwalk_before.jpg" alt="Rio Grande Confluence Today" />
+            <img class="ba-after" src="assets/riverwalk_after.jpg" alt="Riverwalk Confluence The Way Forward" />
+            <span class="ba-tag tag-today"><span class="en">TODAY</span><span class="es">HOY</span></span>
+            <span class="ba-tag tag-forward"><span class="en">THE WAY FORWARD</span><span class="es">EL CAMINO</span></span>
+            <div class="ba-divider"></div><div class="ba-knob">↔</div>
+            <input class="ba-range" type="range" min="0" max="100" value="50" />
+          </div>
+          <div class="station-body">
+            <span class="status-pill"><span class="en">SITE 01 • FEMA LIFELINE #1 &amp; #2 • CITY / IBWC MOU</span><span class="es">SITIO 01 • LÍNEA VITAL FEMA #1 Y #2 • CONVENIO MUNICIPAL / IBWC</span></span>
+            <div class="station-top">
+              <h3><span class="en">Eagle Pass Riverwalk Confluence &amp; Bank Armoring</span><span class="es">Confluencia Riverwalk Eagle Pass y Protección de Riberas</span></h3>
+              <button class="info-btn" onclick="toggleInfo(this)"><span class="en">ⓘ Specs &amp; $0 Cost</span><span class="es">ⓘ Detalles y $0</span></button>
+            </div>
+            <p class="station-desc"><span class="en">2,800 tons gabion-anchored limestone riprap, 120-ft galvanized truss footbridge, marine railings, and 911-linked solar river telemetry.</span><span class="es">2,800 toneladas de escollera caliza con anclaje gabión, puente peatonal de 120 pies, barandales marinos y telemetría solar conectada al 911.</span></p>
+            <div class="info-drawer">
+              <div class="info-row"><div class="info-tag tag-geo"><span class="en">Soil &amp; Geometry (~1,200 Linear Ft + 120 Ft Span)</span><span class="es">Suelo y Geometría (~1,200 Pies Lineales + Claro 120 Pies)</span></div><div class="en">Alluvial Rio Grande silt over caliche; 10-ft drilled concrete bridge piers below scour depth + 3-ft gabion toe-key preventing undercutting.</div><div class="es">Limo aluvial del Río Bravo sobre caliche; pilotes de concreto de 10 pies bajo socavación + anclaje gabión de 3 pies contra deslave.</div></div>
+              <div class="info-row"><div class="info-tag tag-qty"><span class="en">Material Takeoff &amp; Timeline (4–5 Months)</span><span class="es">Materiales y Duración (4–5 Meses)</span></div><div class="en">2,800 tons 24"–36" limestone riprap • 1,400 sq yd geotextile fabric • 120-ft steel truss bridge • 2,400 lf 42" marine railing • 2 solar ultrasonic river gauges + native riparian buffer.</div><div class="es">2,800 ton escollera caliza 24"–36" • 1,400 yd² tela geotextil • puente acero 120 pies • 2,400 pies barandal marino 42" • 2 sensores ultrasónicos + franja nativa.</div></div>
+              <div class="info-row"><div class="info-tag tag-why"><span class="en">Why Every Piece Is Needed</span><span class="es">Por Qué Se Necesita Cada Pieza</span></div><div class="en">Gabion toe-key locks riprap against Rio Grande surges; 42" railings prevent falls; solar telemetry pings 911 dispatch before water tops banks.</div><div class="es">El anclaje gabión fija la escollera ante crecidas; barandales de 42" evitan caídas; la telemetría alerta al 911 antes del desborde.</div></div>
+              <div class="info-row"><div class="info-tag tag-gold"><span class="en">Grant-Scorer Gold (FEMA BRIC / TWDB FIF)</span><span class="es">Puntos Máximos de Subvención (FEMA BRIC / TWDB)</span></div><div class="en">Nature-based + structural hybrid in a Justice40 border tract with high Benefit-Cost Ratio (&gt;2.8 BCR).</div><div class="es">Híbrido natural + estructural en zona fronteriza Justice40 con alta relación costo-beneficio (&gt;2.8 BCR).</div></div>
+              <div class="info-row"><div class="info-tag tag-cost"><span class="en">Est. Capital: $1.85M–$2.20M • Local Taxpayer Cost: $0.00</span><span class="es">Capital Est.: $1.85M–$2.20M • Impuesto Local: $0.00</span></div><div class="en">Funded via FEMA BRIC, Texas TWDB Flood Fund &amp; TPWD trail grants—zero city tax increase.</div><div class="es">Financiado vía FEMA BRIC, Fondo Estatal TWDB y subvenciones de parques—cero aumento de impuestos.</div></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="station-card" data-cat="flood">
+          <div class="ba-wrap">
+            <img src="assets/royal_ridge_before.jpg" alt="Royal Ridge Canal Today" />
+            <img class="ba-after" src="assets/royal_ridge_after.jpg" alt="Royal Ridge Canal Safety The Way Forward" />
+            <span class="ba-tag tag-today"><span class="en">TODAY</span><span class="es">HOY</span></span>
+            <span class="ba-tag tag-forward"><span class="en">THE WAY FORWARD</span><span class="es">EL CAMINO</span></span>
+            <div class="ba-divider"></div><div class="ba-knob">↔</div>
+            <input class="ba-range" type="range" min="0" max="100" value="50" />
+          </div>
+          <div class="station-body">
+            <span class="status-pill"><span class="en">SITE 02 • FEMA LIFELINE #1 • FLOOD SAFETY MOU</span><span class="es">SITIO 02 • LÍNEA VITAL FEMA #1 • CONVENIO PLUVIAL</span></span>
+            <div class="station-top">
+              <h3><span class="en">Royal Ridge Dr. Canal Safety &amp; Hinged Culvert Grates</span><span class="es">Seguridad en Canal Royal Ridge Dr. y Rejillas Abatibles</span></h3>
+              <button class="info-btn" onclick="toggleInfo(this)"><span class="en">ⓘ Specs &amp; $0 Cost</span><span class="es">ⓘ Detalles y $0</span></button>
+            </div>
+            <p class="station-desc"><span class="en">3,300 lf anti-climb steel fencing, hinged 3:1 culvert safety grates, 8 yellow FRP rescue ladders, and solar LED flood lighting.</span><span class="es">3,300 pies de cerca anti-escalada, rejillas abatibles 3:1 en alcantarillas, 8 escaleras amarillas de rescate y luz solar LED.</span></p>
+            <div class="info-drawer">
+              <div class="info-row"><div class="info-tag tag-geo"><span class="en">Soil &amp; Geometry (~1,650 Linear Ft Channel + Triple Box Culvert)</span><span class="es">Suelo y Geometría (~1,650 Pies Canal + Alcantarilla Triple)</span></div><div class="en">Concrete-lined drainage channel flanked by expansive clay-loam berms; posts core-drilled 36" into concrete/caliche curb.</div><div class="es">Canal de concreto rodeado de arcilla expansiva; postes anclados 36" en concreto y caliche.</div></div>
+              <div class="info-row"><div class="info-tag tag-qty"><span class="en">Material Takeoff &amp; Timeline (3–4 Months)</span><span class="es">Materiales y Duración (3–4 Meses)</span></div><div class="en">3,300 lf 6-ft ASTM welded steel fence • 4 hinged 3:1 galvanized culvert trash-rack grates • 8 high-vis yellow FRP rescue ladders • 6 solar dark-sky LED bollards &amp; flood beacons.</div><div class="es">3,300 pies cerca acero ASTM 6 pies • 4 rejillas abatibles galvanizadas 3:1 • 8 escaleras amarillas FRP • 6 bolardos solares LED y balizas.</div></div>
+              <div class="info-row"><div class="info-tag tag-why"><span class="en">Why Every Piece Is Needed</span><span class="es">Por Qué Se Necesita Cada Pieza</span></div><div class="en">Hinged 3:1 grates keep children and debris out of underground culverts while letting crews lift &amp; clean them fast; yellow ladders enable immediate self-rescue.</div><div class="es">Las rejillas abatibles 3:1 evitan que niños o basura entren al túnel y permiten limpieza rápida; las escaleras amarillas dan salida inmediata.</div></div>
+              <div class="info-row"><div class="info-tag tag-gold"><span class="en">Grant-Scorer Gold (FEMA HMGP / TWDB EDAP)</span><span class="es">Puntos Máximos de Subvención (FEMA HMGP / TWDB)</span></div><div class="en">Immediate life-safety retrofit next to residential sidewalks; fast-track NEPA Categorical Exclusion (zero wetland disturbance).</div><div class="es">Protección inmediata junto a banquetas vecinales; aprobación ambiental acelerada sin afectar humedales.</div></div>
+              <div class="info-row"><div class="info-tag tag-cost"><span class="en">Est. Capital: $780K–$950K • Local Taxpayer Cost: $0.00</span><span class="es">Capital Est.: $780K–$950K • Impuesto Local: $0.00</span></div><div class="en">Funded via FEMA Hazard Mitigation &amp; Texas TWDB Flood Infrastructure Fund with 20-year inspection escrow.</div><div class="es">Financiado vía FEMA y Fondo Pluvial de Texas TWDB con reserva de inspección a 20 años.</div></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="station-card" data-cat="flood">
+          <div class="ba-wrap">
+            <img src="assets/pierce_st_before.jpg" alt="S. Pierce St Culvert Crossing Today" />
+            <img class="ba-after" src="assets/pierce_st_after.jpg" alt="S. Pierce St Culvert Safety The Way Forward" />
+            <span class="ba-tag tag-today"><span class="en">TODAY</span><span class="es">HOY</span></span>
+            <span class="ba-tag tag-forward"><span class="en">THE WAY FORWARD</span><span class="es">EL CAMINO</span></span>
+            <div class="ba-divider"></div><div class="ba-knob">↔</div>
+            <input class="ba-range" type="range" min="0" max="100" value="50" />
+          </div>
+          <div class="station-body">
+            <span class="status-pill"><span class="en">SITE 03 • USDOT PROTECT • TXDOT SPEC CORRIDOR</span><span class="es">SITIO 03 • USDOT PROTECT • ESPECIFICACIÓN TXDOT</span></span>
+            <div class="station-top">
+              <h3><span class="en">S. Pierce St. &amp; Rail Culvert Smart Flood Protection</span><span class="es">Protección Inteligente Contra Inundaciones en S. Pierce St.</span></h3>
+        <article class="station-card" data-cat="solar">
+          <div class="ba-wrap">
+            <img src="assets/solar_south_ep_before.jpg" alt="South Eagle Pass Buffer Today" />
+            <img class="ba-after" src="assets/solar_south_ep_after.jpg" alt="South Eagle Pass Community Solar Vision" />
+            <span class="ba-tag tag-today"><span class="en">TODAY</span><span class="es">HOY</span></span>
+            <span class="ba-tag tag-forward"><span class="en">THE WAY FORWARD</span><span class="es">EL CAMINO</span></span>
+            <div class="ba-divider"></div><div class="ba-knob">↔</div>
+            <input class="ba-range" type="range" min="0" max="100" value="50" />
+          </div>
+          <div class="station-body">
+            <span class="status-pill"><span class="en">SITE 07 • PHASE 2 COMMUNITY SOLAR • 906 COUNTY RD 523</span><span class="es">SITIO 07 • SOLAR COMUNITARIA FASE 2 • 906 COUNTY RD 523</span></span>
+            <div class="station-top">
+              <h3><span class="en">Site 01: South Eagle Pass Municipal Utility Buffer</span><span class="es">Sitio 01: Terreno Municipal Sur de Eagle Pass</span></h3>
+              <button class="info-btn" onclick="toggleInfo(this)"><span class="en">ⓘ Specs &amp; $0 Cost</span><span class="es">ⓘ Detalles y $0</span></button>
+            </div>
+            <p class="station-desc"><span class="en">4,500 Class-4 bifacial panels (2.6 MW DC) + 2.0 MWh battery delivering $0–$15/mo virtual electric bill credits to South EP homes.</span><span class="es">4,500 paneles bifaciales Clase 4 (2.6 MW DC) + batería 2.0 MWh dando créditos virtuales de $0–$15/mes al sur de Eagle Pass.</span></p>
+            <div class="info-drawer">
+              <div class="info-row"><div class="info-tag tag-geo"><span class="en">Soil &amp; Geometry (~14–16 Acres Utility Buffer)</span><span class="es">Suelo y Geometría (~14–16 Acres Terreno Público)</span></div><div class="en">Caliche-rich sandy clay loam; 1,120 driven galvanized C-channel steel piles (pre-drilled for hard caliche lenses) + native pollinator groundcover.</div><div class="es">Arcilla arenosa con caliche; 1,120 pilotes de acero galvanizado + cubierta vegetal nativa polinizadora.</div></div>
+              <div class="info-row"><div class="info-tag tag-qty"><span class="en">Material Takeoff &amp; Timeline (6–8 Months)</span><span class="es">Materiales y Duración (6–8 Meses)</span></div><div class="en">4,500 Class-4 580W bifacial modules • 1,120 steel piles • 3,400 lf 7-ft security fence • 2.0 MWh LFP battery storage.</div><div class="es">4,500 módulos bifaciales Clase 4 de 580W • 1,120 pilotes de acero • 3,400 pies cerca de 7 pies • batería LFP 2.0 MWh.</div></div>
+              <div class="info-row"><div class="info-tag tag-why"><span class="en">Why Every Piece Is Needed</span><span class="es">Por Qué Se Necesita Cada Pieza</span></div><div class="en">Bifacial panels harvest reflected South Texas sunlight; ground buffer avoids 100% of residential roof work or neighborhood street trenching.</div><div class="es">Paneles bifaciales aprovechan el reflejo solar del sur de Texas; evita al 100% trabajos en techos o zanjas en calles.</div></div>
+              <div class="info-row"><div class="info-tag tag-gold"><span class="en">Grant-Scorer Gold (IRS Direct-Pay 50% + Justice40)</span><span class="es">Puntos Máximos de Subvención (IRS 50% + Justice40)</span></div><div class="en">Stacks 30% Base + 10% Energy Community + 10% Low-Income/Domestic Content credits + NEPA CatEx reuse.</div><div class="es">Acumula 30% Base + 10% Comunidad Energética + 10% Bajos Ingresos/Contenido Nacional + trámite ambiental rápido.</div></div>
+              <div class="info-row"><div class="info-tag tag-cost"><span class="en">Est. Capital: $4.60M–$5.20M • Local Taxpayer Cost: $0.00</span><span class="es">Capital Est.: $4.60M–$5.20M • Impuesto Local: $0.00</span></div><div class="en">Funded via Plan A/B/C capital stack—delivers $0–$15/mo bills with $0.00 local tax increase.</div><div class="es">Financiado bajo el plan multifondo A/B/C—entrega recibos de $0–$15/mes con $0.00 aumento de impuestos.</div></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="station-card" data-cat="solar">
+          <div class="ba-wrap">
+            <img src="assets/solar_north_ep_before.jpg" alt="North Eagle Pass Basin Today" />
+            <img class="ba-after" src="assets/solar_north_ep_after.jpg" alt="North Eagle Pass Community Solar Vision" />
+            <span class="ba-tag tag-today"><span class="en">TODAY</span><span class="es">HOY</span></span>
+            <span class="ba-tag tag-forward"><span class="en">THE WAY FORWARD</span><span class="es">EL CAMINO</span></span>
+            <div class="ba-divider"></div><div class="ba-knob">↔</div>
+            <input class="ba-range" type="range" min="0" max="100" value="50" />
+          </div>
+          <div class="station-body">
+            <span class="status-pill"><span class="en">SITE 08 • FEMA LIFELINE #2 (WATER PUMPS) • 223 FIREFLY LN</span><span class="es">SITIO 08 • LÍNEA VITAL FEMA #2 (AGUA) • 223 FIREFLY LN</span></span>
+            <div class="station-top">
+              <h3><span class="en">Site 02: North Eagle Pass Decommissioned Basin</span><span class="es">Sitio 02: Cuenca Inactiva Norte de Eagle Pass</span></h3>
+              <button class="info-btn" onclick="toggleInfo(this)"><span class="en">ⓘ Specs &amp; $0 Cost</span><span class="es">ⓘ Detalles y $0</span></button>
+            </div>
+            <p class="station-desc"><span class="en">3,600 Class-4 bifacial panels (2.1 MW DC) + 2.0 MWh battery lowering North EP bills and backing up drinking-water pumps.</span><span class="es">3,600 paneles bifaciales Clase 4 (2.1 MW DC) + batería 2.0 MWh bajando recibos del norte y respaldando bombas de agua.</span></p>
+            <div class="info-drawer">
+              <div class="info-row"><div class="info-tag tag-geo"><span class="en">Soil &amp; Geometry (~11–13 Acres Bermed Dry Basin)</span><span class="es">Suelo y Geometría (~11–13 Acres Cuenca Seca Nivelada)</span></div><div class="en">Already-bermed dry utility basin; 900 driven steel piles elevated above basin floor + perimeter security fencing.</div><div class="es">Cuenca seca ya nivelada; 900 pilotes de acero elevados sobre el piso de la cuenca + cerca de seguridad.</div></div>
+              <div class="info-row"><div class="info-tag tag-qty"><span class="en">Material Takeoff &amp; Timeline (6–7 Months)</span><span class="es">Materiales y Duración (6–7 Meses)</span></div><div class="en">3,600 Class-4 580W bifacial panels • 900 galvanized steel piles • 2.0 MWh LFP battery tied to water-plant feeder.</div><div class="es">3,600 paneles bifaciales Clase 4 de 580W • 900 pilotes de acero galvanizado • batería LFP 2.0 MWh conectada a bombas de agua.</div></div>
+              <div class="info-row"><div class="info-tag tag-why"><span class="en">Why Every Piece Is Needed</span><span class="es">Por Qué Se Necesita Cada Pieza</span></div><div class="en">Prevents boil-water notices during blackouts by keeping water booster pumps running while delivering $0–$15/mo family credits.</div><div class="es">Evita cortes de presión de agua en apagones manteniendo bombas activas mientras entrega créditos de $0–$15/mes.</div></div>
+              <div class="info-row"><div class="info-tag tag-gold"><span class="en">Grant-Scorer Gold (EPA / TWDB Water + IRS Direct-Pay)</span><span class="es">Puntos Máximos de Subvención (EPA / TWDB Agua + IRS)</span></div><div class="en">Zero greenfield land disturbed; protects municipal drinking-water infrastructure (FEMA Lifeline #2).</div><div class="es">Cero terreno virgen afectado; protege infraestructura municipal de agua potable (Línea Vital FEMA #2).</div></div>
+              <div class="info-row"><div class="info-tag tag-cost"><span class="en">Est. Capital: $3.85M–$4.35M • Local Taxpayer Cost: $0.00</span><span class="es">Capital Est.: $3.85M–$4.35M • Impuesto Local: $0.00</span></div><div class="en">Zero parks, homes, or farmland touched—100% outside-funded with $0.00 local tax increase.</div><div class="es">Cero parques, casas o tierras agrícolas afectadas—100% financiado con fondos externos sin subir impuestos.</div></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="station-card" data-cat="solar">
+          <div class="ba-wrap">
+            <img src="assets/solar_el_indio_before.jpg" alt="El Indio Corridor Today" />
+            <img class="ba-after" src="assets/solar_el_indio_after.jpg" alt="El Indio Community Solar Vision" />
+            <span class="ba-tag tag-today"><span class="en">TODAY</span><span class="es">HOY</span></span>
+            <span class="ba-tag tag-forward"><span class="en">THE WAY FORWARD</span><span class="es">EL CAMINO</span></span>
+            <div class="ba-divider"></div><div class="ba-knob">↔</div>
+            <input class="ba-range" type="range" min="0" max="100" value="50" />
+          </div>
+          <div class="station-body">
+            <span class="status-pill"><span class="en">SITE 09 • USDA RURAL / COLONIAS • FM 1021 CANAL BUFFER</span><span class="es">SITIO 09 • USDA RURAL / COLONIAS • CANAL FM 1021</span></span>
+            <div class="station-top">
+              <h3><span class="en">Site 03: El Indio / FM 1021 Canal Buffer</span><span class="es">Sitio 03: Corredor El Indio / Canal FM 1021</span></h3>
+              <button class="info-btn" onclick="toggleInfo(this)"><span class="en">ⓘ Specs &amp; $0 Cost</span><span class="es">ⓘ Detalles y $0</span></button>
+            </div>
+            <p class="station-desc"><span class="en">5,200 Class-4 bifacial panels (3.0 MW DC) + 2.5 MWh battery cutting El Indio &amp; Rosita bills and stabilizing irrigation feeders.</span><span class="es">5,200 paneles bifaciales Clase 4 (3.0 MW DC) + batería 2.5 MWh bajando recibos en El Indio y Rosita y estabilizando riego.</span></p>
+  <style>
+    .sim-banner {
+      background: linear-gradient(135deg, #162238, #0f172a);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      border-radius: 16px; padding: 24px; margin: 28px auto;
+    }
+    .sim-banner.blackout-active {
+      border-color: #ef4444;
+      box-shadow: 0 0 28px rgba(239, 68, 68, 0.25);
+    }
+    .sim-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; }
+    .sim-btn {
+      background: #f59e0b; color: #0b1220; font-weight: 850; font-size: 0.85rem;
+      padding: 10px 18px; border-radius: 999px; border: none; cursor: pointer;
+    }
+    .sim-banner.blackout-active .sim-btn { background: #10b981; color: #051b11; }
+    .sim-grid { display: none; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 18px; }
+    .sim-banner.blackout-active .sim-grid { display: grid; }
+    @media (max-width: 720px) { .sim-grid { grid-template-columns: 1fr; } }
+    .sim-col { padding: 16px; border-radius: 12px; font-size: 0.88rem; }
+    .sim-bad { background: rgba(239, 68, 68, 0.12); border: 1px solid rgba(239, 68, 68, 0.35); color: #fecaca; }
+    .sim-good { background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(16, 185, 129, 0.35); color: #a7f3d0; }
+    .sim-col h4 { font-size: 0.95rem; font-weight: 800; margin-bottom: 6px; color: #fff; }
+    .sim-col ul { padding-left: 18px; line-height: 1.55; }
+    .share-strip {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+      padding: 18px 22px; margin-bottom: 28px;
+    }
+  </style>
+
+  <div class="container">
+    <div id="sim-box" class="sim-banner">
+      <div class="sim-top">
+        <div>
+          <span class="fact-badge" style="margin-bottom:4px;"><span class="en">INTERACTIVE STRESS TEST</span><span class="es">PRUEBA INTERACTIVA DE EMERGENCIA</span></span>
+          <h3 style="font-size:1.15rem; font-weight:850;"><span class="en">Test Our &lt;16 ms Microgrid During a 110°F Summer Grid Blackout</span><span class="es">Prueba Nuestra Microrred (&lt;16 ms) Durante un Apagón a 110°F</span></h3>
+        </div>
+        <button id="sim-toggle" class="sim-btn" onclick="toggleBlackout()">
+          <span class="en">⚡ Simulate 110°F Grid Blackout</span>
+          <span class="es">⚡ Simular Apagón a 110°F</span>
+        </button>
+      </div>
+      <div class="sim-grid">
+        <div class="sim-col sim-bad">
+          <h4><span class="en">❌ Today (Standard Grid + Diesel)</span><span class="es">❌ Hoy (Red Actual + Diésel)</span></h4>
+          <ul>
+            <li><span class="en">911 CAD screens &amp; radios drop for 10–30 sec while generators crank</span><span class="es">Pantallas y radios del 911 se apagan 10–30 seg al arrancar diésel</span></li>
+            <li><span class="en">Hospital depends on diesel truck deliveries during storms</span><span class="es">El hospital depende de pipas de diésel durante tormentas</span></li>
+            <li><span class="en">Zero air-conditioned neighborhood cooling shelters open</span><span class="es">Sin refugios vecinales con aire acondicionado disponibles</span></li>
+          </ul>
+        </div>
+        <div class="sim-col sim-good">
+          <h4><span class="en">✅ The Way Forward (&lt;16 ms Switchover)</span><span class="es">✅ El Camino Hacia Adelante (Cambio &lt;16 ms)</span></h4>
+          <ul>
+            <li><span class="en">911 Dispatch, Police HQ &amp; Fire Bay doors never blink (&lt;16 ms)</span><span class="es">Despacho 911, Policía y Bomberos nunca parpadean (&lt;16 ms)</span></li>
+            <li><span class="en">Fort Duncan ER, ICU &amp; dialysis run 72+ hrs on solar + LFP batteries</span><span class="es">Urgencias, UCI y diálisis operan +72 hrs con solar y baterías</span></li>
+            <li><span class="en">School gyms hold 72°F for 500+ seniors &amp; kids; water pumps stay live</span><span class="es">Gimnasios escolares a 72°F para +500 adultos mayores y niños</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="share-strip">
+      <div style="font-size:0.9rem; color:var(--muted);">
+        <strong style="color:#fff;"><span class="en">Know a neighbor in Eagle Pass, El Indio, or Quemado?</span><span class="es">¿Conoces a un vecino en Eagle Pass, El Indio o Quemado?</span></strong>
+        <span class="en">Share this $0.00-tax-increase blueprint with your family group chat.</span>
+        <span class="es">Comparte este plan sin aumento de impuestos en tu grupo familiar.</span>
+      </div>
+      <button class="btn-outline" onclick="copyShareLink(this)">
+        <span class="en">📋 Copy Site Link to Share</span>
+        <span class="es">📋 Copiar Enlace Para Compartir</span>
+      </button>
+    </div>
+  </div>
+
+  <script>
+    function toggleBlackout() {
+      const box = document.getElementById('sim-box');
+      const btn = document.getElementById('sim-toggle');
+      const active = box.classList.toggle('blackout-active');
+      btn.innerHTML = active
+        ? '<span class="en">✅ Restore Normal Grid</span><span class="es">✅ Restaurar Red Normal</span>'
+        : '<span class="en">⚡ Simulate 110°F Grid Blackout</span><span class="es">⚡ Simular Apagón a 110°F</span>';
+    }
+    function copyShareLink(btn) {
+      navigator.clipboard.writeText(window.location.href);
+      const orig = btn.innerHTML;
+      btn.innerHTML = '<span class="en">✅ Link Copied!</span><span class="es">✅ ¡Enlace Copiado!</span>';
+      setTimeout(() => { btn.innerHTML = orig; }, 2200);
+    }
+  </script>
+</body>
+</html>
