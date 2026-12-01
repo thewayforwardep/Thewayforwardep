@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Way Forward Eagle Pass | $0.00-Tax Flood Resilience &amp; $0–$15/Mo Solar</title>
+  <meta name="description" content="Zero-tax-cost flood resilience, <16 ms lifeline microgrids, and $0–$15/mo community solar for Eagle Pass, El Indio, and Quemado, TX." />
+  <style>
+    :root {
+      --bg: #070d19;
+      --bg-card: #0e1729;
+      --bg-card-2: #132038;
+      --border: #1e3154;
+      --gold: #f59e0b;
+      --gold-soft: rgba(245, 158, 11, 0.14);
+      --emerald: #10b981;
+      --emerald-soft: rgba(16, 185, 129, 0.14);
+      --cyan: #38bdf8;
+      --red: #ef4444;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --radius: 16px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      line-height: 1.55;
+      overflow-x: hidden;
+    }
+    a { color: var(--cyan); text-decoration: none; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 18px; }
+    header {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(7, 13, 25, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-wrap {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 12px 18px; max-width: 1120px; margin: 0 auto; gap: 10px;
+    }
+    .brand { display: flex; flex-direction: column; }
+    .brand-tag { font-size: 10px; letter-spacing: 1.6px; text-transform: uppercase; color: var(--gold); font-weight: 700; }
+    .brand-name { font-size: 16px; font-weight: 800; color: #fff; }
+    .nav-actions { display: flex; align-items: center; gap: 8px; }
+    .btn-lang {
+      background: var(--bg-card-2); color: var(--text); border: 1px solid var(--border);
+      padding: 7px 12px; border-radius: 999px; font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .btn-lang:hover { border-color: var(--gold); }
+    .info-btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 22px; height: 22px; border-radius: 50%;
+      background: rgba(56, 189, 248, 0.16); color: var(--cyan);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      font-size: 12px; font-weight: 800; cursor: pointer;
+      vertical-align: middle; margin-left: 5px; transition: 0.2s;
+    }
+    .info-btn:hover { background: var(--cyan); color: #070d19; transform: scale(1.08); }
+    .hero { padding: 38px 0 28px; border-bottom: 1px solid var(--border); }
+    .pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--gold-soft); border: 1px solid rgba(245, 158, 11, 0.35);
+      color: var(--gold); font-size: 11px; font-weight: 800; letter-spacing: 1.2px;
+      text-transform: uppercase; padding: 6px 12px; border-radius: 999px; margin-bottom: 14px;
+    }
+    h1 { font-size: clamp(26px, 5vw, 44px); line-height: 1.15; font-weight: 900; margin-bottom: 14px; }
+    h1 span { color: var(--gold); }
+    .hero-sub { color: var(--muted); font-size: 16px; max-width: 760px; margin-bottom: 22px; }
+    .kpi-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px; margin-bottom: 22px;
+    }
+    .kpi { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; }
+    .kpi-top { display: flex; align-items: center; justify-content: space-between; }
+    .kpi-val { font-size: 28px; font-weight: 900; color: var(--emerald); }
+    .kpi-val.gold { color: var(--gold); }
+    .kpi-val.cyan { color: var(--cyan); }
+    .kpi-label { font-size: 13px; color: var(--muted); margin-top: 4px; }
+    .trust-bar {
+      background: var(--bg-card-2); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 14px 16px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .trust-text { font-size: 13px; color: #e2e8f0; font-weight: 600; }
+    .trust-link {
+      background: transparent; border: 1px solid var(--cyan); color: var(--cyan);
+      padding: 7px 13px; border-radius: 10px; font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .trust-link:hover { background: rgba(56, 189, 248, 0.14); }
+    section { padding: 38px 0; border-bottom: 1px solid var(--border); }
+    .sec-tag { font-size: 11px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; color: var(--gold); margin-bottom: 6px; }
+    h2 { font-size: clamp(22px, 3.8vw, 32px); font-weight: 800; margin-bottom: 10px; }
+    .sec-desc { color: var(--muted); font-size: 15px; max-width: 760px; margin-bottom: 22px; }
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+    .tab-btn {
+      background: var(--bg-card); color: var(--muted); border: 1px solid var(--border);
+      padding: 9px 14px; border-radius: 999px; font-size: 13px; font-weight: 700; cursor: pointer;
+    }
+    .tab-btn.active { background: var(--gold); color: #070d19; border-color: var(--gold); }
+    .sites-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 18px; }
+    .site-card {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column;
+    }
+    .ba-container {
+      position: relative; width: 100%; height: 230px; overflow: hidden;
+      background: #040811; user-select: none; touch-action: pan-y;
+    }
+    .ba-container img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+    .ba-after-wrap { position: absolute; top: 0; left: 0; width: 50%; height: 100%; overflow: hidden; border-right: 2px solid var(--gold); }
+    .ba-after-wrap img { width: 100%; max-width: none; height: 100%; object-fit: cover; }
+    .ba-badge {
+      position: absolute; top: 10px; z-index: 4;
+      background: rgba(7, 13, 25, 0.85); color: #fff;
+      font-size: 10px; font-weight: 800; letter-spacing: 0.8px; text-transform: uppercase;
+      padding: 4px 8px; border-radius: 6px; border: 1px solid var(--border);
+    }
+    .ba-badge.before { right: 10px; }
+    .ba-badge.after { left: 10px; color: var(--emerald); border-color: rgba(16, 185, 129, 0.4); }
+    .ba-handle {
+      position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+      width: 36px; height: 36px; border-radius: 50%;
+      background: var(--gold); color: #070d19; font-weight: 900; font-size: 13px;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.6); z-index: 5; pointer-events: none;
+    }
+    .ba-range { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: ew-resize; z-index: 6; }
+    .site-body { padding: 16px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+    .site-prog { font-size: 11px; font-weight: 800; color: var(--cyan); text-transform: uppercase; letter-spacing: 0.8px; }
+    .site-title { font-size: 18px; font-weight: 800; margin: 4px 0 8px; }
+    .site-spec { font-size: 13px; color: var(--muted); margin-bottom: 12px; }
+    .site-meta {
+      display: flex; justify-content: space-between; align-items: center;
+      padding-top: 10px; border-top: 1px solid var(--border); font-size: 12px; font-weight: 700;
+    }
+    .site-cap { color: var(--emerald); }
+    .site-time { color: var(--gold); }
+    .two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 18px; }
+    .panel { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; }
+    .slider-input { width: 100%; accent-color: var(--gold); margin: 12px 0; height: 8px; cursor: pointer; }
+    .tier-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 12px 0 16px; }
+    .tier-btn {
+      background: var(--bg-card-2); border: 1px solid var(--border); color: var(--text);
+      padding: 10px 6px; border-radius: 10px; font-size: 12px; font-weight: 700; cursor: pointer; text-align: center;
+    }
+    .tier-btn.active { border-color: var(--emerald); background: var(--emerald-soft); color: var(--emerald); }
+    .savings-box {
+      background: var(--bg-card-2); border: 1px solid rgba(16, 185, 129, 0.35);
+      border-radius: 12px; padding: 14px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+    }
+    .sav-num { font-size: 24px; font-weight: 900; color: var(--emerald); }
+    .sav-lbl { font-size: 11px; color: var(--muted); text-transform: uppercase; }
+    .btn-sim {
+      width: 100%; background: var(--gold); color: #070d19; border: none;
+      padding: 14px 18px; border-radius: 12px; font-size: 15px; font-weight: 900;
+      cursor: pointer; transition: 0.2s;
+    }
+    .btn-sim:hover { filter: brightness(1.08); }
+    .sim-screen {
+      margin-top: 14px; background: #040811; border: 1px solid var(--border);
+      border-radius: 12px; padding: 14px; font-size: 13px;
+    }
+    .sim-status { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; font-weight: 800; }
+    .sim-node { display: flex; justify-content: space-between; padding: 7px 0; border-top: 1px solid rgba(30, 49, 84, 0.6); font-size: 12px; }
+    .badge-on { color: var(--emerald); font-weight: 800; }
+    .badge-alert { color: var(--gold); font-weight: 800; }
+    .plan-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 14px; margin-bottom: 18px; }
+    .plan-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; }
+    .plan-card h3 { font-size: 17px; margin-bottom: 8px; color: #fff; }
+    .plan-card p { font-size: 13px; color: var(--muted); margin-bottom: 12px; }
+    <section id="sites">
+      <div class="sec-tag" data-en="Interactive Site Explorer" data-es="Explorador Interactivo de Sitios">Interactive Site Explorer</div>
+      <h2 data-en="Drag Any Slider: Current Condition vs. Proposed Build" data-es="Deslice para Comparar: Condición Actual vs. Obra Propuesta">
+        Drag Any Slider: Current Condition vs. Proposed Build
+      </h2>
+      <p class="sec-desc"
+         data-en="Slide left or right on any of the 10 Eagle Pass, El Indio, and Quemado locations to inspect the engineered civil, microgrid, and solar upgrades."
+         data-es="Deslice a la izquierda o derecha en cualquiera de los 10 sitios de Eagle Pass, El Indio y Quemado para ver las mejoras de ingeniería civil, microrredes y energía solar.">
+        Slide left or right on any of the 10 Eagle Pass, El Indio, and Quemado locations to inspect the engineered civil, microgrid, and solar upgrades.
+      </p>
+      <div class="tabs">
+        <button class="tab-btn active" onclick="filterSites('all', this)" data-en="All 10 Sites" data-es="Los 10 Sitios">All 10 Sites</button>
+        <button class="tab-btn" onclick="filterSites('flood', this)" data-en="01–03 Flood &amp; Rail" data-es="01–03 Inundación y Vías">01–03 Flood &amp; Rail</button>
+        <button class="tab-btn" onclick="filterSites('lifeline', this)" data-en="04–06 Lifeline Microgrids" data-es="04–06 Microrredes Vitales">04–06 Lifeline Microgrids</button>
+        <button class="tab-btn" onclick="filterSites('solar', this)" data-en="07–10 $0–$15/Mo Solar Hubs" data-es="07–10 Centros Solares $0–$15">07–10 $0–$15/Mo Solar Hubs</button>
+      </div>
+      <div class="sites-grid" id="sitesGrid"></div>
+    </section>
+
+    <section id="simulators">
+      <div class="sec-tag" data-en="Interactive Stress Tests" data-es="Pruebas Interactivas en Vivo">Interactive Stress Tests</div>
+      <h2 data-en="Calculate Your Electric Savings &amp; Test the 110°F Blackout Grid"
+          data-es="Calcule su Ahorro de Luz y Pruebe la Red ante Apagón a 110°F">
+        Calculate Your Electric Savings &amp; Test the 110°F Blackout Grid
+      </h2>
+      <div class="two-col">
+        <div class="panel">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <strong style="font-size:17px;" data-en="1. Household Electric Bill Estimator" data-es="1. Estimador de Ahorro Eléctrico">1. Household Electric Bill Estimator</strong>
+            <button class="info-btn" onclick="openInfo('virtual')" aria-label="Info">i</button>
+          </div>
+          <p style="font-size:13px;color:var(--muted);margin-top:6px;"
+             data-en="Move the slider to your average summer electric bill (zero roof panels required):"
+             data-es="Mueva el control a su recibo promedio de verano (sin instalar paneles en su techo):">
+            Move the slider to your average summer electric bill (zero roof panels required):
+          </p>
+          <div style="margin-top:12px;font-size:14px;font-weight:700;">
+            <span data-en="Current Monthly Bill:" data-es="Recibo Mensual Actual:">Current Monthly Bill:</span>
+            <span id="curBillVal" style="color:var(--gold);font-size:20px;margin-left:6px;">$220/mo</span>
+          </div>
+          <input type="range" min="80" max="450" value="220" step="5" class="slider-input" id="billSlider" oninput="updateCalc()" />
+          <div style="font-size:12px;color:var(--muted);font-weight:700;" data-en="Select Enrolled Household Tier:" data-es="Seleccione Nivel de Hogar Inscrito:">Select Enrolled Household Tier:</div>
+          <div class="tier-row">
+            <button class="tier-btn active" onclick="setTier(0, this)" data-en="$0/mo Senior / Fixed" data-es="$0/mes Adulto Mayor">$0/mo Senior / Fixed</button>
+            <button class="tier-btn" onclick="setTier(10, this)" data-en="$10/mo Family Tier" data-es="$10/mes Familia">$10/mo Family Tier</button>
+            <button class="tier-btn" onclick="setTier(15, this)" data-en="$15/mo Standard" data-es="$15/mes Estándar">$15/mo Standard</button>
+          </div>
+          <div class="savings-box">
+            <div>
+              <div class="sav-lbl" data-en="Annual Cash Kept" data-es="Ahorro Anual">Annual Cash Kept</div>
+              <div class="sav-num" id="yrSave">$2,640/yr</div>
+            </div>
+            <div>
+              <div class="sav-lbl" data-en="10-Year Family Impact" data-es="Ahorro en 10 Años">10-Year Family Impact</div>
+              <div class="sav-num" id="tenYrSave">$26,400</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <strong style="font-size:17px;" data-en="2. 110°F Summer Grid Blackout Simulator" data-es="2. Simulador de Apagón a 110°F">2. 110°F Summer Grid Blackout Simulator</strong>
+            <button class="info-btn" onclick="openInfo('ms')" aria-label="Info">i</button>
+          </div>
+          <p style="font-size:13px;color:var(--muted);margin:6px 0 12px;"
+             data-en="Test how data-center-grade UL-9540A LFP batteries isolate Maverick County lifelines before hospital monitors or 911 dispatch even flicker:"
+             data-es="Pruebe cómo las baterías LFP grado centro de datos aíslan las líneas vitales antes de que parpadeen los monitores del hospital o el 911:">
+            Test how data-center-grade UL-9540A LFP batteries isolate Maverick County lifelines before hospital monitors or 911 dispatch even flicker:
+          </p>
+          <button class="btn-sim" id="simBtn" onclick="runBlackoutSim()"
+                  data-en="⚡ Simulate 110°F Grid Blackout" data-es="⚡ Simular Apagón de Red a 110°F">
+            ⚡ Simulate 110°F Grid Blackout
+          </button>
+          <div class="sim-screen">
+            <div class="sim-status">
+              <span id="simGridState" style="color:var(--emerald);">ERCOT FEEDER: NORMAL (60.0 Hz)</span>
+              <span id="simTimer" style="color:var(--cyan);">Transfer: Ready</span>
+            </div>
+            <div class="sim-node">
+              <span>Fort Duncan Regional Medical Center (4.0 MWh)</span>
+              <span class="badge-on" id="node1">ONLINE</span>
+            </div>
+            <div class="sim-node">
+              <span>Police HQ, 911 Dispatch &amp; Fire Station 1 (1.5 MWh)</span>
+              <span class="badge-on" id="node2">ONLINE</span>
+            </div>
+            <div class="sim-node">
+              <span>Municipal Drinking-Water Booster Pumps (2.0 MWh)</span>
+              <span class="badge-on" id="node3">ONLINE</span>
+            </div>
+            <div class="sim-node">
+              <span>500-Person 72°F School Cooling Shelter (2.5 MWh)</span>
+              <span class="badge-on" id="node4">ONLINE</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="capital">
+      <div class="sec-tag" data-en="All-Weather Funding &amp; Governance" data-es="Financiamiento y Gobernanza Blindada">All-Weather Funding &amp; Governance</div>
+      <h2 data-en="Plan A, B &amp; C Capital Stack + 4-Lock Financial Firewall"
+          data-es="Capital Plan A, B y C + Cortafuegos Financiero de 4 Candados">
+        Plan A, B &amp; C Capital Stack + 4-Lock Financial Firewall
+      </h2>
+      <p class="sec-desc"
+         data-en="If one federal grant window shifts, Plan B and Plan C keep all 10 sites moving—with zero local tax hikes and zero personal access to project funds."
+         data-es="Si una ventana federal cambia, el Plan B y Plan C mantienen los 10 sitios avanzando, sin alzas de impuestos locales y sin acceso personal a los fondos.">
+        If one federal grant window shifts, Plan B and Plan C keep all 10 sites moving—with zero local tax hikes and zero personal access to project funds.
+      </p>
+      <div class="plan-grid">
+        <div class="plan-card">
+          <h3>Plan A: Federal Stack <button class="info-btn" onclick="openInfo('plana')">i</button></h3>
+          <p>FEMA BRIC/HMGP, USDOT PROTECT, DOE &amp; USDA Rural grants + <strong>IRS Section 6417 Direct-Pay</strong> cash credits (30% Base + 10% Energy Community + 10% Low-Income/Domestic Content = up to 50% cash back).</p>
+          <span class="lock-pill">$0.00 Local Tax • $0–$15/Mo Bills</span>
+        </div>
+        <div class="plan-card">
+          <h3>Plan B: State &amp; ERCOT <button class="info-btn" onclick="openInfo('planb')">i</button></h3>
+          <p>Texas TWDB Flood Infrastructure Fund, TDEM microgrid grants, TxDOT Safe Routes/TA, AEP Texas load rebates &amp; ERCOT peak-shaving battery revenue.</p>
+          <span class="lock-pill">$0.00 Local Tax • $0–$15/Mo Bills</span>
+        </div>
+        <div class="plan-card">
+          <h3>Plan C: Impact Bridge <button class="info-btn" onclick="openInfo('planc')">i</button></h3>
+          <p>New Markets Tax Credits (NMTC) for distressed Maverick County census tracts + South Texas border resilience philanthropy.</p>
+          <span class="lock-pill">$0.00 Local Tax • $0–$15/Mo Bills</span>
+        </div>
+      </div>
+      <div class="firewall-grid">
+        <div class="fw-item">
+          <div class="fw-num">Lock #1</div>
+          <div class="fw-title">Restricted Project Escrow</div>
+          <div class="fw-desc">Dedicated construction escrow accounts only—zero personal signing or withdrawal access.</div>
+        </div>
+        <div class="fw-item">
+          <div class="fw-num">Lock #2</div>
+          <div class="fw-title">Independent County Board</div>
+          <div class="fw-desc">Dual-signature governance by independent Maverick County community leaders.</div>
+        </div>
+        <div class="fw-item">
+          <div class="fw-num">Lock #3</div>
+          <div class="fw-title">100% Surety Bonding</div>
+  <footer>
+    <div class="container">
+      The Way Forward Eagle Pass (The Way Forward, Inc.) • Maverick County, TX • <a href="Ledger.html">Public Escrow Ledger</a>
+    </div>
+  </footer>
+
+  <div class="modal-backdrop" id="infoModal" onclick="if(event.target===this) closeInfo()">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div class="modal-title" id="modalTitle">Info</div>
+        <button class="modal-close" onclick="closeInfo()">✕</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+      <div class="modal-fact" id="modalFact"></div>
+    </div>
+  </div>
+
+  <script>
+    const SITES = [
+      { id: "01", cat: "flood", name: "01 • Riverwalk Confluence", prog: "FEMA BRIC / TWDB Flood", before: "IMG_2636.jpeg", after: "IMG_2637.jpeg", spec: "~1,200 lf + 120-ft truss bridge; 2,800 tons gabion-anchored 24\"–36\" limestone riprap; 2,400 lf 42\" marine railing; solar 911 river gauges.", cap: "$1.85M–$2.20M", time: "4–5 Months" },
+      { id: "02", cat: "flood", name: "02 • Royal Ridge Dr. Canal", prog: "FEMA HMGP / Texas EDAP", before: "IMG_2640.jpeg", after: "IMG_2659.png", spec: "~1,650 lf channel + triple culvert; 3,300 lf 6-ft ASTM steel fence; 4 hinged 3:1 culvert grates; 8 yellow FRP rescue ladders; solar LEDs.", cap: "$780K–$950K", time: "3–4 Months" },
+      { id: "03", cat: "flood", name: "03 • S. Pierce St. & Rail Underpass", prog: "USDOT PROTECT", before: "IMG_2661.jpeg", after: "IMG_2740.png", spec: "~950 lf rail underpass approaches; 1,450 tons TxDOT Type-B riprap; 1,100 lf W-beam/ped guardrail; 4 rescue stairs; radar LED flood signs.", cap: "$890K–$1.10M", time: "3–4 Months" },
+      { id: "04", cat: "lifeline", name: "04 • Fort Duncan Medical & MCHD", prog: "FEMA Lifeline #3 (Health)", before: "IMG_2680.jpeg", after: "IMG_2682.jpeg", spec: "1,850 Class-4 580W panels (1.07 MW) + 4.0 MWh UL-9540A liquid-cooled LFP battery on 24\" flood-elevated pad; <16 ms islanding switchgear.", cap: "$3.40M–$3.90M", time: "5–6 Months" },
+      { id: "05", cat: "lifeline", name: "05 • Police HQ, 911 & Fire Station 1", prog: "FEMA Lifelines #1 & #4", before: "IMG_2683.png", after: "IMG_2688.jpeg", spec: "680 Class-4 panels (395 kW) + 1.5 MWh LFP battery on 24\" elevated pad; 72-hr continuous 911 CAD, radio & fire bay power (<16 ms transfer).", cap: "$1.45M–$1.70M", time: "4–5 Months" },
+      { id: "06", cat: "lifeline", name: "06 • School Cooling Shelter & Safe Routes", prog: "DOE Schools / TxDOT SRTS", before: "IMG_2689.png", after: "IMG_2690.jpeg", spec: "1,380 Class-4 panels (800 kW) + 2.5 MWh battery (500-person 72°F cooling shelter) + 6 thermoplastic crosswalks & 12 solar RRFB flashers.", cap: "$2.35M–$2.75M", time: "4–5 Months" },
+      { id: "07", cat: "solar", name: "07 • South Eagle Pass Solar Hub", prog: "906 County Rd 523 • Community Solar", before: "IMG_2698.jpeg", after: "IMG_2704.jpeg", spec: "14–16 acres utility buffer; 4,500 Class-4 bifacial panels (2.6 MW DC) + 1,120 steel piles + 2.0 MWh BESS; $0–$15/mo virtual credits.", cap: "$4.60M–$5.20M", time: "6–8 Months" },
+      { id: "08", cat: "solar", name: "08 • North Eagle Pass Basin Hub", prog: "223 Firefly Ln • Water & Solar", before: "IMG_2707.jpeg", after: "IMG_2708.jpeg", spec: "11–13 acres decommissioned dry basin; 3,600 bifacial panels (2.1 MW DC) + 900 piles + 2.0 MWh BESS backing up drinking-water pumps.", cap: "$3.85M–$4.35M", time: "6–7 Months" },
+      { id: "09", cat: "solar", name: "09 • El Indio Rural Feeder Hub", prog: "FM 1021 Canal Buffer • Farmland Untouched", before: "IMG_2711.jpeg", after: "IMG_2712.jpeg", spec: "16–18 acres non-irrigated buffer (100% farmland untouched); 5,200 bifacial panels (3.0 MW DC) + 2.5 MWh BESS stabilizing rural feeders.", cap: "$5.10M–$5.80M", time: "6–8 Months" },
+      { id: "10", cat: "solar", name: "10 • Quemado Precinct 4 Hub", prog: "US-277 & FM 1908 • North County", before: "IMG_2723.jpeg", after: "IMG_2724.jpeg", spec: "14–16 acres north county hub; 4,500 bifacial panels (2.6 MW DC) + 2.5 MWh BESS ending rural voltage drops across Precinct 4.", cap: "$4.75M–$5.40M", time: "6–8 Months" }
+    ];
+
+    const INFO_DATA = {
+      tax: {
+        title: "How $0.00 Local Tax Increase Is Guaranteed",
+        body: "This is a 501(c)(3) nonprofit infrastructure initiative—not a city or county bond election. Capital comes from federal resilience grants (FEMA BRIC/HMGP, USDOT PROTECT, DOE), Texas state water/grid funds (TWDB/TDEM), and IRS Section 6417 Direct-Pay cash tax credits.",
+        fact: "Fact Check: Zero municipal bonds, zero property tax hikes, and zero county general-fund debt."
+      },
+      bill: {
+        title: "How $0–$15/Mo Electric Bills Work Without Touching Your Roof",
+        body: "Ground-mounted community solar hubs in Eagle Pass, El Indio, and Quemado generate clean power into the local grid and apply virtual bill credits directly to enrolled Maverick County households—ideal for renters, mobile homes, and seniors with older roofs.",
+        fact: "Fact Check: Zero roof penetrations, zero liens on your home, and zero upfront enrollment fee."
+      },
+      ms: {
+        title: "Why <16 Milliseconds (<16 ms) Matters in a Blackout",
+        body: "Standard diesel backup generators take 10 to 30 seconds to crank—long enough to reboot hospital imaging machines, 911 CAD servers, and municipal water booster pumps. Data-center-grade UL-9540A LFP battery inverters detect grid loss and island in under 16 milliseconds (less than one AC electrical cycle).",
+        fact: "Fact Check: 16.67 ms = 1 single 60 Hz power cycle. Life-safety equipment never loses power."
+      },
+      sites: {
+        title: "10 Engineered Sites Across Maverick County",
+        body: "Every site uses real civil and electrical takeoffs: 4,250+ tons of TxDOT Type-B riprap, hinged 3:1 culvert safety grates, elevated 24-inch battery pads, and 13.0 MWh of liquid-cooled LFP storage.",
+        fact: "Fact Check: Full CAD sheets and parcel tie-ins are verified behind the Official Briefing Gate."
+      },
+      privacy: {
+        title: "Why No Personal Name or Headshot?",
+        body: "1) Zero Ego & Anti-Politicization: This blueprint belongs to the families of Eagle Pass, El Indio, and Quemado—not a political campaign. 2) Strict Corporate NDAs: The author actively leads mission-critical data center and heavy-civil operations under strict non-disclosure agreements. 3) 4-Lock Financial Firewall: Because project funds are held in dual-signature escrow with zero personal access, residents can verify the math and engineering directly rather than relying on personality.",
+        fact: "Verified Credentials: 10+ Yrs Heavy-Civil & Mission-Critical Superintendent • Born & Raised in Eagle Pass, TX."
+      },
+      virtual: {
+        title: "Virtual Community Solar Credits Explained",
+        body: "Instead of putting panels on individual houses, four utility-buffer solar hubs produce megawatt-scale power locally. Surplus generation and ERCOT peak-shaving revenue subsidize monthly electric bills down to $0–$15/mo for enrolled Maverick County households.",
+        fact: "Priority Enrollment: Fixed-income seniors, disabled veterans, and working Maverick County families."
+      },
+      plana: {
+        title: "Plan A: IRS Section 6417 Direct-Pay + Federal Grants",
+        body: "Under Internal Revenue Code Section 6417, tax-exempt nonprofits receive direct cash payments from the U.S. Treasury for clean energy & battery storage: 30% Base Credit + 10% Energy Community Bonus + 10% Low-Income / Domestic Content Bonus = up to 50% cash reimbursement stacked with FEMA, USDOT, and DOE grants.",
+        fact: "Statutory Authority: IRC § 6417 Elective Pay for Tax-Exempt Entities."
+      },
+      planb: {
+        title: "Plan B: Texas State Funds & ERCOT Battery Revenue",
+        body: "Texas Water Development Board (TWDB) Flood Infrastructure Fund, TDEM Hazard Mitigation, TxDOT Transportation Alternatives, and AEP Texas commercial load-management incentives provide a complete state-level funding track.",
+        fact: "Built to pair directly with Maverick County's active TWDB Flood Management Evaluation."
+      },
+      planc: {
+        title: "Plan C: New Markets Tax Credits (NMTC) & Philanthropy",
+        body: "Maverick County census tracts qualify as federally distressed low-income communities eligible for New Markets Tax Credit (NMTC) equity alongside South Texas border resilience foundations.",
+        fact: "Ensures construction moves forward regardless of federal agency timelines."
+      }
+    };
+
+    let currentLang = "en";
+    let currentTier = 0;
+
+    function renderSites(filter = "all") {
+      const grid = document.getElementById("sitesGrid");
+      const list = filter === "all" ? SITES : SITES.filter(s => s.cat === filter);
+      grid.innerHTML = list.map(s => `
+        <div class="site-card">
+          <div class="ba-container" id="ba-${s.id}">
+            <img src="${s.before}" alt="Before ${s.name}" loading="lazy" />
+            <div class="ba-after-wrap" id="wrap-${s.id}">
+              <img src="${s.after}" alt="Proposed ${s.name}" loading="lazy" />
+            </div>
+            <span class="ba-badge after">${currentLang === "en" ? "PROPOSED" : "PROPUESTO"}</span>
+            <span class="ba-badge before">${currentLang === "en" ? "CURRENT" : "ACTUAL"}</span>
+            <div class="ba-handle" id="handle-${s.id}">⇄</div>
+            <input type="range" min="0" max="100" value="50" class="ba-range"
+                   aria-label="Compare before and after"
+                   oninput="slideBA('${s.id}', this.value)" />
+          </div>
+          <div class="site-body">
+            <div>
+              <div class="site-prog">${s.prog}</div>
+              <div class="site-title">${s.name}</div>
+              <div class="site-spec">${s.spec}</div>
+            </div>
+            <div class="site-meta">
+              <span class="site-cap">${s.cap}</span>
