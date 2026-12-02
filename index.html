@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Way Forward Eagle Pass | $0–$15/Mo Power & Border Energy Independence</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --navy: #003366;
+      --navy-dark: #002244;
+      --royal: #1d4ed8;
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --muted: #475569;
+      --green: #059669;
+      --green-bg: #ecfdf5;
+      --amber: #d97706;
+      --red: #dc2626;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      transition: background 0.4s ease, color 0.4s ease;
+    }
+    /* Simulated Blackout Mode */
+    body.blackout-mode {
+      background: #060b14;
+      color: #f8fafc;
+    }
+    body.blackout-mode .sim-box {
+      background: #0f172a;
+      border-color: #10b981;
+      box-shadow: 0 0 35px rgba(16, 185, 129, 0.35);
+    }
+    body.blackout-mode .lifeline-item {
+      background: #1e293b;
+      border-color: #10b981;
+      color: #f8fafc;
+    }
+    body.blackout-mode .lifeline-desc { color: #cbd5e1; }
+    body.blackout-mode .section-sub { color: #cbd5e1; }
+
+    .container { max-width: 980px; margin: 0 auto; padding: 16px; }
+
+    /* Top Bar */
+    .topbar {
+      position: sticky; top: 0; z-index: 100;
+      background: var(--navy);
+      color: #ffffff;
+      border-bottom: 3px solid var(--royal);
+      padding: 12px 16px;
+      box-shadow: 0 4px 12px rgba(0, 51, 102, 0.2);
+    }
+    .topbar-inner {
+      max-width: 980px; margin: 0 auto;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .brand { display: flex; align-items: center; gap: 8px; font-weight: 900; letter-spacing: 0.5px; font-size: 0.95rem; }
+    .dot { width: 10px; height: 10px; border-radius: 50%; background: #34d399; box-shadow: 0 0 8px #34d399; }
+    .nav-btns { display: flex; flex-wrap: wrap; gap: 8px; }
+    .nav-btn {
+      background: rgba(255,255,255,0.12); color: #ffffff; border: 1px solid rgba(255,255,255,0.25);
+      padding: 6px 12px; border-radius: 8px; font-size: 0.84rem; font-weight: 700; cursor: pointer; text-decoration: none;
+    }
+    .nav-btn:hover { background: rgba(255,255,255,0.22); }
+    .nav-btn.lang { background: #ffffff; color: var(--navy); border-color: #ffffff; }
+
+    /* Hero Opening Banner */
+    .hero {
+      margin-top: 16px;
+      background: linear-gradient(155deg, var(--navy) 0%, var(--navy-dark) 100%);
+      color: #ffffff;
+      border-radius: 20px;
+      padding: 28px 22px;
+      box-shadow: 0 14px 35px rgba(0, 51, 102, 0.22);
+    }
+    .pill {
+      display: inline-block; background: rgba(255,255,255,0.14); color: #ffffff;
+      border: 1px solid rgba(255,255,255,0.3); padding: 5px 12px; border-radius: 999px;
+      font-size: 0.78rem; font-weight: 800; letter-spacing: 0.8px; text-transform: uppercase; margin-bottom: 14px;
+    }
+    .hero h1 { font-size: clamp(1.75rem, 4.5vw, 2.55rem); line-height: 1.15; margin-bottom: 12px; font-weight: 900; }
+    .hero h1 span { color: #6ee7b7; }
+    .hero p { color: #e2e8f0; font-size: 1.04rem; max-width: 750px; margin-bottom: 20px; }
+    .hero-banner-box {
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.25);
+      border-radius: 14px; padding: 16px; margin-bottom: 14px;
+    }
+    .hero-banner-box.culture {
+      background: #ffffff;
+      color: var(--text);
+      border: 2px solid #93c5fd;
+      margin-bottom: 20px;
+    }
+    .hero-banner-box strong { font-size: 1.05rem; display: block; margin-bottom: 4px; }
+    .hero-banner-box.culture strong { color: var(--navy); }
+    .hero-banner-box span { font-size: 0.92rem; color: #e2e8f0; }
+    .hero-banner-box.culture span { color: var(--muted); }
+    .stats-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px;
+    }
+    .stat-card {
+      background: #ffffff; color: var(--text);
+      border-radius: 14px; padding: 16px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+    }
+    .stat-num { font-size: 1.6rem; font-weight: 900; color: var(--navy); }
+    .stat-label { font-size: 0.86rem; color: var(--muted); margin-top: 4px; font-weight: 600; }
+
+    /* Sections */
+    section { margin-top: 34px; }
+    .section-title { font-size: 1.55rem; font-weight: 900; color: var(--navy); margin-bottom: 6px; }
+    body.blackout-mode .section-title { color: #ffffff; }
+    .section-sub { color: var(--muted); margin-bottom: 18px; font-size: 0.98rem; }
+
+    /* Interactive Winter Storm Uri Simulator */
+    .sim-box {
+      background: var(--surface); border: 2px solid var(--border); border-radius: 18px; padding: 22px;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+      transition: all 0.4s ease;
+    }
+    .status-panel {
+      background: var(--green-bg); border: 1px solid #a7f3d0; color: #064e3b;
+      border-radius: 14px; padding: 16px; margin-bottom: 16px; transition: all 0.3s ease;
+    }
+    .status-panel.outage {
+      background: #fef3c7; border-color: #f59e0b; color: #78350f;
+    }
+    .status-head { font-weight: 900; font-size: 1.05rem; margin-bottom: 6px; }
+    .timeline-steps {
+      display: none; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px;
+      margin: 14px 0 16px;
+    }
+    body.blackout-mode .timeline-steps { display: grid; }
+    .step-card {
+      background: #064e3b; border: 2px solid #10b981; color: #ffffff;
+      border-radius: 12px; padding: 14px;
+    }
+    .step-card strong { color: #6ee7b7; display: block; font-size: 0.9rem; margin-bottom: 6px; }
+    .step-card span { color: #ecfdf5; font-size: 0.86rem; }
+    .sim-btn {
+      width: 100%; padding: 15px; border: none; border-radius: 12px; font-size: 1rem; font-weight: 800;
+      cursor: pointer; background: var(--navy); color: #ffffff;
+      margin-bottom: 16px; transition: background 0.2s ease;
+    }
+    .sim-btn:hover { background: var(--royal); }
+    .sim-btn.active { background: var(--red); color: #ffffff; }
+    .lifeline-list { display: grid; gap: 10px; }
+    .lifeline-item {
+      background: #f8fafc; border: 1px solid var(--border); border-radius: 12px;
+      padding: 14px; display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    }
+    .lifeline-name { font-weight: 800; font-size: 0.96rem; color: var(--navy); }
+    body.blackout-mode .lifeline-name { color: #ffffff; }
+    .lifeline-desc { font-size: 0.84rem; color: var(--muted); }
+    .badge-ok {
+      background: var(--green-bg); color: var(--green); border: 1px solid #6ee7b7;
+      padding: 6px 10px; border-radius: 8px; font-size: 0.78rem; font-weight: 800; white-space: nowrap;
+    }
+
+    /* Skeptic FAQ Cards */
+    .faq-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+    .faq-card {
+      background: var(--surface); border: 1px solid var(--border); border-top: 4px solid var(--navy);
+      border-radius: 14px; padding: 18px; box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+    }
+    .faq-q { font-weight: 800; color: var(--navy); font-size: 1.03rem; margin-bottom: 8px; }
+    .faq-a { color: var(--muted); font-size: 0.93rem; }
+
+    /* Bill Savings Calculator */
+    .calc-box {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 22px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+    }
+    input[type="range"] { width: 100%; accent-color: var(--navy); margin: 14px 0; cursor: pointer; }
+    .calc-results {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin-top: 12px;
+    }
+    .calc-card { background: #f8fafc; border-radius: 12px; padding: 14px; border: 1px solid var(--border); }
+
+    /* Before/After Slider Cards */
+    .sites-grid { display: grid; gap: 22px; }
+    .site-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 18px; overflow: hidden;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+    }
+    .ba-container {
+      position: relative; width: 100%; height: 270px; overflow: hidden; user-select: none; touch-action: pan-y;
+    }
+    .ba-container img {
+      position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover;
+    }
+    .ba-after { clip-path: inset(0 50% 0 0); }
+    .ba-divider {
+      position: absolute; top: 0; bottom: 0; left: 50%; width: 3px; background: #ffffff;
+      box-shadow: 0 0 10px rgba(0,0,0,0.8); pointer-events: none;
+    }
+    .ba-handle {
+      position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+      width: 40px; height: 40px; border-radius: 50%; background: var(--navy); color: #ffffff; border: 2px solid #ffffff;
+      display: flex; align-items: center; justify-content: center; font-weight: 900;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.45); pointer-events: none;
+    }
+    .ba-tag {
+      position: absolute; top: 12px; padding: 5px 10px; border-radius: 6px;
+      font-size: 0.75rem; font-weight: 800; letter-spacing: 0.5px; z-index: 5;
+    }
+    .tag-after { left: 12px; background: var(--green); color: #ffffff; }
+    .tag-before { right: 12px; background: var(--navy); color: #ffffff; }
+    .site-body { padding: 18px; }
+    .site-loc { color: var(--royal); font-size: 0.8rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.6px; }
+    .site-title { font-size: 1.25rem; font-weight: 900; color: var(--navy); margin: 4px 0 8px; }
+    .site-desc { color: var(--muted); font-size: 0.95rem; margin-bottom: 14px; }
+    .site-meta {
+      display: flex; justify-content: space-between; border-top: 1px solid var(--border);
+      padding-top: 12px; font-weight: 800; font-size: 0.92rem;
+    }
+    .site-meta span:first-child { color: var(--green); }
+    .site-meta span:last-child { color: var(--navy); }
+
+    /* How It Gets Paid For */
+    .plan-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+    .plan-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 18px;
+    }
+    .plan-tag { font-size: 0.78rem; font-weight: 800; color: var(--royal); text-transform: uppercase; margin-bottom: 6px; }
+    .plan-card h3 { font-size: 1.1rem; color: var(--navy); margin-bottom: 8px; }
+    .plan-card p { color: var(--muted); font-size: 0.92rem; }
+
+    /* Footer & Trust Lock */
+    footer {
+      margin-top: 40px; padding: 28px 16px 40px; background: var(--navy); color: #e2e8f0; font-size: 0.9rem;
+    }
+    .trust-box {
+      background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.2); border-radius: 14px; padding: 18px; margin-bottom: 16px;
+    }
+    footer a { color: #93c5fd; font-weight: 700; }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand"><span class="dot"></span> <span data-en="THE WAY FORWARD EAGLE PASS" data-es="EL CAMINO ADELANTE EAGLE PASS">THE WAY FORWARD EAGLE PASS</span></div>
+      <div class="nav-btns">
+        <a href="#simulator" class="nav-btn" data-en="Winter Storm Uri Test" data-es="Prueba Tormenta Uri">Winter Storm Uri Test</a>
+        <a href="#skeptics" class="nav-btn" data-en="Real Questions" data-es="Preguntas Reales">Real Questions</a>
+        <a href="#calculator" class="nav-btn" data-en="Bill Savings" data-es="Ahorro">Bill Savings</a>
+        <a href="#sites" class="nav-btn" data-en="Solar Sites" data-es="Sitios Solares">Solar Sites</a>
+        <a href="Ledger.html" class="nav-btn" data-en="Public Ledger" data-es="Libro Público">Public Ledger</a>
+        <button id="langToggle" class="nav-btn lang">Español</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <div class="hero">
+      <div class="pill" data-en="EAGLE PASS • EL INDIO • QUEMADO, TX • BORDER PROUD" data-es="EAGLE PASS • EL INDIO • QUEMADO, TX • ORGULLO FRONTERIZO">EAGLE PASS • EL INDIO • QUEMADO, TX • BORDER PROUD</div>
+      <h1 data-en="Our Own Border Power. <span>$0–$15/Mo</span> Light Bills. <span>$0.00</span> Tax Increase."
+          data-es="Nuestra Propia Energía Fronteriza. Recibos de <span>$0–$15/Mes</span>. <span>$0.00</span> Impuestos.">
+        Our Own Border Power. <span>$0–$15/Mo</span> Light Bills. <span>$0.00</span> Tax Increase.
+      </h1>
+      
+        Houston, Dallas, and Austin all have their own identity—and down here on the border, we have ours. We don't wait around for big-city politicians to remember us. We are using the exact same federal clean-energy cash-back rules big corporations use—flipped for a local Maverick County nonprofit—to cut family electric bills, bolt nothing onto your roof, and lock down weeks of storm-proof power and running water.
+      </p>
+
+      <div class="hero-banner-box">
+        <strong data-en="Hurricane-Anchored, Physically Locked Down & Built for Border Self-Reliance" data-es="Anclado Contra Huracanes, Asegurado y Construido para Nuestra Independencia">Hurricane-Anchored, Physically Locked Down & Built for Border Self-Reliance</strong>
+        <span data-en="Every solar rack is steel-piled for 140+ mph hurricane winds, wrapped in 8-ft anti-climb security fencing with 24/7 cameras, and paired with water-pressure protection that gives millions of gallons back to the Rio Grande."
+              data-es="Cada estructura solar está anclada con pilotes de acero para vientos de más de 140 mph, protegida con cercas de 8 pies y cámaras 24/7, y combinada con protección de presión de agua que devuelve millones de galones al Río Bravo.">
+          Every solar rack is steel-piled for 140+ mph hurricane winds, wrapped in 8-ft anti-climb security fencing with 24/7 cameras, and paired with water-pressure protection that gives millions of gallons back to the Rio Grande.
+        </span>
+      </div>
+
+      <div class="hero-banner-box culture">
+        <strong data-en="For the Quiet Sacrifices Our Parents Made Behind Closed Doors—Now We Stand as One" data-es="Por los Sacrificios Silenciosos Que Hicieron Nuestros Padres—Ahora Nos Unimos Como Uno Solo">For the Quiet Sacrifices Our Parents Made Behind Closed Doors—Now We Stand as One</strong>
+        <span data-en="As kids, most of us never knew the quiet loans, coupons, and late-night stress our parents carried just to keep the lights on for us. In Eagle Pass, El Indio & Quemado, our culture is rooted in hospitality and taking care of our grandparents—now that we're grown, we stand together as one to lift that monthly bill weight off every household."
+              data-es="De niños, muchos nunca supimos de los préstamos en silencio, los cupones y el estrés que cargaron nuestros padres para mantener la luz encendida. En Eagle Pass, El Indio y Quemado, nuestra cultura es cuidar a nuestros abuelos—ahora que crecimos, nos unimos como uno solo para quitarles el peso de ese recibo a cada hogar.">
+          As kids, most of us never knew the quiet loans, coupons, and late-night stress our parents carried just to keep the lights on for us. In Eagle Pass, El Indio & Quemado, our culture is rooted in hospitality and taking care of our grandparents—now that we're grown, we stand together as one to lift that monthly bill weight off every household.
+        </span>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-num">$0.00</div>
+          <div class="stat-label" data-en="Local property or sales tax increase. Not one penny." data-es="Aumento en impuestos locales o de ventas. Ni un centavo.">Local property or sales tax increase. Not one penny.</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">$0–$15/mo</div>
+          <div class="stat-label" data-en="Target monthly electric bill for enrolled local households." data-es="Meta de recibo mensual de luz para hogares inscritos.">Target monthly electric bill for enrolled local households.</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">0.011 Sec</div>
+          <div class="stat-label" data-en="Faster than a blink—vs. 42–72+ hours in the dark during Uri." data-es="Más rápido que un parpadeo—vs. 42–72+ horas a oscuras en Uri.">Faster than a blink—vs. 42–72+ hours in the dark during Uri.</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">140+ MPH</div>
+          <div class="stat-label" data-en="Hurricane-anchored steel piles & 24/7 fenced security." data-es="Pilotes de acero contra huracanes y seguridad cercada 24/7.">Hurricane-anchored steel piles & 24/7 fenced security.</div>
+        </div>
+      </div>
+    </div>
+
+    <section id="simulator">
+      <h2 class="section-title" data-en="Winter Storm Uri (Feb 2021) vs. Our Backup System" data-es="Tormenta Invernal Uri (Feb 2021) vs. Nuestro Respaldo">Winter Storm Uri (Feb 2021) vs. Our Backup System</h2>
+      <p class="section-sub" data-en="During Winter Storm Uri in Feb 2021, Texas families sat in freezing darkness for 42 to 72+ hours (2–3+ days) with broken pipes and boil-water notices. Tap below to compare what happened then vs. how our system keeps power and water running."
+         data-es="Durante la Tormenta Invernal Uri en feb. 2021, las familias de Texas pasaron de 42 a 72+ horas (2 a 3+ días) a oscuras y congelándose. Presiona abajo para comparar lo que pasó entonces vs. cómo mantenemos la luz y el agua.">
+        During Winter Storm Uri in Feb 2021, Texas families sat in freezing darkness for 42 to 72+ hours (2–3+ days) with broken pipes and boil-water notices. Tap below to compare what happened then vs. how our system keeps power and water running.
+      </p>
+
+      <div class="sim-box">
+        <div id="statusPanel" class="status-panel">
+          <div id="statusTitle" class="status-head" data-en="NORMAL DAY: Solar Fields Banking Free Grid Credits & Charging Batteries" data-es="DÍA NORMAL: Campos Solares Acumulando Créditos Gratis y Cargando Baterías">NORMAL DAY: Solar Fields Banking Free Grid Credits & Charging Batteries</div>
+          <div id="statusDesc" style="font-size:0.9rem;"
+               data-en="Sunny South Texas days pump extra electricity into the main grid—building up free bill credits for families while keeping 13.0 MWh of backup batteries at 100%."
+               data-es="Los días soleados del sur de Texas envían electricidad extra a la red—acumulando créditos gratis para las familias mientras mantienen 13.0 MWh de baterías al 100%.">
+            Sunny South Texas days pump extra electricity into the main grid—building up free bill credits for families while keeping 13.0 MWh of backup batteries at 100%.
+          </div>
+        </div>
+
+        <div class="timeline-steps" id="compareGrid">
+          <div class="step-card" style="border-color: #ef4444; background: #7f1d1d;">
+            <strong style="color: #fca5a5;" data-en="❌ WINTER STORM URI (FEB 2021) REALITY" data-es="❌ REALIDAD TORMENTA INVERNAL URI (FEB 2021)">❌ WINTER STORM URI (FEB 2021) REALITY</strong>
+            <span data-en="Average Texas family waited 42 to 72+ hours (2 to 3+ days) in freezing dark without heat, running water, or warm showers."
+                  data-es="La familia promedio en Texas esperó de 42 a 72+ horas (2 a 3+ días) a oscuras y con frío sin calefacción, agua corriente ni duchas calientes.">
+              Average Texas family waited 42 to 72+ hours (2 to 3+ days) in freezing dark without heat, running water, or warm showers.
+            </span>
+          </div>
+          <div class="step-card">
+            <strong data-en="⚡ OUR SYSTEM: 0.011 SECONDS (NO FLICKER)" data-es="⚡ NUESTRO SISTEMA: 0.011 SEGUNDOS (SIN PARPADEO)">⚡ OUR SYSTEM: 0.011 SECONDS (NO FLICKER)</strong>
+            <span data-en="Our batteries catch the blackout in 0.011 seconds—10x faster than a human blink. Lights don't flicker, cloudy solar recharges 10%–25% daily, and existing diesel generators kick in at 20% to stretch fuel 5x longer for weeks."
+                  data-es="Nuestras baterías atrapan el apagón en 0.011 segundos—10 veces más rápido que un parpadeo. La luz no parpadea, la carga solar nublada recarga 10%–25% diario y los generadores existentes entran al 20% para rendir el combustible 5 veces más.">
+              Our batteries catch the blackout in 0.011 seconds—10x faster than a human blink. Lights don't flicker, cloudy solar recharges 10%–25% daily, and existing diesel generators kick in at 20% to stretch fuel 5x longer for weeks.
+            </span>
+          </div>
+        </div>
+
+        <button id="simBtn" class="sim-btn" data-en="Simulate a Winter Storm Uri Multi-Week Blackout" data-es="Simular un Apagón de Varias Semanas Tipo Tormenta Uri">Simulate a Winter Storm Uri Multi-Week Blackout</button>
+
+        <div class="lifeline-list">
+          <div class="lifeline-item">
+            <div>
+              <div class="lifeline-name" data-en="Fort Duncan Hospital & Medical District" data-es="Hospital Fort Duncan y Distrito Médico">Fort Duncan Hospital & Medical District</div>
+              <div class="lifeline-desc" data-en="Life-support machines & heat stay on in 0.011s with zero flicker, stretching existing fuel 5x longer." data-es="Equipos médicos y calefacción siguen encendidos en 0.011s sin parpadeo, haciendo rendir el combustible 5 veces más.">Life-support machines & heat stay on in 0.011s with zero flicker, stretching existing fuel 5x longer.</div>
+            </div>
+            <span class="badge-ok" data-en="WEEKS SAFE" data-es="SEMANAS SEGURO">WEEKS SAFE</span>
+          </div>
+          <div class="lifeline-item">
+            <div>
+              <div class="lifeline-name" data-en="Police HQ, 911 Dispatch & Fire Station 1" data-es="Policía, Despacho 911 y Bomberos 1">Police HQ, 911 Dispatch & Fire Station 1</div>
+              <div class="lifeline-desc" data-en="Continuous 911 calls, emergency radios & fire bay doors through prolonged freezes." data-es="Llamadas al 911, radios de emergencia y estaciones de bomberos activos durante heladas prolongadas.">Continuous 911 calls, emergency radios & fire bay doors through prolonged freezes.</div>
+            </div>
+            <span class="badge-ok" data-en="POWER ON" data-es="ENCENDIDO">POWER ON</span>
+          </div>
+          <div class="lifeline-item">
+            <div>
+              <div class="lifeline-name" data-en="500-Person Warm & Dry Storm Shelter" data-es="Refugio Cálido y Seco para 500 Personas">500-Person Warm & Dry Storm Shelter</div>
+              <div class="lifeline-desc" data-en="Heated, dry 72°F indoor shelter with hot showers & laundry for seniors, babies & families during cold winter rains." data-es="Refugio interior cálido y seco a 72°F con regaderas calientes y lavandería para adultos mayores, bebés y familias.">Heated, dry 72°F indoor shelter with hot showers & laundry for seniors, babies & families during cold winter rains.</div>
+            </div>
+            <span class="badge-ok" data-en="72°F WARM & DRY" data-es="72°F CÁLIDO Y SECO">72°F WARM & DRY</span>
+          </div>
+          <div class="lifeline-item">
+            <div>
+              <div class="lifeline-name" data-en="Water Works Pressure & Rio Grande Conservation" data-es="Presión de Agua Potable y Conservación del Río Bravo">Water Works Pressure & Rio Grande Conservation</div>
+              <div class="lifeline-desc" data-en="Soft-start booster pumps, battery backup & heat-traced valves keep home water flowing while leak fixes & water reuse give millions of gallons back to the Rio Grande." data-es="Bombas de arranque suave, baterías y válvulas con calefacción mantienen el agua en cada casa mientras la reparación de fugas devuelve millones de galones al Río Bravo.">Soft-start booster pumps, battery backup & heat-traced valves keep home water flowing while leak fixes & water reuse give millions of gallons back to the Rio Grande.</div>
+            </div>
+            <span class="badge-ok" data-en="WATER ON" data-es="AGUA ACTIVA">WATER ON</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skeptics">
+      <h2 class="section-title" data-en="Real Answers for Skeptics" data-es="Respuestas Reales para los Escépticos">Real Answers for Skeptics</h2>
+      <p class="section-sub" data-en="Hard questions deserve straight, real-world engineering answers." data-es="Las preguntas difíciles merecen respuestas reales y directas.">
+        Hard questions deserve straight, real-world engineering answers.
+      </p>
+      <div class="faq-grid">
+        <div class="faq-card">
+          <div class="faq-q" data-en="“How do we get weeks of backup power without blowing the budget?”" data-es="“¿Cómo logramos semanas de respaldo sin pasarnos del presupuesto?”">“How do we get weeks of backup power without blowing the budget?”</div>
+          <div class="faq-a" data-en="Smart stacking beats overbuying batteries. Our 13.0 MWh battery bank catches blackouts in 0.011 seconds (no flicker), our 25,000+ solar panels still harvest 10%–25% daylight power under storm clouds to recharge batteries daily, and existing hospital/911 generators only run when batteries drop to 20%—stretching fuel 5x longer for weeks of uninterrupted security."
+               data-es="Combinar sistemas es mejor que gastar de más en baterías. Nuestras baterías de 13.0 MWh atrapan apagones en 0.011 segundos (sin parpadeo), los paneles recargan 10%–25% diario bajo nubes, y los generadores existentes solo entran al 20% de batería—haciendo rendir el combustible 5 veces más por semanas.">
+            Smart stacking beats overbuying batteries. Our 13.0 MWh battery bank catches blackouts in 0.011 seconds (no flicker), our 25,000+ solar panels still harvest 10%–25% daylight power under storm clouds to recharge batteries daily, and existing hospital/911 generators only run when batteries drop to 20%—stretching fuel 5x longer for weeks of uninterrupted security.
+          </div>
+        </div>
+        <div class="faq-card">
+          <div class="faq-q" data-en="“How do we keep water pressure on without draining the Rio Grande?”" data-es="“¿Cómo mantenemos la presión del agua sin secar el Río Bravo?”">“How do we keep water pressure on without draining the Rio Grande?”</div>
+          <div class="faq-a" data-en="We don't pull a single extra drop from the river. Instead, separate federal/state water grants pay to fix underground pipe leaks (saving 3–5+ million gallons/day), recycle wastewater for city parks, and put battery + freeze-armor protection on water booster pumps so elevated water towers keep clean water flowing to every house."
+               data-es="No sacamos ni una gota extra del río. Subvenciones federales y estatales separadas pagan la reparación de fugas subterráneas (ahorrando 3–5+ millones de galones diarios), reciclan agua para parques y protegen las bombas con baterías y aislamiento contra congelamiento.">
+            We don't pull a single extra drop from the river. Instead, separate federal/state water grants pay to fix underground pipe leaks (saving 3–5+ million gallons/day), recycle wastewater for city parks, and put battery + freeze-armor protection on water booster pumps so elevated water towers keep clean water flowing to every house.
+          </div>
+        </div>
+        <div class="faq-card">
+          <div class="faq-q" data-en="“Will storms blow the panels away—or will people steal/vandalize them?”" data-es="“¿Las tormentas volarán los paneles o alguien los robará o dañará?”">“Will storms blow the panels away—or will people steal/vandalize them?”</div>
+          <div class="faq-a" data-en="Neither. Every solar table is bolted onto deep-driven galvanized steel piles engineered for 140+ mph hurricane winds and Class-4 hail. Every battery container sits on a 24-inch flood-elevated concrete pad, and every site is locked down with 8-foot anti-climb steel perimeter fencing, heavy locked gates, and 24/7 solar-powered security cameras."
+               data-es="Ninguno de los dos. Cada estructura está fijada a pilotes de acero galvanizado diseñados para vientos de huracán de más de 140 mph y granizo Clase 4. Cada sitio está protegido con cercas de acero de 8 pies, portones reforzados y cámaras de seguridad 24/7.">
+            Neither. Every solar table is bolted onto deep-driven galvanized steel piles engineered for 140+ mph hurricane winds and Class-4 hail. Every battery container sits on a 24-inch flood-elevated concrete pad, and every site is locked down with 8-foot anti-climb steel perimeter fencing, heavy locked gates, and 24/7 solar-powered security cameras.
+          </div>
+        </div>
+        <div class="faq-card">
+          <div class="faq-q" data-en="“How does this keep our community calm during a big storm?”" data-es="“¿Cómo mantiene esto la calma en nuestra comunidad durante una tormenta?”">“How does this keep our community calm during a big storm?”</div>
+          <div class="faq-a" data-en="When power goes out elsewhere, panic causes gas-station lines, empty shelves, and accidents on icy or flooded roads. Because Eagle Pass, El Indio & Quemado have weeks of layered backup power, running water, and a 500-person warm & dry shelter ready to go, our people stay calm, stay off dangerous roads, and take care of each other while neighboring cities sit in the dark."
+               data-es="Cuando se va la luz en otros lados, el pánico causa filas en gasolineras, tiendas vacías y accidentes en carreteras peligrosas. Como Eagle Pass, El Indio y Quemado tienen semanas de respaldo, agua corriente y un refugio cálido y seco para 500 personas, nuestra gente mantiene la calma.">
+            When power goes out elsewhere, panic causes gas-station lines, empty shelves, and accidents on icy or flooded roads. Because Eagle Pass, El Indio & Quemado have weeks of layered backup power, running water, and a 500-person warm & dry shelter ready to go, our people stay calm, stay off dangerous roads, and take care of each other while neighboring cities sit in the dark.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="calculator">
+      <h2 class="section-title" data-en="See How Much Your Family Saves" data-es="Mira Cuánto Ahorra Tu Familia">See How Much Your Family Saves</h2>
+      <p class="section-sub" data-en="Slide to your average monthly light bill to see how much cash stays in your pocket every year."
+         data-es="Desliza hasta tu recibo mensual promedio para ver cuánto dinero se queda en tu bolsillo cada año.">
+        Slide to your average monthly light bill to see how much cash stays in your pocket every year.
+      </p>
+      <div class="calc-box">
+        <div style="display:flex; justify-content:space-between; font-weight:800; font-size:1.1rem;">
+          <span data-en="Your Current Monthly Bill:" data-es="Tu Recibo Mensual Actual:">Your Current Monthly Bill:</span>
+          <span id="billDisplay" style="color:var(--amber);">$240 / mo</span>
+        </div>
+        <input type="range" id="billSlider" min="80" max="600" step="10" value="240" />
+        <div class="calc-results">
+          <div class="calc-card">
+            <div style="font-size:0.82rem; color:var(--muted);" data-en="Target New Monthly Bill" data-es="Nuevo Recibo Mensual Meta">Target New Monthly Bill</div>
+            <div style="font-size:1.45rem; font-weight:900; color:var(--green);">$0 – $15 / mo</div>
+          </div>
+          <div class="calc-card">
+            <div style="font-size:0.82rem; color:var(--muted);" data-en="Estimated Yearly Cash Saved" data-es="Ahorro Anual Estimado">Estimated Yearly Cash Saved</div>
+            <div id="yearlySaved" style="font-size:1.45rem; font-weight:900; color:var(--navy);">$2,700 / yr</div>
+          </div>
+          <div class="calc-card">
+            <div style="font-size:0.82rem; color:var(--muted);" data-en="Upfront Cost to Your Family" data-es="Costo Inicial para Tu Familia">Upfront Cost to Your Family</div>
+            <div style="font-size:1.45rem; font-weight:900; color:var(--royal);">$0.00</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="sites">
+      <h2 class="section-title" data-en="7 Hurricane-Anchored Solar & Battery Hubs" data-es="7 Centros Solares y Baterías Anclados Contra Huracanes">7 Hurricane-Anchored Solar & Battery Hubs</h2>
+      <p class="section-sub" data-en="Drag the blue handle left and right on any photo to compare Before vs. After. (Our Water Works Pressure/Rio Grande Conservation Hub & 3 flood-safety upgrades are also part of the master plan—real on-site photos coming soon.)"
+         data-es="Arrastra el círculo azul a la izquierda o derecha para comparar Antes y Después. (Nuestro Centro de Presión de Agua/Conservación del Río Bravo y 3 mejoras contra inundaciones también son parte del plan—fotos reales próximamente.)">
+        Drag the blue handle left and right on any photo to compare Before vs. After. (Our Water Works Pressure/Rio Grande Conservation Hub & 3 flood-safety upgrades are also part of the master plan—real on-site photos coming soon.)
+      </p>
+
+      <div class="sites-grid">
+        <div class="site-card">
+          <div class="ba-container">
+            <span class="ba-tag tag-after" data-en="AFTER" data-es="DESPUÉS">AFTER</span>
+            <span class="ba-tag tag-before" data-en="BEFORE" data-es="ANTES">BEFORE</span>
+            <img src="IMG_2680.jpeg" alt="Hospital Before" />
+            <img src="IMG_2682.jpeg" alt="Hospital After" class="ba-after" />
+            <div class="ba-divider"></div>
+            <div class="ba-handle">↔</div>
+          </div>
+          <div class="site-body">
+            <div class="site-loc" data-en="LIFELINE HUB • HOSPITAL DISTRICT" data-es="CENTRO VITAL • DISTRITO MÉDICO">LIFELINE HUB • HOSPITAL DISTRICT</div>
+            <div class="site-title" data-en="01 • Fort Duncan Hospital & Medical Backup" data-es="01 • Respaldo Hospital Fort Duncan y Área Médica">01 • Fort Duncan Hospital & Medical Backup</div>
+            <div class="site-desc" data-en="1,850 hurricane-anchored, hail-rated solar panels + flood-elevated backup battery system locked behind 8-ft security fencing—working with existing generators for weeks of outage protection."
+                 data-es="1,850 paneles solares anclados contra huracanes + baterías elevadas contra inundaciones protegidas con cerca de 8 pies—trabajando junto a los generadores existentes para semanas de respaldo.">1,850 hurricane-anchored, hail-rated solar panels + flood-elevated backup battery system locked behind 8-ft security fencing—working with existing generators for weeks of outage protection.</div>
+            <div class="site-meta"><span data-en="$3.40M–$3.90M (Grant Funded)" data-es="$3.40M–$3.90M (Fondos de Subvención)">$3.40M–$3.90M (Grant Funded)</span><span data-en="5–6 Months" data-es="5–6 Meses">5–6 Months</span></div>
+          </div>
+        </div>
+
+        <div class="site-card">
+          <div class="ba-container">
+            <span class="ba-tag tag-after" data-en="AFTER" data-es="DESPUÉS">AFTER</span>
+            <span class="ba-tag tag-before" data-en="BEFORE" data-es="ANTES">BEFORE</span>
+            <img src="IMG_2683.png" alt="Police 911 Before" />
+            <img src="IMG_2688.jpeg" alt="Police 911 After" class="ba-after" />
+            <div class="ba-divider"></div>
+            <div class="ba-handle">↔</div>
+          </div>
+          <div class="site-body">
+            <div class="site-loc" data-en="LIFELINE HUB • EMERGENCY SERVICES" data-es="CENTRO VITAL • SERVICIOS DE EMERGENCIA">LIFELINE HUB • EMERGENCY SERVICES</div>
+            <div class="site-title" data-en="02 • Police HQ, 911 Center & Fire Station 1" data-es="02 • Policía, Centro 911 y Estación de Bomberos 1">02 • Police HQ, 911 Center & Fire Station 1</div>
+            <div class="site-desc" data-en="680 heavy-duty solar panels + multi-layer emergency battery backup keeping 911 calls, police radios, and fire bays running non-stop through prolonged storms."
+                 data-es="680 paneles solares de alta resistencia + baterías de respaldo multicapa manteniendo llamadas al 911, radios y bomberos funcionando sin parar durante tormentas prolongadas.">680 heavy-duty solar panels + multi-layer emergency battery backup keeping 911 calls, police radios, and fire bays running non-stop through prolonged storms.</div>
+            <div class="site-meta"><span data-en="$1.45M–$1.70M (Grant Funded)" data-es="$1.45M–$1.70M (Fondos de Subvención)">$1.45M–$1.70M (Grant Funded)</span><span data-en="4–5 Months" data-es="4–5 Meses">4–5 Months</span></div>
+          </div>
+        </div>
+        <div class="site-card">
+          <div class="ba-container">
+            <span class="ba-tag tag-after" data-en="AFTER" data-es="DESPUÉS">AFTER</span>
+            <span class="ba-tag tag-before" data-en="BEFORE" data-es="ANTES">BEFORE</span>
+            <img src="IMG_2689.png" alt="School Shelter Before" />
+            <img src="IMG_2690.jpeg" alt="School Shelter After" class="ba-after" />
+            <div class="ba-divider"></div>
+            <div class="ba-handle">↔</div>
+          </div>
+          <div class="site-body">
+            <div class="site-loc" data-en="SAFE HAVEN • SCHOOLS & CROSSWALKS" data-es="REFUGIO SEGURO • ESCUELAS Y CRUCES">SAFE HAVEN • SCHOOLS & CROSSWALKS</div>
+            <div class="site-title" data-en="03 • 500-Person Warm & Dry Storm Shelter & Safe Crosswalks" data-es="03 • Refugio Cálido y Seco para 500 Personas y Cruces Escolares">03 • 500-Person Warm & Dry Storm Shelter & Safe Crosswalks</div>
+            <div class="site-desc" data-en="1,380 solar panels + backup battery powering a 500-person heated, dry 72°F storm shelter with hot showers & laundry, plus bright solar crosswalk flashers for kids."
+                 data-es="1,380 paneles solares + baterías alimentando un refugio cálido y seco a 72°F para 500 personas con regaderas calientes, además de luces solares en cruces peatonales para los niños.">1,380 solar panels + backup battery powering a 500-person heated, dry 72°F storm shelter with hot showers & laundry, plus bright solar crosswalk flashers for kids.</div>
+            <div class="site-meta"><span data-en="$2.35M–$2.75M (Grant Funded)" data-es="$2.35M–$2.75M (Fondos de Subvención)">$2.35M–$2.75M (Grant Funded)</span><span data-en="4–5 Months" data-es="4–5 Meses">4–5 Months</span></div>
+          </div>
+        </div>
+
+        <div class="site-card">
+          <div class="ba-container">
+            <span class="ba-tag tag-after" data-en="AFTER" data-es="DESPUÉS">AFTER</span>
+            <span class="ba-tag tag-before" data-en="BEFORE" data-es="ANTES">BEFORE</span>
+            <img src="IMG_2698.jpeg" alt="South EP Before" />
+            <img src="IMG_2704.jpeg" alt="South EP After" class="ba-after" />
+            <div class="ba-divider"></div>
+            <div class="ba-handle">↔</div>
+          </div>
+          <div class="site-body">
+            <div class="site-loc" data-en="906 COUNTY RD 523 • SOUTH EAGLE PASS" data-es="906 COUNTY RD 523 • SUR DE EAGLE PASS">906 COUNTY RD 523 • SOUTH EAGLE PASS</div>
+            <div class="site-title" data-en="04 • South Eagle Pass Community Solar Field" data-es="04 • Campo Solar Comunitario Sur de Eagle Pass">04 • South Eagle Pass Community Solar Field</div>
+            <div class="site-desc" data-en="4,500 hurricane-anchored double-sided solar panels + fenced battery bank banking free grid credits that drop local family bills to $0–$15/month."
+                 data-es="4,500 paneles solares de doble cara anclados contra huracanes + baterías cercadas que acumulan créditos gratis para bajar los recibos familiares a $0–$15/mes.">4,500 hurricane-anchored double-sided solar panels + fenced battery bank banking free grid credits that drop local family bills to $0–$15/month.</div>
+            <div class="site-meta"><span data-en="$4.60M–$5.20M (Grant Funded)" data-es="$4.60M–$5.20M (Fondos de Subvención)">$4.60M–$5.20M (Grant Funded)</span><span data-en="6–8 Months" data-es="6–8 Meses">6–8 Months</span></div>
+          </div>
+        </div>
+
+        <div class="site-card">
+          <div class="ba-container">
+            <span class="ba-tag tag-after" data-en="AFTER" data-es="DESPUÉS">AFTER</span>
+            <span class="ba-tag tag-before" data-en="BEFORE" data-es="ANTES">BEFORE</span>
+            <img src="IMG_2707.jpeg" alt="North EP Before" />
+            <img src="IMG_2708.jpeg" alt="North EP After" class="ba-after" />
+            <div class="ba-divider"></div>
+            <div class="ba-handle">↔</div>
+          </div>
+          <div class="site-body">
+            <div class="site-loc" data-en="223 FIREFLY LN • NORTH EAGLE PASS" data-es="223 FIREFLY LN • NORTE DE EAGLE PASS">223 FIREFLY LN • NORTH EAGLE PASS</div>
+            <div class="site-title" data-en="05 • North Eagle Pass Solar & Water-Pump Hub" data-es="05 • Centro Solar y Respaldo de Agua Norte de Eagle Pass">05 • North Eagle Pass Solar & Water-Pump Hub</div>
+            <div class="site-desc" data-en="3,600 solar panels + secured backup battery on unused basin land—lowering bills and backing up our city drinking-water pumps during outages."
+                 data-es="3,600 paneles solares + baterías aseguradas en terreno sin uso—bajando recibos y respaldando las bombas de agua potable de la ciudad durante apagones.">3,600 solar panels + secured backup battery on unused basin land—lowering bills and backing up our city drinking-water pumps during outages.</div>
+            <div class="site-meta"><span data-en="$3.85M–$4.35M (Grant Funded)" data-es="$3.85M–$4.35M (Fondos de Subvención)">$3.85M–$4.35M (Grant Funded)</span><span data-en="6–7 Months" data-es="6–7 Meses">6–7 Months</span></div>
+          </div>
+        </div>
+
+        <div class="site-card">
+          <div class="ba-container">
+            <span class="ba-tag tag-after" data-en="AFTER" data-es="DESPUÉS">AFTER</span>
+            <span class="ba-tag tag-before" data-en="BEFORE" data-es="ANTES">BEFORE</span>
+            <img src="IMG_2711.jpeg" alt="El Indio Before" />
+            <img src="IMG_2712.jpeg" alt="El Indio After" class="ba-after" />
+            <div class="ba-divider"></div>
+            <div class="ba-handle">↔</div>
+          </div>
+          <div class="site-body">
+            <div class="site-loc" data-en="FM 1021 BUFFER • EL INDIO, TX" data-es="FRANJA FM 1021 • EL INDIO, TX">FM 1021 BUFFER • EL INDIO, TX</div>
+            <div class="site-title" data-en="06 • El Indio Community Solar Field" data-es="06 • Campo Solar Comunitario de El Indio">06 • El Indio Community Solar Field</div>
+            <div class="site-desc" data-en="5,200 storm-rated solar panels + fenced battery storage on dry non-farm buffer land (100% of farmland untouched) to stop rural brownouts and cut bills."
+                 data-es="5,200 paneles solares contra tormentas + baterías cercadas en terreno seco no agrícola (100% de tierras de cultivo intactas) para evitar bajones de luz y bajar recibos.">5,200 storm-rated solar panels + fenced battery storage on dry non-farm buffer land (100% of farmland untouched) to stop rural brownouts and cut bills.</div>
+            <div class="site-meta"><span data-en="$5.10M–$5.80M (Grant Funded)" data-es="$5.10M–$5.80M (Fondos de Subvención)">$5.10M–$5.80M (Grant Funded)</span><span data-en="6–8 Months" data-es="6–8 Meses">6–8 Months</span></div>
+          </div>
+        </div>
+
+        <div class="site-card">
+          <div class="ba-container">
+            <span class="ba-tag tag-after" data-en="AFTER" data-es="DESPUÉS">AFTER</span>
+            <span class="ba-tag tag-before" data-en="BEFORE" data-es="ANTES">BEFORE</span>
+            <img src="IMG_2723.jpeg" alt="Quemado Before" />
+            <img src="IMG_2724.jpeg" alt="Quemado After" class="ba-after" />
+            <div class="ba-divider"></div>
+            <div class="ba-handle">↔</div>
+          </div>
+          <div class="site-body">
+            <div class="site-loc" data-en="US-277 & FM 1908 • QUEMADO, TX" data-es="US-277 Y FM 1908 • QUEMADO, TX">US-277 & FM 1908 • QUEMADO, TX</div>
+            <div class="site-title" data-en="07 • Quemado North County Solar Hub" data-es="07 • Centro Solar Comunitario de Quemado">07 • Quemado North County Solar Hub</div>
+            <div class="site-desc" data-en="4,500 hurricane-anchored solar panels + secured battery storage ending voltage drops across Precinct 4 and delivering $0–$15/mo light-bill credits to Quemado families."
+                 data-es="4,500 paneles solares anclados contra huracanes + baterías aseguradas eliminando caídas de voltaje en el Precinto 4 y dando créditos de $0–$15/mes a familias de Quemado.">4,500 hurricane-anchored solar panels + secured battery storage ending voltage drops across Precinct 4 and delivering $0–$15/mo light-bill credits to Quemado families.</div>
+            <div class="site-meta"><span data-en="$4.75M–$5.40M (Grant Funded)" data-es="$4.75M–$5.40M (Fondos de Subvención)">$4.75M–$5.40M (Grant Funded)</span><span data-en="6–8 Months" data-es="6–8 Meses">6–8 Months</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+          : 'Los días soleados del sur de Texas envían electricidad extra a la red—acumulando créditos gratis para las familias mientras mantienen 13.0 MWh de baterías al 100%.';
+      }
+    }
+
+    simBtn.addEventListener('click', () => {
+      outage = !outage;
+      document.body.classList.toggle('blackout-mode', outage);
+      simBtn.classList.toggle('active', outage);
+      statusPanel.classList.toggle('outage', outage);
+      updateSimulatorText();
+    });
+
+    // Bill Savings Calculator
+    const billSlider = document.getElementById('billSlider');
+    const billDisplay = document.getElementById('billDisplay');
+    const yearlySaved = document.getElementById('yearlySaved');
+    billSlider.addEventListener('input', () => {
+      const val = Number(billSlider.value);
+      billDisplay.textContent = `$${val} / mo`;
+      const saved = Math.max(0, (val - 15) * 12);
+      yearlySaved.textContent = `$${saved.toLocaleString()} / yr`;
+    });
+
+    // Full EN / ES Toggle
+    const langToggle = document.getElementById('langToggle');
+    langToggle.addEventListener('click', () => {
+      lang = lang === 'en' ? 'es' : 'en';
+      langToggle.textContent = lang === 'en' ? 'Español' : 'English';
+      document.querySelectorAll('[data-en]').forEach(el => {
+        el.innerHTML = el.getAttribute(`data-${lang}`);
+      });
+      updateSimulatorText();
+    });
+  </script>
+</body>
+</html>
