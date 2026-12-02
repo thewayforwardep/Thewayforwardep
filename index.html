@@ -420,3 +420,99 @@
             </div>
             <div class="site-meta">
               <span class="site-cap">${s.cap}</span>
+              <span class="site-time">${s.time}</span>
+            </div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function slideBA(id, val) {
+      document.getElementById("wrap-" + id).style.width = val + "%";
+      document.getElementById("handle-" + id).style.left = val + "%";
+    }
+
+    function filterSites(cat, btn) {
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderSites(cat);
+    }
+
+    function setTier(cost, btn) {
+      currentTier = cost;
+      document.querySelectorAll(".tier-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      updateCalc();
+    }
+
+    function updateCalc() {
+      const bill = parseInt(document.getElementById("billSlider").value, 10);
+      document.getElementById("curBillVal").textContent = "$" + bill + "/mo";
+      const monthlySave = Math.max(0, bill - currentTier);
+      const yr = monthlySave * 12;
+      document.getElementById("yrSave").textContent = "$" + yr.toLocaleString() + "/yr";
+      document.getElementById("tenYrSave").textContent = "$" + (yr * 10).toLocaleString();
+    }
+
+    function runBlackoutSim() {
+      const state = document.getElementById("simGridState");
+      const timer = document.getElementById("simTimer");
+      const nodes = ["node1", "node2", "node3", "node4"];
+      state.style.color = "#ef4444";
+      state.textContent = "⚠️ ERCOT GRID LOSS DETECTED (110°F PEAK)";
+      timer.textContent = "Islanding...";
+      nodes.forEach(n => {
+        const el = document.getElementById(n);
+        el.className = "badge-alert";
+        el.textContent = "SWITCHING...";
+      });
+      setTimeout(() => {
+        state.style.color = "#f59e0b";
+        state.textContent = "MICROGRID ISLANDED • 0.00s INTERRUPTION";
+        timer.textContent = "Transfer: 14.2 ms (<16 ms)";
+        nodes.forEach(n => {
+          const el = document.getElementById(n);
+          el.className = "badge-on";
+          el.textContent = "LOCKED ON BESS (72-HR)";
+        });
+      }, 450);
+    }
+
+    function openInfo(key) {
+      const item = INFO_DATA[key];
+      if (!item) return;
+      document.getElementById("modalTitle").textContent = item.title;
+      document.getElementById("modalBody").textContent = item.body;
+      document.getElementById("modalFact").textContent = item.fact;
+      document.getElementById("infoModal").classList.add("open");
+    }
+
+    function closeInfo() {
+      document.getElementById("infoModal").classList.remove("open");
+    }
+
+    function copyShareLink() {
+      const url = "https://thewayforwardep.org";
+      if (navigator.clipboard) navigator.clipboard.writeText(url);
+      const btn = document.getElementById("shareBtn");
+      const orig = btn.textContent;
+      btn.textContent = currentLang === "en" ? "✅ Link Copied! Paste in Family Chat" : "✅ ¡Enlace Copiado! Pégalo en tu Chat";
+      setTimeout(() => { btn.textContent = orig; }, 2600);
+    }
+
+    function toggleLang() {
+      currentLang = currentLang === "en" ? "es" : "en";
+      document.getElementById("langToggle").textContent = currentLang === "en" ? "Español" : "English";
+      document.querySelectorAll("[data-en]").forEach(el => {
+        el.innerHTML = el.getAttribute("data-" + currentLang);
+      });
+      const activeTab = document.querySelector(".tab-btn.active");
+      const cat = activeTab ? (activeTab.getAttribute("onclick").match(/'([^']+)'/)[1]) : "all";
+      renderSites(cat);
+    }
+
+    renderSites("all");
+    updateCalc();
+  </script>
+</body>
+</html>
