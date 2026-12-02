@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Public Money Ledger | The Way Forward Eagle Pass</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --navy: #003366;
+      --royal: #1d4ed8;
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --muted: #475569;
+      --green: #059669;
+      --green-bg: #ecfdf5;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg); color: var(--text); line-height: 1.55;
+    }
+    .topbar {
+      background: var(--navy); color: #fff; padding: 14px 16px; border-bottom: 3px solid var(--royal);
+    }
+    .topbar-inner {
+      max-width: 960px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+    }
+    .btn {
+      background: #fff; color: var(--navy); padding: 6px 12px; border-radius: 8px;
+      text-decoration: none; font-weight: 800; font-size: 0.85rem; border: none; cursor: pointer;
+    }
+    .container { max-width: 960px; margin: 0 auto; padding: 20px 16px; }
+    .header-card {
+      background: var(--navy); color: #fff; border-radius: 18px; padding: 24px; margin-bottom: 24px;
+    }
+    .header-card h1 { font-size: 1.8rem; font-weight: 900; margin-bottom: 8px; }
+    .header-card p { color: #e2e8f0; }
+    .locks-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-bottom: 26px;
+    }
+    .lock-card {
+      background: var(--surface); border: 1px solid var(--border); border-top: 4px solid var(--navy);
+      border-radius: 14px; padding: 16px;
+    }
+    .lock-card strong { color: var(--navy); display: block; margin-bottom: 6px; font-size: 1rem; }
+    .lock-card span { color: var(--muted); font-size: 0.9rem; }
+    .table-wrap {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px; overflow-x: auto;
+    }
+    table { width: 100%; border-collapse: collapse; text-align: left; }
+    th { background: var(--navy); color: #fff; padding: 14px; font-size: 0.85rem; text-transform: uppercase; }
+    td { padding: 14px; border-bottom: 1px solid var(--border); font-size: 0.92rem; }
+    .badge {
+      background: var(--green-bg); color: var(--green); border: 1px solid #6ee7b7;
+      padding: 4px 8px; border-radius: 6px; font-weight: 800; font-size: 0.78rem; white-space: nowrap;
+    }
+    footer {
+      margin-top: 32px; padding: 24px 16px; background: var(--navy); color: #e2e8f0; text-align: center; font-size: 0.88rem;
+    }
+    footer a { color: #93c5fd; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <strong data-en="THE WAY FORWARD EAGLE PASS • PUBLIC LEDGER" data-es="EL CAMINO ADELANTE EAGLE PASS • LIBRO PÚBLICO">THE WAY FORWARD EAGLE PASS • PUBLIC LEDGER</strong>
+      <div style="display:flex; gap:8px;">
+        <a href="index.html" class="btn" data-en="← Back to Main Page" data-es="← Volver al Inicio">← Back to Main Page</a>
+        <button id="langToggle" class="btn">Español</button>
+      </div>
+    </div>
+  </header>
+  <main class="container">
+    <div class="header-card">
+      <h1 data-en="Open-Book Public Transparency Ledger" data-es="Libro Público de Transparencia Abierta">Open-Book Public Transparency Ledger</h1>
+      <p data-en="Every grant dollar, construction bond, and 20-year maintenance reserve is tracked openly so families in Eagle Pass, El Indio & Quemado can see that $0.00 in local taxes is ever used and zero money can be misused."
+         data-es="Cada dólar de subvención, fianza de construcción y reserva de mantenimiento a 20 años se rastrea abiertamente para que las familias de Eagle Pass, El Indio y Quemado vean que se usan $0.00 en impuestos locales.">
+        Every grant dollar, construction bond, and 20-year maintenance reserve is tracked openly so families in Eagle Pass, El Indio & Quemado can see that $0.00 in local taxes is ever used and zero money can be misused.
+      </p>
+    </div>
+
+    <div class="locks-grid">
+      <div class="lock-card">
+        <strong data-en="Lock 1 • Bank Escrow Only" data-es="Candado 1 • Solo Cuenta Bloqueada">Lock 1 • Bank Escrow Only</strong>
+        <span data-en="Project funds sit in restricted bank escrow—zero personal access by anyone." data-es="Los fondos están en cuenta bancaria restringida—cero acceso personal.">Project funds sit in restricted bank escrow—zero personal access by anyone.</span>
+      </div>
+      <div class="lock-card">
+        <strong data-en="Lock 2 • Dual Board Signatures" data-es="Candado 2 • Doble Firma de la Junta">Lock 2 • Dual Board Signatures</strong>
+        <span data-en="Every vendor check requires two independent Maverick County board approvals." data-es="Cada pago requiere dos aprobaciones independientes de la junta del Condado de Maverick.">Every vendor check requires two independent Maverick County board approvals.</span>
+      </div>
+      <div class="lock-card">
+        <strong data-en="Lock 3 • 100% Completion Bonds" data-es="Candado 3 • Fianzas al 100%">Lock 3 • 100% Completion Bonds</strong>
+        <span data-en="100% construction bonds + 15% cash cushion before any shovel hits the dirt." data-es="Fianzas de construcción al 100% + 15% de respaldo antes de excavar.">100% construction bonds + 15% cash cushion before any shovel hits the dirt.</span>
+      </div>
+      <div class="lock-card">
+        <strong data-en="Lock 4 • 20-Yr Upkeep Reserve" data-es="Candado 4 • Reserva de 20 Años">Lock 4 • 20-Yr Upkeep Reserve</strong>
+        <span data-en="20 years of repairs, battery replacements & insurance funded upfront." data-es="20 años de reparaciones, baterías y seguros pagados desde el inicio.">20 years of repairs, battery replacements & insurance funded upfront.</span>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th data-en="Hub / Program" data-es="Centro / Programa">Hub / Program</th>
+            <th data-en="Funding Source" data-es="Fuente de Fondos">Funding Source</th>
+            <th data-en="Est. Budget" data-es="Presupuesto Est.">Est. Budget</th>
+            <th data-en="Local Tax Cost" data-es="Costo Impuestos">Local Tax Cost</th>
+            <th data-en="Status" data-es="Estado">Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>01 • Fort Duncan Hospital & Medical Backup</strong></td>
+            <td>Federal Lifeline Grant + Direct-Pay Cash</td>
+            <td>$3.40M – $3.90M</td>
+            <td><strong>$0.00</strong></td>
+            <td><span class="badge">Takeoff Ready</span></td>
+          </tr>
+          <tr>
+            <td><strong>02 • Police HQ, 911 & Fire Station 1</strong></td>
+            <td>Federal Lifeline Grant + Direct-Pay Cash</td>
+            <td>$1.45M – $1.70M</td>
+            <td><strong>$0.00</strong></td>
+            <td><span class="badge">Takeoff Ready</span></td>
+          </tr>
+          <tr>
+            <td><strong>03 • 500-Person Warm & Dry Storm Shelter</strong></td>
+            <td>Federal School/Safety Grants + Direct-Pay</td>
+            <td>$2.35M – $2.75M</td>
+            <td><strong>$0.00</strong></td>
+            <td><span class="badge">Takeoff Ready</span></td>
+          </tr>
+          <tr>
+            <td><strong>04 • South Eagle Pass Solar Field</strong></td>
+            <td>Federal Direct-Pay + Community Impact</td>
+            <td>$4.60M – $5.20M</td>
+            <td><strong>$0.00</strong></td>
+            <td><span class="badge">Takeoff Ready</span></td>
+          </tr>
+          <tr>
+            <td><strong>05 • North Eagle Pass Solar & Water Hub</strong></td>
+            <td>Federal Direct-Pay + Texas Grid Grants</td>
+            <td>$3.85M – $4.35M</td>
+            <td><strong>$0.00</strong></td>
+            <td><span class="badge">Takeoff Ready</span></td>
+          </tr>
+          <tr>
+            <td><strong>06 • El Indio Community Solar Field</strong></td>
+            <td>Federal Rural Energy + Direct-Pay</td>
+            <td>$5.10M – $5.80M</td>
+            <td><strong>$0.00</strong></td>
+            <td><span class="badge">Takeoff Ready</span></td>
+          </tr>
+          <tr>
+            <td><strong>07 • Quemado North County Solar Hub</strong></td>
+            <td>Federal Rural Energy + Direct-Pay</td>
+            <td>$4.75M – $5.40M</td>
+            <td><strong>$0.00</strong></td>
+            <td><span class="badge">Takeoff Ready</span></td>
+          </tr>
+          <tr>
+            <td><strong>08 • Water Works Pressure & Rio Grande Reuse</strong></td>
+            <td>Federal & State Water Conservation Grants</td>
+            <td>Separate Water Stack</td>
+            <td><strong>$0.00</strong></td>
+            <td><span class="badge">Partner Alignment</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+
+  <footer>
+    Blueprint Author • 10+ Yr Heavy-Civil & Mission-Critical Superintendent (Born & Raised in Eagle Pass, TX) • Briefing Gate: <a href="mailto:director@thewayforwardep.org">director@thewayforwardep.org</a>
+  </footer>
+
+  <script>
+    let lang = 'en';
+    const langToggle = document.getElementById('langToggle');
+    langToggle.addEventListener('click', () => {
+      lang = lang === 'en' ? 'es' : 'en';
+      langToggle.textContent = lang === 'en' ? 'Español' : 'English';
+      document.querySelectorAll('[data-en]').forEach(el => {
+        el.innerHTML = el.getAttribute(`data-${lang}`);
+      });
+    });
+  </script>
+</body>
+</html>
