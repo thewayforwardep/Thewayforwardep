@@ -159,51 +159,56 @@ footer{padding:28px 0 44px;border-top:1px solid var(--bdr);color:var(--mut);font
 <script>
 const H = [
   ["01 • Fort Duncan Hospital", "1,850 panels + flood-elevated backup battery behind 8-ft steel fence.", "$3.40M–$3.90M • 5–6 Mo", "Hospital%20before.PNG", "Hospital%20after.JPG"],
-  // ... (Lines 2-8 omitted for brevity, see reference)
+  ["02 • Police HQ, 911 & Fire 1", "680 solar panels + emergency battery keeping 911 & dispatch live.", "$1.45M–$1.70M • 4–5 Mo", "Policehq%20before.PNG", "Police%20HQ%20after.jpg"],
+  ["03 • 500-Person Storm Shelter", "1,380 panels + battery powering 72°F shelter, showers & crosswalks.", "$2.35M–$2.75M • 4–5 Mo", "EPHS%20before.jpg", "EPHS%20after.JPG"],
+  ["04 • South Eagle Pass Solar", "4,500 double-sided panels + battery banking $0–$15/mo bill credits.", "$4.60M–$5.20M • 6–8 Mo", "South%20before.jpg", "South%20after.jpg"],
+  ["05 • North EP Solar & Water Hub", "3,600 panels + battery backing up city drinking-water booster pumps.", "$3.85M–$4.35M • 6–7 Mo", "North%20ep%20before.jpg", "North%20ep%20after.jpg"],
+  ["06 • El Indio Solar Field", "5,200 panels on non-farm buffer land stopping rural brownouts.", "$5.10M–$5.80M • 6–8 Mo", "El%20Indio%20before.jpg", "El%20Indio%20after.jpg"],
+  ["07 • Quemado Solar Hub", "4,500 hurricane-anchored panels ending Precinct 4 voltage drops.", "$4.75M–$5.40M • 6–8 Mo", "Quemado%20before.jpg", "Quemado%20after.JPG"]
 ];
+document.getElementById("hubGrid").innerHTML = H.map(h => `<div class="card"><span class="tag">${h[2]}</span><h3>${h[0]}</h3><div class="ba-wrap"><img src="assets/${h[4]}" onerror="this.src='${h[4]}'"><img class="ba-before" src="assets/${h[3]}" onerror="this.src='${h[3]}'"><span class="ba-badge l">BEFORE</span><span class="ba-badge r">AFTER</span><div class="ba-line"></div><input class="ba-range" type="range" min="0" max="100" value="50" oninput="const p=this.value,w=this.parentElement;w.querySelector('.ba-before').style.clipPath='inset(0 '+(100-p)+'% 0 0)';w.querySelector('.ba-line').style.left=p+'%';"></div><p>${h[1]}</p></div>`).join("");
 
-const grid = document.getElementById("hubGrid");
-if (grid) {
-  grid.innerHTML = H.map(h => `
-    <div class="card">
-      <span class="tag">${h[2]}</span>
-      <h3>${h[0]}</h3>
-      <div class="ba-wrap">
-        <img src="assets/${h[4]}" onerror="this.src='${h[4]}'" alt="After">
-        <img class="ba-before" src="assets/${h[3]}" onerror="this.src='${h[3]}'" alt="Before">
-        <span class="ba-badge l">BEFORE</span>
-        <span class="ba-badge r">AFTER</span>
-        <div class="ba-line"></div>
-        <input class="ba-range" type="range" min="0" max="100" value="50" oninput="
-          const p = this.value;
-          const w = this.parentElement;
-          w.querySelector('.ba-before').style.clipPath = 'inset(0 ' + (100 - p) + '% 0 0)';
-          w.querySelector('.ba-line').style.left = p + '%';
-        ">
-      </div>
-      <p>${h[1]}</p>
-    </div>
-  `).join("");
-}
+document.getElementById("billSlider").oninput = function() {
+  document.getElementById("billVal").textContent = "$" + this.value + " / mo";
+  document.getElementById("yrSaved").textContent = "$" + Math.max(0, (this.value - 15) * 12).toLocaleString() + "/yr";
+};
 
-// ... (Bill slider, storm simulator, and bilingual language toggle logic, see reference)
+const S = {
+  0: ["Hour 0: Storm Front Hits", "Battery: 100% (13.0 MWh) • 72°F Steady", "Violent 4-second power flicker hits Eagle Pass homes as grid frequency drops.", "0.011s micro-flicker (10x faster than a blink). Hospital, 911 & 500-person shelter stay 72°F warm."],
+  6: ["Hour 6: Freezing Rain & Ice", "Battery: 94% • 72°F Steady", "Grid circuits trip across Maverick County; thousands lose electric heat.", "All 7 hubs hold 72°F indoor heat & water tower pressure with zero flicker."],
+  12: ["Hour 12: Overnight Deep Freeze", "Battery: 86% • 72°F Steady", "Indoor temperatures drop below 45°F; pipes begin freezing across neighborhoods.", "Heat-traced water booster pumps & Fort Duncan life-support run uninterrupted."],
+  18: ["Hour 18: Cloudy Daylight Recharge", "Battery: 92% (+14% Solar) • 72°F Steady", "Grid remains dead; cell towers & gas stations shut down.", "21,710+ solar panels harvest storm-cloud daylight to recharge batteries back up."],
+  24: ["Hour 24: Day 1 Complete", "Battery: 84% • 72°F Steady", "Boil-water notices issued as city water pressure drops.", "Elevated water towers stay pressurized; zero boil-water notice."],
+  30: ["Hour 30: Second Night Freeze", "Battery: 74% • 72°F Steady", "Families burn furniture or sit in idling cars for warmth.", "500-person Warm & Dry Storm Shelter provides 72°F heat, hot showers & laundry."],
+  36: ["Hour 36: Grid Still Offline", "Battery: 62% • 72°F Steady", "42+ hours in freezing dark; grocery shelves empty.", "911 dispatch, police radios, hospital & water pumps operate normally."],
+  42: ["Hour 42: Day 2 Cloudy Recharge", "Battery: 71% (+18% Solar) • 72°F Steady", "Backup diesel generators at conventional facilities begin running dry.", "Daylight solar tops off batteries again without burning a drop of diesel."],
+  48: ["Hour 48: Smart Generator Assist", "Battery: 20% -> Gen Assist • 72°F Steady", "Conventional generators fail after 48 hours of nonstop runtime.", "Existing generators kick in only at 20% battery—stretching fuel 5x longer for weeks."],
+  54: ["Hour 54: Multi-Day Endurance", "Battery: 45% (Charging) • 72°F Steady", "Widespread burst pipes & water outages continue across Texas.", "Continuous power & pressurized clean drinking water across Maverick County."],
+  60: ["Hour 60: Day 3 Freeze", "Battery: 36% • 72°F Steady", "Communities wait days for state emergency fuel deliveries.", "Solar + battery + generator stacking still has weeks of fuel reserve left."],
+  66: ["Hour 66: Storm Clearing", "Battery: 58% (+22% Solar) • 72°F Steady", "72+ hours of grid failure; recovery takes weeks.", "Brightening skies recharge batteries rapidly toward 100%."],
+  72: ["Hour 72: Full Storm Survived", "Battery: 88% • 72°F Steady", "Millions suffered 42–72+ hrs without power or water.", "Zero flicker, zero burst pipes, 5x fuel reserve left, $0.00 tax increase."]
+};
+document.getElementById("simSlider").oninput = function() {
+  const d = S[this.value], box = document.getElementById("simBox");
+  box.classList.add("flicker"); setTimeout(() => box.classList.remove("flicker"), 150);
+  document.getElementById("simHourLabel").textContent = d[0];
+  document.getElementById("simBatteryBadge").textContent = d[1];
+  document.getElementById("uriBadText").textContent = d[2];
+  document.getElementById("uriGoodText").textContent = d[3];
+};
+
 const langBtn = document.getElementById("langBtn");
 let lang = new URLSearchParams(location.search).get("lang") || localStorage.getItem("twf_lang") || "en";
 function applyLang(l) {
-  lang = l;
-  localStorage.setItem("twf_lang", l);
-  if (langBtn) langBtn.textContent = l === "en" ? "Español" : "English";
-  const ll = document.getElementById("ledgerLink");
-  if (ll) ll.href = l === "es" ? "Ledger.html?lang=es" : "Ledger.html";
-  const h1 = document.querySelector("h1");
-  if (h1) h1.textContent = l === "es"
+  lang = l; localStorage.setItem("twf_lang", l);
+  langBtn.textContent = l === "en" ? "Español" : "English";
+  document.getElementById("ledgerLink").href = l === "es" ? "Ledger.html?lang=es" : "Ledger.html";
+  document.querySelector("h1").textContent = l === "es"
     ? "Nuestra Propia Energía Fronteriza. Recibos de Luz de $0–$15/Mes. Semanas de Respaldo."
     : "Our Own Border Power. $0–$15/Mo Light Bills. Weeks of Storm Backup.";
 }
-if (langBtn) {
-  langBtn.onclick = () => applyLang(lang === "en" ? "es" : "en");
-  applyLang(lang);
-}
+langBtn.onclick = () => applyLang(lang === "en" ? "es" : "en");
+applyLang(lang);
 </script>
 </body>
 </html>
