@@ -170,6 +170,7 @@ let lang = new URLSearchParams(location.search).get("lang") || localStorage.getI
 function renderHubs() {
   const es = lang === "es";
   document.getElementById("hubGrid").innerHTML = H.map(h => `<div class="card"><span class="tag">${h.c}</span><h3>${es ? h.esT : h.enT}</h3><div class="ba-wrap"><img src="assets/${h.a}" onerror="this.src='${h.a}'"><img class="ba-before" src="assets/${h.b}" onerror="this.src='${h.b}'"><span class="ba-badge l">${es ? "ANTES" : "BEFORE"}</span><span class="ba-badge r">${es ? "DESPUÉS" : "AFTER"}</span><div class="ba-line"></div><input class="ba-range" type="range" min="0" max="100" value="50" oninput="const p=this.value,w=this.parentElement;w.querySelector('.ba-before').style.clipPath='inset(0 '+(100-p)+'% 0 0)';w.querySelector('.ba-line').style.left=p+'%';"></div><p>${es ? h.esD : h.enD}</p></div>`).join("");
+
 }
 document.getElementById("billSlider").oninput = function() {
   document.getElementById("billVal").textContent = "$" + this.value + (lang === "es" ? " / mes" : " / mo");
