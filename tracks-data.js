@@ -1,118 +1,119 @@
-window.TWF_TRACKS = [
+window.TWF_TRACKS = window.TWF_TRACKS || [];
+window.TWF_TRACKS.push(
   {
-    id: "t1",
-    num: "TRACK 01",
+    id: "t5",
+    num: "TRACK 05",
     isWater: false,
-    name: { en: "Fort Duncan Hospital Microgrid", es: "Microrred Hospital Fort Duncan" },
-    hubLink: { en: "Powered by Hub 01 (Fort Duncan Solar + 2.5 MWh LFP)", es: "Alimentado por Nodo 01 (Solar Fort Duncan + 2.5 MWh LFP)" },
+    name: { en: "North EP Solar & Water Hub", es: "Nodo Solar y Agua Norte EP" },
+    hubLink: { en: "Powered by Hub 05 (North Solar + Booster Backup)", es: "Alimentado por Nodo 05 (Solar Norte + Respaldo)" },
     telemetry: [
-      { label: { en: "Transfer Speed", es: "Velocidad de Cambio" }, value: "0.011s", pct: 99 },
-      { label: { en: "Hurricane Wind Rating", es: "Resistencia Huracán" }, value: "140+ MPH", pct: 95 },
-      { label: { en: "Flood Pad Elevation", es: "Elevación Anti-Inundación" }, value: "24 Inches", pct: 90 },
-      { label: { en: "ICU / Dialysis Uptime", es: "Respaldo UCI / Diálisis" }, value: "100%", pct: 100 }
+      { label: { en: "Water Pressure Maintained", es: "Presión de Agua Mantenida" }, value: "100%", pct: 100 },
+      { label: { en: "Grid Outage Buffer", es: "Respaldo Contra Apagón" }, value: "72+ Hrs", pct: 98 },
+      { label: { en: "Clean Energy Output", es: "Producción Energía Limpia" }, value: "3.5 MW", pct: 95 },
+      { label: { en: "Local Tax Impact", es: "Impacto Impuesto Local" }, value: "$0.00", pct: 100 }
     ],
     how: {
-      en: "Dedicated 24-inch flood-elevated Lithium Iron Phosphate (LFP) battery containers and galvanized steel solar arrays connect directly to Fort Duncan Regional Medical Center's critical feeders behind 8-ft anti-climb security fencing.",
-      es: "Contenedores de baterías LFP elevados 24 pulgadas contra inundaciones y paneles sobre pilotes de acero galvanizado se conectan directamente a los alimentadores críticos del Hospital Fort Duncan detrás de cercas de seguridad de 8 pies."
+      en: "Multi-megawatt solar array paired with industrial LFP battery banks providing dedicated off-grid power to northern municipal water booster stations, preventing pressure loss during freeze events.",
+      es: "Parque solar de varios megavatios junto a bancos de baterías industriales LFP que suministran energía aislada a las estaciones de refuerzo de agua municipales, previniendo la pérdida de presión."
     },
     why: {
-      en: "During Winter Storm Uri, violent 4-second grid flickers knocked life-support equipment offline. Solid-state inverters switch in 0.011 seconds (10x faster than a human blink) and qualify for up to 50% IRS Section 6417 Direct-Pay cash back—at $0.00 local tax cost.",
-      es: "Durante la tormenta Uri, los apagones de 4 segundos afectaron equipos médicos. Nuestros inversores cambian en 0.011 segundos (10 veces más rápido que un parpadeo) y califican para hasta 50% de reembolso federal IRS Sección 6417 con $0.00 impuestos locales."
+      en: "Boil-water notices occur when electrical failure stops pumps. Direct-drive solar power ensures continuous operation, qualifying for FEMA hazard mitigation grants with a BCR well above 1.0.",
+      es: "Los avisos de hervir agua ocurren cuando las fallas eléctricas detienen las bombas. La energía solar garantiza operación continua, calificando para subsidios de FEMA con un BCR superior a 1.0."
     },
     helps: {
-      en: "Keeps emergency rooms, maternity wards, ventilators, and dialysis running at 72°F during multi-day grid collapses while feeding excess daytime solar credits back to lower local family light bills to $0–$15/mo.",
-      es: "Mantiene salas de emergencia, maternidad, ventiladores y diálisis a 72°F durante apagones de varios días, mientras envía créditos solares excedentes para bajar los recibos de luz familiares a $0–$15/mes."
+      en: "Guarantees clean drinking water access for northern neighborhoods and schools during severe weather, eliminating the need for emergency water distribution.",
+      es: "Garantiza acceso a agua potable para vecindarios del norte y escuelas durante clima severo, eliminando la necesidad de distribución de agua de emergencia."
     },
     legacy: {
-      en: "Leaves Maverick County with a 30-year hospital energy shield backed by a 20-year funded maintenance reserve—ensuring our parents, grandparents, and future children never face a dark hospital room during a border storm.",
-      es: "Deja al Condado de Maverick con un escudo energético hospitalario de 30 años respaldado por un fondo de mantenimiento de 20 años, asegurando que nuestros padres, abuelos y futuros hijos nunca enfrenten un hospital a oscuras."
+      en: " Secures municipal water infrastructure against climate extremes for the next three decades without increasing municipal debt.",
+      es: "Asegura la infraestructura de agua municipal contra extremos climáticos por las próximas tres décadas sin incrementar la deuda municipal."
     }
   },
   {
-    id: "t2",
-    num: "TRACK 02",
+    id: "t6",
+    num: "TRACK 06",
     isWater: false,
-    name: { en: "Police HQ, 911 & Fire Station 1", es: "Policía HQ, 911 y Bomberos 1" },
-    hubLink: { en: "Powered by Hub 02 (Public Safety Solar + LFP Array)", es: "Alimentado por Nodo 02 (Solar Seguridad Pública + LFP)" },
+    name: { en: "El Indio Solar Field", es: "Campo Solar El Indio" },
+    hubLink: { en: "Powered by Hub 06 (Southwest Generation Array)", es: "Alimentado por Nodo 06 (Arreglo de Generación Suroeste)" },
     telemetry: [
-      { label: { en: "911 Dispatch Continuity", es: "Continuidad Despacho 911" }, value: "72+ Hrs", pct: 98 },
-      { label: { en: "Solar Hub Boost", es: "Impulso Solar Directo" }, value: "100% Fed", pct: 94 },
-      { label: { en: "Local Tax Increase", es: "Aumento Impuesto Local" }, value: "$0.00", pct: 100 },
-      { label: { en: "Hail & Storm Armor", es: "Blindaje Granizo/Tormenta" }, value: "Class-4", pct: 92 }
+      { label: { en: "Solar Generation Capacity", es: "Capacidad Generación Solar" }, value: "5.0 MW", pct: 96 },
+      { label: { en: "Grid Injection Efficiency", es: "Eficiencia Inyección a Red" }, value: "98%", pct: 98 },
+      { label: { en: "Environmental Footprint", es: "Huella Ambiental" }, value: "Minimal", pct: 100 },
+      { label: { en: "Direct-Pay Funding", es: "Financiamiento Pago Directo" }, value: "Up to 50%", pct: 90 }
     ],
     how: {
-      en: "Hurricane-anchored solar canopies and hermetically sealed outdoor battery enclosures tie directly into Eagle Pass Police HQ, 911 dispatch consoles, radio repeaters, and Fire Station 1 bay doors.",
-      es: "Tejados solares anclados contra huracanes y baterías exteriores herméticas se conectan directamente a la Policía de Eagle Pass, consolas del 911, repetidores de radio y la Estación de Bomberos 1."
+      en: "Utility-scale ground-mounted solar installation utilizing high-efficiency bifacial modules to maximize energy harvest along the El Indio corridor.",
+      es: "Instalación solar montada en suelo a escala de servicio público utilizando módulos bifaciales de alta eficiencia para maximizar la cosecha de energía a lo largo del corredor El Indio."
     },
     why: {
-      en: "First responders cannot coordinate rescues when radio towers and dispatch centers lose power. Combining solar generation with existing backup generators stretches diesel fuel reserves 5x longer under federal hazard-mitigation BCR > 1.0 scoring.",
-      es: "Los socorristas no pueden coordinar rescates si las torres de radio y el 911 se quedan sin luz. Combinar energía solar con generadores existentes multiplica 5 veces la duración del diésel bajo reglas federales BCR > 1.0."
+      en: "Monetizes underutilized land while capturing federal tax credits under the Inflation Reduction Act, turning sunshine into direct revenue for local infrastructure maintenance.",
+      es: "Monetiza terrenos subutilizados mientras captura créditos fiscales federales bajo la Ley de Reducción de Inflación, convirtiendo la luz solar en ingresos directos para mantenimiento."
     },
     helps: {
-      en: "Guarantees 911 calls get answered, ambulances roll out fast, and local Maverick County electrical and civil crews get hired to build and maintain the hub.",
-      es: "Garantiza que las llamadas al 911 se respondan, las ambulancias salgan rápido y se contraten cuadrillas locales del Condado de Maverick para construir y mantener el sistema."
+      en: "Injects massive amounts of clean power into the local grid, stabilizing voltage for nearby agricultural and residential users.",
+      es: "Inyecta grandes cantidades de energía limpia a la red local, estabilizando el voltaje para usuarios agrícolas y residenciales cercanos."
     },
     legacy: {
-      en: "Builds permanent, debt-free public safety resilience for decades to come—protecting every neighborhood without raising property or sales taxes on working families.",
-      es: "Construye resiliencia permanente y libre de deudas para la seguridad pública por décadas, protegiendo cada vecindario sin subir impuestos a las familias trabajadoras."
+      en: "Establishes Eagle Pass as a regional leader in renewable energy generation, creating a permanent revenue stream for community projects.",
+      es: "Establece a Eagle Pass como líder regional en generación de energía renovable, creando un flujo de ingresos permanente para proyectos comunitarios."
     }
   },
   {
-    id: "t3",
-    num: "TRACK 03",
+    id: "t7",
+    num: "TRACK 07",
     isWater: false,
-    name: { en: "500-Person Warm & Dry Shelter", es: "Refugio Climático 500 Personas" },
-    hubLink: { en: "Powered by Hub 03 (EPHS Resilience Solar + Battery Hub)", es: "Alimentado por Nodo 03 (Nodo Solar y Baterías EPHS)" },
+    name: { en: "Quemado Solar Hub", es: "Nodo Solar Quemado" },
+    hubLink: { en: "Powered by Hub 07 (Northwest Resilience Center)", es: "Alimentado por Nodo 07 (Centro de Resiliencia Noroeste)" },
     telemetry: [
-      { label: { en: "Shelter Capacity", es: "Capacidad de Refugio" }, value: "500+ Ppl", pct: 96 },
-      { label: { en: "Indoor Climate Lock", es: "Clima Interior Fijo" }, value: "72°F", pct: 100 },
-      { label: { en: "Generator Fuel Stretch", es: "Ahorro Combustible" }, value: "5x Longer", pct: 90 },
-      { label: { en: "Residential Roof Holes", es: "Perforaciones en Techos" }, value: "Zero (0)", pct: 100 }
+      { label: { en: "Community Coverage", es: "Cobertura Comunitaria" }, value: "Regional", pct: 94 },
+      { label: { en: "Battery Storage Capacity", es: "Capacidad Almacenamiento" }, value: "5.0 MWh", pct: 92 },
+      { label: { en: "Storm Hardening Level", es: "Nivel Refuerzo de Tormenta" }, value: "Extreme", pct: 100 },
+      { label: { en: "Local Tax Impact", es: "Impacto Impuesto Local" }, value: "$0.00", pct: 100 }
     ],
     how: {
-      en: "High-output solar arrays and LFP storage at Eagle Pass High School power commercial HVAC heating/cooling, kitchen refrigeration, medical oxygen chargers, and family cots through severe freezes or 110°F heat domes.",
-      es: "Paneles solares de alto rendimiento y baterías LFP en Eagle Pass High School alimentan calefacción/aire acondicionado, cocinas, cargadores de oxígeno médico y catres familiares durante heladas o calor extremo."
+      en: "Microgrid node combining local solar generation with robust battery storage to serve as an independent energy island for the Quemado area during transmission line failures.",
+      es: "Nodo de microrred que combina generación solar local con almacenamiento robusto en baterías para servir como isla energética independiente para el área de Quemado."
     },
     why: {
-      en: "During extreme freezes and summer grid emergencies, seniors and families on medical devices are most at risk. Daytime solar recharges the batteries even under cloudy winter skies, keeping the shelter self-sufficient.",
-      es: "Durante heladas extremas y emergencias de calor, los adultos mayores y familias con equipos médicos corren más riesgo. La energía solar recarga las baterías incluso en días nublados."
+      en: "Remote communities suffer longest during grid outages. On-site generation and storage eliminate reliance on vulnerable long-distance transmission lines.",
+      es: "Las comunidades remotas sufren más durante apagones. La generación y almacenamiento en el sitio eliminan la dependencia de líneas de transmisión vulnerables."
     },
     helps: {
-      en: "Gives grandparents, parents with infants, and vulnerable neighbors a guaranteed 72°F safe haven within minutes of home—while banking clean solar bill credits year-round.",
-      es: "Brinda a los abuelos, padres con bebés y vecinos vulnerables un refugio seguro a 72°F a minutos de casa, mientras acumula créditos solares todo el año."
+      en: "Keeps local communications, water wells, and refrigeration active for rural residents when the main grid goes down.",
+      es: "Mantiene las comunicaciones locales, pozos de agua y refrigeración activos para los residentes rurales cuando la red principal falla."
     },
     legacy: {
-      en: "Transforms a local school campus into a multi-generational sanctuary and hands-on STEM energy classroom where Eagle Pass students see real border engineering in action.",
-      es: "Transforma un campus escolar local en un santuario multigeneracional y un aula práctica donde los estudiantes de Eagle Pass ven ingeniería fronteriza real en acción."
+      en: "Ensures no community in Maverick County is left in the dark, providing equitable infrastructure resilience.",
+      es: "Asegura que ninguna comunidad en el Condado de Maverick se quede a oscuras, proporcionando resiliencia de infraestructura equitativa."
     }
   },
   {
-    id: "t4",
-    num: "TRACK 04",
-    isWater: false,
-    name: { en: "South Eagle Pass Community Solar", es: "Solar Comunitario Sur Eagle Pass" },
-    hubLink: { en: "Powered by Hub 04 (Southside Ground Array + Grid Credits)", es: "Alimentado por Nodo 04 (Planta Sur + Créditos de Red)" },
+    id: "t8",
+    num: "TRACK 08",
+    isWater: true,
+    name: { en: "Rio Grande Water Works Telemetry", es: "Telemetría de la Planta de Agua del Río Grande" },
+    hubLink: { en: "Powered by Hub 08 (River Water Works Microgrid)", es: "Alimentado por Nodo 08 (Microrred de Agua del Río)" },
     telemetry: [
-      { label: { en: "Target Family Light Bill", es: "Recibo Luz Familiar Meta" }, value: "$0–$15/mo", pct: 97 },
-      { label: { en: "Annual Cash Saved", es: "Ahorro Anual Efectivo" }, value: "$2,700+/yr", pct: 94 },
-      { label: { en: "Farmland Taken", es: "Tierra Agrícola Usada" }, value: "0%", pct: 100 },
-      { label: { en: "Upfront Family Cost", es: "Costo Inicial Familia" }, value: "$0.00", pct: 100 }
+      { label: { en: "Water Processing Rate", es: "Tasa Procesamiento Agua" }, value: "3-5 MGD", pct: 95 },
+      { label: { en: "Telemetry Uptime", es: "Tiempo Activo Telemetría" }, value: "99.9%", pct: 100 },
+      { label: { en: "Flood Protection", es: "Protección Contra Inundaciones" }, value: "Submersible", pct: 98 },
+      { label: { en: "Energy Independence", es: "Independencia Energética" }, value: "100%", pct: 100 }
     ],
     how: {
-      en: "Utility-grade solar panels mounted on 140+ mph galvanized steel piles on non-farm buffer land feed clean power into the South Eagle Pass distribution feeder, generating virtual net-metering credits for enrolled households.",
-      es: "Paneles solares sobre pilotes de acero galvanizado de 140+ mph en terrenos no agrícolas inyectan energía limpia al alimentador del sur de Eagle Pass, generando créditos directos para hogares inscritos."
+      en: "Hardened telemetry systems and submersible pumping power backups ensuring continuous raw water intake and treatment from the Rio Grande regardless of grid status.",
+      es: "Sistemas de telemetría reforzados y respaldo de energía para bombeo sumergible que aseguran la toma y tratamiento continuo de agua del Río Grande sin importar el estado de la red."
     },
     why: {
-      en: "Renters and older homes with fragile roofs normally get left out of solar savings. By putting the panels on flood-elevated ground hubs instead of house roofs, 100% of enrolled Southside families get bill relief with zero roof holes.",
-      es: "Los inquilinos y casas antiguas con techos frágiles suelen quedar fuera del ahorro solar. Al instalar paneles en nodos elevados en tierra, el 100% de las familias inscritas ahorran sin perforar su techo."
+      en: "Loss of water treatment capability is an immediate public health crisis. Solar-plus-storage powering critical telemetry guarantees compliance and continuous clean water delivery.",
+      es: "La pérdida de capacidad de tratamiento de agua es una crisis de salud pública inmediata. Energía solar y almacenamiento para telemetría garantizan cumplimiento y entrega de agua."
     },
     helps: {
-      en: "Cuts a typical $240/month electric bill down to $0–$15/month—putting $2,400 to $3,200+ back into working families' pockets every single year.",
-      es: "Reduce un recibo típico de $240/mes a $0–$15/mes, devolviendo entre $2,400 y $3,200+ al bolsillo de las familias trabajadoras cada año."
+      en: "Secures the primary water source for the entire city, preventing shutdowns of essential services and protecting public health.",
+      es: "Asegura la fuente de agua primaria para toda la ciudad, previniendo paradas de servicios esenciales y protegiendo la salud pública."
     },
     legacy: {
-      en: "Lifts the quiet monthly bill burden off parents and grandparents permanently, so future generations grow up with financial breathing room instead of hidden utility debt.",
-      es: "Quita permanentemente el peso silencioso del recibo mensual a padres y abuelos, para que las futuras generaciones crezcan con tranquilidad financiera."
+      en: "Guarantees water security for generations, underpinning all future economic and community development.",
+      es: "Garantiza la seguridad hídrica por generaciones, apuntalando todo el desarrollo económico y comunitario futuro."
     }
-  },
-  {
+  }
+);
