@@ -158,57 +158,78 @@ footer{padding:28px 0 44px;border-top:1px solid var(--bdr);color:var(--mut);font
 </footer>
 <script>
 const H = [
-  ["01 • Fort Duncan Hospital", "1,850 panels + flood-elevated backup battery behind 8-ft steel fence.", "$3.40M–$3.90M • 5–6 Mo", "Hospital%20before.PNG", "Hospital%20after.JPG"],
-  ["02 • Police HQ, 911 & Fire 1", "680 solar panels + emergency battery keeping 911 & dispatch live.", "$1.45M–$1.70M • 4–5 Mo", "Policehq%20before.PNG", "Police%20HQ%20after.jpg"],
-  ["03 • 500-Person Storm Shelter", "1,380 panels + battery powering 72°F shelter, showers & crosswalks.", "$2.35M–$2.75M • 4–5 Mo", "EPHS%20before.jpg", "EPHS%20after.JPG"],
-  ["04 • South Eagle Pass Solar", "4,500 double-sided panels + battery banking $0–$15/mo bill credits.", "$4.60M–$5.20M • 6–8 Mo", "South%20before.jpg", "South%20after.jpg"],
-  ["05 • North EP Solar & Water Hub", "3,600 panels + battery backing up city drinking-water booster pumps.", "$3.85M–$4.35M • 6–7 Mo", "North%20ep%20before.jpg", "North%20ep%20after.jpg"],
-  ["06 • El Indio Solar Field", "5,200 panels on non-farm buffer land stopping rural brownouts.", "$5.10M–$5.80M • 6–8 Mo", "El%20Indio%20before.jpg", "El%20Indio%20after.jpg"],
-  ["07 • Quemado Solar Hub", "4,500 hurricane-anchored panels ending Precinct 4 voltage drops.", "$4.75M–$5.40M • 6–8 Mo", "Quemado%20before.jpg", "Quemado%20after.JPG"]
+  { enT: "01 • Fort Duncan Hospital", esT: "01 • Hospital Fort Duncan", enD: "1,850 panels + flood-elevated backup battery behind 8-ft steel fence.", esD: "1,850 paneles + batería elevada detrás de cerca de acero de 8 pies.", c: "$3.40M–$3.90M • 5–6 Mo", b: "Hospital%20before.PNG", a: "Hospital%20after.JPG" },
+  { enT: "02 • Police HQ, 911 & Fire 1", esT: "02 • Policía, 911 y Bomberos 1", enD: "680 solar panels + emergency battery keeping 911 & dispatch live.", esD: "680 paneles solares + batería manteniendo 911 y despacho activos.", c: "$1.45M–$1.70M • 4–5 Mo", b: "Policehq%20before.PNG", a: "Police%20HQ%20after.jpg" },
+  { enT: "03 • 500-Person Storm Shelter", esT: "03 • Refugio para 500 Personas", enD: "1,380 panels + battery powering 72°F shelter, showers & crosswalks.", esD: "1,380 paneles + batería dando energía a refugio a 72°F y cruces.", c: "$2.35M–$2.75M • 4–5 Mo", b: "EPHS%20before.jpg", a: "EPHS%20after.JPG" },
+  { enT: "04 • South Eagle Pass Solar", esT: "04 • Campo Solar Sur Eagle Pass", enD: "4,500 double-sided panels + battery banking $0–$15/mo bill credits.", esD: "4,500 paneles + batería acumulando créditos para recibos de $0–$15/mes.", c: "$4.60M–$5.20M • 6–8 Mo", b: "South%20before.jpg", a: "South%20after.jpg" },
+  { enT: "05 • North EP Solar & Water Hub", esT: "05 • Centro Solar y Agua Norte EP", enD: "3,600 panels + battery backing up city drinking-water booster pumps.", esD: "3,600 paneles + batería respaldando bombas de agua potable.", c: "$3.85M–$4.35M • 6–7 Mo", b: "North%20ep%20before.jpg", a: "North%20ep%20after.jpg" },
+  { enT: "06 • El Indio Solar Field", esT: "06 • Campo Solar de El Indio", enD: "5,200 panels on non-farm buffer land stopping rural brownouts.", esD: "5,200 paneles en terreno no agrícola eliminando apagones rurales.", c: "$5.10M–$5.80M • 6–8 Mo", b: "El%20Indio%20before.jpg", a: "El%20Indio%20after.jpg" },
+  { enT: "07 • Quemado Solar Hub", esT: "07 • Centro Solar de Quemado", enD: "4,500 hurricane-anchored panels ending Precinct 4 voltage drops.", esD: "4,500 paneles anclados contra huracanes en Precinto 4.", c: "$4.75M–$5.40M • 6–8 Mo", b: "Quemado%20before.jpg", a: "Quemado%20after.JPG" }
 ];
-document.getElementById("hubGrid").innerHTML = H.map(h => `<div class="card"><span class="tag">${h[2]}</span><h3>${h[0]}</h3><div class="ba-wrap"><img src="assets/${h[4]}" onerror="this.src='${h[4]}'"><img class="ba-before" src="assets/${h[3]}" onerror="this.src='${h[3]}'"><span class="ba-badge l">BEFORE</span><span class="ba-badge r">AFTER</span><div class="ba-line"></div><input class="ba-range" type="range" min="0" max="100" value="50" oninput="const p=this.value,w=this.parentElement;w.querySelector('.ba-before').style.clipPath='inset(0 '+(100-p)+'% 0 0)';w.querySelector('.ba-line').style.left=p+'%';"></div><p>${h[1]}</p></div>`).join("");
-
-document.getElementById("billSlider").oninput = function() {
-  document.getElementById("billVal").textContent = "$" + this.value + " / mo";
-  document.getElementById("yrSaved").textContent = "$" + Math.max(0, (this.value - 15) * 12).toLocaleString() + "/yr";
-};
-
-const S = {
-  0: ["Hour 0: Storm Front Hits", "Battery: 100% (13.0 MWh) • 72°F Steady", "Violent 4-second power flicker hits Eagle Pass homes as grid frequency drops.", "0.011s micro-flicker (10x faster than a blink). Hospital, 911 & 500-person shelter stay 72°F warm."],
-  6: ["Hour 6: Freezing Rain & Ice", "Battery: 94% • 72°F Steady", "Grid circuits trip across Maverick County; thousands lose electric heat.", "All 7 hubs hold 72°F indoor heat & water tower pressure with zero flicker."],
-  12: ["Hour 12: Overnight Deep Freeze", "Battery: 86% • 72°F Steady", "Indoor temperatures drop below 45°F; pipes begin freezing across neighborhoods.", "Heat-traced water booster pumps & Fort Duncan life-support run uninterrupted."],
-  18: ["Hour 18: Cloudy Daylight Recharge", "Battery: 92% (+14% Solar) • 72°F Steady", "Grid remains dead; cell towers & gas stations shut down.", "21,710+ solar panels harvest storm-cloud daylight to recharge batteries back up."],
-  24: ["Hour 24: Day 1 Complete", "Battery: 84% • 72°F Steady", "Boil-water notices issued as city water pressure drops.", "Elevated water towers stay pressurized; zero boil-water notice."],
-  30: ["Hour 30: Second Night Freeze", "Battery: 74% • 72°F Steady", "Families burn furniture or sit in idling cars for warmth.", "500-person Warm & Dry Storm Shelter provides 72°F heat, hot showers & laundry."],
-  36: ["Hour 36: Grid Still Offline", "Battery: 62% • 72°F Steady", "42+ hours in freezing dark; grocery shelves empty.", "911 dispatch, police radios, hospital & water pumps operate normally."],
-  42: ["Hour 42: Day 2 Cloudy Recharge", "Battery: 71% (+18% Solar) • 72°F Steady", "Backup diesel generators at conventional facilities begin running dry.", "Daylight solar tops off batteries again without burning a drop of diesel."],
-  48: ["Hour 48: Smart Generator Assist", "Battery: 20% -> Gen Assist • 72°F Steady", "Conventional generators fail after 48 hours of nonstop runtime.", "Existing generators kick in only at 20% battery—stretching fuel 5x longer for weeks."],
-  54: ["Hour 54: Multi-Day Endurance", "Battery: 45% (Charging) • 72°F Steady", "Widespread burst pipes & water outages continue across Texas.", "Continuous power & pressurized clean drinking water across Maverick County."],
-  60: ["Hour 60: Day 3 Freeze", "Battery: 36% • 72°F Steady", "Communities wait days for state emergency fuel deliveries.", "Solar + battery + generator stacking still has weeks of fuel reserve left."],
-  66: ["Hour 66: Storm Clearing", "Battery: 58% (+22% Solar) • 72°F Steady", "72+ hours of grid failure; recovery takes weeks.", "Brightening skies recharge batteries rapidly toward 100%."],
-  72: ["Hour 72: Full Storm Survived", "Battery: 88% • 72°F Steady", "Millions suffered 42–72+ hrs without power or water.", "Zero flicker, zero burst pipes, 5x fuel reserve left, $0.00 tax increase."]
-};
-document.getElementById("simSlider").oninput = function() {
-  const d = S[this.value], box = document.getElementById("simBox");
-  box.classList.add("flicker"); setTimeout(() => box.classList.remove("flicker"), 150);
-  document.getElementById("simHourLabel").textContent = d[0];
-  document.getElementById("simBatteryBadge").textContent = d[1];
-  document.getElementById("uriBadText").textContent = d[2];
-  document.getElementById("uriGoodText").textContent = d[3];
-};
-
-const langBtn = document.getElementById("langBtn");
 let lang = new URLSearchParams(location.search).get("lang") || localStorage.getItem("twf_lang") || "en";
+function renderHubs() {
+  const es = lang === "es";
+  document.getElementById("hubGrid").innerHTML = H.map(h => `<div class="card"><span class="tag">${h.c}</span><h3>${es ? h.esT : h.enT}</h3><div class="ba-wrap"><img src="assets/${h.a}" onerror="this.src='${h.a}'"><img class="ba-before" src="assets/${h.b}" onerror="this.src='${h.b}'"><span class="ba-badge l">${es ? "ANTES" : "BEFORE"}</span><span class="ba-badge r">${es ? "DESPUÉS" : "AFTER"}</span><div class="ba-line"></div><input class="ba-range" type="range" min="0" max="100" value="50" oninput="const p=this.value,w=this.parentElement;w.querySelector('.ba-before').style.clipPath='inset(0 '+(100-p)+'% 0 0)';w.querySelector('.ba-line').style.left=p+'%';"></div><p>${es ? h.esD : h.enD}</p></div>`).join("");
+}
+document.getElementById("billSlider").oninput = function() {
+  document.getElementById("billVal").textContent = "$" + this.value + (lang === "es" ? " / mes" : " / mo");
+  document.getElementById("yrSaved").textContent = "$" + Math.max(0, (this.value - 15) * 12).toLocaleString() + (lang === "es" ? "/año" : "/yr");
+};
+const S = {
+  0: ["Hour 0: Storm Front Hits", "Hora 0: Llega el Frente Invernal", "Battery: 100% (13.0 MWh) • 72°F Steady", "Batería: 100% (13.0 MWh) • 72°F Estable", "Violent 4-second power flicker hits Eagle Pass homes as grid frequency drops.", "Parpadeo violento de 4 segundos golpea hogares en Eagle Pass al caer la red.", "0.011s micro-flicker (10x faster than a blink). Hospital, 911 & 500-person shelter stay 72°F warm.", "Micro-parpadeo de 0.011s (10 veces más rápido que un parpadeo). Hospital, 911 y refugio siguen a 72°F."],
+  6: ["Hour 6: Freezing Rain & Ice", "Hora 6: Lluvia Helada y Hielo", "Battery: 94% • 72°F Steady", "Batería: 94% • 72°F Estable", "Grid circuits trip across Maverick County; thousands lose electric heat.", "Circuitos caen en el Condado de Maverick; miles pierden calefacción eléctrica.", "All 7 hubs hold 72°F indoor heat & water tower pressure with zero flicker.", "Los 7 centros mantienen calefacción a 72°F y presión de agua sin interrupción."],
+  12: ["Hour 12: Overnight Deep Freeze", "Hora 12: Helada Profunda Nocturna", "Battery: 86% • 72°F Steady", "Batería: 86% • 72°F Estable", "Indoor temperatures drop below 45°F; pipes begin freezing across neighborhoods.", "Temperaturas interiores caen bajo 45°F; tuberías empiezan a congelarse.", "Heat-traced water booster pumps & Fort Duncan life-support run uninterrupted.", "Bombas de agua con protección térmica y soporte vital en Fort Duncan siguen operando."],
+  18: ["Hour 18: Cloudy Daylight Recharge", "Hora 18: Recarga Solar Nublada", "Battery: 92% (+14% Solar) • 72°F Steady", "Batería: 92% (+14% Solar) • 72°F Estable", "Grid remains dead; cell towers & gas stations shut down.", "La red sigue muerta; torres celulares y gasolineras cierran.", "21,710+ solar panels harvest storm-cloud daylight to recharge batteries back up.", "21,710+ paneles solares captan luz nublada y recargan las baterías."],
+  24: ["Hour 24: Day 1 Complete", "Hora 24: Día 1 Completo", "Battery: 84% • 72°F Steady", "Batería: 84% • 72°F Estable", "Boil-water notices issued as city water pressure drops.", "Avisos para hervir agua al caer la presión de la ciudad.", "Elevated water towers stay pressurized; zero boil-water notice.", "Torres elevadas mantienen presión; cero avisos de hervir agua."],
+  30: ["Hour 30: Second Night Freeze", "Hora 30: Segunda Noche Helada", "Battery: 74% • 72°F Steady", "Batería: 74% • 72°F Estable", "Families burn furniture or sit in idling cars for warmth.", "Familias queman muebles o se refugian en autos encendidos por calor.", "500-person Warm & Dry Storm Shelter provides 72°F heat, hot showers & laundry.", "Refugio para 500 personas brinda calor a 72°F, regaderas calientes y lavandería."],
+  36: ["Hour 36: Grid Still Offline", "Hora 36: Red Sigue Apagada", "Battery: 62% • 72°F Steady", "Batería: 62% • 72°F Estable", "42+ hours in freezing dark; grocery shelves empty.", "42+ horas a oscuras y congelados; tiendas vacías.", "911 dispatch, police radios, hospital & water pumps operate normally.", "Despacho 911, radios policiales, hospital y bombas de agua operan normal."],
+  42: ["Hour 42: Day 2 Cloudy Recharge", "Hora 42: Recarga Nublada Día 2", "Battery: 71% (+18% Solar) • 72°F Steady", "Batería: 71% (+18% Solar) • 72°F Estable", "Backup diesel generators at conventional facilities begin running dry.", "Generadores diésel convencionales empiezan a quedarse sin combustible.", "Daylight solar tops off batteries again without burning a drop of diesel.", "La luz del día vuelve a cargar baterías sin quemar una gota de diésel."],
+  48: ["Hour 48: Smart Generator Assist", "Hora 48: Asistencia Inteligente", "Battery: 20% -> Gen Assist • 72°F Steady", "Batería: 20% -> Generador • 72°F Estable", "Conventional generators fail after 48 hours of nonstop runtime.", "Generadores convencionales fallan tras 48 horas continuas.", "Existing generators kick in only at 20% battery—stretching fuel 5x longer for weeks.", "Generadores existentes entran solo al 20% de batería, rindiendo combustible 5x más por semanas."],
+  54: ["Hour 54: Multi-Day Endurance", "Hora 54: Resistencia Multi-Día", "Battery: 45% (Charging) • 72°F Steady", "Batería: 45% (Cargando) • 72°F Estable", "Widespread burst pipes & water outages continue across Texas.", "Tuberías reventadas y cortes de agua siguen en todo Texas.", "Continuous power & pressurized clean drinking water across Maverick County.", "Energía continua y agua potable presurizada en todo el Condado de Maverick."],
+  60: ["Hour 60: Day 3 Freeze", "Hora 60: Helada Día 3", "Battery: 36% • 72°F Steady", "Batería: 36% • 72°F Estable", "Communities wait days for state emergency fuel deliveries.", "Comunidades esperan días por entregas estatales de combustible.", "Solar + battery + generator stacking still has weeks of fuel reserve left.", "Solar + batería + generador aún tiene semanas de reserva de combustible."],
+  66: ["Hour 66: Storm Clearing", "Hora 66: Despeja la Tormenta", "Battery: 58% (+22% Solar) • 72°F Steady", "Batería: 58% (+22% Solar) • 72°F Estable", "72+ hours of grid failure; recovery takes weeks.", "72+ horas sin red eléctrica; la recuperación toma semanas.", "Brightening skies recharge batteries rapidly toward 100%.", "Cielos despejados recargan baterías rápidamente hacia el 100%."],
+  72: ["Hour 72: Full Storm Survived", "Hora 72: Tormenta Superada", "Battery: 88% • 72°F Steady", "Batería: 88% • 72°F Estable", "Millions suffered 42–72+ hrs without power or water.", "Millones sufrieron 42–72+ horas sin luz ni agua.", "Zero flicker, zero burst pipes, 5x fuel reserve left, $0.00 tax increase.", "Cero parpadeos, cero tuberías rotas, 5x reserva de combustible, $0.00 aumento de impuestos."]
+};
+function updateSim() {
+  const d = S[document.getElementById("simSlider").value], i = lang === "es" ? 1 : 0;
+  document.getElementById("simHourLabel").textContent = d[i];
+  document.getElementById("simBatteryBadge").textContent = d[i + 2];
+  document.getElementById("uriBadText").textContent = d[i + 4];
+  document.getElementById("uriGoodText").textContent = d[i + 6];
+}
+document.getElementById("simSlider").oninput = function() {
+  const box = document.getElementById("simBox");
+  box.classList.add("flicker"); setTimeout(() => box.classList.remove("flicker"), 150);
+  updateSim();
+};
+const T = {
+  nav: ["Prueba 72-Hr", "Ahorros", "7 Centros", "Libro Público"],
+  pill: "EAGLE PASS • EL INDIO • QUEMADO, TX • $0.00 AUMENTO DE IMPUESTOS",
+  h1: "Nuestra Propia Energía Fronteriza. Recibos de Luz de $0–$15/Mes. Semanas de Respaldo.",
+  lead: "No esperamos a que los políticos de ciudades grandes se acuerden del Condado de Maverick. Usando las mismas reglas federales de reembolso de energía limpia que usan las corporaciones—a favor de una organización local sin fines de lucro—bajamos el recibo de luz familiar, no perforamos su techo y protegemos nuestra agua y hospital.",
+  stH: "Por Qué Construimos Esto: Quitando el Peso de los Hombros de Nuestros Padres y Abuelos",
+  stP1: "Cuando somos niños, nos fijamos en juguetes o cosas caras sin ver los préstamos silenciosos que nuestros padres pedían a puerta cerrada para pagar la luz y sacar adelante a la familia. La mayoría de los padres aquí son demasiado orgullosos para contar lo difícil que fue—y muchos hijos ya adultos todavía no lo saben.",
+  stP2: "Ya sea que tus padres te contaran lo que pasaron o guardaran ese estrés en silencio, ahora que crecimos nos toca unirnos y quitar ese peso mensual de los hombros de nuestros padres y abuelos."
+};
 function applyLang(l) {
   lang = l; localStorage.setItem("twf_lang", l);
-  langBtn.textContent = l === "en" ? "Español" : "English";
-  document.getElementById("ledgerLink").href = l === "es" ? "Ledger.html?lang=es" : "Ledger.html";
-  document.querySelector("h1").textContent = l === "es"
-    ? "Nuestra Propia Energía Fronteriza. Recibos de Luz de $0–$15/Mes. Semanas de Respaldo."
-    : "Our Own Border Power. $0–$15/Mo Light Bills. Weeks of Storm Backup.";
+  const es = l === "es";
+  document.getElementById("langBtn").textContent = es ? "English" : "Español";
+  document.getElementById("ledgerLink").href = es ? "Ledger.html?lang=es" : "Ledger.html";
+  document.querySelector(".pill").textContent = es ? T.pill : "EAGLE PASS • EL INDIO • QUEMADO, TX • $0.00 TAX   const setT = (s, v) => { const e = document.querySelector(s); if (e) e.textContent = v; };
+  const setT = (s, v) => { const e = document.querySelector(s); if (e) e.textContent = v; };
+  setT("h1", es ? T.h1 : "Our Own Border Power. $0–$15/Mo Light Bills. Weeks of Storm Backup.");
+  setT(".lead", es ? T.lead : "We don’t wait around for big-city politicians to remember Maverick County. Using the exact same federal clean-energy cash-back rules corporations use—flipped for a local nonprofit—we cut family light bills, bolt nothing onto your roof, and protect our water and hospital.");
+  setT(".story-box h3", es ? T.stH : "Why We’re Building This: Taking the Weight Off Our Parents’ & Grandparents’ Shoulders");
+
+  
+  document.getElementById("billSlider").oninput();
+  updateSim();
+  renderHubs();
 }
-langBtn.onclick = () => applyLang(lang === "en" ? "es" : "en");
+document.getElementById("langBtn").onclick = () => applyLang(lang === "en" ? "es" : "en");
 applyLang(lang);
 </script>
 </body>
 </html>
+
