@@ -209,4 +209,10 @@
       });
     }, { passive: true });
   }
+  document.addEventListener('DOMContentLoaded', () => {
+    applyLanguage();
+    initSliders();
+    initNavHighlight();
+  });
+})();
 
