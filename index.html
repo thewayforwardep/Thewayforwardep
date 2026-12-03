@@ -1,289 +1,36 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>The Way Forward Eagle Pass | $0–$15/Mo Power & Border Independence</title>
-<style>
-:root{--bg:#08101e;--card:#101c30;--card2:#162540;--txt:#f4f7fb;--mut:#9bb0cc;--acc:#22c55e;--gold:#f59e0b;--red:#ef4444;--blue:#38bdf8;--bdr:#223554}
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--txt);line-height:1.6}
-a{color:var(--blue);text-decoration:none}
-.wrap{max-width:1040px;margin:0 auto;padding:0 16px}
-nav{position:sticky;top:0;z-index:50;background:rgba(8,16,30,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--bdr);padding:12px 0}
-.nav-in{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
-.brand{font-weight:800;font-size:1rem;color:#fff;letter-spacing:.3px}
-.nav-links{display:flex;gap:12px;align-items:center;font-size:.88rem;flex-wrap:wrap}
-.btn-lang{background:var(--card2);color:#fff;border:1px solid var(--blue);padding:6px 12px;border-radius:8px;font-weight:700;cursor:pointer;font-size:.85rem}
-.hero{padding:36px 0 24px}
-.pill{display:inline-block;background:rgba(34,197,94,.14);color:var(--acc);border:1px solid rgba(34,197,94,.4);padding:4px 12px;border-radius:99px;font-size:.78rem;font-weight:700;margin-bottom:12px}
-h1{font-size:clamp(1.85rem,4.5vw,2.9rem);line-height:1.15;margin-bottom:14px;font-weight:900}
-.lead{color:var(--mut);font-size:1.05rem;margin-bottom:20px}
-.story-box{background:linear-gradient(145deg,#122038,#0c1628);border-left:4px solid var(--gold);border-radius:12px;padding:18px;margin:20px 0}
-.story-box h3{color:var(--gold);font-size:1.05rem;margin-bottom:8px}
-.story-box p{color:#e2e8f0;font-size:.96rem;margin-bottom:10px}
-.story-box p:last-child{margin-bottom:0}
-.kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:24px 0}
-@media(min-width:768px){.kpis{grid-template-columns:repeat(4,1fr)}}
-.kpi{background:var(--card);border:1px solid var(--bdr);border-radius:12px;padding:16px;text-align:center}
-.kpi b{display:block;font-size:1.55rem;color:var(--acc);margin-bottom:4px}
-.kpi span{font-size:.82rem;color:var(--mut)}
-section{padding:28px 0;border-top:1px solid var(--bdr)}
-h2{font-size:1.5rem;margin-bottom:8px;font-weight:800}
-.sub{color:var(--mut);margin-bottom:18px;font-size:.95rem}
-.grid2{display:grid;grid-template-columns:1fr;gap:14px}
-@media(min-width:768px){.grid2{grid-template-columns:repeat(2,1fr)}}
-.card{background:var(--card);border:1px solid var(--bdr);border-radius:14px;padding:18px}
-.card h3{font-size:1.08rem;margin-bottom:6px;color:#fff}
-.card p{font-size:.9rem;color:var(--mut)}
-.tag{display:inline-block;font-size:.74rem;font-weight:700;padding:3px 9px;border-radius:6px;background:rgba(56,189,248,.14);color:var(--blue);margin-bottom:8px}
-.sim-box{background:var(--card);border:2px solid var(--bdr);border-radius:16px;padding:20px;transition:.2s}
-.sim-box.flicker{border-color:var(--gold);box-shadow:0 0 24px rgba(245,158,11,.35)}
-.range-row{display:flex;align-items:center;gap:12px;margin:14px 0}
-input[type=range]{width:100%;accent-color:var(--acc);cursor:pointer}
-.sim-grid{display:grid;grid-template-columns:1fr;gap:12px;margin-top:14px}
-@media(min-width:768px){.sim-grid{grid-template-columns:1fr 1fr}}
-.uri-bad{background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.4);border-radius:12px;padding:14px}
-.uri-good{background:rgba(34,197,94,.1);border:1px solid rgba(34,197,94,.4);border-radius:12px;padding:14px}
-.ba-wrap{position:relative;width:100%;aspect-ratio:16/10;overflow:hidden;border-radius:10px;margin:10px 0;background:#060c17}
-.ba-wrap img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.ba-before{clip-path:inset(0 50% 0 0)}
-.ba-badge{position:absolute;top:8px;padding:3px 8px;font-size:.72rem;font-weight:800;border-radius:6px;background:rgba(8,16,30,.85);color:#fff;z-index:3}
-.ba-badge.l{left:8px}.ba-badge.r{right:8px}
-.ba-range{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;z-index:4;margin:0}
-.ba-line{position:absolute;top:0;bottom:0;left:50%;width:3px;background:var(--blue);z-index:2;pointer-events:none}
-.showcase-img{width:100%;max-height:320px;object-fit:cover;border-radius:12px;margin:10px 0;border:1px solid var(--bdr)}
-footer{padding:28px 0 44px;border-top:1px solid var(--bdr);color:var(--mut);font-size:.86rem}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Way Forward Eagle Pass</title>
+    <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-<nav><div class="wrap nav-in">
-  <div class="brand">THE WAY FORWARD EAGLE PASS</div>
-  <div class="nav-links">
-    <a href="#sim" id="navSim">72-Hr Storm Test</a>
-    <a href="#save" id="navSave">Bill Savings</a>
-    <a href="#hubs" id="navHubs">7 Solar Hubs</a>
-    <a href="Ledger.html" id="ledgerLink">Public Ledger</a>
-    <button class="btn-lang" id="langBtn">Español</button>
-  </div>
-</div></nav>
+    <header>
+        <h1>The Way Forward Eagle Pass</h1>
+        <p>Blueprint Author • 12+ Yr Heavy-Civil & Mission-Critical Superintendent</p>
+    </header>
 
-<header class="hero wrap">
-  <div class="pill" id="heroPill">EAGLE PASS • EL INDIO • QUEMADO, TX • $0.00 TAX INCREASE</div>
-  <h1 id="heroTitle">Our Own Border Power. $0–$15/Mo Light Bills. Weeks of Storm Backup.</h1>
-  <p class="lead" id="heroLead">We don’t wait around for big-city politicians to remember Maverick County. Using the exact same federal clean-energy cash-back rules corporations use—flipped for a local nonprofit—we cut family light bills, bolt nothing onto your roof, and protect our water and hospital.</p>
-  <div class="story-box">
-    <h3 id="storyTitle">Why We’re Building This: Taking the Weight Off Our Parents’ & Grandparents’ Shoulders</h3>
-    <p id="storyP1">When we’re kids, we care about toys or expensive things without ever seeing the quiet loans our parents took out behind closed doors just to keep the lights on and the family going. Most parents here are too proud to ever tell their kids how hard it really was—and a lot of grown kids still don’t know.</p>
-    <p id="storyP2">Whether your parents told you what they went through or carried that stress in silence, now that we’re grown, it’s our turn to stand together as one and lift that monthly bill weight off our parents and grandparents.</p>
-  </div>
-  <div class="kpis">
-    <div class="kpi"><b>$0.00</b><span id="kpi1">Local Property or Sales Tax Increase</span></div>
-    <div class="kpi"><b>$0–$15</b><span id="kpi2">Target Monthly Electric Bill</span></div>
-    <div class="kpi"><b>0.011s</b><span id="kpi3">Switch Speed (10x Faster Than a Blink)</span></div>
-    <div class="kpi"><b>140+ MPH</b><span id="kpi4">Hurricane-Rated Galvanized Steel Piles</span></div>
-  </div>
-</header>
+    <main>
+        <section id="mission">
+            <h2>Our Commitment</h2>
+            <p>Targeting $0–$15/month electric bills with zero local tax increases.</p>
+        </section>
 
-<section class="wrap" id="impact">
-  <h2 id="impTitle">What This System Actually Does for Maverick County</h2>
-  <p class="sub" id="impSub">Plain numbers—no political fluff, no roof bolts on your house, and zero farmland taken.</p>
-  <div class="grid2">
-    <div class="card"><span class="tag" id="c1Tag">POWER & SAVINGS</span><h3 id="c1Title">21,710+ Panels + 13.0 MWh Batteries</h3><p id="c1Desc">Generates clean South Texas solar power all day, banks grid credits that drop enrolled family bills to <b>$0–$15/mo</b> ($2,400–$3,200/yr saved), and holds weeks of layered storm backup.</p></div>
-    <div class="card"><span class="tag" id="c2Tag">NON-INVASIVE & ECO-FRIENDLY</span><h3 id="c2Title">Zero Roof Holes • 0% Farmland Touched</h3><p id="c2Desc">Nothing gets bolted onto your home’s roof. Arrays sit on flood-elevated, non-farm buffer land while Water Works leak fixes & reuse give <b>3–5+ million gallons/day back to the Rio Grande</b>.</p></div>
-    <div class="card"><span class="tag" id="c3Tag">LOCAL JOBS</span><h3 id="c3Title">Built & Maintained by Eagle Pass Crews</h3><p id="c3Desc">Creates good-paying local jobs in civil pile driving, electrical installation, 8-ft security fencing, and 20-year funded maintenance right here in Eagle Pass, El Indio, and Quemado.</p></div>
-    <div class="card"><span class="tag" id="c4Tag">WEATHER-SEALED SHOWCASE</span><h3 id="c4Title">100% Sealed Outdoor Battery Enclosures</h3><p id="c4Desc">Below is a ground-level showcase of how clean and compact a sealed battery enclosure looks. On our real utility hubs, mass-produced industrial battery containers sit on 24" flood-elevated concrete pads behind 8-ft anti-climb steel fences—hermetically sealed so rain, floodwater, and dust never get inside.</p>
-      <img class="showcase-img" src="assets/Battery%20placement%20.JPG" onerror="this.src='Battery%20placement%20.JPG'" alt="Weather-Sealed Battery Enclosure Showcase">
-    </div>
-  </div>
-</section>
+        <!-- Contenedor principal para los 8 Tracks -->
+        <section id="eight-tracks">
+            <h2>The 8-Track Infrastructure Plan</h2>
+            <div id="track-tabs"></div>
+            <div id="track-panel"></div>
+        </section>
+    </main>
 
-<section class="wrap" id="sim">
-  <h2 id="simTitle">Winter Storm Uri (Feb 2021) vs. Our 72-Hour Backup Test</h2>
-  <p class="sub" id="simSub">Slide through 6-hour increments (0h to 72h) to see what happened in Feb 2021 vs. how our system keeps power &amp; water running.</p>
-  <div class="sim-box" id="simBox">
-    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
-      <strong id="simHourLabel" style="font-size:1.15rem;color:var(--gold)">Hour 0: Storm Front Hits Maverick County</strong>
-      <span id="simBatteryBadge" class="tag" style="margin:0">Battery: 100% (13.0 MWh) • 72°F Steady</span>
-    </div>
-    <div class="range-row">
-      <span>0h</span>
-      <input type="range" id="simSlider" min="0" max="72" step="6" value="0">
-      <span>72h</span>
-    </div>
-    <div class="sim-grid">
-      <div class="uri-bad">
-        <strong id="uriBadHead" style="color:var(--red);display:block;margin-bottom:6px">FEB 2021 WINTER STORM URI</strong>
-        <p id="uriBadText" style="font-size:.9rem;color:#fecaca">Violent 4-second power flicker hits Eagle Pass homes as grid frequency collapses.</p>
-      </div>
-      <div class="uri-good">
-        <strong id="uriGoodHead" style="color:var(--acc);display:block;margin-bottom:6px">OUR SYSTEM (0.011s TRANSFER)</strong>
-        <p id="uriGoodText" style="font-size:.9rem;color:#dcfce7">0.011-second micro-flicker (10x faster than a blink). Hospital, 911, water pumps &amp; 500-person shelter stay 72°F warm &amp; dry.</p>
-      </div>
-    </div>
-  </div>
-</section>
+    <footer>
+        <p>Contact: director@thewayforwardep.org</p>
+    </footer>
 
-<section class="wrap" id="save">
-  <h2 id="saveTitle">See How Much Your Family Saves</h2>
-  <p class="sub" id="saveSub">Slide to your current monthly electric bill to see how much cash stays in your family’s pocket every year.</p>
-  <div class="card">
-    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
-      <span id="saveLbl">Current Monthly Light Bill:</span>
-      <strong id="billVal" style="font-size:1.35rem;color:var(--gold)">$240 / mo</strong>
-    </div>
-    <div class="range-row">
-      <span>$50</span>
-      <input type="range" id="billSlider" min="50" max="600" step="10" value="240">
-      <span>$600</span>
-    </div>
-    <div class="kpis" style="margin:12px 0 0">
-      <div class="kpi"><b id="sKpi1Val">$0–$15/mo</b><span id="sKpi1">Target New Bill</span></div>
-      <div class="kpi"><b id="yrSaved">$2,700/yr</b><span id="sKpi2">Estimated Cash Saved</span></div>
-      <div class="kpi"><b>$0.00</b><span id="sKpi3">Upfront Cost to Family</span></div>
-      <div class="kpi"><b>$0.00</b><span id="sKpi4">Local Tax Increase</span></div>
-    </div>
-  </div>
-</section>
-
-<section class="wrap" id="hubs">
-  <h2 id="hubsTitle">7 Hurricane-Anchored Solar &amp; Battery Hubs</h2>
-  <p class="sub" id="hubsSub">Drag left and right across any photo to compare Before vs. After. (Water Works Hub &amp; 3 canal/drainage upgrades remain in the Master Plan until on-site photos are taken.)</p>
-  <div class="grid2" id="hubGrid"></div>
-</section>
-
-<footer class="wrap">
-  <p id="foot1"><strong>The Way Forward Eagle Pass (The Way Forward, Inc.)</strong> • Blueprint Author • 10+ Yr Heavy-Civil &amp; Mission-Critical Superintendent (Born &amp; Raised in Eagle Pass, TX)</p>
-  <p id="foot2" style="margin-top:6px"><strong>Why No Name or Headshot?</strong> Built to keep 100% of the spotlight on Maverick County families, independent dual-signature escrow controls, and public ledger accountability—not individual self-promotion. Direct inquiries: <a href="mailto:director@thewayforwardep.org">director@thewayforwardep.org</a></p>
-</footer>
-
-<script>
-const H = [
-  { enT: "01 • Fort Duncan Hospital", esT: "01 • Hospital Fort Duncan", enD: "1,850 panels + flood-elevated backup battery behind 8-ft steel fence.", esD: "1,850 paneles + batería de respaldo elevada contra inundaciones detrás de cerca de acero de 8 pies.", c: "$3.40M–$3.90M • 5–6 Mo", b: "Hospital%20before.PNG", a: "Hospital%20after.JPG" },
-  { enT: "02 • Police HQ, 911 & Fire 1", esT: "02 • Policía, 911 y Bomberos 1", enD: "680 solar panels + emergency battery keeping 911 & dispatch live.", esD: "680 paneles solares + batería de emergencia manteniendo el 911 y despacho activos.", c: "$1.45M–$1.70M • 4–5 Mo", b: "Policehq%20before.PNG", a: "Police%20HQ%20after.jpg" },
-  { enT: "03 • 500-Person Storm Shelter", esT: "03 • Refugio para 500 Personas", enD: "1,380 panels + battery powering 72°F shelter, showers & crosswalks.", esD: "1,380 paneles + batería dando energía a refugio a 72°F, regaderas y cruces peatonales.", c: "$2.35M–$2.75M • 4–5 Mo", b: "EPHS%20before.jpg", a: "EPHS%20after.JPG" },
-  { enT: "04 • South Eagle Pass Solar", esT: "04 • Campo Solar Sur de Eagle Pass", enD: "4,500 double-sided panels + battery banking $0–$15/mo bill credits.", esD: "4,500 paneles de doble cara + batería acumulando créditos para recibos de $0–$15/mes.", c: "$4.60M–$5.20M • 6–8 Mo", b: "South%20before.jpg", a: "South%20after.jpg" },
-  { enT: "05 • North EP Solar & Water Hub", esT: "05 • Centro Solar y Agua Norte EP", enD: "3,600 panels + battery backing up city drinking-water booster pumps.", esD: "3,600 paneles + batería respaldando las bombas de agua potable de la ciudad.", c: "$3.85M–$4.35M • 6–7 Mo", b: "North%20ep%20before.jpg", a: "North%20ep%20after.jpg" },
-  { enT: "06 • El Indio Solar Field", esT: "06 • Campo Solar de El Indio", enD: "5,200 panels on non-farm buffer land stopping rural brownouts.", esD: "5,200 paneles en terreno no agrícola eliminando apagones rurales.", c: "$5.10M–$5.80M • 6–8 Mo", b: "El%20Indio%20before.jpg", a: "El%20Indio%20after.jpg" },
-  { enT: "07 • Quemado Solar Hub", esT: "07 • Centro Solar de Quemado", enD: "4,500 hurricane-anchored panels ending Precinct 4 voltage drops.", esD: "4,500 paneles anclados contra huracanes terminando caídas de voltaje en Precinto 4.", c: "$4.75M–$5.40M • 6–8 Mo", b: "Quemado%20before.jpg", a: "Quemado%20after.JPG" }
-];
-
-let lang = new URLSearchParams(location.search).get("lang") || localStorage.getItem("twf_lang") || "en";
-
-function renderHubs() {
-  const es = lang === "es";
-  document.getElementById("hubGrid").innerHTML = H.map(h => `
-    <div class="card">
-      <span class="tag">${h.c}</span>
-      <h3>${es ? h.esT : h.enT}</h3>
-      <div class="ba-wrap">
-        <img src="assets/${h.a}" onerror="this.src='${h.a}'">
-        <img class="ba-before" src="assets/${h.b}" onerror="this.src='${h.b}'">
-        <span class="ba-badge l">${es ? "ANTES" : "BEFORE"}</span>
-        <span class="ba-badge r">${es ? "DESPUÉS" : "AFTER"}</span>
-        <div class="ba-line"></div>
-        <input class="ba-range" type="range" min="0" max="100" value="50" oninput="const p=this.value,w=this.parentElement;w.querySelector('.ba-before').style.clipPath='inset(0 '+(100-p)+'% 0 0)';w.querySelector('.ba-line').style.left=p+'%';">
-      </div>
-      <p>${es ? h.esD : h.enD}</p>
-    </div>
-  `).join("");
-}
-
-document.getElementById("billSlider").oninput = function() {
-  const es = lang === "es";
-  document.getElementById("billVal").textContent = "$" + this.value + (es ? " / mes" : " / mo");
-  document.getElementById("yrSaved").textContent = "$" + Math.max(0, (this.value - 15) * 12).toLocaleString() + (es ? "/año" : "/yr");
-};
-
-const S = {
-  0: ["Hour 0: Storm Front Hits", "Hora 0: Llega el Frente Invernal", "Battery: 100% (13.0 MWh) • 72°F Steady", "Batería: 100% (13.0 MWh) • 72°F Estable", "Violent 4-second power flicker hits Eagle Pass homes as grid frequency drops.", "Parpadeo violento de 4 segundos golpea hogares en Eagle Pass al caer la red.", "0.011s micro-flicker (10x faster than a blink). Hospital, 911 & 500-person shelter stay 72°F warm.", "Micro-parpadeo de 0.011s (10 veces más rápido que un parpadeo). Hospital, 911 y refugio siguen a 72°F."],
-  6: ["Hour 6: Freezing Rain & Ice", "Hora 6: Lluvia Helada y Hielo", "Battery: 94% • 72°F Steady", "Batería: 94% • 72°F Estable", "Grid circuits trip across Maverick County; thousands lose electric heat.", "Circuitos caen en el Condado de Maverick; miles pierden calefacción eléctrica.", "All 7 hubs hold 72°F indoor heat & water tower pressure with zero flicker.", "Los 7 centros mantienen calefacción a 72°F y presión de agua sin interrupción."],
-  12: ["Hour 12: Overnight Deep Freeze", "Hora 12: Helada Profunda Nocturna", "Battery: 86% • 72°F Steady", "Batería: 86% • 72°F Estable", "Indoor temperatures drop below 45°F; pipes begin freezing across neighborhoods.", "Temperaturas interiores caen bajo 45°F; tuberías empiezan a congelarse.", "Heat-traced water booster pumps & Fort Duncan life-support run uninterrupted.", "Bombas de agua con protección térmica y soporte vital en Fort Duncan siguen operando."],
-  18: ["Hour 18: Cloudy Daylight Recharge", "Hora 18: Recarga Solar Nublada", "Battery: 92% (+14% Solar) • 72°F Steady", "Batería: 92% (+14% Solar) • 72°F Estable", "Grid remains dead; cell towers & gas stations shut down.", "La red sigue muerta; torres celulares y gasolineras cierran.", "21,710+ solar panels harvest storm-cloud daylight to recharge batteries back up.", "21,710+ paneles solares captan luz nublada y recargan las baterías."],
-  24: ["Hour 24: Day 1 Complete", "Hora 24: Día 1 Completo", "Battery: 84% • 72°F Steady", "Batería: 84% • 72°F Estable", "Boil-water notices issued as city water pressure drops.", "Avisos para hervir agua al caer la presión de la ciudad.", "Elevated water towers stay pressurized; zero boil-water notice.", "Torres elevadas mantienen presión; cero avisos de hervir agua."],
-  30: ["Hour 30: Second Night Freeze", "Hora 30: Segunda Noche Helada", "Battery: 74% • 72°F Steady", "Batería: 74% • 72°F Estable", "Families burn furniture or sit in idling cars for warmth.", "Familias queman muebles o se refugian en autos encendidos por calor.", "500-person Warm & Dry Storm Shelter provides 72°F heat, hot showers & laundry.", "Refugio para 500 personas brinda calor a 72°F, regaderas calientes y lavandería."],
-  36: ["Hour 36: Grid Still Offline", "Hora 36: Red Sigue Apagada", "Battery: 62% • 72°F Steady", "Batería: 62% • 72°F Estable", "42+ hours in freezing dark; grocery shelves empty.", "42+ horas a oscuras y congelados; tiendas vacías.", "911 dispatch, police radios, hospital & water pumps operate normally.", "Despacho 911, radios policiales, hospital y bombas de agua operan normal."],
-  42: ["Hour 42: Day 2 Cloudy Recharge", "Hora 42: Recarga Nublada Día 2", "Battery: 71% (+18% Solar) • 72°F Steady", "Batería: 71% (+18% Solar) • 72°F Estable", "Backup diesel generators at conventional facilities begin running dry.", "Generadores diésel convencionales empiezan a quedarse sin combustible.", "Daylight solar tops off batteries again without burning a drop of diesel.", "La luz del día vuelve a cargar baterías sin quemar una gota de diésel."],
-  48: ["Hour 48: Smart Generator Assist", "Hora 48: Asistencia Inteligente", "Battery: 20% -> Gen Assist • 72°F Steady", "Batería: 20% -> Generador • 72°F Estable", "Conventional generators fail after 48 hours of nonstop runtime.", "Generadores convencionales fallan tras 48 horas continuas.", "Existing generators kick in only at 20% battery—stretching fuel 5x longer for weeks.", "Generadores existentes entran solo al 20% de batería, rindiendo combustible 5x más por semanas."],
-  54: ["Hour 54: Multi-Day Endurance", "Hora 54: Resistencia Multi-Día", "Battery: 45% (Charging) • 72°F Steady", "Batería: 45% (Cargando) • 72°F Estable", "Widespread burst pipes & water outages continue across Texas.", "Tuberías reventadas y cortes de agua siguen en todo Texas.", "Continuous power & pressurized clean drinking water across Maverick County.", "Energía continua y agua potable presurizada en todo el Condado de Maverick."],
-  60: ["Hour 60: Day 3 Freeze", "Hora 60: Helada Día 3", "Battery: 36% • 72°F Steady", "Batería: 36% • 72°F Estable", "Communities wait days for state emergency fuel deliveries.", "Comunidades esperan días por entregas estatales de combustible.", "Solar + battery + generator stacking still has weeks of fuel reserve left.", "Solar + batería + generador aún tiene semanas de reserva de combustible."],
-  66: ["Hour 66: Storm Clearing", "Hora 66: Despeja la Tormenta", "Battery: 58% (+22% Solar) • 72°F Steady", "Batería: 58% (+22% Solar) • 72°F Estable", "72+ hours of grid failure; recovery takes weeks.", "72+ horas sin red eléctrica; la recuperación toma semanas.", "Brightening skies recharge batteries rapidly toward 100%.", "Cielos despejados recargan baterías rápidamente hacia el 100%."],
-  72: ["Hour 72: Full Storm Survived", "Hora 72: Tormenta Superada", "Battery: 88% • 72°F Steady", "Batería: 88% • 72°F Estable", "Millions suffered 42–72+ hrs without power or water.", "Millones sufrieron 42–72+ horas sin luz ni agua.", "Zero flicker, zero burst pipes, 5x fuel reserve left, $0.00 tax increase.", "Cero parpadeos, cero tuberías rotas, 5x reserva de combustible, $0.00 aumento de impuestos."]
-};
-
-function updateSim() {
-  const d = S[document.getElementById("simSlider").value], i = lang === "es" ? 1 : 0;
-  document.getElementById("simHourLabel").textContent = d[i];
-  document.getElementById("simBatteryBadge").textContent = d[i + 2];
-  document.getElementById("uriBadText").textContent = d[i + 4];
-  document.getElementById("uriGoodText").textContent = d[i + 6];
-}
-document.getElementById("simSlider").oninput = function() {
-  const box = document.getElementById("simBox");
-  box.classList.add("flicker"); setTimeout(() => box.classList.remove("flicker"), 150);
-  updateSim();
-};
-
-const TXT = {
-  navSim: ["72-Hr Storm Test", "Prueba 72-Hr"],
-  navSave: ["Bill Savings", "Ahorros"],
-  navHubs: ["7 Solar Hubs", "7 Centros Solares"],
-  ledgerLink: ["Public Ledger", "Libro Público"],
-  heroPill: ["EAGLE PASS • EL INDIO • QUEMADO, TX • $0.00 TAX INCREASE", "EAGLE PASS • EL INDIO • QUEMADO, TX • $0.00 AUMENTO DE IMPUESTOS"],
-  heroTitle: ["Our Own Border Power. $0–$15/Mo Light Bills. Weeks of Storm Backup.", "Nuestra Propia Energía Fronteriza. Recibos de Luz de $0–$15/Mes. Semanas de Respaldo."],
-  heroLead: ["We don’t wait around for big-city politicians to remember Maverick County. Using the exact same federal clean-energy cash-back rules corporations use—flipped for a local nonprofit—we cut family light bills, bolt nothing onto your roof, and protect our water and hospital.", "No esperamos a que los políticos de ciudades grandes se acuerden del Condado de Maverick. Usando las mismas reglas federales de reembolso de energía limpia que usan las corporaciones—a favor de una organización local sin fines de lucro—bajamos el recibo de luz familiar, no perforamos su techo y protegemos nuestra agua y hospital."],
-  storyTitle: ["Why We’re Building This: Taking the Weight Off Our Parents’ & Grandparents’ Shoulders", "Por Qué Construimos Esto: Quitando el Peso de los Hombros de Nuestros Padres y Abuelos"],
-  storyP1: ["When we’re kids, we care about toys or expensive things without ever seeing the quiet loans our parents took out behind closed doors just to keep the lights on and the family going. Most parents here are too proud to ever tell their kids how hard it really was—and a lot of grown kids still don’t know.", "Cuando somos niños, nos fijamos en juguetes o cosas caras sin ver los préstamos silenciosos que nuestros padres pedían a puerta cerrada para pagar la luz y sacar adelante a la familia. La mayoría de los padres aquí son demasiado orgullosos para contar lo difícil que fue—y muchos hijos ya adultos todavía no lo saben."],
-  storyP2: ["Whether your parents told you what they went through or carried that stress in silence, now that we’re grown, it’s our turn to stand together as one and lift that monthly bill weight off our parents and grandparents.", "Ya sea que tus padres te contaran lo que pasaron o guardaran ese estrés en silencio, ahora que crecimos nos toca unirnos y quitar ese peso mensual de los hombros de nuestros padres y abuelos."],
-  kpi1: ["Local Property or Sales Tax Increase", "Aumento en Impuestos Locales"],
-  kpi2: ["Target Monthly Electric Bill", "Recibo de Luz Mensual Meta"],
-  kpi3: ["Switch Speed (10x Faster Than a Blink)", "Velocidad de Cambio (10x Más Rápido que un Parpadeo)"],
-  kpi4: ["Hurricane-Rated Galvanized Steel Piles", "Pilotes de Acero Galvanizado Contra Huracanes"],
-  impTitle: ["What This System Actually Does for Maverick County", "Lo Que Este Sistema Hace Realmente por el Condado de Maverick"],
-  impSub: ["Plain numbers—no political fluff, no roof bolts on your house, and zero farmland taken.", "Números claros—sin rollos políticos, sin perforar su techo y sin tocar tierras agrícolas."],
-  c1Tag: ["POWER & SAVINGS", "ENERGÍA Y AHORROS"],
-  c1Title: ["21,710+ Panels + 13.0 MWh Batteries", "21,710+ Paneles + Baterías de 13.0 MWh"],
-  c1Desc: ["Generates clean South Texas solar power all day, banks grid credits that drop enrolled family bills to $0–$15/mo ($2,400–$3,200/yr saved), and holds weeks of layered storm backup.", "Genera energía solar limpia todo el día, acumula créditos que bajan los recibos familiares inscritos a $0–$15/mes ($2,400–$3,200/año ahorrados) y guarda semanas de respaldo."],
-  c2Tag: ["NON-INVASIVE & ECO-FRIENDLY", "NO INVASIVO Y ECOLÓGICO"],
-  c2Title: ["Zero Roof Holes • 0% Farmland Touched", "Cero Perforaciones en Techos • 0% Tierra Agrícola Tocada"],
-  c2Desc: ["Nothing gets bolted onto your home’s roof. Arrays sit on flood-elevated, non-farm buffer land while Water Works leak fixes & reuse give 3–5+ million gallons/day back to the Rio Grande.", "No se atornilla nada en el techo de su casa. Los paneles van en terrenos elevados no agrícolas mientras las mejoras de agua devuelven 3–5+ millones de galones/día al Río Bravo."],
-  c3Tag: ["LOCAL JOBS", "EMPLEOS LOCALES"],
-  c3Title: ["Built & Maintained by Eagle Pass Crews", "Construido y Mantenido por Cuadrillas de Eagle Pass"],
-  c3Desc: ["Creates good-paying local jobs in civil pile driving, electrical installation, 8-ft security fencing, and 20-year funded maintenance right here in Eagle Pass, El Indio, and Quemado.", "Crea empleos locales bien pagados en cimentación, instalación eléctrica, cercas de acero de 8 pies y mantenimiento financiado por 20 años en Eagle Pass, El Indio y Quemado."],
-  c4Tag: ["WEATHER-SEALED SHOWCASE", "MUESTRA SELLADA CONTRA EL CLIMA"],
-  c4Title: ["100% Sealed Outdoor Battery Enclosures", "Gabinetes de Baterías Exteriores 100% Sellados"],
-  c4Desc: ["Below is a ground-level showcase of how clean and compact a sealed battery enclosure looks. On our real utility hubs, mass-produced industrial battery containers sit on 24\" flood-elevated concrete pads behind 8-ft anti-climb steel fences—hermetically sealed so rain, floodwater, and dust never get inside.", "Abajo se muestra a nivel de suelo lo limpio y compacto que luce un gabinete de batería sellado. En nuestros centros reales, contenedores industriales van sobre bases elevadas de concreto de 24\" detrás de cercas de acero de 8 pies—herméticamente sellados para que nunca entre lluvia, inundación ni polvo."],
-  simTitle: ["Winter Storm Uri (Feb 2021) vs. Our 72-Hour Backup Test", "Tormenta Invernal Uri (Feb 2021) vs. Nuestra Prueba de 72 Horas"],
-  simSub: ["Slide through 6-hour increments (0h to 72h) to see what happened in Feb 2021 vs. how our system keeps power & water running.", "Deslice en bloques de 6 horas (0h a 72h) para ver lo que pasó en Feb 2021 vs. cómo nuestro sistema mantiene luz y agua."],
-  uriBadHead: ["FEB 2021 WINTER STORM URI", "TORMENTA INVERNAL URI FEB 2021"],
-  uriGoodHead: ["OUR SYSTEM (0.011s TRANSFER)", "NUESTRO SISTEMA (CAMBIO EN 0.011s)"],
-  saveTitle: ["See How Much Your Family Saves", "Vea Cuánto Ahorra Su Familia"],
-  saveSub: ["Slide to your current monthly electric bill to see how much cash stays in your family’s pocket every year.", "Deslice hasta su recibo mensual actual para ver cuánto dinero se queda en el bolsillo de su familia cada año."],
-  saveLbl: ["Current Monthly Light Bill:", "Recibo de Luz Mensual Actual:"],
-  sKpi1Val: ["$0–$15/mo", "$0–$15/mes"],
-  sKpi1: ["Target New Bill", "Nuevo Recibo Meta"],
-  sKpi2: ["Estimated Cash Saved", "Ahorro Anual Estimado"],
-  sKpi3: ["Upfront Cost to Family", "Costo Inicial para la Familia"],
-  sKpi4: ["Local Tax Increase", "Aumento de Impuestos Locales"],
-  hubsTitle: ["7 Hurricane-Anchored Solar & Battery Hubs", "7 Centros Solares y de Baterías Anclados Contra Huracanes"],
-  hubsSub: ["Drag left and right across any photo to compare Before vs. After. (Water Works Hub & 3 canal/drainage upgrades remain in the Master Plan until on-site photos are taken.)", "Arrastre a la izquierda y derecha sobre cualquier foto para comparar Antes vs. Después. (El Centro de Agua y 3 obras pluviales siguen en el Plan Maestro hasta tomar fotos en sitio.)"]
-};
-
-function applyLang(l) {
-  lang = l; localStorage.setItem("twf_lang", l);
-  const idx = l === "es" ? 1 : 0;
-  document.getElementById("langBtn").textContent = l === "es" ? "English" : "Español";
-  document.getElementById("ledgerLink").href = l === "es" ? "Ledger.html?lang=es" : "Ledger.html";
-  Object.keys(TXT).forEach(k => {
-    const el = document.getElementById(k);
-    if (el) el.textContent = TXT[k][idx];
-  });
-  document.getElementById("billSlider").oninput();
-  updateSim();
-  renderHubs();
-}
-document.getElementById("langBtn").onclick = () => applyLang(lang === "en" ? "es" : "en");
-applyLang(lang);
-</script>
+    <script src="tracks-data.js"></script>
+    <script src="app.js"></script>
 </body>
 </html>
