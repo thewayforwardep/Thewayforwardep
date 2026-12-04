@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Technical Blueprint | The Way Forward</title>
+    <style>
+        :root {
+            --bg-black: #000000;
+            --bg-card: #0b0b0e;
+            --bg-elevated: #121217;
+            --border-subtle: #1f1f27;
+            --text-primary: #ffffff;
+            --text-secondary: #a1a1b5;
+            --accent-green: #00e676;
+            --accent-amber: #ffab00;
+            --accent-blue: #38bdf8;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: -apple-system, BlinkMacSystemFont, "Inter", sans-serif; background-color: var(--bg-black); color: var(--text-primary); line-height: 1.5; padding: 2rem 5%; max-width: 900px; margin: 0 auto; }
+        h1, h2 { margin-bottom: 1rem; }
+        .module-card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 16px; padding: 1.5rem; margin-bottom: 2rem; }
+        .tab-bar { display: flex; gap: 0.5rem; overflow-x: auto; padding-bottom: 0.75rem; margin-bottom: 1rem; }
+        .tab-btn { background: var(--bg-elevated); color: var(--text-secondary); border: 1px solid var(--border-subtle); padding: 0.55rem 0.95rem; border-radius: 8px; font-size: 0.83rem; font-weight: 700; cursor: pointer; }
+        .tab-btn.active { background: rgba(0, 230, 118, 0.14); color: var(--accent-green); border-color: var(--accent-green); }
+        .detail-panel { border-radius: 12px; border: 1px solid var(--border-subtle); background: var(--bg-elevated); padding: 1.5rem; }
+        
+        .ba-wrapper { position: relative; width: 100%; height: 250px; border-radius: 12px; overflow: hidden; border: 1px solid var(--border-subtle); margin: 1rem 0; user-select: none; }
+        .ba-img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; }
+        .ba-clip { position: absolute; top: 0; left: 0; width: 50%; height: 100%; overflow: hidden; border-right: 2px solid var(--accent-green); }
+        .ba-clip img { position: absolute; top: 0; left: 0; width: 100vw; max-width: none; height: 100%; object-fit: cover; }
+        .ba-tag { position: absolute; top: 10px; padding: 0.25rem 0.65rem; border-radius: 6px; font-size: 0.72rem; font-weight: 800; z-index: 4; }
+        .ba-tag-before { left: 10px; background: rgba(0,0,0,0.78); color: #ff3d57; }
+        .ba-tag-after { right: 10px; background: rgba(0,0,0,0.78); color: var(--accent-green); }
+        
+        input[type="range"] { width: 100%; margin: 1rem 0; }
+        .nda-gate { background: rgba(255,171,0,0.08); border: 1px dashed var(--accent-amber); padding: 1.2rem; border-radius: 12px; margin-top: 1rem; color: var(--accent-amber); font-size: 0.95rem; }
+        .back-link { display: inline-block; color: var(--accent-blue); text-decoration: none; margin-bottom: 2rem; font-weight: 600; }
+        .phase-list { list-style: none; margin: 1rem 0; }
+        .phase-list li { padding: 0.5rem 0; border-bottom: 1px solid var(--border-subtle); font-size: 0.95rem; }
+        .doc-link { display: inline-block; background: rgba(56, 189, 248, 0.12); color: var(--accent-blue); text-decoration: none; padding: 0.5rem 0.9rem; border-radius: 8px; font-size: 0.82rem; font-weight: 700; margin-top: 0.5rem; margin-right: 0.5rem; }
+    </style>
+</head>
+<body>
+    <a href="index.html" class="back-link">&larr; Back to Main View</a>
+    <h1>Master Technical Blueprint</h1>
+
+    <section class="module-card">
+        <h2>Interactive Site Resilience</h2>
+        <div class="ba-wrapper" id="container">
+            <span class="ba-tag ba-tag-before">BEFORE</span>
+            <span class="ba-tag ba-tag-after">AFTER</span>
+            <img class="ba-img" id="afterImg" src="North ep after.jpg" alt="After">
+            <div class="ba-clip" id="clip"><img id="beforeImg" src="North ep before.jpg" alt="Before"></div>
+        </div>
+        <input type="range" id="slider" min="0" max="100" value="50" oninput="slide()">
+    </section>
+
+    <section class="module-card">
+        <h2>Complete 4-Phase Execution Blueprint</h2>
+        <div class="tab-bar">
+            <button class="tab-btn active" onclick="switchPhase(0, this)">Phase 1</button>
+            <button class="tab-btn" onclick="switchPhase(1, this)">Phase 2</button>
+            <button class="tab-btn" onclick="switchPhase(2, this)">Phase 3</button>
+            <button class="tab-btn" onclick="switchPhase(3, this)">Phase 4</button>
+        </div>
+        <div class="detail-panel">
+            <h3 id="phaseTitle">Phase 1: Coalition Alignment & Grant Readiness</h3>
+            <p id="phaseDesc" style="color: var(--text-secondary); margin: 0.5rem 0;">Establish legal non-profit Community Land Trust governance and complete federal registrations.</p>
+            <ul class="phase-list" id="phaseSteps">
+                <li>Form coalition with local leadership.</li>
+                <li>File Texas Non-Profit paperwork.</li>
+            </ul>
+            <div id="phaseLinks">
+                <a class="doc-link" href="https://sam.gov" target="_blank">SAM.gov Portal ↗</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="module-card">
+        <h2>Proprietary Engineering Vault</h2>
+        <div class="nda-gate">
+            <strong>🔒 NDA Required:</strong> Full equipment BOMs, 0.011s switchgear schematics, and parcel GPS coordinates unlock upon execution of a Mutual NDA.
+        </div>
+    </section>
+
+    <script>
+        const phases = [
+            { title: "Phase 1: Coalition Alignment & Grant Readiness", desc: "Establish legal non-profit Community Land Trust governance and complete federal registrations.", steps: ["Form coalition with local leadership.", "File Texas Non-Profit paperwork."], links: [{name: "SAM.gov Portal ↗", url: "https://sam.gov"}] },
+            { title: "Phase 2: Pilot Node Construction", desc: "Deploy flagship microgrid and train initial paid local workforce cohort.", steps: ["Install solar and battery hardware.", "Conduct paid workforce training."], links: [{name: "DOE Grid Resilience ↗", url: "https://energy.gov"}] },
+            { title: "Phase 3: Eagle Pass Scale", desc: "Expand to full municipal hub network and implement household bill offsets.", steps: ["Construct remaining solar hubs.", "Enroll residents in bill savings."], links: [{name: "USDA REAP Portal ↗", url: "https://rd.usda.gov"}] },
+            { title: "Phase 4: Regional Corridor Replication", desc: "Replicate the model across the 9-county region for permanent autonomy.", steps: ["Expand to neighboring counties.", "Establish permanent maintenance endowment."], links: [{name: "Texas SECO ↗", url: "https://comptroller.texas.gov"}] }
+        ];
+
+        function slide() {
+            let val = document.getElementById('slider').value;
+            document.getElementById('clip').style.width = val + '%';
+        }
+
+        function switchPhase(index, btn) {
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            const p = phases[index];
+            document.getElementById('phaseTitle').textContent = p.title;
+            document.getElementById('phaseDesc').textContent = p.desc;
+            document.getElementById('phaseSteps').innerHTML = p.steps.map(s => `<li>${s}</li>`).join('');
+            document.getElementById('phaseLinks').innerHTML = p.links.map(l => `<a class="doc-link" href="${l.url}" target="_blank">${l.name}</a>`).join('');
+        }
+
+        function syncWidth() {
+            let box = document.getElementById('container');
+            if(box) document.getElementById('beforeImg').style.width = box.clientWidth + 'px';
+        }
+        window.addEventListener('resize', syncWidth);
+        window.addEventListener('load', syncWidth);
+    </script>
+</body>
+</html>
