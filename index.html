@@ -1,100 +1,151 @@
-```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>The Way Forward Eagle Pass | Regional Resilience</title>
-<style>
-:root {
---bg-black: #000000;
---bg-card: #0b0b0e;
---bg-elevated: #121217;
---border-subtle: #1f1f27;
---text-primary: #ffffff;
---text-secondary: #a1a1b5;
---accent-green: #00e676;
---accent-amber: #ffab00;
---accent-red: #ff3d57;
---accent-blue: #38bdf8;
-}
-* { box-sizing: border-box; margin: 0; padding: 0; }
-body {
-font-family: -apple-system, BlinkMacSystemFont, "Inter", sans-serif;
-background-color: var(--bg-black);
-color: var(--text-primary);
-line-height: 1.5;
-}
-header {
-position: sticky; top: 0; z-index: 1000;
-background: rgba(0, 0, 0, 0.95);
-backdrop-filter: blur(12px);
-border-bottom: 1px solid var(--border-subtle);
-padding: 1rem 5%;
-display: flex; justify-content: space-between; align-items: center;
-}
-.brand { font-weight: 800; font-size: 1.1rem; text-transform: uppercase; }
-.nav-links a { color: var(--accent-blue); text-decoration: none; font-weight: 600; margin-left: 1.5rem; }
-main { max-width: 800px; margin: 0 auto; padding: 2rem 5%; }
-.module-card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 16px; padding: 1.5rem; margin-bottom: 2rem; }
-.btn {
-display: inline-block; background: var(--accent-blue); color: var(--bg-black);
-padding: 0.75rem 1.5rem; border-radius: 8px; font-weight: 700; text-decoration: none;
-text-align: center; cursor: pointer; border: none; width: 100%; margin-top: 1rem;
-}
-/* Modal Styles */
-.modal {
-display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-background: rgba(0,0,0,0.85); backdrop-filter: blur(8px); z-index: 2000;
-justify-content: center; align-items: center; padding: 1rem;
-}
-.modal-content {
-background: var(--bg-elevated); border: 1px solid var(--accent-amber);
-border-radius: 16px; padding: 2rem; max-width: 600px; width: 100%;
-position: relative; max-height: 90vh; overflow-y: auto;
-}
-.close-btn {
-position: absolute; top: 1rem; right: 1rem; background: transparent;
-color: var(--text-primary); border: none; font-size: 1.5rem; cursor: pointer;
-}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Executive Pitch & Master Blueprint | The Way Forward</title>
+    <style>
+        :root {
+            --bg-black: #000000;
+            --bg-card: #0b0b0e;
+            --bg-elevated: #121217;
+            --border-subtle: #1f1f27;
+            --text-primary: #ffffff;
+            --text-secondary: #a1a1b5;
+            --accent-green: #00e676;
+            --accent-amber: #ffab00;
+            --accent-red: #ff3d57;
+            --accent-blue: #38bdf8;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: -apple-system, BlinkMacSystemFont, "Inter", sans-serif; background-color: var(--bg-black); color: var(--text-primary); line-height: 1.6; padding: 2rem 5%; max-width: 1000px; margin: 0 auto; }
+        
+        .hero-banner { background: linear-gradient(145deg, #121217, #000000); border: 1px solid var(--accent-blue); border-radius: 16px; padding: 3rem 2rem; text-align: center; margin-bottom: 3rem; position: relative; overflow: hidden; }
+        .hero-banner::after { content: ''; position: absolute; top: 0; right: 0; width: 300px; height: 300px; background: rgba(56, 189, 248, 0.05); filter: blur(80px); pointer-events: none; }
+        h1 { font-size: clamp(2.5rem, 8vw, 4rem); font-weight: 900; margin-bottom: 1rem; letter-spacing: -0.03em; text-transform: uppercase; }
+        .highlight { background: linear-gradient(90deg, #fff, var(--accent-blue)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .lead-text { font-size: 1.25rem; color: var(--text-secondary); max-width: 800px; margin: 0 auto 2rem; }
+
+        .dashboard-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; margin-bottom: 3rem; }
+        .module-card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 16px; padding: 2rem; display: flex; flex-direction: column; justify-content: space-between; transition: border-color 0.3s; }
+        .module-card:hover { border-color: var(--accent-blue); }
+        .card-tag { display: inline-block; font-size: 0.75rem; font-weight: 800; text-transform: uppercase; padding: 0.25rem 0.75rem; border-radius: 999px; margin-bottom: 1rem; background: rgba(56, 189, 248, 0.1); color: var(--accent-blue); border: 1px solid rgba(56, 189, 248, 0.2); }
+        h3 { font-size: 1.5rem; margin-bottom: 1rem; }
+        
+        .metric-big { font-size: 2.5rem; font-weight: 800; color: var(--accent-green); font-family: monospace; margin: 1rem 0; }
+        
+        .interactive-preview { background: var(--bg-elevated); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 1.5rem; margin-top: 1rem; }
+        
+        .nda-vault { background: linear-gradient(135deg, #1a1405, #08080b); border: 2px dashed var(--accent-amber); border-radius: 16px; padding: 2.5rem; margin-top: 2rem; text-align: center; }
+        .nda-icon { font-size: 2.5rem; margin-bottom: 1rem; display: block; }
+        
+        .action-hub { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; margin-top: 2rem; }
+        .btn { display: inline-flex; align-items: center; gap: 0.5rem; padding: 1rem 2rem; border-radius: 8px; font-weight: 700; text-decoration: none; cursor: pointer; transition: transform 0.2s, background-color 0.2s; border: none; font-size: 1rem; }
+        .btn-primary { background-color: var(--accent-blue); color: var(--bg-black); }
+        .btn-primary:hover { background-color: #fff; transform: translateY(-2px); }
+        .btn-secondary { background-color: transparent; border: 1px solid var(--border-subtle); color: var(--text-primary); }
+        .btn-secondary:hover { border-color: var(--accent-amber); color: var(--accent-amber); }
+
+        .legal-text { font-size: 0.8rem; color: var(--text-secondary); margin-top: 2rem; max-width: 700px; margin-left: auto; margin-right: auto; line-height: 1.4; }
+    </style>
 </head>
 <body>
-<header>
-<div class="brand">THE WAY FORWARD</div>
-<nav><a href="blueprint.html">View Technical Blueprint ↗</a></nav>
-</header>
-<main>
-<section>
-<h1>Autonomous Regional Infrastructure</h1>
-<p style="color: var(--text-secondary); margin: 1rem 0;">Securing perpetual water sovereignty and clean energy across the corridor.</p>
-</section>
-<!-- Triggers for separate blueprint sections -->
-<div class="module-card">
-<h3>Phase 1 & 2 Execution</h3>
-<p>Coalition alignment, CLT incorporation, and 15-worker paid pilot deployment.</p>
-<button class="btn" onclick="openModal('modal-ph1-2')">Inspect Phase 1 & 2 Specs</button>
-</div>
-<div class="module-card">
-<h3>Phase 3 & 4 Scaling</h3>
-<p>Full 7-hub Eagle Pass expansion and 9-county regional corridor replication.</p>
-<button class="btn" onclick="openModal('modal-ph3-4')">Inspect Phase 3 & 4 Specs</button>
-</div>
-<div class="module-card">
-<h3>Interactive Ledger</h3>
-<p>Review the $0.00 tax impact capital stack and official grant linkages.</p>
-<button class="btn" onclick="openModal('modal-ledger')">View Public Ledger</button>
-</div>
-</main>
-<!-- Modals -->
-<div id="modal-ph1-2" class="modal"><div class="modal-content"><button class="close-btn" onclick="closeModal('modal-ph1-2')">×</button><h2>Phase 1 & 2 Specs</h2><p style="margin-top:1rem;">Deploying 150 kW solar, 300 kWh LFP storage, and 10,000 GPD water purification at Elm Creek. Fully funded via DOE 40101(d) and TWDB DWSRF.</p></div></div>
-<div id="modal-ph3-4" class="modal"><div class="modal-content"><button class="close-btn" onclick="closeModal('modal-ph3-4')">×</button><h2>Phase 3 & 4 Specs</h2><p style="margin-top:1rem;">Scaling to 7 municipal hubs and replicating across 8 additional counties. Establishing a perpetual maintenance endowment via wholesale grid services.</p></div></div>
-<div id="modal-ledger" class="modal"><div class="modal-content"><button class="close-btn" onclick="closeModal('modal-ledger')">×</button><h2>Public Ledger</h2><p style="margin-top:1rem;">All hardware and labor costs are covered entirely by federal resilience grants and REAP reimbursements. Local tax impact remains strictly $0.00.</p></div></div>
-<script>
-function openModal(id) { document.getElementById(id).style.display = 'flex'; }
-function closeModal(id) { document.getElementById(id).style.display = 'none'; }
-window.onclick = function(event) {
-if (event.target.classList.contains('modal')) event.target.style.display = 'none';
-}
-</script></body>
+
+    <div class="hero-banner">
+        <span class="card-tag">Autonomous Infrastructure Command</span>
+        <h1>THE WAY FORWARD:<br><span class="highlight">REGORICAL RESILIENCE</span></h1>
+        <p class="lead-text">An autonomous, self-funding utility shield engineered to eliminate single-point grid failure, guarantee perpetual water sovereignty, and generate permanent community wealth.</p>
+        <div class="action-hub">
+            <a href="blueprint.html" class="btn btn-primary">Launch Technical Blueprint ↗</a>
+            <a href="#executive-summary" class="btn btn-secondary">Read Executive Summary</a>
+        </div>
+    </div>
+
+    <section id="executive-summary" style="margin-bottom: 3rem;">
+        <div class="module-card">
+            <span class="card-tag" style="background: rgba(255, 171, 0, 0.1); color: var(--accent-amber); border-color: rgba(255, 171, 0, 0.2);">Executive Mandate</span>
+            <h2>The Math of Total Regional Security</h2>
+            <p style="margin-bottom: 1.5rem; font-size: 1.1rem;">
+                Traditional infrastructure relies on fragile, centralized grids that extract wealth and fail during climate anomalies. <strong>The Way Forward</strong> deploys decentralized, hurricane-anchored solar microgrids paired with molecular water purification. By capturing utility-scale wholesale energy rebates, the system creates a self-sustaining financial endowment—completely removing the fiscal burden from local taxpayers while locking in permanent, high-skilled career ecosystems.
+            </p>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; border-top: 1px solid var(--border-subtle); padding-top: 1.5rem;">
+                <div>
+                    <div style="font-size: 0.8rem; color: var(--text-secondary);">Taxpayer Cost Impact</div>
+                    <div style="font-size: 1.5rem; font-weight: 800; color: var(--accent-green);">$0.00 Permanent</div>
+                </div>
+                <div>
+                    <div style="font-size: 0.8rem; color: var(--text-secondary);">Grid Failure Downtime</div>
+                    <div style="font-size: 1.5rem; font-weight: 800; color: var(--accent-blue);">0.011s Transfer</div>
+                </div>
+                <div>
+                    <div style="font-size: 0.8rem; color: var(--text-secondary);">Potable Water Output</div>
+                    <div style="font-size: 1.5rem; font-weight: 800; color: var(--accent-amber);">10,000 GPD / Node</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="dashboard-grid">
+        <!-- Live Data Preview Module -->
+        <div class="module-card">
+            <div>
+                <span class="card-tag">Telemetry & Economic Engine</span>
+                <h3>Live Economic & Resilience Modeling</h3>
+                <p>Simulate the financial and operational mechanics of the autonomous corridor.</p>
+                
+                <div class="interactive-preview">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                        <span style="font-size: 0.9rem;">Daily Revenue Offset Target:</span>
+                        <span style="color: var(--accent-green); font-weight: 800;">+$10,000 / Day</span>
+                    </div>
+                    <div style="width: 100%; height: 8px; background: #1e2d47; border-radius: 999px; overflow: hidden;">
+                        <div style="width: 100%; height: 100%; background: var(--accent-green); box-shadow: 0 0 10px var(--accent-green);"></div>
+                    </div>
+                    <p style="font-size: 0.8rem; color: var(--text-secondary); margin-top: 1rem;">
+                        Continuous wholesale power injection into ERCOT stabilizes the regional grid while funding local operations.
+                    </p>
+                </div>
+            </div>
+            <a href="blueprint.html#bill-savings" class="btn btn-secondary" style="width: 100%; margin-top: 1.5rem;">Access Interactive Calculators ↗</a>
+        </div>
+
+        <!-- Workforce Pipeline Module -->
+        <div class="module-card">
+            <div>
+                <span class="card-tag" style="background: rgba(0, 230, 118, 0.1); color: var(--accent-green); border-color: rgba(0, 230, 118, 0.2);">Civic Stewardship</span>
+                <h3>Zero-Cost Workforce Pipeline</h3>
+                <p>Replacing temporary construction gigs with permanent, high-paying technical careers.</p>
+                <ul style="margin: 1.5rem 0 0 1.25rem; color: var(--text-secondary);">
+                    <li style="margin-bottom: 0.5rem;"><strong>15-Worker Pilot Cohort:</strong> Fully funded via bundled federal workforce grants.</li>
+                    <li style="margin-bottom: 0.5rem;"><strong>On-Clock Certification:</strong> Expert-led training in solar and water operations.</li>
+                    <li><strong>Perpetual Retention:</strong> Local crews transition directly into permanent maintenance roles.</li>
+                </ul>
+            </div>
+            <a href="blueprint.html#master-phases" class="btn btn-secondary" style="width: 100%; margin-top: 1.5rem;">Inspect Workforce Modules ↗</a>
+        </div>
+    </div>
+
+    <!-- Proprietary Engineering Vault Gate -->
+    <section class="nda-vault">
+        <span class="nda-icon">🔒</span>
+        <span class="card-tag" style="background: rgba(255, 171, 0, 0.2); color: var(--accent-amber);">Proprietary Engineering Vault</span>
+        <h2 style="font-size: 2rem; margin-bottom: 0.5rem;">Secure Technical Specs & Vendor BOMs</h2>
+        <p style="max-width: 600px; margin: 0 auto 1.5rem; color: var(--text-secondary);">
+            To protect regional security and intellectual property, specific equipment bills of materials (BOMs), parcel-level GPS coordinates, and grid-interconnect schematics are restricted.
+        </p>
+        <div style="background: rgba(0,0,0,0.6); padding: 1rem; border-radius: 8px; display: inline-block; border: 1px solid var(--border-subtle); margin-bottom: 1.5rem;">
+            <code>Status: Mutual NDA Required for Terminal Access</code>
+        </div>
+        <div>
+            <a href="blueprint.html" class="btn btn-primary" style="background-color: var(--accent-amber); color: #000;">Execute Mutual NDA & Unlock Vault ↗</a>
+        </div>
+    </section>
+
+    <footer class="legal-text">
+        <p>
+            <strong>Notice of Autonomous Governance:</strong> This platform represents the pre-formation architectural framework for The Way Forward initiative. All physical assets, land rights, and infrastructure hardware are structured for permanent protection under a community-owned Land Trust. Unauthorized replication, commercial exploitation, or extraction of regional resource data is strictly prohibited under applicable intellectual property and civic trust frameworks.
+        </p>
+    </footer>
+
+</body>
 </html>
