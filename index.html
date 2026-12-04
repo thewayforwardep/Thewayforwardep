@@ -1,340 +1,100 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>The Way Forward Eagle Pass | Regional Resilience Blueprint</title>
-    <style>
-        :root {
-            --bg-navy: #0b1220;
-            --bg-card: #10192b;
-            --bg-elevated: #162238;
-            --border-subtle: #243452;
-            --text-primary: #ffffff;
-            --text-secondary: #9fb0cc;
-            --accent-green: #00e676;
-            --accent-amber: #ffab00;
-            --accent-red: #ff3d57;
-            --accent-blue: #38bdf8;
-        }
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-        html { scroll-behavior: smooth; }
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
-            background-color: var(--bg-navy);
-            color: var(--text-primary);
-            line-height: 1.5;
-            -webkit-font-smoothing: antialiased;
-        }
-        header {
-            position: sticky; top: 0; z-index: 1000;
-            background: rgba(11, 18, 32, 0.92);
-            backdrop-filter: blur(12px);
-            border-bottom: 1px solid var(--border-subtle);
-            padding: 1rem 5%;
-        }
-        .nav-top {
-            display: flex; justify-content: space-between; align-items: center;
-            flex-wrap: wrap; gap: 0.75rem; margin-bottom: 0.75rem;
-        }
-        .brand { font-weight: 800; font-size: 1.05rem; letter-spacing: 0.04em; text-transform: uppercase; }
-        .status-pill {
-            font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em;
-            padding: 0.25rem 0.65rem; border-radius: 999px;
-            background: rgba(255, 171, 0, 0.14); color: var(--accent-amber);
-            border: 1px solid rgba(255, 171, 0, 0.35);
-        }
-        .nav-links { display: flex; align-items: center; flex-wrap: wrap; gap: 1.1rem; font-size: 0.88rem; }
-        .nav-links a { color: var(--accent-blue); text-decoration: none; font-weight: 500; }
-        .nav-links a:hover { color: var(--accent-green); }
-        .lang-btn {
-            background: transparent; color: var(--text-primary);
-            border: 1px solid var(--accent-blue); padding: 0.3rem 0.85rem;
-            border-radius: 6px; font-size: 0.85rem; font-weight: 600; cursor: pointer;
-        }
-        main { max-width: 820px; margin: 0 auto; padding: 2rem 5% 5rem; }
-        section { margin-bottom: 4rem; scroll-margin-top: 110px; }
-        h1 { font-size: clamp(2rem, 6vw, 3rem); font-weight: 800; line-height: 1.12; margin-bottom: 0.75rem; }
-        h2 { font-size: clamp(1.65rem, 5vw, 2.25rem); font-weight: 800; line-height: 1.18; margin-bottom: 0.75rem; }
-        .section-sub { color: var(--text-secondary); font-size: 1rem; margin-bottom: 1.75rem; }
-        .module-card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 16px; padding: 1.5rem; }
-        .storm-header { font-size: 1.35rem; font-weight: 800; color: var(--accent-amber); margin-bottom: 0.65rem; }
-        .telemetry-badge {
-            display: inline-block; background: rgba(56, 189, 248, 0.14); color: var(--accent-blue);
-            border: 1px solid rgba(56, 189, 248, 0.28); padding: 0.3rem 0.75rem;
-            border-radius: 6px; font-size: 0.85rem; font-weight: 700; margin-bottom: 1.25rem;
-        }
-        .slider-row { display: flex; align-items: center; gap: 0.85rem; margin-bottom: 1.5rem; }
-        .slider-label { font-weight: 700; font-size: 0.95rem; min-width: 36px; }
-        input[type="range"] { -webkit-appearance: none; width: 100%; height: 8px; background: #1e2d47; border-radius: 999px; outline: none; }
-        input[type="range"]::-webkit-slider-thumb {
-            -webkit-appearance: none; width: 24px; height: 24px; border-radius: 50%;
-            background: #ffffff; cursor: pointer; box-shadow: 0 0 10px rgba(0, 230, 118, 0.5);
-        }
-        .compare-box { border-radius: 12px; padding: 1.15rem; margin-bottom: 1rem; }
-        .compare-box:last-child { margin-bottom: 0; }
-        .box-uri { background: rgba(255, 61, 87, 0.1); border: 1px solid rgba(255, 61, 87, 0.32); }
-        .box-uri .box-title { color: var(--accent-red); font-weight: 800; font-size: 0.82rem; text-transform: uppercase; margin-bottom: 0.4rem; }
-        .box-ours { background: rgba(0, 230, 118, 0.1); border: 1px solid rgba(0, 230, 118, 0.32); }
-        .box-ours .box-title { color: var(--accent-green); font-weight: 800; font-size: 0.82rem; text-transform: uppercase; margin-bottom: 0.4rem; }
-        .box-desc { font-size: 0.98rem; }
-        .bill-readout { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem; }
-        .bill-amount { font-size: 1.5rem; font-weight: 800; color: var(--accent-amber); }
-        .stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.85rem; margin-top: 1.25rem; }
-        .stat-tile { background: var(--bg-elevated); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 1.25rem 0.75rem; text-align: center; }
-        .stat-val { font-size: clamp(1.35rem, 4vw, 1.8rem); font-weight: 800; color: var(--accent-green); margin-bottom: 0.4rem; }
-        .stat-lbl { font-size: 0.85rem; color: var(--text-secondary); }
-        .hub-selector { display: flex; gap: 0.5rem; overflow-x: auto; padding-bottom: 0.75rem; margin-bottom: 1rem; }
-        .hub-tab {
-            background: var(--bg-elevated); color: var(--text-secondary); border: 1px solid var(--border-subtle);
-            padding: 0.5rem 0.9rem; border-radius: 8px; font-size: 0.82rem; font-weight: 600; white-space: nowrap; cursor: pointer;
-        }
-        .hub-tab.active { background: rgba(0, 230, 118, 0.14); color: var(--accent-green); border-color: var(--accent-green); }
-        .hub-visual { border-radius: 12px; border: 1px solid var(--border-subtle); background: var(--bg-elevated); padding: 1.5rem; }
-        .hub-split { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1rem; }
-        @media (max-width: 600px) { .hub-split { grid-template-columns: 1fr; } }
-        .split-pane { padding: 1rem; border-radius: 10px; border: 1px solid var(--border-subtle); }
-        .pane-before { background: #141f36; }
-        .pane-after { background: rgba(0, 230, 118, 0.08); border-color: rgba(0, 230, 118, 0.3); }
-        .spec-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin-top: 1rem; }
-        .spec-card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 1.25rem; }
-        .spec-num { font-size: 1.5rem; font-weight: 800; color: var(--accent-green); margin-bottom: 0.25rem; }
-        .spec-title { font-weight: 700; font-size: 0.95rem; margin-bottom: 0.4rem; }
-        .spec-detail { font-size: 0.85rem; color: var(--text-secondary); }
-        .ledger-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
-        .ledger-table th, .ledger-table td { text-align: left; padding: 0.85rem 0.75rem; border-bottom: 1px solid var(--border-subtle); }
-        .ledger-table th { color: var(--text-secondary); font-weight: 600; text-transform: uppercase; font-size: 0.75rem; }
-        .tag-zero { color: var(--accent-green); font-weight: 700; }
-        .coalition-box { background: linear-gradient(145deg, #132038, #0c1424); border: 1px solid rgba(56, 189, 248, 0.32); border-radius: 16px; padding: 1.75rem; }
-        .coalition-tags { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 1rem 0; }
-        .partner-chip { background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.32); color: var(--accent-blue); padding: 0.35rem 0.85rem; border-radius: 999px; font-size: 0.82rem; font-weight: 700; }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Way Forward Eagle Pass | Regional Resilience</title>
+<style>
+:root {
+--bg-black: #000000;
+--bg-card: #0b0b0e;
+--bg-elevated: #121217;
+--border-subtle: #1f1f27;
+--text-primary: #ffffff;
+--text-secondary: #a1a1b5;
+--accent-green: #00e676;
+--accent-amber: #ffab00;
+--accent-red: #ff3d57;
+--accent-blue: #38bdf8;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+font-family: -apple-system, BlinkMacSystemFont, "Inter", sans-serif;
+background-color: var(--bg-black);
+color: var(--text-primary);
+line-height: 1.5;
+}
+header {
+position: sticky; top: 0; z-index: 1000;
+background: rgba(0, 0, 0, 0.95);
+backdrop-filter: blur(12px);
+border-bottom: 1px solid var(--border-subtle);
+padding: 1rem 5%;
+display: flex; justify-content: space-between; align-items: center;
+}
+.brand { font-weight: 800; font-size: 1.1rem; text-transform: uppercase; }
+.nav-links a { color: var(--accent-blue); text-decoration: none; font-weight: 600; margin-left: 1.5rem; }
+main { max-width: 800px; margin: 0 auto; padding: 2rem 5%; }
+.module-card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 16px; padding: 1.5rem; margin-bottom: 2rem; }
+.btn {
+display: inline-block; background: var(--accent-blue); color: var(--bg-black);
+padding: 0.75rem 1.5rem; border-radius: 8px; font-weight: 700; text-decoration: none;
+text-align: center; cursor: pointer; border: none; width: 100%; margin-top: 1rem;
+}
+/* Modal Styles */
+.modal {
+display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+background: rgba(0,0,0,0.85); backdrop-filter: blur(8px); z-index: 2000;
+justify-content: center; align-items: center; padding: 1rem;
+}
+.modal-content {
+background: var(--bg-elevated); border: 1px solid var(--accent-amber);
+border-radius: 16px; padding: 2rem; max-width: 600px; width: 100%;
+position: relative; max-height: 90vh; overflow-y: auto;
+}
+.close-btn {
+position: absolute; top: 1rem; right: 1rem; background: transparent;
+color: var(--text-primary); border: none; font-size: 1.5rem; cursor: pointer;
+}
+</style>
 </head>
 <body>
-    <header>
-        <div class="nav-top">
-            <div class="brand">THE WAY FORWARD EAGLE PASS</div>
-            <span class="status-pill" data-en="Phase 1: Coalition & Audit Blueprint" data-es="Fase 1: Plan de Coalición y Auditoría">Phase 1: Coalition & Audit Blueprint</span>
-        </div>
-        <div class="nav-links">
-            <a href="#storm-test" data-en="72-Hr Storm Test" data-es="Prueba de Tormenta 72h">72-Hr Storm Test</a>
-            <a href="#bill-savings" data-en="Bill Savings" data-es="Ahorro en Recibos">Bill Savings</a>
-            <a href="#solar-hubs" data-en="7 Solar Hubs" data-es="7 Centros Solares">7 Solar Hubs</a>
-            <a href="#pilot-specs" data-en="Pilot & Workforce" data-es="Piloto y Empleos">Pilot & Workforce</a>
-            <a href="#public-ledger" data-en="Public Ledger" data-es="Libro Público">Public Ledger</a>
-            <button class="lang-btn" id="langToggle" onclick="toggleLanguage()">Español</button>
-        </div>
-    </header>
-
-    <main>
-        <section id="storm-test">
-            <h1 data-en="Feb 2021 Grid Collapse vs. Our 72-Hour Backup Test" data-es="Colapso Eléctrico Feb 2021 vs. Nuestra Prueba de 72 Horas">Feb 2021 Grid Collapse vs. Our 72-Hour Backup Test</h1>
-            <p class="section-sub" data-en="Slide through 6-hour increments (0h to 72h) to see what happened in Feb 2021 vs. how our system keeps power & water running." data-es="Desliza en incrementos de 6 horas (0h a 72h) para ver qué pasó en feb. 2021 vs. cómo nuestro sistema mantiene luz y agua.">
-                Slide through 6-hour increments (0h to 72h) to see what happened in Feb 2021 vs. how our system keeps power & water running.
-            </p>
-            <div class="module-card">
-                <div class="storm-header" id="stormStageTitle">Hour 48: Smart Generator Assist</div>
-                <div class="telemetry-badge" id="stormTelemetry">Battery: 20% -> Gen Assist • 72°F Steady</div>
-                <div class="slider-row">
-                    <span class="slider-label">0h</span>
-                    <input type="range" id="stormSlider" min="0" max="72" step="6" value="48" oninput="updateStormTest()">
-                    <span class="slider-label">72h</span>
-                </div>
-                <div class="compare-box box-uri">
-                    <div class="box-title" data-en="FEB 2021 WINTER STORM URI" data-es="TORMENTA INVERNAL URI FEB 2021">FEB 2021 WINTER STORM URI</div>
-                    <div class="box-desc" id="uriDesc">Conventional generators fail after 48 hours of nonstop runtime.</div>
-                </div>
-                <div class="compare-box box-ours">
-                    <div class="box-title" data-en="OUR SYSTEM (0.011s TRANSFER)" data-es="NUESTRO SISTEMA (TRANSFERENCIA 0.011s)">OUR SYSTEM (0.011s TRANSFER)</div>
-                    <div class="box-desc" id="ourDesc">Existing generators kick in only at 20% battery—stretching fuel 5x longer for weeks.</div>
-                </div>
-            </div>
-        </section>
-
-        <section id="bill-savings">
-            <h2 data-en="See How Much Your Family Saves" data-es="Mira Cuánto Ahorra Tu Familia">See How Much Your Family Saves</h2>
-            <p class="section-sub" data-en="Slide to your current monthly electric bill to see how much cash stays in your family's pocket every year." data-es="Desliza hasta tu recibo mensual actual para ver cuánto dinero se queda en el bolsillo de tu familia cada año.">
-                Slide to your current monthly electric bill to see how much cash stays in your family's pocket every year.
-            </p>
-            <div class="module-card">
-                <div class="bill-readout">
-                    <span data-en="Current Monthly Light Bill:" data-es="Recibo Mensual Actual de Luz:">Current Monthly Light Bill:</span>
-                    <span class="bill-amount" id="billDisplay">$240 / mo</span>
-                </div>
-                <div class="slider-row">
-                    <span class="slider-label">$50</span>
-                    <input type="range" id="billSlider" min="50" max="600" step="10" value="240" oninput="updateBillCalc()">
-                    <span class="slider-label">$600</span>
-                </div>
-                <div class="stats-grid">
-                    <div class="stat-tile">
-                        <div class="stat-val" id="newBillVal">$0–$15/mo</div>
-                        <div class="stat-lbl" data-en="Target New Bill" data-es="Nuevo Recibo Estimado">Target New Bill</div>
-                    </div>
-                    <div class="stat-tile">
-                        <div class="stat-val" id="annualSaveVal">$2,700/yr</div>
-                        <div class="stat-lbl" data-en="Estimated Cash Saved" data-es="Ahorro Anual Estimado">Estimated Cash Saved</div>
-                    </div>
-                    <div class="stat-tile">
-                        <div class="stat-val">$0.00</div>
-                        <div class="stat-lbl" data-en="Upfront Cost to Family" data-es="Costo Inicial Familiar">Upfront Cost to Family</div>
-                    </div>
-                    <div class="stat-tile">
-                        <div class="stat-val">$0.00</div>
-                        <div class="stat-lbl" data-en="Local Tax Increase" data-es="Aumento de Impuestos">Local Tax Increase</div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section id="solar-hubs">
-            <h2 data-en="7 Hurricane-Anchored Solar & Battery Hubs" data-es="7 Centros Solares y de Baterías Anclados">7 Hurricane-Anchored Solar & Battery Hubs</h2>
-            <p class="section-sub" data-en="Select any hub below to compare current site vulnerability vs. engineered resilience (Water Works Hub & 3-County Corridor Plan)." data-es="Selecciona cualquier centro para comparar la vulnerabilidad actual vs. la resiliencia diseñada.">
-                Select any hub below to compare current site vulnerability vs. engineered resilience (Water Works Hub & 3-County Corridor Plan).
-            </p>
-            <div class="module-card">
-                <div class="hub-selector" id="hubTabs">
-                    <button class="hub-tab active" onclick="selectHub(0, this)">1. Elm Creek / Water Works</button>
-                    <button class="hub-tab" onclick="selectHub(1, this)">2. Eco-Hub Sports Complex</button>
-                    <button class="hub-tab" onclick="selectHub(2, this)">3. Southside Microgrid</button>
-                    <button class="hub-tab" onclick="selectHub(3, this)">4. Quemado North Node</button>
-                    <button class="hub-tab" onclick="selectHub(4, this)">5. El Indio South Node</button>
-                    <button class="hub-tab" onclick="selectHub(5, this)">6. Civic Emergency Shelter</button>
-                    <button class="hub-tab" onclick="selectHub(6, this)">7. Regional Interconnect</button>
-                </div>
-                <div class="hub-visual">
-                    <strong id="hubTitle" style="font-size: 1.15rem; color: var(--accent-blue);">Node 01: Elm Creek & Water Works Purification Hub</strong>
-                    <div class="hub-split">
-                        <div class="split-pane pane-before">
-                            <div style="color: var(--accent-red); font-size: 0.78rem; font-weight: 800; text-transform: uppercase; margin-bottom: 0.4rem;">Before (Current Grid Exposure)</div>
-                            <p id="hubBefore" style="font-size: 0.9rem; color: var(--text-secondary);">Single-point ERCOT feeder failure causes immediate water pressure loss, boil-water notices, and flood-pump shutdowns.</p>
-                        </div>
-                        <div class="split-pane pane-after">
-                            <div style="color: var(--accent-green); font-size: 0.78rem; font-weight: 800; text-transform: uppercase; margin-bottom: 0.4rem;">After (Hurricane-Anchored Upgrade)</div>
-                            <p id="hubAfter" style="font-size: 0.9rem; color: var(--text-primary);">150 kW wind-rated solar canopy + 300 kWh LFP battery bank powering 10,000 GPD molecular water purification completely off-grid.</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section id="pilot-specs">
-            <h2 data-en="Eagle Pass Pilot Node & Workforce Pipeline" data-es="Nodo Piloto Eagle Pass y Fuerza Laboral">Eagle Pass Pilot Node & Workforce Pipeline</h2>
-            <p class="section-sub" data-en="Audit-ready engineering metrics bundled directly with federal workforce development grants—zero cost to local taxpayers." data-es="Métricas de ingeniería listas para auditoría combinadas con subvenciones federales de capacitación laboral.">
-                Audit-ready engineering metrics bundled directly with federal workforce development grants—zero cost to local taxpayers.
-            </p>
-            <div class="spec-grid">
-                <div class="spec-card">
-                    <div class="spec-num">10,000 GPD</div>
-                    <div class="spec-title">Molecular Water Output</div>
-                    <div class="spec-detail">Continuous off-grid potable water purification for hundreds of Eagle Pass households during boil-water emergencies.</div>
-                </div>
-                <div class="spec-card">
-                    <div class="spec-num">150 kW / 300 kWh</div>
-                    <div class="spec-title">Solar + LFP Storage</div>
-                    <div class="spec-detail">0.011-second seamless islanding keeps water pumps and climate-controlled Eco-Hub shelters at 72°F steady.</div>
-                </div>
-                <div class="spec-card">
-                    <div class="spec-num">15 Local Crew</div>
-                    <div class="spec-title">Paid Pilot Cohort</div>
-                    <div class="spec-detail">First certified cohort trained hands-on in Eagle Pass, scaling into hundreds of regional jobs across 9 counties.</div>
-                </div>
-            </div>
-        </section>
-
-        <section id="public-ledger">
-            <h2 data-en="Public Ledger & Grant Architecture" data-es="Libro Público y Arquitectura de Subvenciones">Public Ledger & Grant Architecture</h2>
-            <p class="section-sub" data-en="Transparent capital stack showing how federal infrastructure & workforce grants fund 100% of deployment." data-es="Estructura transparente de capital que muestra cómo las subvenciones federales financian el 100% del proyecto.">
-                Transparent capital stack showing how federal infrastructure & workforce grants fund 100% of deployment.
-            </p>
-            <div class="module-card" style="overflow-x: auto;">
-                <table class="ledger-table">
-                    <thead>
-                        <tr><th>Budget Line Item</th><th>Funding Source</th><th>Local Tax Impact</th><th>Status</th></tr>
-                    </thead>
-                    <tbody>
-                        <tr><td>150 kW Solar + 300 kWh Battery Hardware</td><td>DOE Grid Resilience / USDA Rural</td><td class="tag-zero">$0.00</td><td>Spec Locked</td></tr>
-                        <tr><td>10,000 GPD Water Purification Unit</td><td>EPA / Water Infrastructure Grant</td><td class="tag-zero">$0.00</td><td>Spec Locked</td></tr>
-                        <tr><td>15-Worker Paid Certification Cohort</td><td>DOL / Bundled Workforce Grant</td><td class="tag-zero">$0.00</td><td>Ready to Bundle</td></tr>
-                        <tr><td>Long-Term Operations & Maintenance</td><td>Wholesale Grid Rebate Endowment</td><td class="tag-zero">$0.00</td><td>Self-Sustaining</td></tr>
-                    </tbody>
-                </table>
-            </div>
-        </section>
-
-        <section id="coalition">
-            <div class="coalition-box">
-                <span class="status-pill" style="margin-bottom: 0.75rem; display: inline-block;">Pre-Filing Coalition Alignment</span>
-                <h2 style="font-size: 1.5rem;">Community-Owned Land Trust & Coalition</h2>
-                <p style="color: var(--text-secondary); font-size: 0.95rem; margin-bottom: 1rem;">
-                    All infrastructure hardware and land assets are structured for permanent protection under a non-profit Community Land Trust—built with and for local Eagle Pass leadership before formal 501(c)(3) submission.
-                </p>
-                <div class="coalition-tags">
-                    <span class="partner-chip">Jesse Fuentes</span>
-                    <span class="partner-chip">The Heroes</span>
-                    <span class="partner-chip">Manos Unidas</span>
-                    <span class="partner-chip">9-County Corridor</span>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <script>
-        let currentLang = 'en';
-        const stormData = {
-            0:  { title: "Hour 0: Grid Outage Hits", badge: "Battery: 100% • 72°F Steady", uri: "Substation trips offline; homes begin losing heat within hours.", ours: "0.011s automatic transfer isolates neighborhood microgrid with zero flicker." },
-            6:  { title: "Hour 6: Freezing Temps Drop", badge: "Battery: 86% • 72°F Steady", uri: "Indoor temperatures drop below 50°F; water pressure begins falling.", ours: "Battery bank powers heating, medical devices, and water booster pumps." },
-            12: { title: "Hour 12: Overnight Freeze", badge: "Battery: 71% • 72°F Steady", uri: "Pipes begin freezing across Maverick County; boil-water notices issued.", ours: "10,000 GPD purification unit maintains continuous clean drinking water." },
-            18: { title: "Hour 18: Midday Cloud Cover", badge: "Battery: 64% (+8% Solar) • 72°F Steady", uri: "Rolling blackouts turn into total grid blackout across Eagle Pass.", ours: "Diffuse daylight solar panels harvest ambient energy to slow battery drain." },
-            24: { title: "Hour 24: Day 1 Complete", badge: "Battery: 52% • 72°F Steady", uri: "Families burn furniture or sit in idling cars to stay warm.", ours: "Eco-Hub community shelter stays warm, lit, and open for vulnerable residents." },
-            30: { title: "Hour 30: Deep Freeze Peak", badge: "Battery: 39% • 72°F Steady", uri: "Municipal water treatment plants lose backup power completely.", ours: "LFP battery reserves hold steady with automated load balancing." },
-            36: { title: "Hour 36: Critical Infrastructure Strain", badge: "Battery: 28% • 72°F Steady", uri: "Cell towers go dark; local grocery stores lose all refrigerated food.", ours: "Microgrid prioritizes refrigeration, communications, and water purification." },
-            42: { title: "Hour 42: Generator Burnout Window", badge: "Battery: 22% • 72°F Steady", uri: "Portable gas generators run out of fuel; lines at gas stations stretch miles.", ours: "System approaches 20% smart-assist threshold automatically." },
-            48: { title: "Hour 48: Smart Generator Assist", badge: "Battery: 20% -> Gen Assist • 72°F Steady", uri: "Conventional generators fail after 48 hours of nonstop runtime.", ours: "Existing generators kick in only at 20% battery—stretching fuel 5x longer for weeks." },
-            54: { title: "Hour 54: High-Efficiency Recharge", badge: "Battery: 32% • 72°F Steady", uri: "Burst pipes flood homes and businesses across the region.", ours: "Generator runs at peak efficiency to recharge LFP banks, then shuts off to save fuel." },
-            60: { title: "Hour 60: Day 3 Freeze", badge: "Battery: 36% • 72°F Steady", uri: "Communities wait days for state emergency fuel deliveries.", ours: "Solar + battery + generator stacking still has weeks of fuel reserve left." },
-            66: { title: "Hour 66: Storm Clearing", badge: "Battery: 58% (+22% Solar) • 72°F Steady", uri: "72+ hours of grid failure; recovery takes weeks.", ours: "Brightening skies recharge batteries rapidly toward 100%." },
-            72: { title: "Hour 72: Full Storm Survived", badge: "Battery: 88% • 72°F Steady", uri: "Millions suffered 42–72+ hrs without power or water.", ours: "Zero flicker, zero burst pipes, 5x fuel reserve left, $0.00 tax increase." }
-        };
-        const hubData = [
-            { title: "Node 01: Elm Creek & Water Works Purification Hub", before: "Single-point ERCOT feeder failure causes immediate water pressure loss, boil-water notices, and flood-pump shutdowns.", after: "150 kW wind-rated solar canopy + 300 kWh LFP battery bank powering 10,000 GPD molecular water purification completely off-grid." },
-            { title: "Node 02: Eco-Hub Sports & Recreation Complex", before: "Dormant asphalt courts and unshaded fields generate zero energy and offer zero storm protection for families.", after: "Hurricane-anchored solar canopies shade basketball courts daily and convert into a 72°F climate-controlled emergency shelter during crises." },
-            { title: "Node 03: Southside Residential Microgrid", before: "High summer A/C bills drain $240–$450/mo from working families with zero backup during heatwaves or freezes.", after: "Community solar offset drops monthly bills to $0–$15/mo while keeping neighborhood blocks energized 24/7." },
-            { title: "Node 04: Quemado North Agricultural & Water Node", before: "Rural distribution lines at the end of the feeder suffer frequent voltage drops and extended outage recovery times.", after: "Autonomous islanding microgrid stabilizes rural voltage and protects local well pumps and cold storage." },
-            { title: "Node 05: El Indio South Corridor Hub", before: "Isolated highway corridor lacks emergency charging, clean water distribution, and medical cooling stations.", after: "Self-sustaining solar + LFP hub provides clean water, EV/e-mobility charging, and emergency triage power." },
-            { title: "Node 06: Civic & Senior Resilience Center", before: "Elderly residents on oxygen concentrators and insulin refrigeration face life-threatening risks during grid blackouts.", after: "0.011-second transfer guarantees uninterrupted medical power and clean water without reliance on state emergency trucks." },
-            { title: "Node 07: 9-County Regional Interconnect Anchor", before: "Local tax dollars flow out to distant utilities with zero community equity or municipal revenue return.", after: "Wholesale grid rebates and REC sales generate perpetual endowment revenue to maintain all hubs with $0.00 local tax increase." }
-        ];
-        function updateStormTest() {
-            const val = document.getElementById('stormSlider').value;
-            const data = stormData[val];
-            document.getElementById('stormStageTitle').textContent = data.title;
-            document.getElementById('stormTelemetry').textContent = data.badge;
-            document.getElementById('uriDesc').textContent = data.uri;
-            document.getElementById('ourDesc').textContent = data.ours;
-        }
-        function updateBillCalc() {
-            const bill = parseInt(document.getElementById('billSlider').value, 10);
-            document.getElementById('billDisplay').textContent = `$${bill} / mo`;
-            const targetMonthly = bill <= 100 ? 0 : 15;
-            const annualSaved = Math.max(0, (bill - targetMonthly) * 12);
-            document.getElementById('newBillVal').textContent = bill <= 100 ? `$0/mo` : `$0–$15/mo`;
-            document.getElementById('annualSaveVal').textContent = `$${annualSaved.toLocaleString()}/yr`;
-        }
-        function selectHub(index, btn) {
-            document.querySelectorAll('.hub-tab').forEach(t => t.classList.remove('active'));
-            btn.classList.add('active');
-            document.getElementById('hubTitle').textContent = hubData[index].title;
-            document.getElementById('hubBefore').textContent = hubData[index].before;
-            document.getElementById('hubAfter').textContent = hubData[index].after;
-        }
-        function toggleLanguage() {
-            currentLang = currentLang === 'en' ? 'es' : 'en';
-            document.getElementById('langToggle').textContent = currentLang === 'en' ? 'Español' : 'English';
-            document.querySelectorAll('[data-en]').forEach(el => {
-                el.textContent = el.getAttribute(`data-${currentLang}`);
-            });
-        }
-    </script>
-</body>
+<header>
+<div class="brand">THE WAY FORWARD</div>
+<nav><a href="blueprint.html">View Technical Blueprint ↗</a></nav>
+</header>
+<main>
+<section>
+<h1>Autonomous Regional Infrastructure</h1>
+<p style="color: var(--text-secondary); margin: 1rem 0;">Securing perpetual water sovereignty and clean energy across the corridor.</p>
+</section>
+<!-- Triggers for separate blueprint sections -->
+<div class="module-card">
+<h3>Phase 1 & 2 Execution</h3>
+<p>Coalition alignment, CLT incorporation, and 15-worker paid pilot deployment.</p>
+<button class="btn" onclick="openModal('modal-ph1-2')">Inspect Phase 1 & 2 Specs</button>
+</div>
+<div class="module-card">
+<h3>Phase 3 & 4 Scaling</h3>
+<p>Full 7-hub Eagle Pass expansion and 9-county regional corridor replication.</p>
+<button class="btn" onclick="openModal('modal-ph3-4')">Inspect Phase 3 & 4 Specs</button>
+</div>
+<div class="module-card">
+<h3>Interactive Ledger</h3>
+<p>Review the $0.00 tax impact capital stack and official grant linkages.</p>
+<button class="btn" onclick="openModal('modal-ledger')">View Public Ledger</button>
+</div>
+</main>
+<!-- Modals -->
+<div id="modal-ph1-2" class="modal"><div class="modal-content"><button class="close-btn" onclick="closeModal('modal-ph1-2')">×</button><h2>Phase 1 & 2 Specs</h2><p style="margin-top:1rem;">Deploying 150 kW solar, 300 kWh LFP storage, and 10,000 GPD water purification at Elm Creek. Fully funded via DOE 40101(d) and TWDB DWSRF.</p></div></div>
+<div id="modal-ph3-4" class="modal"><div class="modal-content"><button class="close-btn" onclick="closeModal('modal-ph3-4')">×</button><h2>Phase 3 & 4 Specs</h2><p style="margin-top:1rem;">Scaling to 7 municipal hubs and replicating across 8 additional counties. Establishing a perpetual maintenance endowment via wholesale grid services.</p></div></div>
+<div id="modal-ledger" class="modal"><div class="modal-content"><button class="close-btn" onclick="closeModal('modal-ledger')">×</button><h2>Public Ledger</h2><p style="margin-top:1rem;">All hardware and labor costs are covered entirely by federal resilience grants and REAP reimbursements. Local tax impact remains strictly $0.00.</p></div></div>
+<script>
+function openModal(id) { document.getElementById(id).style.display = 'flex'; }
+function closeModal(id) { document.getElementById(id).style.display = 'none'; }
+window.onclick = function(event) {
+if (event.target.classList.contains('modal')) event.target.style.display = 'none';
+}
+</script></body>
 </html>
