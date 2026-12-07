@@ -15,6 +15,8 @@
       --muted: #475569;
       --green: #059669;
       --green-bg: #ecfdf5;
+      --amber: #b45309;
+      --amber-bg: #fffbeb;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -25,20 +27,23 @@
       background: var(--navy); color: #fff; padding: 14px 16px; border-bottom: 3px solid var(--royal);
     }
     .topbar-inner {
-      max-width: 960px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+      max-width: 1000px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
     }
     .btn {
       background: #fff; color: var(--navy); padding: 6px 12px; border-radius: 8px;
       text-decoration: none; font-weight: 800; font-size: 0.85rem; border: none; cursor: pointer;
     }
-    .container { max-width: 960px; margin: 0 auto; padding: 20px 16px; }
+    .btn-outline {
+      background: rgba(255,255,255,0.12); color: #fff; border: 1px solid rgba(255,255,255,0.35);
+    }
+    .container { max-width: 1000px; margin: 0 auto; padding: 20px 16px; }
     .header-card {
       background: var(--navy); color: #fff; border-radius: 18px; padding: 24px; margin-bottom: 24px;
     }
     .header-card h1 { font-size: 1.8rem; font-weight: 900; margin-bottom: 8px; }
     .header-card p { color: #e2e8f0; }
     .locks-grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-bottom: 26px;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(215px, 1fr)); gap: 12px; margin-bottom: 26px;
     }
     .lock-card {
       background: var(--surface); border: 1px solid var(--border); border-top: 4px solid var(--navy);
@@ -50,12 +55,20 @@
       background: var(--surface); border: 1px solid var(--border); border-radius: 16px; overflow-x: auto;
     }
     table { width: 100%; border-collapse: collapse; text-align: left; }
-    th { background: var(--navy); color: #fff; padding: 14px; font-size: 0.85rem; text-transform: uppercase; }
-    td { padding: 14px; border-bottom: 1px solid var(--border); font-size: 0.92rem; }
+    th { background: var(--navy); color: #fff; padding: 14px; font-size: 0.84rem; text-transform: uppercase; }
+    td { padding: 14px; border-bottom: 1px solid var(--border); font-size: 0.91rem; vertical-align: top; }
     .badge {
       background: var(--green-bg); color: var(--green); border: 1px solid #6ee7b7;
-      padding: 4px 8px; border-radius: 6px; font-weight: 800; font-size: 0.78rem; white-space: nowrap;
+      padding: 4px 8px; border-radius: 6px; font-weight: 800; font-size: 0.78rem; white-space: nowrap; display: inline-block;
     }
+    .badge-amber {
+      background: var(--amber-bg); color: var(--amber); border: 1px solid #fcd34d;
+    }
+    .note-box {
+      margin-top: 20px; background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--royal);
+      border-radius: 12px; padding: 16px; font-size: 0.9rem; color: var(--muted);
+    }
+    .note-box strong { color: var(--navy); }
     footer {
       margin-top: 32px; padding: 24px 16px; background: var(--navy); color: #e2e8f0; text-align: center; font-size: 0.88rem;
     }
@@ -66,8 +79,9 @@
   <header class="topbar">
     <div class="topbar-inner">
       <strong data-en="THE WAY FORWARD EAGLE PASS • PUBLIC LEDGER" data-es="EL CAMINO ADELANTE EAGLE PASS • LIBRO PÚBLICO">THE WAY FORWARD EAGLE PASS • PUBLIC LEDGER</strong>
-      <div style="display:flex; gap:8px;">
-        <a href="index.html" class="btn" data-en="← Back to Main Page" data-es="← Volver al Inicio">← Back to Main Page</a>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <a href="index.html" class="btn btn-outline" data-en="← Executive Page" data-es="← Portada">← Executive Page</a>
+        <a href="blueprint.html" class="btn" data-en="Interactive Blueprint" data-es="Plano Interactivo">Interactive Blueprint</a>
         <button id="langToggle" class="btn">Español</button>
       </div>
     </div>
@@ -75,28 +89,28 @@
   <main class="container">
     <div class="header-card">
       <h1 data-en="Open-Book Public Transparency Ledger" data-es="Libro Público de Transparencia Abierta">Open-Book Public Transparency Ledger</h1>
-      <p data-en="Every grant dollar, construction bond, and 20-year maintenance reserve is tracked openly so families in Eagle Pass, El Indio & Quemado can see that $0.00 in local taxes is ever used and zero money can be misused."
-         data-es="Cada dólar de subvención, fianza de construcción y reserva de mantenimiento a 20 años se rastrea abiertamente para que las familias de Eagle Pass, El Indio y Quemado vean que se usan $0.00 en impuestos locales.">
-        Every grant dollar, construction bond, and 20-year maintenance reserve is tracked openly so families in Eagle Pass, El Indio & Quemado can see that $0.00 in local taxes is ever used and zero money can be misused.
+      <p data-en="Every estimated grant stack, construction completion bond, contractual workforce milestone payout, and 20-year maintenance reserve is tracked openly so families in Eagle Pass, El Indio & Quemado can verify that $0.00 in local tax increases is requested."
+         data-es="Cada subvención estimada, fianza de construcción, pago contractual por metas de trabajo y reserva de mantenimiento a 20 años se rastrea abiertamente para que las familias de Eagle Pass, El Indio y Quemado verifiquen que se solicitan $0.00 en aumentos de impuestos locales.">
+        Every estimated grant stack, construction completion bond, contractual workforce milestone payout, and 20-year maintenance reserve is tracked openly so families in Eagle Pass, El Indio &amp; Quemado can verify that $0.00 in local tax increases is requested.
       </p>
     </div>
 
     <div class="locks-grid">
       <div class="lock-card">
         <strong data-en="Lock 1 • Bank Escrow Only" data-es="Candado 1 • Solo Cuenta Bloqueada">Lock 1 • Bank Escrow Only</strong>
-        <span data-en="Project funds sit in restricted bank escrow—zero personal access by anyone." data-es="Los fondos están en cuenta bancaria restringida—cero acceso personal.">Project funds sit in restricted bank escrow—zero personal access by anyone.</span>
+        <span data-en="Project funds sit in restricted bank escrow—no unilateral personal withdrawals." data-es="Los fondos están en cuenta bancaria restringida—sin retiros personales unilaterales.">Project funds sit in restricted bank escrow—no unilateral personal withdrawals.</span>
       </div>
       <div class="lock-card">
         <strong data-en="Lock 2 • Dual Board Signatures" data-es="Candado 2 • Doble Firma de la Junta">Lock 2 • Dual Board Signatures</strong>
-        <span data-en="Every vendor check requires two independent Maverick County board approvals." data-es="Cada pago requiere dos aprobaciones independientes de la junta del Condado de Maverick.">Every vendor check requires two independent Maverick County board approvals.</span>
+        <span data-en="Vendor and milestone disbursements require two independent Maverick County board approvals." data-es="Cada pago a proveedores o por metas cumplidas requiere dos firmas independientes de la junta.">Vendor and milestone disbursements require two independent Maverick County board approvals.</span>
       </div>
       <div class="lock-card">
-        <strong data-en="Lock 3 • 100% Completion Bonds" data-es="Candado 3 • Fianzas al 100%">Lock 3 • 100% Completion Bonds</strong>
-        <span data-en="100% construction bonds + 15% cash cushion before any shovel hits the dirt." data-es="Fianzas de construcción al 100% + 15% de respaldo antes de excavar.">100% construction bonds + 15% cash cushion before any shovel hits the dirt.</span>
+        <strong data-en="Lock 3 • Completion Bonds + Cushion" data-es="Candado 3 • Fianzas + Respaldo">Lock 3 • Completion Bonds + Cushion</strong>
+        <span data-en="Full performance/payment bonding plus a 15% contingency cushion prior to notice to proceed." data-es="Fianzas completas de cumplimiento más 15% de reserva de contingencia antes de excavar.">Full performance/payment bonding plus a 15% contingency cushion prior to notice to proceed.</span>
       </div>
       <div class="lock-card">
-        <strong data-en="Lock 4 • 20-Yr Upkeep Reserve" data-es="Candado 4 • Reserva de 20 Años">Lock 4 • 20-Yr Upkeep Reserve</strong>
-        <span data-en="20 years of repairs, battery replacements & insurance funded upfront." data-es="20 años de reparaciones, baterías y seguros pagados desde el inicio.">20 years of repairs, battery replacements & insurance funded upfront.</span>
+        <strong data-en="Lock 4 • 20-Yr Upkeep & Milestone Audit" data-es="Candado 4 • Reserva 20 Años y Auditoría">Lock 4 • 20-Yr Upkeep &amp; Milestone Audit</strong>
+        <span data-en="20-year maintenance, battery replacement, insurance, and verified workforce milestones budgeted upfront." data-es="20 años de mantenimiento, baterías, seguros y metas laborales verificadas presupuestados desde el inicio.">20-year maintenance, battery replacement, insurance, and verified workforce milestones budgeted upfront.</span>
       </div>
     </div>
 
@@ -105,88 +119,112 @@
         <thead>
           <tr>
             <th data-en="Hub / Program" data-es="Centro / Programa">Hub / Program</th>
-            <th data-en="Funding Source" data-es="Fuente de Fondos">Funding Source</th>
-            <th data-en="Est. Budget" data-es="Presupuesto Est.">Est. Budget</th>
+            <th data-en="Target Funding Stack" data-es="Fuente de Fondos">Target Funding Stack</th>
+            <th data-en="Est. Budget Range" data-es="Presupuesto Est.">Est. Budget Range</th>
             <th data-en="Local Tax Cost" data-es="Costo Impuestos">Local Tax Cost</th>
-            <th data-en="Status" data-es="Estado">Status</th>
+            <th data-en="Stage" data-es="Estado">Stage</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <td><strong>01 • Fort Duncan Hospital & Medical Backup</strong></td>
-            <td>Federal Lifeline Grant + Direct-Pay Cash</td>
+            <td><strong>01 • Fort Duncan Hospital &amp; Medical Backup</strong></td>
+            <td>Federal Lifeline Grant + IRS §6417 Direct-Pay</td>
             <td>$3.40M – $3.90M</td>
             <td><strong>$0.00</strong></td>
             <td><span class="badge">Takeoff Ready</span></td>
           </tr>
           <tr>
-            <td><strong>02 • Police HQ, 911 & Fire Station 1</strong></td>
-            <td>Federal Lifeline Grant + Direct-Pay Cash</td>
+            <td><strong>02 • Police HQ, 911 &amp; Fire Station 1</strong></td>
+            <td>Federal Lifeline Grant + IRS §6417 Direct-Pay</td>
             <td>$1.45M – $1.70M</td>
             <td><strong>$0.00</strong></td>
             <td><span class="badge">Takeoff Ready</span></td>
           </tr>
           <tr>
-            <td><strong>03 • 500-Person Warm & Dry Storm Shelter</strong></td>
-            <td>Federal School/Safety Grants + Direct-Pay</td>
+            <td><strong>03 • EPHS 500-Person Warm &amp; Dry Storm Shelter</strong></td>
+            <td>School / Hazard Mitigation Grants + Direct-Pay</td>
             <td>$2.35M – $2.75M</td>
             <td><strong>$0.00</strong></td>
             <td><span class="badge">Takeoff Ready</span></td>
           </tr>
           <tr>
             <td><strong>04 • South Eagle Pass Solar Field</strong></td>
-            <td>Federal Direct-Pay + Community Impact</td>
+            <td>Federal Direct-Pay + Wholesale Revenue Stack</td>
             <td>$4.60M – $5.20M</td>
             <td><strong>$0.00</strong></td>
             <td><span class="badge">Takeoff Ready</span></td>
           </tr>
           <tr>
-            <td><strong>05 • North Eagle Pass Solar & Water Hub</strong></td>
-            <td>Federal Direct-Pay + Texas Grid Grants</td>
+            <td><strong>05 • North Eagle Pass Solar &amp; Water Hub</strong></td>
+            <td>Federal Direct-Pay + Texas Grid Resilience Grants</td>
             <td>$3.85M – $4.35M</td>
             <td><strong>$0.00</strong></td>
             <td><span class="badge">Takeoff Ready</span></td>
           </tr>
           <tr>
             <td><strong>06 • El Indio Community Solar Field</strong></td>
-            <td>Federal Rural Energy + Direct-Pay</td>
+            <td>USDA Rural Energy + Federal Direct-Pay</td>
             <td>$5.10M – $5.80M</td>
             <td><strong>$0.00</strong></td>
             <td><span class="badge">Takeoff Ready</span></td>
           </tr>
           <tr>
             <td><strong>07 • Quemado North County Solar Hub</strong></td>
-            <td>Federal Rural Energy + Direct-Pay</td>
+            <td>USDA Rural Energy + Federal Direct-Pay</td>
             <td>$4.75M – $5.40M</td>
             <td><strong>$0.00</strong></td>
             <td><span class="badge">Takeoff Ready</span></td>
           </tr>
           <tr>
-            <td><strong>08 • Water Works Pressure & Rio Grande Reuse</strong></td>
-            <td>Federal & State Water Conservation Grants</td>
-            <td>Separate Water Stack</td>
+            <td><strong>08 • Water Works Telemetry &amp; Off-Grid RO Reuse</strong></td>
+            <td>Federal &amp; State Water Conservation Grants</td>
+            <td>Dedicated Water Stack</td>
             <td><strong>$0.00</strong></td>
             <td><span class="badge">Partner Alignment</span></td>
+          </tr>
+          <tr>
+            <td>
+              <strong>09 • Local Workforce Certification &amp; Contractual Milestone Pool</strong><br />
+              <span style="font-size:0.82rem; color:var(--muted);" data-en="Pre-contracted, deliverable-verified performance tiers ($250 / $500 / $1,000 / $2,000) for certified local crews & milestone administration." data-es="Pagos contractuales preestablecidos por metas verificadas ($250 / $500 / $1,000 / $2,000) para cuadrillas locales certificadas y cumplimiento.">
+                Pre-contracted, deliverable-verified performance tiers ($250 / $500 / $1,000 / $2,000) for certified local crews &amp; milestone administration.
+              </span>
+            </td>
+            <td>Bundled DOL / DOE Workforce Grants + Non-Federal Wholesale Rebate Escrow</td>
+            <td>$0.45M – $0.75M</td>
+            <td><strong>$0.00</strong></td>
+            <td><span class="badge badge-amber">Escrow-Locked</span></td>
           </tr>
         </tbody>
       </table>
     </div>
+
+    <div class="note-box">
+      <strong data-en="Audit & Compliance Firewall Note:" data-es="Nota de Cumplimiento y Auditoría:">Audit &amp; Compliance Firewall Note:</strong>
+      <span data-en="All budget ranges represent pre-award engineering estimates subject to final agency NOFO ceilings, prevailing-wage schedules, and independent board audit. Workforce appreciation and milestone incentives are structured strictly as pre-established, deliverable-verified contractual compensation (or funded via non-federal wholesale revenue reserves where federal cost principles restrict incentive pay), with W-2/1099 tax reporting handled through licensed payroll escrow." data-es="Todos los rangos presupuestarios son estimaciones previas sujetas a auditoría independiente de la junta y reglas de cada agencia. Los incentivos por metas se estructuran estrictamente como compensación contractual preestablecida sujeta a entregables verificados (o financiados mediante ingresos mayoristas no federales), con retención fiscal formal.">
+        All budget ranges represent pre-award engineering estimates subject to final agency NOFO ceilings, prevailing-wage schedules, and independent board audit. Workforce appreciation and milestone incentives are structured strictly as pre-established, deliverable-verified contractual compensation (or funded via non-federal wholesale revenue reserves where federal cost principles restrict incentive pay), with W-2/1099 tax reporting handled through licensed payroll escrow.
+      </span>
+    </div>
   </main>
 
   <footer>
-    Blueprint Author • 10+ Yr Heavy-Civil & Mission-Critical Superintendent (Born & Raised in Eagle Pass, TX) • Briefing Gate: <a href="mailto:director@thewayforwardep.org">director@thewayforwardep.org</a>
+    Blueprint Author • 10+ Yr Heavy-Civil &amp; Mission-Critical Infrastructure Background (Eagle Pass, TX) • Briefing Gate: <a href="mailto:director@thewayforwardep.org">director@thewayforwardep.org</a>
   </footer>
 
   <script>
-    let lang = 'en';
+    let lang = localStorage.getItem('twf_lang') || 'en';
     const langToggle = document.getElementById('langToggle');
-    langToggle.addEventListener('click', () => {
-      lang = lang === 'en' ? 'es' : 'en';
+    function syncLedgerLang() {
       langToggle.textContent = lang === 'en' ? 'Español' : 'English';
       document.querySelectorAll('[data-en]').forEach(el => {
-        el.innerHTML = el.getAttribute(`data-${lang}`);
+        el.innerHTML = el.getAttribute('data-' + lang);
       });
+      localStorage.setItem('twf_lang', lang);
+    }
+    langToggle.addEventListener('click', () => {
+      lang = lang === 'en' ? 'es' : 'en';
+      syncLedgerLang();
     });
+    syncLedgerLang();
   </script>
 </body>
 </html>
