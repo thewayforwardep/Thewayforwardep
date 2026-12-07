@@ -1,5 +1,120 @@
-window.TWF_TRACKS = window.TWF_TRACKS || [];
-window.TWF_TRACKS.push(
+window.TWF_TRACKS = [
+  {
+    id: "t1",
+    num: "TRACK 01",
+    isWater: false,
+    name: { en: "Fort Duncan Hospital & Medical Backup", es: "Respaldo Médico y Hospital Fort Duncan" },
+    hubLink: { en: "Powered by Hub 01 (Medical Lifeline Microgrid)", es: "Alimentado por Nodo 01 (Microrred Médica Vital)" },
+    telemetry: [
+      { label: { en: "Switchover Speed", es: "Velocidad de Cambio" }, value: "0.011s", pct: 100 },
+      { label: { en: "Critical Outage Buffer", es: "Respaldo Contra Apagón" }, value: "72+ Hrs", pct: 98 },
+      { label: { en: "Est. Grant Stack", es: "Presupuesto Subvención" }, value: "$3.4M–$3.9M", pct: 92 },
+      { label: { en: "Local Tax Impact", es: "Impacto Impuesto Local" }, value: "$0.00", pct: 100 }
+    ],
+    how: {
+      en: "Hurricane-rated solar canopies paired with 24-inch flood-elevated LFP battery banks and 0.011-second automatic islanding switchgear dedicated to regional emergency medical circuits.",
+      es: "Cubiertas solares resistentes a huracanes junto a baterías LFP elevadas 24 pulgadas contra inundaciones y transferencia automática de 0.011 segundos para circuitos médicos críticos."
+    },
+    why: {
+      en: "Hospitals qualify as FEMA Community Lifelines, unlocking high Benefit-Cost Ratio (BCR > 1.0) hazard mitigation grants stacked with IRS Section 6417 Direct-Pay credits.",
+      es: "Los hospitales califican como Líneas Vitales de FEMA, habilitando subsidios de mitigación con alto beneficio-costo junto a créditos federales de Pago Directo."
+    },
+    helps: {
+      en: "Keeps trauma rooms, ICU ventilators, cold-chain medicine storage, and dialysis circuits running smoothly during grid blackouts while shading parking areas year-round.",
+      es: "Mantiene salas de emergencia, ventiladores de UCI, refrigeración médica y diálisis operando sin interrupción durante apagones mientras da sombra al estacionamiento."
+    },
+    legacy: {
+      en: "Locks in multi-decade medical resilience for Maverick County families without adding municipal bond debt.",
+      es: "Asegura décadas de resiliencia médica para las familias del Condado de Maverick sin emitir deuda municipal."
+    }
+  },
+  {
+    id: "t2",
+    num: "TRACK 02",
+    isWater: false,
+    name: { en: "Police HQ, 911 Dispatch & Fire Station 1", es: "Cuartel de Policía, 911 y Estación de Bomberos 1" },
+    hubLink: { en: "Powered by Hub 02 (First-Responder Command Node)", es: "Alimentado por Nodo 02 (Centro de Mando de Emergencia)" },
+    telemetry: [
+      { label: { en: "911 Comms Uptime Target", es: "Meta Activa 911" }, value: "99.99%", pct: 100 },
+      { label: { en: "Transfer Latency", es: "Latencia Transferencia" }, value: "0.011s", pct: 100 },
+      { label: { en: "Est. Grant Stack", es: "Presupuesto Subvención" }, value: "$1.45M–$1.7M", pct: 90 },
+      { label: { en: "Local Tax Impact", es: "Impacto Impuesto Local" }, value: "$0.00", pct: 100 }
+    ],
+    how: {
+      en: "Armored solar carport arrays and containerized LFP storage engineered to power 911 dispatch servers, radio towers, and emergency bay doors independent of diesel supply chains.",
+      es: "Estructuras solares blindadas y baterías LFP diseñadas para alimentar servidores del 911, torres de radio y puertas de emergencia sin depender de diésel externo."
+    },
+    why: {
+      en: "Standalone diesel generators fail when icy highways block fuel deliveries. Solar-charged LFP banks stretch existing fuel reserves up to 5x longer while cutting monthly demand charges.",
+      es: "Los generadores diésel fallan cuando el hielo bloquea las pipas. Las baterías LFP recargadas con sol multiplican 5x las reservas de combustible y bajan el recibo mensual."
+    },
+    helps: {
+      en: "Protects uninterrupted 911 emergency dispatch, police coordination, and fire/EMS response times during severe freeze or flood emergencies.",
+      es: "Protege el despacho ininterrumpido del 911, la coordinación policial y la respuesta de bomberos y ambulancias durante heladas o inundaciones."
+    },
+    legacy: {
+      en: "Redirects utility overhead savings into permanent local maintenance reserves and first-responder readiness.",
+      es: "Redirige los ahorros eléctricos hacia reservas permanentes de mantenimiento local y preparación de emergencias."
+    }
+  },
+  {
+    id: "t3",
+    num: "TRACK 03",
+    isWater: false,
+    name: { en: "EPHS 500-Person Warm & Dry Storm Shelter", es: "Refugio Climático EPHS para 500 Personas" },
+    hubLink: { en: "Powered by Hub 03 (High School Resilience Canopy)", es: "Alimentado por Nodo 03 (Cubierta Solar Preparatoria)" },
+    telemetry: [
+      { label: { en: "Shelter Capacity", es: "Capacidad Refugio" }, value: "500+ People", pct: 96 },
+      { label: { en: "Interior Climate Target", es: "Meta Clima Interior" }, value: "72°F", pct: 100 },
+      { label: { en: "Est. Monthly Savings", es: "Ahorro Mensual Est." }, value: "~$16,000/mo", pct: 94 },
+      { label: { en: "Local Tax Impact", es: "Impacto Impuesto Local" }, value: "$0.00", pct: 100 }
+    ],
+    how: {
+      en: "Dual-purpose hail-hardened solar canopies over school parking and recreation zones wired into dedicated LFP battery banks supporting HVAC, lighting, kitchen, and device-charging circuits.",
+      es: "Cubiertas solares de doble propósito resistentes al granizo conectadas a bancos LFP que sostienen calefacción/aire, iluminación, cocina y carga de celulares."
+    },
+    why: {
+      en: "During normal school days, the array slashes district peak-demand electric bills; during ERCOT blackouts, it isolates automatically into a climate-controlled community triage shelter.",
+      es: "En días normales reduce drásticamente el recibo eléctrico escolar; durante apagones de ERCOT se convierte al instante en refugio climatizado para las familias."
+    },
+    helps: {
+      en: "Gives Eagle Pass families, seniors, and students an immediate 72°F warm-and-dry refuge during sub-freezing blackouts or extreme summer heat waves.",
+      es: "Brinda a familias, adultos mayores y estudiantes de Eagle Pass un refugio seguro a 72°F durante apagones invernales o calor extremo."
+    },
+    legacy: {
+      en: "Creates an everyday student shade asset and on-site STEM training showcase for future local energy technicians.",
+      es: "Crea infraestructura diaria de sombra escolar y una plataforma real de capacitación técnica para jóvenes locales."
+    }
+  },
+  {
+    id: "t4",
+    num: "TRACK 04",
+    isWater: false,
+    name: { en: "South Eagle Pass Solar Field", es: "Campo Solar Sur de Eagle Pass" },
+    hubLink: { en: "Powered by Hub 04 (Southern Wholesale & Bill-Offset Array)", es: "Alimentado por Nodo 04 (Generación y Ahorro Zona Sur)" },
+    telemetry: [
+      { label: { en: "Generation Design", es: "Capacidad Diseño" }, value: "4.5 MW", pct: 95 },
+      { label: { en: "Est. Grant Stack", es: "Presupuesto Subvención" }, value: "$4.6M–$5.2M", pct: 93 },
+      { label: { en: "Land Strategy", es: "Estrategia de Terreno" }, value: "Public / Trustee", pct: 100 },
+      { label: { en: "Local Tax Impact", es: "Impacto Impuesto Local" }, value: "$0.00", pct: 100 }
+    ],
+    how: {
+      en: "High-output bifacial ground array and containerized LFP storage deployed on idle public/tax-foreclosed parcels to stabilize southern feeder voltage and export daytime wholesale power.",
+      es: "Parque solar bifacial y baterías LFP en terrenos públicos o fiscales inactivos para estabilizar el voltaje del sector sur e inyectar energía mayorista."
+    },
+    why: {
+      en: "Putting dormant trustee parcels to work captures federal Direct-Pay reimbursements and wholesale ERCOT revenues that fund household bill-offset credits and 20-year upkeep.",
+      es: "Activar terrenos inactivos captura reembolsos federales de Pago Directo e ingresos mayoristas para financiar descuentos en recibos y mantenimiento por 20 años."
+    },
+    helps: {
+      en: "Strengthens grid stability across southern neighborhoods while building the community revenue pool that lowers participating families' monthly electric costs.",
+      es: "Refuerza la estabilidad eléctrica en colonias del sur mientras alimenta el fondo comunitario que reduce el gasto mensual de luz."
+    },
+    legacy: {
+      en: "Protected permanently inside a non-profit Community Land Trust so energy wealth stays in Eagle Pass.",
+      es: "Protegido permanentemente bajo un Fideicomiso Comunitario de Tierras para que la riqueza energética permanezca en Eagle Pass."
+    }
+  },
   {
     id: "t5",
     num: "TRACK 05",
@@ -7,7 +122,7 @@ window.TWF_TRACKS.push(
     name: { en: "North EP Solar & Water Hub", es: "Nodo Solar y Agua Norte EP" },
     hubLink: { en: "Powered by Hub 05 (North Solar + Booster Backup)", es: "Alimentado por Nodo 05 (Solar Norte + Respaldo)" },
     telemetry: [
-      { label: { en: "Water Pressure Maintained", es: "Presión de Agua Mantenida" }, value: "100%", pct: 100 },
+      { label: { en: "Booster Pressure Target", es: "Meta Presión de Agua" }, value: "Continuous", pct: 100 },
       { label: { en: "Grid Outage Buffer", es: "Respaldo Contra Apagón" }, value: "72+ Hrs", pct: 98 },
       { label: { en: "Clean Energy Output", es: "Producción Energía Limpia" }, value: "3.5 MW", pct: 95 },
       { label: { en: "Local Tax Impact", es: "Impacto Impuesto Local" }, value: "$0.00", pct: 100 }
@@ -17,16 +132,16 @@ window.TWF_TRACKS.push(
       es: "Parque solar de varios megavatios junto a bancos de baterías industriales LFP que suministran energía aislada a las estaciones de refuerzo de agua municipales, previniendo la pérdida de presión."
     },
     why: {
-      en: "Boil-water notices occur when electrical failure stops pumps. Direct-drive solar power ensures continuous operation, qualifying for FEMA hazard mitigation grants with a BCR well above 1.0.",
-      es: "Los avisos de hervir agua ocurren cuando las fallas eléctricas detienen las bombas. La energía solar garantiza operación continua, calificando para subsidios de FEMA con un BCR superior a 1.0."
+      en: "Boil-water notices occur when electrical failure stops pumps. Direct-drive solar-plus-storage supports continuous operation, aligning with FEMA hazard mitigation BCR > 1.0 criteria.",
+      es: "Los avisos de hervir agua ocurren cuando las fallas eléctricas detienen las bombas. La energía solar sostiene la operación continua, alineándose con subsidios de FEMA con BCR > 1.0."
     },
     helps: {
-      en: "Guarantees clean drinking water access for northern neighborhoods and schools during severe weather, eliminating the need for emergency water distribution.",
-      es: "Garantiza acceso a agua potable para vecindarios del norte y escuelas durante clima severo, eliminando la necesidad de distribución de agua de emergencia."
+      en: "Protects clean drinking water pressure for northern neighborhoods and schools during severe weather, reducing emergency bottled-water bottlenecks.",
+      es: "Protege la presión de agua potable para vecindarios del norte y escuelas durante clima severo, reduciendo crisis de distribución de agua."
     },
     legacy: {
-      en: " Secures municipal water infrastructure against climate extremes for the next three decades without increasing municipal debt.",
-      es: "Asegura la infraestructura de agua municipal contra extremos climáticos por las próximas tres décadas sin incrementar la deuda municipal."
+      en: "Hardens municipal water distribution against climate extremes for decades without increasing municipal debt.",
+      es: "Asegura la infraestructura de agua municipal contra extremos climáticos por décadas sin incrementar la deuda municipal."
     }
   },
   {
@@ -34,28 +149,28 @@ window.TWF_TRACKS.push(
     num: "TRACK 06",
     isWater: false,
     name: { en: "El Indio Solar Field", es: "Campo Solar El Indio" },
-    hubLink: { en: "Powered by Hub 06 (Southwest Generation Array)", es: "Alimentado por Nodo 06 (Arreglo de Generación Suroeste)" },
+    hubLink: { en: "Powered by Hub 06 (Southwest Rural & Ag Array)", es: "Alimentado por Nodo 06 (Arreglo Rural y Agrícola Suroeste)" },
     telemetry: [
       { label: { en: "Solar Generation Capacity", es: "Capacidad Generación Solar" }, value: "5.0 MW", pct: 96 },
-      { label: { en: "Grid Injection Efficiency", es: "Eficiencia Inyección a Red" }, value: "98%", pct: 98 },
-      { label: { en: "Environmental Footprint", es: "Huella Ambiental" }, value: "Minimal", pct: 100 },
-      { label: { en: "Direct-Pay Funding", es: "Financiamiento Pago Directo" }, value: "Up to 50%", pct: 90 }
+      { label: { en: "Inverter Efficiency", es: "Eficiencia de Conversión" }, value: "98%", pct: 98 },
+      { label: { en: "Est. Grant Stack", es: "Presupuesto Subvención" }, value: "$5.1M–$5.8M", pct: 94 },
+      { label: { en: "Local Tax Impact", es: "Impacto Impuesto Local" }, value: "$0.00", pct: 100 }
     ],
     how: {
-      en: "Utility-scale ground-mounted solar installation utilizing high-efficiency bifacial modules to maximize energy harvest along the El Indio corridor.",
-      es: "Instalación solar montada en suelo a escala de servicio público utilizando módulos bifaciales de alta eficiencia para maximizar la cosecha de energía a lo largo del corredor El Indio."
+      en: "Utility-scale ground-mounted bifacial solar installation and battery buffer engineered along the El Indio corridor to support rural feeders and agricultural pumping resilience.",
+      es: "Instalación solar bifacial a escala comunitaria con respaldo en baterías en el corredor El Indio para sostener líneas rurales y bombeo agrícola."
     },
     why: {
-      en: "Monetizes underutilized land while capturing federal tax credits under the Inflation Reduction Act, turning sunshine into direct revenue for local infrastructure maintenance.",
-      es: "Monetiza terrenos subutilizados mientras captura créditos fiscales federales bajo la Ley de Reducción de Inflación, convirtiendo la luz solar en ingresos directos para mantenimiento."
+      en: "Combines USDA rural energy grants with federal Direct-Pay credits on underutilized land, turning abundant border sunshine into long-term infrastructure revenue.",
+      es: "Combina subsidios de energía rural con créditos federales de Pago Directo en terrenos subutilizados, convirtiendo el sol en ingresos para mantenimiento local."
     },
     helps: {
-      en: "Injects massive amounts of clean power into the local grid, stabilizing voltage for nearby agricultural and residential users.",
-      es: "Inyecta grandes cantidades de energía limpia a la red local, estabilizando el voltaje para usuarios agrícolas y residenciales cercanos."
+      en: "Stabilizes voltage for El Indio families and farms facing drought pumping costs and long rural outage recovery times.",
+      es: "Estabiliza el voltaje para familias y agricultores de El Indio afectados por costos de bombeo en sequía y apagones rurales prolongados."
     },
     legacy: {
-      en: "Establishes Eagle Pass as a regional leader in renewable energy generation, creating a permanent revenue stream for community projects.",
-      es: "Establece a Eagle Pass como líder regional en generación de energía renovable, creando un flujo de ingresos permanente para proyectos comunitarios."
+      en: "Anchors southern Maverick County inside the regional clean-energy endowment and local technician career pipeline.",
+      es: "Integra al sur del Condado de Maverick en el fondo regional de energía limpia y empleos técnicos permanentes."
     }
   },
   {
@@ -67,53 +182,53 @@ window.TWF_TRACKS.push(
     telemetry: [
       { label: { en: "Community Coverage", es: "Cobertura Comunitaria" }, value: "Regional", pct: 94 },
       { label: { en: "Battery Storage Capacity", es: "Capacidad Almacenamiento" }, value: "5.0 MWh", pct: 92 },
-      { label: { en: "Storm Hardening Level", es: "Nivel Refuerzo de Tormenta" }, value: "Extreme", pct: 100 },
+      { label: { en: "Storm Hardening Level", es: "Nivel Refuerzo Tormenta" }, value: "Hail / Flood", pct: 100 },
       { label: { en: "Local Tax Impact", es: "Impacto Impuesto Local" }, value: "$0.00", pct: 100 }
     ],
     how: {
-      en: "Microgrid node combining local solar generation with robust battery storage to serve as an independent energy island for the Quemado area during transmission line failures.",
-      es: "Nodo de microrred que combina generación solar local con almacenamiento robusto en baterías para servir como isla energética independiente para el área de Quemado."
+      en: "Microgrid node combining local solar generation with 5.0 MWh of flood-elevated LFP battery storage to operate as an energy island for Quemado during transmission line failures.",
+      es: "Nodo de microrred que combina generación solar local con 5.0 MWh en baterías LFP elevadas para operar como isla energética en Quemado ante fallas de transmisión."
     },
     why: {
-      en: "Remote communities suffer longest during grid outages. On-site generation and storage eliminate reliance on vulnerable long-distance transmission lines.",
-      es: "Las comunidades remotas sufren más durante apagones. La generación y almacenamiento en el sitio eliminan la dependencia de líneas de transmisión vulnerables."
+      en: "Outlying rural communities wait longest for utility crews after storms. On-site generation and storage reduce dependence on exposed long-distance feeder lines.",
+      es: "Las comunidades rurales esperan más tiempo tras una tormenta. La generación y baterías locales reducen la dependencia de líneas lejanas vulnerables."
     },
     helps: {
-      en: "Keeps local communications, water wells, and refrigeration active for rural residents when the main grid goes down.",
-      es: "Mantiene las comunicaciones locales, pozos de agua y refrigeración activos para los residentes rurales cuando la red principal falla."
+      en: "Supports local communications, water pumps, agricultural operations, and home refrigeration for Quemado residents when the main grid drops.",
+      es: "Sostiene comunicaciones locales, bombas de agua, actividad agrícola y refrigeración para los residentes de Quemado cuando cae la red principal."
     },
     legacy: {
-      en: "Ensures no community in Maverick County is left in the dark, providing equitable infrastructure resilience.",
-      es: "Asegura que ninguna comunidad en el Condado de Maverick se quede a oscuras, proporcionando resiliencia de infraestructura equitativa."
+      en: "Delivers equitable infrastructure resilience across northern Maverick County so rural families are never an afterthought.",
+      es: "Brinda resiliencia equitativa en el norte del Condado de Maverick para que ninguna comunidad rural quede atrás."
     }
   },
   {
     id: "t8",
     num: "TRACK 08",
     isWater: true,
-    name: { en: "Rio Grande Water Works Telemetry", es: "Telemetría de la Planta de Agua del Río Grande" },
-    hubLink: { en: "Powered by Hub 08 (River Water Works Microgrid)", es: "Alimentado por Nodo 08 (Microrred de Agua del Río)" },
+    name: { en: "Water Works Telemetry & RO Purification", es: "Telemetría de Agua y Purificación por Ósmosis" },
+    hubLink: { en: "Powered by Hub 08 (Off-Grid Water Sovereignty Microgrid)", es: "Alimentado por Nodo 08 (Microrred de Soberanía Hídrica)" },
     telemetry: [
-      { label: { en: "Water Processing Rate", es: "Tasa Procesamiento Agua" }, value: "3-5 MGD", pct: 95 },
-      { label: { en: "Telemetry Uptime", es: "Tiempo Activo Telemetría" }, value: "99.9%", pct: 100 },
-      { label: { en: "Flood Protection", es: "Protección Contra Inundaciones" }, value: "Submersible", pct: 98 },
-      { label: { en: "Energy Independence", es: "Independencia Energética" }, value: "100%", pct: 100 }
+      { label: { en: "Water Processing Target", es: "Capacidad Procesamiento" }, value: "3–5 MGD", pct: 95 },
+      { label: { en: "Modular RO Node Output", es: "Salida Nodo Ósmosis" }, value: "10,000 GPD", pct: 94 },
+      { label: { en: "Flood & Freeze Armor", es: "Blindaje Frío / Inundación" }, value: "Hardened", pct: 98 },
+      { label: { en: "Local Tax Impact", es: "Impacto Impuesto Local" }, value: "$0.00", pct: 100 }
     ],
     how: {
-      en: "Hardened telemetry systems and submersible pumping power backups ensuring continuous raw water intake and treatment from the Rio Grande regardless of grid status.",
-      es: "Sistemas de telemetría reforzados y respaldo de energía para bombeo sumergible que aseguran la toma y tratamiento continuo de agua del Río Grande sin importar el estado de la red."
+      en: "Solar-driven reverse-osmosis reclamation and hardened pumping telemetry purifying brackish groundwater and non-potable effluent without competing with Rio Grande municipal water rights.",
+      es: "Purificación por ósmosis inversa alimentada con energía solar y telemetría reforzada para tratar agua salobre o efluentes sin competir con los derechos municipales del Río Grande."
     },
     why: {
-      en: "Loss of water treatment capability is an immediate public health crisis. Solar-plus-storage powering critical telemetry guarantees compliance and continuous clean water delivery.",
-      es: "La pérdida de capacidad de tratamiento de agua es una crisis de salud pública inmediata. Energía solar y almacenamiento para telemetría garantizan cumplimiento y entrega de agua."
+      en: "Dedicated federal and state water-conservation grants fund drought-proof reuse and freeze-armored telemetry while off-grid solar removes the single largest cost of RO treatment: electricity.",
+      es: "Subsidios federales y estatales de conservación financian el reúso contra la sequía mientras la energía solar elimina el mayor costo de la ósmosis inversa: la electricidad."
     },
     helps: {
-      en: "Secures the primary water source for the entire city, preventing shutdowns of essential services and protecting public health.",
-      es: "Asegura la fuente de agua primaria para toda la ciudad, previniendo paradas de servicios esenciales y protegiendo la salud pública."
+      en: "Protects citywide water pressure against freeze blackouts while creating supplemental purified water for agricultural, industrial, and emergency resilience.",
+      es: "Protege la presión de agua contra heladas y genera agua purificada adicional para uso agrícola, industrial y emergencias."
     },
     legacy: {
-      en: "Guarantees water security for generations, underpinning all future economic and community development.",
-      es: "Garantiza la seguridad hídrica por generaciones, apuntalando todo el desarrollo económico y comunitario futuro."
+      en: "Builds long-term border water security to sustain families, farmers, and economic growth across Maverick County.",
+      es: "Construye seguridad hídrica fronteriza a largo plazo para sostener familias, agricultores y crecimiento económico."
     }
   }
-);
+];
