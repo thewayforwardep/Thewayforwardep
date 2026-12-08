@@ -61,29 +61,29 @@ window.TWF_TRACKS = [
     id: "t3",
     num: "TRACK 03",
     isWater: false,
-    name: { en: "EPHS 500-Person Warm & Dry Storm Shelter", es: "Refugio Climático EPHS para 500 Personas" },
-    hubLink: { en: "Powered by Hub 03 (High School Resilience Canopy)", es: "Alimentado por Nodo 03 (Cubierta Solar Preparatoria)" },
+    name: { en: "EPISD District-Wide School Solar & Backup Network", es: "Red Solar y Respaldo en Escuelas de EPISD" },
+    hubLink: { en: "Powered by Hub 03 (Elementaries, C.C. Winn & EPHS Campuses)", es: "Alimentado por Nodo 03 (Primarias, C.C. Winn y EPHS)" },
     telemetry: [
-      { label: { en: "Shelter Capacity", es: "Capacidad Refugio" }, value: "500+ People", pct: 96 },
-      { label: { en: "Interior Climate Target", es: "Meta Clima Interior" }, value: "72°F", pct: 100 },
-      { label: { en: "Est. Monthly Savings", es: "Ahorro Mensual Est." }, value: "~$16,000/mo", pct: 94 },
+      { label: { en: "Campus Coverage", es: "Cobertura Escolar" }, value: "District-Wide", pct: 100 },
+      { label: { en: "Classroom Climate Target", es: "Meta Clima Escolar" }, value: "72°F", pct: 100 },
+      { label: { en: "Flagship Hub Relief", es: "Ahorro Base por Nodo" }, value: "~$16,000/mo", pct: 94 },
       { label: { en: "Local Tax Impact", es: "Impacto Impuesto Local" }, value: "$0.00", pct: 100 }
     ],
     how: {
-      en: "Dual-purpose hail-hardened solar canopies over school parking and recreation zones wired into dedicated LFP battery banks supporting HVAC, lighting, kitchen, and device-charging circuits.",
-      es: "Cubiertas solares de doble propósito resistentes al granizo conectadas a bancos LFP que sostienen calefacción/aire, iluminación, cocina y carga de celulares."
+      en: "Hail-hardened solar canopies across EPISD campuses—from elementary schools to C.C. Winn and EPHS—wired into flood-elevated LFP battery banks supporting classroom HVAC, lighting, cafeteria refrigeration, and IT circuits.",
+      es: "Cubiertas solares resistentes al granizo en planteles de EPISD—desde primarias hasta C.C. Winn y EPHS—conectadas a bancos LFP elevados que sostienen aire acondicionado, iluminación, refrigeración escolar y redes."
     },
     why: {
-      en: "During normal school days, the array slashes district peak-demand electric bills; during ERCOT blackouts, it isolates automatically into a climate-controlled community triage shelter.",
-      es: "En días normales reduce drásticamente el recibo eléctrico escolar; durante apagones de ERCOT se convierte al instante en refugio climatizado para las familias."
+      en: "During normal school days, campus arrays slash district peak-demand utility bills; during ERCOT grid drops, microgrids isolate in 0.011s to prevent costly food spoilage, burst pipes, and lost instructional days.",
+      es: "En días normales los arreglos reducen drásticamente el gasto eléctrico del distrito; en apagones de ERCOT se aíslan en 0.011s evitando pérdida de alimentos, tuberías rotas y suspensión de clases."
     },
     helps: {
-      en: "Gives Eagle Pass families, seniors, and students an immediate 72°F warm-and-dry refuge during sub-freezing blackouts or extreme summer heat waves.",
-      es: "Brinda a familias, adultos mayores y estudiantes de Eagle Pass un refugio seguro a 72°F durante apagones invernales o calor extremo."
+      en: "Keeps Eagle Pass students and teachers in powered, climate-controlled classrooms while freeing up district utility dollars and providing shaded parking and recreation areas.",
+      es: "Mantiene a estudiantes y maestros de Eagle Pass con aulas climatizadas y energía continua mientras libera presupuesto escolar y brinda sombra en estacionamientos y canchas."
     },
     legacy: {
-      en: "Creates an everyday student shade asset and on-site STEM training showcase for future local energy technicians.",
-      es: "Crea infraestructura diaria de sombra escolar y una plataforma real de capacitación técnica para jóvenes locales."
+      en: "Anchors a hands-on CTE solar, electrical, and battery trades pipeline across EPHS and C.C. Winn so local graduates step directly into certified infrastructure careers.",
+      es: "Consolida una plataforma práctica de capacitación técnica (CTE) en EPHS y C.C. Winn para que los jóvenes locales accedan a carreras técnicas certificadas sin salir del condado."
     }
   },
   {
