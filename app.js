@@ -8,12 +8,12 @@
       en: {
         title: "Hour 0: Storm Front Hits Maverick County",
         bad: "Violent 4-second power flicker hits Eagle Pass homes as ERCOT grid frequency collapses.",
-        good: "0.011-second micro-flicker (10x faster than a blink). Hospital, 911, water pumps & 500-person shelter stay 72°F warm & dry."
+        good: "0.011-second micro-flicker (10x faster than a blink). Hospital, 911, water pumps & all EPISD school resilience hubs stay 72°F warm & powered."
       },
       es: {
         title: "Hora 0: Frente de Tormenta Golpea el Condado de Maverick",
         bad: "Violento parpadeo de 4 segundos golpea hogares en Eagle Pass al colapsar la frecuencia de ERCOT.",
-        good: "Micro-cambio de 0.011 segundos (10x más rápido que un parpadeo). Hospital, 911, bombas de agua y refugio de 500 personas siguen a 72°F."
+        good: "Micro-cambio de 0.011 segundos (10x más rápido que un parpadeo). Hospital, 911, bombas de agua y todos los planteles de EPISD siguen a 72°F y con energía."
       }
     },
     {
@@ -60,12 +60,12 @@
       en: {
         title: "Hour 72: Storm Clears — Zero Lives Lost to Cold",
         bad: "Days of structural damage, burst plumbing, and crippling recovery bills leave families behind for years.",
-        good: "Seamless 0.011s reconnection to ERCOT. Zero pipe bursts at critical hubs, zero shelter evacuations, and $0.00 local tax increase."
+        good: "Seamless 0.011s reconnection to ERCOT. Zero pipe bursts at critical hubs, zero campus shutdowns across EPISD, and $0.00 local tax increase."
       },
       es: {
         title: "Hora 72: Pasa la Tormenta — Cero Pérdidas por el Frío",
         bad: "Días de daños, tuberías rotas y cuentas impagables dejan atrás a las familias por años.",
-        good: "Reconexión perfecta de 0.011s a ERCOT. Cero tuberías rotas en nodos críticos, cero evacuaciones y $0.00 aumento de impuestos."
+        good: "Reconexión perfecta de 0.011s a ERCOT. Cero tuberías rotas en nodos críticos, cero cierres en planteles de EPISD y $0.00 aumento de impuestos."
       }
     }
   ];
