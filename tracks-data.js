@@ -90,29 +90,29 @@ window.TWF_TRACKS = [
     id: "t4",
     num: "TRACK 04",
     isWater: false,
-    name: { en: "South Eagle Pass Solar Field", es: "Campo Solar Sur de Eagle Pass" },
+    name: { en: "South Eagle Pass Corridor Solar Field", es: "Campo Solar Corredor Sur de Eagle Pass" },
     hubLink: { en: "Powered by Hub 04 (Southern Wholesale & Bill-Offset Array)", es: "Alimentado por Nodo 04 (Generación y Ahorro Zona Sur)" },
     telemetry: [
       { label: { en: "Generation Design", es: "Capacidad Diseño" }, value: "4.5 MW", pct: 95 },
       { label: { en: "Est. Grant Stack", es: "Presupuesto Subvención" }, value: "$4.6M–$5.2M", pct: 93 },
-      { label: { en: "Land Strategy", es: "Estrategia de Terreno" }, value: "Public / Trustee", pct: 100 },
+      { label: { en: "Land Strategy", es: "Estrategia de Terreno" }, value: "Public Corridors", pct: 100 },
       { label: { en: "Local Tax Impact", es: "Impacto Impuesto Local" }, value: "$0.00", pct: 100 }
     ],
     how: {
-      en: "High-output bifacial ground array and containerized LFP storage deployed on idle public/tax-foreclosed parcels to stabilize southern feeder voltage and export daytime wholesale power.",
-      es: "Parque solar bifacial y baterías LFP en terrenos públicos o fiscales inactivos para estabilizar el voltaje del sector sur e inyectar energía mayorista."
+      en: "High-output bifacial ground array and containerized LFP storage deployed across open public acreage, utility buffer lands, and right-of-way corridors to stabilize southern feeder voltage and export daytime wholesale power.",
+      es: "Parque solar bifacial y baterías LFP en terrenos públicos abiertos, zonas de amortiguamiento y corredores de derecho de vía para estabilizar el voltaje del sector sur e inyectar energía mayorista."
     },
     why: {
-      en: "Putting dormant trustee parcels to work captures federal Direct-Pay reimbursements and wholesale ERCOT revenues that fund household bill-offset credits and 20-year upkeep.",
-      es: "Activar terrenos inactivos captura reembolsos federales de Pago Directo e ingresos mayoristas para financiar descuentos en recibos y mantenimiento por 20 años."
+      en: "Activating open utility corridors and public buffer acreage captures federal Direct-Pay reimbursements and wholesale ERCOT revenues that fund household bill-offset credits and 20-year upkeep.",
+      es: "Activar corredores públicos abiertos y zonas de amortiguamiento captura reembolsos federales de Pago Directo e ingresos mayoristas para financiar descuentos en recibos y mantenimiento por 20 años."
     },
     helps: {
       en: "Strengthens grid stability across southern neighborhoods while building the community revenue pool that lowers participating families' monthly electric costs.",
       es: "Refuerza la estabilidad eléctrica en colonias del sur mientras alimenta el fondo comunitario que reduce el gasto mensual de luz."
     },
     legacy: {
-      en: "Protected permanently inside a non-profit Community Land Trust so energy wealth stays in Eagle Pass.",
-      es: "Protegido permanentemente bajo un Fideicomiso Comunitario de Tierras para que la riqueza energética permanezca en Eagle Pass."
+      en: "Protected long-term inside a non-profit Community Land Trust so energy wealth stays in Eagle Pass.",
+      es: "Protegido a largo plazo bajo un Fideicomiso Comunitario de Tierras para que la riqueza energética permanezca en Eagle Pass."
     }
   },
   {
@@ -148,7 +148,7 @@ window.TWF_TRACKS = [
     id: "t6",
     num: "TRACK 06",
     isWater: false,
-    name: { en: "El Indio Solar Field", es: "Campo Solar El Indio" },
+    name: { en: "El Indio Ag & Canal Corridor Solar Field", es: "Campo Solar Agrícola y Corredor El Indio" },
     hubLink: { en: "Powered by Hub 06 (Southwest Rural & Ag Array)", es: "Alimentado por Nodo 06 (Arreglo Rural y Agrícola Suroeste)" },
     telemetry: [
       { label: { en: "Solar Generation Capacity", es: "Capacidad Generación Solar" }, value: "5.0 MW", pct: 96 },
@@ -157,16 +157,16 @@ window.TWF_TRACKS = [
       { label: { en: "Local Tax Impact", es: "Impacto Impuesto Local" }, value: "$0.00", pct: 100 }
     ],
     how: {
-      en: "Utility-scale ground-mounted bifacial solar installation and battery buffer engineered along the El Indio corridor to support rural feeders and agricultural pumping resilience.",
-      es: "Instalación solar bifacial a escala comunitaria con respaldo en baterías en el corredor El Indio para sostener líneas rurales y bombeo agrícola."
+      en: "Utility-scale bifacial solar installation, canal-easement canopies, and battery buffer engineered along the El Indio corridor to support rural feeders and agricultural pumping resilience.",
+      es: "Instalación solar bifacial a escala comunitaria, cubiertas sobre servidumbres de canales y respaldo en baterías en el corredor El Indio para sostener líneas rurales y bombeo agrícola."
     },
     why: {
-      en: "Combines USDA rural energy grants with federal Direct-Pay credits on underutilized land, turning abundant border sunshine into long-term infrastructure revenue.",
-      es: "Combina subsidios de energía rural con créditos federales de Pago Directo en terrenos subutilizados, convirtiendo el sol en ingresos para mantenimiento local."
+      en: "Combines USDA rural energy grants with federal Direct-Pay credits across open corridor acreage and irrigation easements, turning border sunshine into long-term infrastructure revenue.",
+      es: "Combina subsidios de energía rural con créditos federales de Pago Directo en corredores abiertos y servidumbres de riego, convirtiendo el sol en ingresos para mantenimiento local."
     },
     helps: {
-      en: "Stabilizes voltage for El Indio families and farms facing drought pumping costs and long rural outage recovery times.",
-      es: "Estabiliza el voltaje para familias y agricultores de El Indio afectados por costos de bombeo en sequía y apagones rurales prolongados."
+      en: "Stabilizes voltage and reduces evaporation for El Indio families and farms facing drought pumping costs and long rural outage recovery times.",
+      es: "Estabiliza el voltaje y reduce la evaporación para familias y agricultores de El Indio afectados por costos de bombeo en sequía y apagones rurales prolongados."
     },
     legacy: {
       en: "Anchors southern Maverick County inside the regional clean-energy endowment and local technician career pipeline.",
@@ -198,8 +198,8 @@ window.TWF_TRACKS = [
       es: "Sostiene comunicaciones locales, bombas de agua, actividad agrícola y refrigeración para los residentes de Quemado cuando cae la red principal."
     },
     legacy: {
-      en: "Delivers equitable infrastructure resilience across northern Maverick County so rural families are never an afterthought.",
-      es: "Brinda resiliencia equitativa en el norte del Condado de Maverick para que ninguna comunidad rural quede atrás."
+      en: "Delivers equitable infrastructure resilience across northern Maverick County so rural families are not left waiting on distant grid repairs.",
+      es: "Brinda resiliencia equitativa en el norte del Condado de Maverick para que las familias rurales no dependan de reparaciones lejanas."
     }
   },
   {
@@ -219,8 +219,8 @@ window.TWF_TRACKS = [
       es: "Purificación por ósmosis inversa alimentada con energía solar y telemetría reforzada para tratar agua salobre o efluentes sin competir con los derechos municipales del Río Grande."
     },
     why: {
-      en: "Dedicated federal and state water-conservation grants fund drought-proof reuse and freeze-armored telemetry while off-grid solar removes the single largest cost of RO treatment: electricity.",
-      es: "Subsidios federales y estatales de conservación financian el reúso contra la sequía mientras la energía solar elimina el mayor costo de la ósmosis inversa: la electricidad."
+      en: "Dedicated federal and state water-conservation grants fund drought-proof reuse and freeze-armored telemetry while off-grid solar offsets the single largest operating cost of RO treatment: electricity.",
+      es: "Subsidios federales y estatales de conservación financian el reúso contra la sequía mientras la energía solar compensa el mayor costo operativo de la ósmosis inversa: la electricidad."
     },
     helps: {
       en: "Protects citywide water pressure against freeze blackouts while creating supplemental purified water for agricultural, industrial, and emergency resilience.",
