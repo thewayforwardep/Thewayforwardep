@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>The Way Forward | Eagle Pass & Maverick County</title>
+    <title>The Way Forward EP | Municipal Relief & Infrastructure Stack</title>
     <style>
         :root {
             --bg-black: #050507;
@@ -30,7 +30,7 @@
             color: var(--text-primary);
             line-height: 1.6;
             padding: 2rem 5%;
-            max-width: 1040px;
+            max-width: 1200px;
             margin: 0 auto;
         }
 
@@ -92,19 +92,29 @@
             background: rgba(250, 204, 21, 0.05);
         }
 
-        .lang-toggle-btn {
-            border-color: var(--accent-yellow);
-            color: var(--accent-yellow);
+        /* Relief Banner */
+        .relief-banner {
+            background: rgba(59, 130, 246, 0.08);
+            border: 1px solid rgba(59, 130, 246, 0.25);
+            border-left: 4px solid var(--accent-blue);
+            border-radius: 10px;
+            padding: 1.25rem 1.5rem;
+            margin-bottom: 2rem;
+            font-size: 0.95rem;
+            color: #d1d2dc;
         }
 
-        /* Hero / Bio Banner */
+        .relief-banner strong {
+            color: #fff;
+        }
+
+        /* Hero */
         .hero {
             background: linear-gradient(145deg, #161922, #0d0f14);
             border: 1px solid var(--border-subtle);
             border-radius: 12px;
-            padding: 3rem 2rem;
-            margin-bottom: 2.5rem;
-            position: relative;
+            padding: 3.5rem 2rem;
+            margin-bottom: 3rem;
         }
 
         .tag-badge {
@@ -122,125 +132,119 @@
         }
 
         h1 {
-            font-size: clamp(2rem, 6vw, 3.2rem);
+            font-size: clamp(2rem, 5vw, 3rem);
             font-weight: 900;
             line-height: 1.1;
-            letter-spacing: -0.02em;
-            margin-bottom: 1.25rem;
+            letter-spacing: -0.02e;
+            margin-bottom: 1.2rem;
             text-transform: uppercase;
         }
 
-        .bio-text {
-            font-size: 1.1rem;
-            color: #d1d2dc;
-            max-width: 780px;
-            margin-bottom: 1.5rem;
+        .subtitle {
+            font-size: 1.15rem;
+            color: var(--text-secondary);
+            max-width: 850px;
+            margin-bottom: 2rem;
         }
 
-        .bio-text strong {
+        .hero-bio {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 8px;
+            padding: 1.5rem;
+            max-width: 850px;
+            font-size: 0.95rem;
+            color: #cbd5e1;
+            border-left: 3px solid var(--accent-yellow);
+        }
+
+        /* Nav Bar */
+        nav {
+            display: flex;
+            gap: 1rem;
+            border-bottom: 1px solid var(--border-subtle);
+            padding-bottom: 1rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        nav button {
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            padding: 0.5rem 0;
+            position: relative;
+            transition: color 0.2s;
+        }
+
+        nav button.active, nav button:hover {
             color: #fff;
-            background: rgba(250, 204, 21, 0.15);
-            padding: 0 0.2rem;
-            border-radius: 4px;
         }
 
-        /* Section Cards */
-        section {
+        nav button::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: var(--accent-yellow);
+            transform: scaleX(0);
+            transition: transform 0.2s;
+        }
+
+        nav button.active::after {
+            transform: scaleX(1);
+        }
+
+        /* Sections */
+        .section-content {
+            display: none;
+        }
+
+        .section-content.active {
+            display: block;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .card {
             background: var(--bg-card);
             border: 1px solid var(--border-subtle);
             border-radius: 12px;
-            padding: 2.5rem;
-            margin-bottom: 2.5rem;
+            padding: 2rem;
         }
 
-        h2 {
-            font-size: 1.75rem;
-            font-weight: 800;
-            margin-bottom: 0.75rem;
-            text-transform: uppercase;
-        }
-
-        .section-desc {
-            color: var(--text-secondary);
-            margin-bottom: 1.75rem;
-            font-size: 1rem;
-        }
-
-        /* Comparison Grid */
-        .comp-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-            gap: 1.5rem;
-        }
-
-        .comp-col {
-            background: var(--bg-elevated);
-            border: 1px solid var(--border-subtle);
-            border-radius: 10px;
-            padding: 1.75rem;
-        }
-
-        .comp-col.city-risk {
-            border-top: 4px solid var(--accent-red);
-        }
-
-        .comp-col.our-plan {
-            border-top: 4px solid var(--accent-yellow);
-        }
-
-        .comp-header {
-            font-size: 1.2rem;
-            font-weight: 800;
+        .card h3 {
+            font-size: 1.25rem;
             margin-bottom: 1rem;
+            color: #fff;
+        }
+
+        /* Form */
+        .hazard-form {
             display: flex;
-            align-items: center;
-            justify-content: space-between;
-        }
-
-        .comp-list {
-            list-style: none;
-        }
-
-        .comp-list li {
-            position: relative;
-            padding-left: 1.5rem;
-            margin-bottom: 1rem;
-            font-size: 0.95rem;
-        }
-
-        .comp-list li::before {
-            content: "×";
-            position: absolute;
-            left: 0;
-            color: var(--accent-red);
-            font-weight: bold;
-        }
-
-        .comp-col.our-plan .comp-list li::before {
-            content: "✓";
-            color: var(--accent-green);
-        }
-
-        /* Intake Form */
-        .form-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
+            flex-direction: column;
             gap: 1.25rem;
-            margin-bottom: 1.25rem;
-        }
-
-        @media (max-width: 650px) {
-            .form-grid { grid-template-columns: 1fr; }
+            max-width: 700px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 12px;
+            padding: 2rem;
         }
 
         .form-group {
             display: flex;
             flex-direction: column;
             gap: 0.5rem;
-        }
-
-        .form-group.full-width {
-            grid-column: 1 / -1;
         }
 
         label {
@@ -253,48 +257,33 @@
         input, select, textarea {
             background: var(--bg-black);
             border: 1px solid var(--border-subtle);
-            color: #fff;
-            padding: 0.85rem 1rem;
             border-radius: 6px;
-            font-family: inherit;
+            padding: 0.75rem;
+            color: #fff;
             font-size: 1rem;
-            width: 100%;
         }
 
-        input:focus, select:focus, textarea:focus {
-            outline: none;
-            border-color: var(--accent-yellow);
-        }
-
-        textarea {
-            resize: vertical;
-            min-height: 120px;
-        }
-
-        .btn-submit {
-            background-color: var(--accent-yellow);
-            color: #000;
+        button.submit-btn {
+            background: var(--accent-yellow);
+            color: var(--bg-black);
             border: none;
-            padding: 1.1rem 2rem;
+            padding: 1rem;
             font-weight: 900;
+            font-size: 1rem;
             border-radius: 6px;
             cursor: pointer;
-            font-size: 1rem;
             text-transform: uppercase;
             letter-spacing: 0.05em;
-            transition: opacity 0.2s;
-        }
-
-        .btn-submit:hover {
-            opacity: 0.9;
+            margin-top: 1rem;
         }
 
         footer {
             text-align: center;
             font-size: 0.8rem;
             color: var(--text-secondary);
-            padding-top: 2rem;
+            padding-top: 4rem;
             border-top: 1px solid var(--border-subtle);
+            margin-top: 4rem;
         }
     </style>
 </head>
@@ -305,118 +294,104 @@
             <span class="dot-yellow"></span> THE WAY FORWARD • MAVERICK COUNTY
         </a>
         <div class="strip-links">
-            <a href="#bio" class="mini-link">The Mission</a>
-            <a href="#comparison" class="mini-link">City Debt vs. Our Reality</a>
-            <a href="#intake" class="mini-link">Log Precinct Needs</a>
-            <button type="button" class="mini-link lang-toggle-btn" id="langBtn">ES / EN</button>
+            <a href="Ledger.html" class="mini-link">Open Ledger →</a>
+            <button type="button" class="mini-link" id="langBtn">ES / EN</button>
         </div>
     </div>
 
-    <!-- BIO / INTRO SECTION -->
-    <section class="hero" id="bio">
-        <span class="tag-badge">Built by the Community • Zero Tax Hikes</span>
-        <h1>We’re running this by the citizens, <br><span style="color: var(--accent-yellow);">not the backrooms.</span></h1>
-        
-        <p class="bio-text">
-            I’m a <strong>27-year-old from Eagle Pass</strong>. I didn't go to some Ivy League boardroom to draft this—I learned everything I know in the dirt, on job sites, working right next to superintendents. 
-        </p>
-        <p class="bio-text">
-            I hit rock bottom, found my faith in Jesus Christ, and realized I couldn't just stand by while our town gets saddled with debt and our river gets put at risk. I saw the blueprints. I know how the suits play the game, how they gatekeep grants, and how they pass the cost onto you.
-        </p>
-        <p class="bio-text" style="margin-bottom: 0;">
-            <strong>This isn't a political campaign.</strong> I’m not asking for your follow, your like, or your vote. I’m handing you the construction blueprint. We are taking the sauce they use to hide these funds, making it dead-simple, and delivering infrastructure that actually serves Eagle Pass.
-        </p>
-    </section>
+    <div class="relief-banner">
+        <strong>OPERATIONAL RELIEF VALVE:</strong> This initiative imposes zero cost, zero competition, and zero administrative burden on City/County staff. We execute external grant-stacking engineering so local leadership can focus on governance while infrastructure gets hardened.
+    </div>
 
-    <!-- SIDE BY SIDE COMPARISON -->
-    <section id="comparison">
-        <h2>Your Taxes, Your River — Who’s Looking Out For Them?</h2>
-        <p class="section-desc">Look at the math. The city borrows against your future for vanity projects. We tap federal funds to fortify your grid and protect your water.</p>
+    <section class="hero">
+        <span class="tag-badge">Civil Infrastructure • Grant Stacked • Non-Political</span>
+        <h1 id="heroTitle">Turning federal dollars into local steel, concrete, and solar.</h1>
+        <p class="subtitle" id="heroSubtitle">We are a boots-on-the-ground execution unit—not a campaign. By matching federal disaster-mitigation grants directly to city and county utility assets, we relieve operational overhead without touching local tax revenue.</p>
 
-        <div class="comp-grid">
-            <!-- CITY RISK -->
-            <div class="comp-col city-risk">
-                <div class="comp-header">
-                    <span>The City's Route</span>
-                    <span style="color: var(--accent-red); font-size: 0.85rem;">High Risk</span>
-                </div>
-                <ul class="comp-list">
-                    <li><strong>$75M Bond Debt:</strong> Puts the burden directly on local property taxes for decades.</li>
-                    <li><strong>Water Park Priorities:</strong> Borrowing millions for entertainment while basic infrastructure stalls.</li>
-                    <li><strong>River Pipeline Risk:</strong> Drilling or running natural gas lines through our shared water source.</li>
-                    <li><strong>Closed-Door Deals:</strong> No clear public oversight on where the money actually goes.</li>
-                </ul>
-            </div>
-
-            <!-- OUR PLAN -->
-            <div class="comp-col our-plan">
-                <div class="comp-header">
-                    <span>Our Construction Blueprint</span>
-                    <span style="color: var(--accent-yellow); font-size: 0.85rem;">$0 Tax Increase</span>
-                </div>
-                <ul class="comp-list">
-                    <li><strong>Federal Grant Stacking:</strong> Direct-Pay clean energy credits and grants foot the bill, not your paycheck.</li>
-                    <li><strong>Grid & River Shield:</strong> Solar microgrids with battery backups to stop blackouts.</li>
-                    <li><strong>Osmosis Water Reclamation:</strong> Industrial water treatment to protect the Rio Grande, not drill it.</li>
-                    <li><strong>4-Lock Public Escrow:</strong> Every dollar watched by citizens with open-book quarterly reporting.</li>
-                </ul>
-            </div>
+        <div class="hero-bio">
+            <p><strong>Operator's Note:</strong> I'm a 27-year-old construction superintendent living and working right here in Maverick County. I know the dirt, the flood zones, and the real cost of inaction. This platform exists for one reason: to channel non-local engineering and grant capital into grid and water resilience. No social media clout, no political office, no empty promises—just pure execution.</p>
         </div>
     </section>
 
-    <!-- PRECINCT INTAKE FORM -->
-    <section id="intake">
-        <h2>Lift the Weight off City Hall</h2>
-        <p class="section-desc">City officials get buried in scattered noise. We’re organizing local issues into shovel-ready data. Tell us what your precinct needs—we match it to federal grants.</p>
+    <nav>
+        <button class="nav-btn active" data-target="problemSection">THE REALITY VS. THE PLAN</button>
+        <button class="nav-btn" data-target="intakeSection">PRECINCT HAZARD INTAKE</button>
+    </nav>
 
-        <form id="precinctForm" onsubmit="alert('Data captured. Precinct need logged to the community blueprint.'); return false;">
-            <div class="form-grid">
+    <main>
+        <!-- Problem vs Solution Section -->
+        <section id="problemSection" class="section-content active">
+            <div class="grid-2">
+                <div class="card" style="border-top: 4px solid var(--accent-red);">
+                    <h3>The Municipal Friction</h3>
+                    <p style="color: var(--text-secondary);">Local infrastructure suffers from reactive patching, budget constraints, and debt financing. High-interest municipal bonds for water and power transfer long-term liability directly to taxpayers, leaving critical systems vulnerable to freeze and flood events.</p>
+                </div>
+                <div class="card" style="border-top: 4px solid var(--accent-green);">
+                    <h3>The Grant-Stacking Relief Valve</h3>
+                    <p style="color: var(--text-secondary);">We bypass municipal debt entirely. By layering FEMA Hazard Mitigation funds with IRS Section 6417 Direct-Pay credits and USDA rural utility grants, we fund hardened solar microgrids and RO water purification at zero net cost to local taxpayers.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Intake Form Section -->
+        <section id="intakeSection" class="section-content">
+            <form class="hazard-form" id="hazardForm">
                 <div class="form-group">
                     <label for="name">Your Name (Optional)</label>
-                    <input type="text" id="name" placeholder="e.g., Resident of Maverick County">
-                </div>
-                
-                <div class="form-group">
-                    <label for="precinct">Precinct / Area *</label>
-                    <input type="text" id="precinct" placeholder="e.g., Precinct 1, El Indio, Quemado" required>
+                    <input type="text" id="name" placeholder="Leave blank to submit anonymously">
                 </div>
 
                 <div class="form-group">
-                    <label for="issue-type">Primary Concern *</label>
-                    <select id="issue-type" required>
-                        <option value="roads">Roads, Potholes & Drainage</option>
-                        <option value="grid">Power Grid & Reliability</option>
-                        <option value="water">Water Access & Quality</option>
-                        <option value="safety">Speed Bumps & Safety Zones</option>
+                    <label for="precinct">Precinct / Sector</label>
+                    <select id="precinct" required>
+                        <option value="">Select Precinct...</option>
+                        <option value="City of Eagle Pass - Central">City of Eagle Pass - Central</option>
+                        <option value="County Precinct 1 (North/Rural)">County Precinct 1 (North/Rural)</option>
+                        <option value="County Precinct 2 (East/South)">County Precinct 2 (East/South)</option>
+                        <option value="County Precinct 3 (El Indio Corridor)">County Precinct 3 (El Indio Corridor)</option>
+                        <option value="County Precinct 4 (Quemado/Northwest)">County Precinct 4 (Quemado/Northwest)</option>
                     </select>
                 </div>
 
                 <div class="form-group">
-                    <label for="contact">Contact (for updates)</label>
-                    <input type="text" id="contact" placeholder="Email or Phone">
+                    <label for="category">Hazard Type</label>
+                    <select id="category" required>
+                        <option value="">Select Category...</option>
+                        <option value="Drainage / Flooding">Drainage / Flooding</option>
+                        <option value="Grid Vulnerability / Outages">Grid Vulnerability / Outages</option>
+                        <option value="Water Pressure / Piping">Water Pressure / Piping</option>
+                        <option value="Road / Access Hazard">Road / Access Hazard</option>
+                    </select>
                 </div>
 
-                <div class="form-group full-width">
-                    <label for="details">Describe the Problem or Location *</label>
-                    <textarea id="details" placeholder="Be specific. Where is the hazard? How does it affect your neighbors?" required></textarea>
+                <div class="form-group">
+                    <label for="description">Specific Location & Operational Impact</label>
+                    <textarea id="description" rows="4" required placeholder="Describe the exact location and how it fails during severe weather..."></textarea>
                 </div>
-            </div>
 
-            <button type="submit" class="btn-submit">Submit to Community Data Pool</button>
-        </form>
-    </section>
+                <button type="submit" class="submit-btn" id="submitBtn">Submit for Ledger Tracking</button>
+            </form>
+        </section>
+    </main>
 
     <footer>
-        <p>The Way Forward Eagle Pass • Built by Citizens for the Community</p>
+        <p>The Way Forward Eagle Pass • Engineering Solutions, Zero Debt</p>
     </footer>
 
+    <script src="app.js"></script>
     <script>
-        const btn = document.getElementById('langBtn');
-        let isEs = false;
-        btn.addEventListener('click', () => {
-            isEs = !isEs;
-            btn.textContent = isEs ? 'EN / ES' : 'ES / EN';
-            // Simple toggle state logic can be expanded
+        // Tab switching logic
+        const buttons = document.querySelectorAll('.nav-btn');
+        const sections = document.querySelectorAll('.section-content');
+
+        buttons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                buttons.forEach(b => b.classList.remove('active'));
+                sections.forEach(s => s.classList.remove('active'));
+
+                btn.classList.add('active');
+                document.getElementById(btn.dataset.target).classList.add('active');
+            });
         });
     </script>
 </body>
