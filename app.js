@@ -1,88 +1,88 @@
-// Bilingual Dictionary
+// Consolidated App Logic
 const translations = {
-    "en": {
-        "nav-brand": "THE WAY FORWARD EP",
-        "nav-portal": "Community Portal",
-        "nav-tech": "Technical Blueprint",
-        "nav-ledger": "Funding Ledger",
-        "hero-title": "Regional Energy & Water Security",
-        "hero-subtitle": "Solar Microgrids, LFP Storage & Water Reclamation for Eagle Pass, El Indio, and Quemado.",
-        "zero-tax-title": "Zero Local Tax Burden",
-        "zero-tax-desc": "100% funded through Federal EPA Grid Resilience Grants and Inflation Reduction Act Direct-Pay Credits.",
-        // Add additional keys matching data-i18n attributes
-    },
-    "es": {
-        "nav-brand": "EL CAMINO A SEGUIR EP",
-        "nav-portal": "Portal Comunitario",
-        "nav-tech": "Plano Técnico",
-        "nav-ledger": "Libro de Finanzas",
-        "hero-title": "Seguridad Energética e Hídrica Regional",
-        "hero-subtitle": "Microredes Solares, Almacenamiento LFP y Recuperación de Agua para Eagle Pass, El Indio y Quemado.",
-        "zero-tax-title": "Cero Carga Fiscal Local",
-        "zero-tax-desc": "100% financiado a través de Subvenciones Federales de Resiliencia de la Red de la EPA y Créditos de Pago Directo de la Ley de Reducción de la Inflación.",
-        // Matches matching keys
-    }
+  'en-US': {
+    welcome: 'The Way Forward',
+    subtitle: 'Energy and Water Security for Eagle Pass',
+  },
+  'es-MX': {
+    welcome: 'El Camino Adelante',
+    subtitle: 'Seguridad Energética e Hídrica para Eagle Pass',
+  }
 };
 
-let currentLang = 'en';
+let currentLang = 'en-US';
 
-// Apply translations to DOM
+// Bilingual Set Language
 function setLanguage(lang) {
-    currentLang = lang;
-    document.querySelectorAll('[data-i18n]').forEach(element => {
-        const key = element.getAttribute('data-i18n');
-        if (translations[lang] && translations[lang][key]) {
-            if (element.tagName === 'INPUT' || element.tagName === 'TEXTAREA') {
-                element.placeholder = translations[lang][key];
-            } else {
-                element.textContent = translations[lang][key];
-            }
-        }
-    });
-    document.documentElement.setAttribute('lang', lang);
+  currentLang = lang;
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    if (translations[lang] && translations[lang][key]) {
+      el.textContent = translations[lang][key];
+    }
+  });
+}
+
+// Web Speech Synthesis
+function speakText(text) {
+  if ('speechSynthesis' in window) {
+    window.speechSynthesis.cancel();
+    const utterance = new SpeechSynthesisUtterance(text);
+    utterance.lang = currentLang;
+    window.speechSynthesis.speak(utterance);
+  }
 }
 
 // Search Filter Engine
-function setupSearch() {
-    const searchInput = document.getElementById('hazard-search');
-    const cards = document.querySelectorAll('.hazard-card');
+function setupSearchFilter() {
+  const searchInput = document.getElementById('search-input');
+  if (!searchInput) return;
 
-    if (!searchInput) return;
-
-    searchInput.addEventListener('input', (e) => {
-        const term = e.target.value.toLowerCase();
-        cards.forEach(card => {
-            const text = card.textContent.toLowerCase();
-            card.style.display = text.includes(term) ? 'flex' : 'none';
-        });
+  searchInput.addEventListener('input', (e) => {
+    const query = e.target.value.toLowerCase();
+    document.querySelectorAll('.filter-item').forEach(item => {
+      const text = item.textContent.toLowerCase();
+      item.style.display = text.includes(query) ? '' : 'none';
     });
+  });
 }
 
-// Precinct Form Submission
-function setupForm() {
-    const form = document.getElementById('hazard-form');
-    if (!form) return;
+// Precinct Hazard Form Handler
+function setupHazardForm() {
+  const form = document.getElementById('hazard-form');
+  if (!form) return;
 
-    form.addEventListener('submit', (e) => {
-        e.preventDefault();
-        alert("Report received. Logged for municipal operations review.");
-        form.reset();
-    });
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const formData = new FormData(form);
+    const data = Object.fromEntries(formData.entries());
+    console.log('Hazard report logged:', data);
+    alert('Report submitted to municipal operations.');
+    form.reset();
+  });
 }
 
-// Toggle Switch Listener
-function setupLanguageToggle() {
-    const toggle = document.getElementById('lang-toggle');
-    if (!toggle) return;
-
-    toggle.addEventListener('change', (e) => {
-        const newLang = e.target.checked ? 'es' : 'en';
-        setLanguage(newLang);
-    });
-}
-
+// Initialize App
 document.addEventListener('DOMContentLoaded', () => {
-    setupSearch();
-    setupForm();
-    setupLanguageToggle();
+  setupSearchFilter();
+  setupHazardForm();
+
+  // Language Toggle Listener
+  const langToggle = document.getElementById('lang-toggle');
+  if (langToggle) {
+    langToggle.addEventListener('click', () => {
+      const nextLang = currentLang === 'en-US' ? 'es-MX' : 'en-US';
+      setLanguage(nextLang);
+    });
+  }
+
+  // Audio Toggle Button
+  const speakBtn = document.getElementById('speak-btn');
+  if (speakBtn) {
+    speakBtn.addEventListener('click', () => {
+      const title = document.querySelector('[data-i18n="welcome"]').textContent;
+      const subtitle = document.querySelector('[data-i18n="subtitle"]').textContent;
+      speakText(`${title}. ${subtitle}`);
+    });
+  }
 });
