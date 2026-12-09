@@ -3,7 +3,7 @@
   --bg-surface: #2b2f33;
   --text-primary: #f8f9fa;
   --accent-primary: #e3b913;
-  --active-bg: var(--bg-surface;
+  --active-bg: var(--bg-surface);
   --active-text: var(--text-primary);
 }
 
@@ -35,7 +35,6 @@ body {
 .container {
   width: 100%;
   max-width: 1280px;
-
   margin: 0 auto;
   padding: 0 20px;
 }
@@ -49,7 +48,7 @@ header {
 
 nav {
   display: flex;
-  justify content: space-between;
+  justify-content: space-between;
   align-items: center;
 }
 
@@ -103,7 +102,7 @@ section:nth-child(even) {
 }
 
 /* High Contrast Override Verification */
-body.high contrast {
+body.high-contrast {
   filter: grayscale(10%) contrast(120%);
   transition: filter 0.2s ease;
 }
@@ -111,6 +110,6 @@ body.high contrast {
 /* Responsive Grid */
 .grid-layout {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr);
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
   gap: 2rem;
 }
