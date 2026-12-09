@@ -1,372 +1,380 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Interactive Master Blueprint | The Way Forward Eagle Pass</title>
-<link rel="stylesheet" href="styles.css" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Interactive Master Blueprint | The Way Forward Eagle Pass</title>
+    <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-<header class="top-nav">
-<div class="container nav-inner">
-<a href="index.html" class="brand">
-<span class="brand-dot"></span>
-<span>THE WAY FORWARD • EAGLE PASS</span>
-</a>
-<nav class="nav-pills">
-<a href="#storm-test" class="pill-btn active" data-en="72-Hr Uri Test" data-es="Prueba 72-Hrs Uri">72-Hr Uri Test</a>
-<a href="#solar-hubs" class="pill-btn" data-en="7 Solar Hubs" data-es="7 Nodos Solares">7 Solar Hubs</a>
-<a href="#tracks-explorer" class="pill-btn" data-en="8-Track Telemetry" data-es="8 Rutas Técnicas">8-Track Telemetry</a>
-<a href="#bill-savings" class="pill-btn" data-en="Bill Savings" data-es="Ahorro Mensual">Bill Savings</a>
-<a href="#master-phases" class="pill-btn" data-en="4-Phase Plan" data-es="Plan 4 Fases">4-Phase Plan</a>
-<a href="Ledger.html" class="pill-btn" data-en="Public Ledger ↗" data-es="Libro Público ↗">Public Ledger ↗</a>
-<button type="button" class="pill-btn lang-btn active-lang" data-lang="en">EN</button>
-<button type="button" class="pill-btn lang-btn" data-lang="es">Español</button>
-</nav>
-</div>
-</header>
-<main class="container">
-<!-- HERO -->
-<section class="hero">
-<span class="kicker" data-en="AUTONOMOUS INFRASTRUCTURE COMMAND • MAVERICK COUNTY" data-es="COMANDO DE INFRAESTRUCTURA AUTÓNOMA • CONDADO DE MAVERICK">AUTONOMOUS INFRASTRUCTURE COMMAND • MAVERICK COUNTY</span>
-<h1 data-en="Hardened Solar Microgrids, LFP Storage & Water Resilience — At $0.00 Local Tax Increase" data-es="Microrredes Solares Blindadas, Baterías LFP y Resiliencia de Agua — Con $0.00 de Aumento en Impuestos Locales">Hardened Solar Microgrids, LFP Storage & Water Resilience — At $0.00 Local Tax Increase</h1>
-<p class="hero-sub" data-en="Engineered across open public acreage, EPISD school campuses, utility buffer lands, canal easements, and right-of-way corridors in Eagle Pass, El Indio, and Quemado to keep critical medical, 911, district-wide school, and water infrastructure running through 72+ hour grid failures while cutting monthly power costs." data-es="Diseñado sobre terrenos públicos abiertos, planteles escolares de EPISD, zonas de amortiguamiento, servidumbres de canales y corredores de derecho de vía en Eagle Pass, El Indio y Quemado para mantener operativos el hospital, 911, todas nuestras escuelas y bombas de agua durante apagones de 72+ horas mientras reduce los recibos mensuales de luz.">
-Engineered across open public acreage, EPISD school campuses, utility buffer lands, canal easements, and right-of-way corridors in Eagle Pass, El Indio, and Quemado to keep critical medical, 911, district-wide school, and water infrastructure running through 72+ hour grid failures while cutting monthly power costs.
-</p>
-<div style="display:flex; gap:10px; flex-wrap:wrap;">
-<a href="index.html" class="pill-btn" data-en="← Executive Landing Page" data-es="← Portada Ejecutiva">← Executive Landing Page</a>
-<a href="Ledger.html" class="pill-btn" style="border-color: var(--emerald); color: var(--emerald);" data-en="Open 4-Lock Public Money Ledger ↗" data-es="Abrir Libro Público de 4 Candados ↗">Open 4-Lock Public Money Ledger ↗</a>
-</div>
-<div class="kpi-grid">
-<div class="kpi-card">
-<span class="kpi-val">$0.00</span>
-<span class="kpi-lbl" data-en="Projected Local Tax Increase" data-es="Aumento Proyectado Impuesto Local">Projected Local Tax Increase</span>
-</div>
-<div class="kpi-card">
-<span class="kpi-val amber">0.011s</span>
-<span class="kpi-lbl" data-en="Microgrid Islanding Switchover" data-es="Transferencia Automática Microrred">Microgrid Islanding Switchover</span>
-</div>
-<div class="kpi-card">
-<span class="kpi-val cyan">13.0 MWh</span>
-<span class="kpi-lbl" data-en="Flood-Elevated LFP Battery Reserve" data-es="Reserva Baterías LFP Elevadas">Flood-Elevated LFP Battery Reserve</span>
-</div>
-<div class="kpi-card">
-<span class="kpi-val">7 Hubs + RO</span>
-<span class="kpi-lbl" data-en="Eagle Pass, El Indio & Quemado" data-es="Eagle Pass, El Indio y Quemado">Eagle Pass, El Indio & Quemado</span>
-</div>
-</div>
-</section>
-<!-- 72-HOUR WINTER STORM URI SLIDER -->
-<section class="section" id="storm-test">
-<h2 class="section-title" data-en="72-Hour Winter Storm Uri Resilience Simulation" data-es="Simulación de Resiliencia de 72 Horas (Tormenta Invernal Uri)">72-Hour Winter Storm Uri Resilience Simulation</h2>
-<p class="section-sub" data-en="Slide across the 5 storm checkpoints (Hour 0 to Hour 72) to compare February 2021 ERCOT grid failure against autonomous solar + LFP battery operation." data-es="Deslice por los 5 puntos críticos (Hora 0 a Hora 72) para comparar el apagón de febrero de 2021 contra la operación autónoma con energía solar y baterías LFP.">
-Slide across the 5 storm checkpoints (Hour 0 to Hour 72) to compare February 2021 ERCOT grid failure against autonomous solar + LFP battery operation.
-</p>
-<div class="sim-controls">
-<div class="sim-header">
-<span id="storm-title">Hour 0: Storm Front Hits Maverick County</span>
-<span id="storm-bat" style="color: var(--emerald);">Battery: 100% (13.0 MWh) • 72°F</span>
-</div>
-<input type="range" id="storm-slider" min="0" max="4" step="1" value="0" aria-label="72-hour storm timeline slider" />
-<div style="display:flex; justify-content:space-between; font-size:0.78rem; color:var(--text-muted); margin-top:8px; font-weight:700;">
-<span>0h</span>
-<span>12h</span>
-<span>24h</span>
-<span>48h</span>
-<span>72h</span>
-</div>
-</div>
-<div class="sim-compare">
-<div class="sim-bad">
-<span class="badge-bad" data-en="2021 STATUS QUO • EXPOSED GRID" data-es="ESTADO 2021 • RED VULNERABLE">2021 STATUS QUO • EXPOSED GRID</span>
-<p id="storm-bad-text">Violent 4-second power flicker hits Eagle Pass homes as ERCOT grid frequency collapses.</p>
-</div>
-<div class="sim-good">
-<span class="badge-good" data-en="THE WAY FORWARD • HARDENED MICROGRID" data-es="THE WAY FORWARD • MICRORRED BLINDADA">THE WAY FORWARD • HARDENED MICROGRID</span>
-<p id="storm-good-text">0.011-second micro-flicker (10x faster than a blink). Hospital, 911, water pumps & all EPISD school resilience hubs stay 72°F warm & powered.</p>
-</div>
-</div>
-<div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:16px; margin-top:20px;">
-<div class="card">
-<h3 style="font-size:1.05rem; color:var(--amber); margin-bottom:6px;" data-en="24-Inch Flood-Elevated LFP Battery Engineering" data-es="Ingeniería de Baterías LFP Elevadas 24 Pulgadas">24-Inch Flood-Elevated LFP Battery Engineering</h3>
-<p style="font-size:0.9rem; color:var(--text-muted);" data-en="Sealed Lithium Iron Phosphate (LFP) enclosures sit on elevated concrete pads above flood-plain thresholds with thermal freeze-armor protection." data-es="Contenedores sellados de Litio-Ferrofosfato (LFP) montados sobre bases elevadas contra inundaciones con blindaje térmico anticongelante.">
-Sealed Lithium Iron Phosphate (LFP) enclosures sit on elevated concrete pads above flood-plain thresholds with thermal freeze-armor protection.
-</p>
-<img class="showcase-img" src="assets/Battery%20placement%20.JPG" alt="Elevated LFP Battery Placement" loading="lazy" />
-</div>
-<div class="card">
-<h3 style="font-size:1.05rem; color:var(--cyan); margin-bottom:6px;" data-en="Flood-Zone & Severe Weather Site Hardening" data-es="Blindaje Contra Inundaciones y Clima Severo">Flood-Zone & Severe Weather Site Hardening</h3>
-<p style="font-size:0.9rem; color:var(--text-muted);" data-en="Detention buffer acreage and open utility corridors are engineered with high-clearance racking, hail-rated glass, and rapid water-shedding foundations." data-es="Terrenos públicos abiertos, zonas de amortiguamiento y corredores de servicios se diseñan con estructuras elevadas, paneles resistentes al granizo y drenaje rápido.">
-Detention buffer acreage and open utility corridors are engineered with high-clearance racking, hail-rated glass, and rapid water-shedding foundations.
-</p>
-<img class="showcase-img" src="assets/Flood%20sign.JPG" alt="Flood Hardening Site Benchmark" loading="lazy" />
-</div>
-</div>
-</section>
-<!-- 7 SOLAR HUBS BEFORE / AFTER GALLERY -->
-<section class="section" id="solar-hubs">
-<h2 class="section-title" data-en="7 Strategic Solar & Battery Hubs — Before & After" data-es="7 Nodos Estratégicos Solares y de Baterías — Antes y Después">7 Strategic Solar & Battery Hubs — Before & After</h2>
-<p class="section-sub" data-en="Drag the amber handle across any hub photo (or tap Before / 50-50 / After) to inspect how open public acreage, school zones, and utility corridors convert into clean-power shields. Exact site GPS coordinates remain protected inside the NDA Vault." data-es="Arrastre el control ámbar sobre cualquier foto (o toque Antes / 50-50 / Después) para ver cómo terrenos públicos abiertos, zonas escolares y corredores de servicios se transforman en escudos de energía limpia. Las coordenadas GPS exactas permanecen protegidas bajo NDA.">
-Drag the amber handle across any hub photo (or tap Before / 50-50 / After) to inspect how open public acreage, school zones, and utility corridors convert into clean-power shields. Exact site GPS coordinates remain protected inside the NDA Vault.
-</p>
-<div class="hubs-grid">
-<!-- Hub 01: Hospital -->
-<div class="ba-card">
-<div class="ba-wrap">
-<img src="assets/Hospital%20after.JPG" alt="Fort Duncan Hospital After Solar Canopy" />
-<img class="ba-before" src="assets/Hospital%20before.PNG" alt="Fort Duncan Hospital Before" />
-<div class="ba-line"></div>
-<div class="ba-knob">⇄</div>
-</div>
-<div class="ba-footer">
-<strong data-en="Hub 01 • Fort Duncan Medical Lifeline" data-es="Nodo 01 • Línea Médica Fort Duncan">Hub 01 • Fort Duncan Medical Lifeline</strong>
-<p style="font-size:0.84rem; color:var(--text-muted); margin-top:4px;" data-en="0.011s trauma & ICU backup microgrid + shaded medical parking canopies." data-es="Respaldo de 0.011s para emergencias y UCI + estacionamiento médico techado.">0.011s trauma & ICU backup microgrid + shaded medical parking canopies.</p>
-<div class="ba-btns">
-<button type="button" class="ba-quick" data-pos="100" data-en="Before" data-es="Antes">Before</button>
-<button type="button" class="ba-quick" data-pos="50">50 / 50</button>
-<button type="button" class="ba-quick" data-pos="0" data-en="After" data-es="Después">After</button>
-</div>
-</div>
-</div>
-<!-- Hub 02: Police HQ -->
-<div class="ba-card">
-<div class="ba-wrap">
-<img src="assets/Police%20HQ%20after.jpg" alt="Police HQ After Solar Canopy" />
-<img class="ba-before" src="assets/Policehq%20before.PNG" alt="Police HQ Before" />
-<div class="ba-line"></div>
-<div class="ba-knob">⇄</div>
-</div>
-<div class="ba-footer">
-<strong data-en="Hub 02 • Police HQ, 911 & Fire Command" data-es="Nodo 02 • Policía, 911 y Bomberos">Hub 02 • Police HQ, 911 & Fire Command</strong>
-<p style="font-size:0.84rem; color:var(--text-muted); margin-top:4px;" data-en="Uninterrupted 911 dispatch & radio power with armored fleet canopies." data-es="Energía continua para despacho 911 y radios con techado blindado para patrullas.">Uninterrupted 911 dispatch & radio power with armored fleet canopies.</p>
-<div class="ba-btns">
-<button type="button" class="ba-quick" data-pos="100" data-en="Before" data-es="Antes">Before</button>
-<button type="button" class="ba-quick" data-pos="50">50 / 50</button>
-<button type="button" class="ba-quick" data-pos="0" data-en="After" data-es="Después">After</button>
-</div>
-</div>
-</div>
-<!-- Hub 03: EPISD District-Wide Campuses -->
-<div class="ba-card">
-<div class="ba-wrap">
-<img src="assets/EPHS%20after.JPG" alt="EPISD Campus Solar & Backup Hub After" />
-<img class="ba-before" src="assets/EPHS%20before.jpg" alt="EPISD Flagship Campus Before" />
-<div class="ba-line"></div>
-<div class="ba-knob">⇄</div>
-</div>
-<div class="ba-footer">
-<strong data-en="Hub 03 • EPISD District-Wide School Solar & Backup Network" data-es="Nodo 03 • Red Solar y Respaldo en Escuelas de EPISD">Hub 03 • EPISD District-Wide School Solar & Backup Network</strong>
-<p style="font-size:0.84rem; color:var(--text-muted); margin-top:4px;" data-en="Solar canopies + LFP backup across elementaries, C.C. Winn & EPHS—cutting district utility bills and funding CTE trades." data-es="Techos solares + respaldo LFP en primarias, C.C. Winn y EPHS—reduciendo gastos de luz del distrito e impulsando oficios técnicos.">Solar canopies + LFP backup across elementaries, C.C. Winn & EPHS—cutting district utility bills and funding CTE trades.</p>
-<div class="ba-btns">
-<button type="button" class="ba-quick" data-pos="100" data-en="Before" data-es="Antes">Before</button>
-<button type="button" class="ba-quick" data-pos="50">50 / 50</button>
-<button type="button" class="ba-quick" data-pos="0" data-en="After" data-es="Después">After</button>
-</div>
-</div>
-</div>
-<!-- Hub 04: South EP -->
-<div class="ba-card">
-<div class="ba-wrap">
-<img src="assets/South%20after.jpg" alt="South Eagle Pass Solar Field After" />
-<img class="ba-before" src="assets/South%20before.jpg" alt="South Eagle Pass Before" />
-<div class="ba-line"></div>
-<div class="ba-knob">⇄</div>
-</div>
-<div class="ba-footer">
-<strong data-en="Hub 04 • South Eagle Pass Solar Field" data-es="Nodo 04 • Campo Solar Sur Eagle Pass">Hub 04 • South Eagle Pass Solar Field</strong>
-<p style="font-size:0.84rem; color:var(--text-muted); margin-top:4px;" data-en="Bifacial array turning open southern corridor acreage into community bill-offset credits." data-es="Arreglo bifacial en corredor abierto del sur generando créditos de ahorro eléctrico.">Bifacial array turning open southern corridor acreage into community bill-offset credits.</p>
-<div class="ba-btns">
-<button type="button" class="ba-quick" data-pos="100" data-en="Before" data-es="Antes">Before</button>
-<button type="button" class="ba-quick" data-pos="50">50 / 50</button>
-<button type="button" class="ba-quick" data-pos="0" data-en="After" data-es="Después">After</button>
-</div>
-</div>
-</div>
-<!-- Hub 05: North EP -->
-<div class="ba-card">
-<div class="ba-wrap">
-<img src="assets/North%20ep%20after.jpg" alt="North Eagle Pass Solar Hub After" />
-<img class="ba-before" src="assets/North%20ep%20before.jpg" alt="North Eagle Pass Before" />
-<div class="ba-line"></div>
-<div class="ba-knob">⇄</div>
-</div>
-<div class="ba-footer">
-<strong data-en="Hub 05 • North EP Solar & Water Booster Hub" data-es="Nodo 05 • Nodo Solar y Bombeo Norte EP">Hub 05 • North EP Solar & Water Booster Hub</strong>
-<p style="font-size:0.84rem; color:var(--text-muted); margin-top:4px;" data-en="3.5 MW array + LFP bank keeping northern water pressure active during blackouts." data-es="3.5 MW + baterías LFP manteniendo la presión de agua del norte en apagones.">3.5 MW array + LFP bank keeping northern water pressure active during blackouts.</p>
-<div class="ba-btns">
-<button type="button" class="ba-quick" data-pos="100" data-en="Before" data-es="Antes">Before</button>
-<button type="button" class="ba-quick" data-pos="50">50 / 50</button>
-<button type="button" class="ba-quick" data-pos="0" data-en="After" data-es="Después">After</button>
-</div>
-</div>
-</div>
-<!-- Hub 06: El Indio -->
-<div class="ba-card">
-<div class="ba-wrap">
-<img src="assets/El%20Indio%20after.jpg" alt="El Indio Solar Field After" />
-<img class="ba-before" src="assets/El%20Indio%20before.jpg" alt="El Indio Before" />
-<div class="ba-line"></div>
-<div class="ba-knob">⇄</div>
-</div>
-<div class="ba-footer">
-<strong data-en="Hub 06 • El Indio Rural & Ag Solar Field" data-es="Nodo 06 • Campo Solar Rural El Indio">Hub 06 • El Indio Rural & Ag Solar Field</strong>
-<p style="font-size:0.84rem; color:var(--text-muted); margin-top:4px;" data-en="5.0 MW rural feeder stabilization, canal-corridor shade, and agricultural irrigation cost relief." data-es="5.0 MW de estabilización rural, sombra en corredores de canales y alivio en costos de bombeo agrícola.">5.0 MW rural feeder stabilization, canal-corridor shade, and agricultural irrigation cost relief.</p>
-<div class="ba-btns">
-<button type="button" class="ba-quick" data-pos="100" data-en="Before" data-es="Antes">Before</button>
-<button type="button" class="ba-quick" data-pos="50">50 / 50</button>
-<button type="button" class="ba-quick" data-pos="0" data-en="After" data-es="Después">After</button>
-</div>
-</div>
-</div>
-<!-- Hub 07: Quemado -->
-<div class="ba-card">
-<div class="ba-wrap">
-<img src="assets/Quemado%20after.JPG" alt="Quemado Solar Hub After" />
-<img class="ba-before" src="assets/Quemado%20before.jpg" alt="Quemado Before" />
-<div class="ba-line"></div>
-<div class="ba-knob">⇄</div>
-</div>
-<div class="ba-footer">
-<strong data-en="Hub 07 • Quemado Northwest Resilience Hub" data-es="Nodo 07 • Centro de Resiliencia Quemado">Hub 07 • Quemado Northwest Resilience Hub</strong>
-<p style="font-size:0.84rem; color:var(--text-muted); margin-top:4px;" data-en="Independent 5.0 MWh energy island protecting rural north Maverick County." data-es="Isla energética de 5.0 MWh protegiendo a las familias del norte del condado.">Independent 5.0 MWh energy island protecting rural north Maverick County.</p>
-<div class="ba-btns">
-<button type="button" class="ba-quick" data-pos="100" data-en="Before" data-es="Antes">Before</button>
-<button type="button" class="ba-quick" data-pos="50">50 / 50</button>
-<button type="button" class="ba-quick" data-pos="0" data-en="After" data-es="Después">After</button>
-</div>
-</div>
-</div>
-</div>
-</section>
-<!-- 8 INFRASTRUCTURE TRACKS TELEMETRY -->
-<section class="section" id="tracks-explorer">
-<h2 class="section-title" data-en="8-Track Engineering & Grant Telemetry" data-es="Telemetría de Ingeniería y Subsidios (8 Rutas)">8-Track Engineering & Grant Telemetry</h2>
-<p class="section-sub" data-en="Select each infrastructure track to inspect engineering specs, federal grant / BCR > 1.0 alignment, immediate community impact, and generational protection." data-es="Seleccione cada ruta de infraestructura para revisar ingeniería, alineación de subsidios federales, beneficio inmediato y legado comunitario.">
-Select each infrastructure track to inspect engineering specs, federal grant / BCR > 1.0 alignment, immediate community impact, and generational protection.
-</p>
-<div class="tracks-layout">
-<div class="track-tabs" id="track-tabs"></div>
-<div class="track-panel" id="track-panel"></div>
-</div>
-</section>
-<!-- HOUSEHOLD & MUNICIPAL BILL SAVINGS -->
-<section class="section" id="bill-savings">
-<h2 class="section-title" data-en="Monthly Electric Bill Offset Calculator & Municipal Savings" data-es="Calculadora de Ahorro en Recibo de Luz y Ahorro Municipal">Monthly Electric Bill Offset Calculator & Municipal Savings</h2>
-<p class="section-sub" data-en="Modeled at full corridor community-solar and wholesale-rebate scale. Drag the slider to estimate potential household electric bill offsets alongside critical municipal facility projections." data-es="Modelado a escala completa del corredor solar comunitario y reembolsos mayoristas. Deslice para estimar el ahorro potencial familiar junto a las proyecciones en edificios públicos.">
-Modeled at full corridor community-solar and wholesale-rebate scale. Drag the slider to estimate potential household electric bill offsets alongside critical municipal facility projections.
-</p>
-<div class="card" style="margin-bottom: 18px;">
-<div class="sim-header">
-<span data-en="Current Average Monthly Electric Bill:" data-es="Recibo Mensual Promedio Actual:">Current Average Monthly Electric Bill:</span>
-<span id="bill-current" style="color: var(--amber); font-size: 1.25rem;">$240 / mo</span>
-</div>
-<input type="range" id="bill-slider" min="60" max="600" step="10" value="240" aria-label="Monthly electric bill slider" />
-<div class="kpi-grid" style="margin-top: 16px;">
-<div class="kpi-card">
-<span class="kpi-val" id="bill-new">$12/mo</span>
-<span class="kpi-lbl" data-en="Target Net Bill at Full Scale (Modeled)" data-es="Recibo Neto Meta a Escala Completa (Estimado)">Target Net Bill at Full Scale (Modeled)</span>
-</div>
-<div class="kpi-card">
-<span class="kpi-val amber" id="bill-saved">$2,736/yr</span>
-<span class="kpi-lbl" data-en="Estimated Annual Family Relief" data-es="Ahorro Familiar Anual Estimado">Estimated Annual Family Relief</span>
-</div>
-<div class="kpi-card">
-<span class="kpi-val cyan">+$10,000/day</span>
-<span class="kpi-lbl" data-en="Full-Corridor Wholesale & REC Target" data-es="Meta Diaria Mayorista del Corredor">Full-Corridor Wholesale & REC Target</span>
-</div>
-</div>
-</div>
-<div class="card" style="overflow-x: auto;">
-<h3 style="margin-bottom: 12px; font-size: 1.1rem;" data-en="Modeled Critical Facility Monthly Utility Relief" data-es="Proyección Mensual de Ahorro en Instalaciones Críticas">Modeled Critical Facility Monthly Utility Relief</h3>
-<table style="width:100%; border-collapse:collapse; text-align:left; font-size:0.92rem;">
-<thead>
-<tr style="border-bottom:1px solid var(--border-subtle); color:var(--amber);">
-<th style="padding:10px;" data-en="Critical Facility" data-es="Instalación Crítica">Critical Facility</th>
-<th style="padding:10px;" data-en="Est. Baseline Cost" data-es="Gasto Base Est.">Est. Baseline Cost</th>
-<th style="padding:10px;" data-en="Projected w/ Solar + LFP" data-es="Proyectado con Solar + LFP">Projected w/ Solar + LFP</th>
-<th style="padding:10px;" data-en="Est. Net Monthly Relief" data-es="Ahorro Neto Mensual Est.">Est. Net Monthly Relief</th>
-</tr>
-</thead>
-<tbody>
-<tr style="border-bottom:1px solid var(--border-subtle);">
-<td style="padding:10px;"><strong data-en="EPISD Campuses (EPHS Flagship Hub Benchmark; Scales to C.C. Winn & Elementaries)" data-es="Planteles EPISD (Base Nodo EPHS; Escalable a C.C. Winn y Primarias)">EPISD Campuses (EPHS Flagship Hub Benchmark; Scales to C.C. Winn & Elementaries)</strong></td>
-<td style="padding:10px;">~$18,000 / mo</td>
-<td style="padding:10px;">~$2,000 / mo</td>
-<td style="padding:10px; color:var(--emerald); font-weight:800;">~$16,000 / mo</td>
-</tr>
-<tr style="border-bottom:1px solid var(--border-subtle);">
-<td style="padding:10px;"><strong data-en="Water Treatment & Booster Pumping" data-es="Planta de Agua y Estaciones de Bombeo">Water Treatment & Booster Pumping</strong></td>
-<td style="padding:10px;">~$25,000 / mo</td>
-<td style="padding:10px;">~$3,000 / mo</td>
-<td style="padding:10px; color:var(--emerald); font-weight:800;">~$22,000 / mo</td>
-</tr>
-<tr>
-<td style="padding:10px;"><strong data-en="Police HQ, 911 Dispatch & Fire Station 1" data-es="Policía, Despacho 911 y Estación de Bomberos 1">Police HQ, 911 Dispatch & Fire Station 1</strong></td>
-<td style="padding:10px;">~$10,000 / mo</td>
-<td style="padding:10px;">~$1,000 / mo</td>
-<td style="padding:10px; color:var(--emerald); font-weight:800;">~$9,000 / mo</td>
-</tr>
-</tbody>
-</table>
-</div>
-</section>
-<!-- 4-PHASE EXECUTION ROADMAP & WORKFORCE MILESTONES -->
-<section class="section" id="master-phases">
-<h2 class="section-title" data-en="4-Phase Execution Roadmap & Local Workforce Pipeline" data-es="Ruta de Ejecución en 4 Fases y Fuerza Laboral Local">4-Phase Execution Roadmap & Local Workforce Pipeline</h2>
-<p class="section-sub" data-en="Structured under a non-profit Community Land Trust with strict administrative firewalls, paid local technical certifications, and deliverable-verified contractual milestone incentives." data-es="Estructurado bajo un Fideicomiso Comunitario sin fines de lucro con candados administrativos, certificación pagada para trabajadores locales e incentivos contractuales por metas cumplidas.">
-Structured under a non-profit Community Land Trust with strict administrative firewalls, paid local technical certifications, and deliverable-verified contractual milestone incentives.
-</p>
-<div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(250px, 1fr)); gap:14px;">
-<div class="card">
-<span class="kicker">PHASE 01 • MONTHS 1–6</span>
-<h3 style="margin-bottom:8px;" data-en="Coalition, CLT & Escrow Lock" data-es="Coalición, Fideicomiso y Candados">Coalition, CLT & Escrow Lock</h3>
-<p style="font-size:0.9rem; color:var(--text-muted);" data-en="Lock 501(c)(3) / Community Land Trust governance, Chapter 791 interlocal alignment, SAM.gov readiness, and dual-signature bank escrow." data-es="Formalizar gobernanza sin fines de lucro, acuerdos interlocales, registro en SAM.gov y cuenta bancaria de doble firma.">
-Lock 501(c)(3) / Community Land Trust governance, Chapter 791 interlocal alignment, SAM.gov readiness, and dual-signature bank escrow.
-</p>
-</div>
-<div class="card">
-<span class="kicker">PHASE 02 • MONTHS 7–18</span>
-<h3 style="margin-bottom:8px;" data-en="Flagship Pilot Node & 15-Crew Cohort" data-es="Nodo Piloto y Primera Cuadrilla Local">Flagship Pilot Node & 15-Crew Cohort</h3>
-<p style="font-size:0.9rem; color:var(--text-muted);" data-en="Deploy initial critical-lifeline solar canopy, LFP battery bank, and modular RO unit while training and certifying the paid 15-worker local pilot cohort." data-es="Construir el primer nodo solar con baterías LFP y unidad de ósmosis mientras se capacita y certifica con sueldo al primer grupo de 15 técnicos locales.">
-Deploy initial critical-lifeline solar canopy, LFP battery bank, and modular RO unit while training and certifying the paid 15-worker local pilot cohort.
-</p>
-</div>
-<div class="card">
-<span class="kicker">PHASE 03 • MONTHS 19–36</span>
-<h3 style="margin-bottom:8px;" data-en="7-Hub Maverick County Scale" data-es="Escala de 7 Nodos en Maverick County">7-Hub Maverick County Scale</h3>
-<p style="font-size:0.9rem; color:var(--text-muted);" data-en="Complete Eagle Pass, EPISD campuses, El Indio, and Quemado hubs, activate IRS Section 6417 Direct-Pay reimbursements, and launch community electric bill offsets." data-es="Completar los nodos de Eagle Pass, planteles de EPISD, El Indio y Quemado, activar reembolsos de Pago Directo y lanzar descuentos en recibos eléctricos.">
-Complete Eagle Pass, EPISD campuses, El Indio, and Quemado hubs, activate IRS Section 6417 Direct-Pay reimbursements, and launch community electric bill offsets.
-</p>
-</div>
-<div class="card">
-<span class="kicker">PHASE 04 • YEARS 3–5</span>
-<h3 style="margin-bottom:8px;" data-en="9-County Autonomous Corridor" data-es="Corredor Autónomo de 9 Condados">9-County Autonomous Corridor</h3>
-<p style="font-size:0.9rem; color:var(--text-muted);" data-en="Replicate across the 9-county border corridor toward the +$10,000/day endowment target with full maintenance operated by certified local crews." data-es="Expandir el modelo a los 9 condados fronterizos hacia la meta de +$10,000/día con operación total a cargo de técnicos locales certificados.">
-Replicate across the 9-county border corridor toward the +$10,000/day endowment target with full maintenance operated by certified local crews.
-</p>
-</div>
-</div>
-<div class="story-box">
-<h3 data-en="🔒 Proprietary Engineering Vault & Mutual NDA Gate" data-es="🔒 Bóveda de Ingeniería Propietaria y Acceso Bajo NDA">🔒 Proprietary Engineering Vault & Mutual NDA Gate</h3>
-<p data-en="To safeguard infrastructure security and project intellectual property, exact corridor and site GPS coordinates, vendor bills of materials (BOMs), interconnection one-lines, and 0.011s switchgear schematics are excluded from public web files and shared strictly under an executed Mutual NDA." data-es="Para proteger la seguridad de la infraestructura y la propiedad intelectual del proyecto, las coordenadas GPS exactas de corredores y sitios, listas de materiales (BOMs) y diagramas de transferencia de 0.011s están excluidos de la web pública y se comparten únicamente bajo Acuerdo de Confidencialidad Mutuo (NDA).">
-To safeguard infrastructure security and project intellectual property, exact corridor and site GPS coordinates, vendor bills of materials (BOMs), interconnection one-lines, and 0.011s switchgear schematics are excluded from public web files and shared strictly under an executed Mutual NDA.
-</p>
-<div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:12px;">
-<a href="Ledger.html" class="pill-btn active" data-en="Inspect Public Money & Milestone Ledger ↗" data-es="Revisar Libro Público e Incentivos ↗">Inspect Public Money & Milestone Ledger ↗</a>
-<a href="mailto:director@thewayforwardep.org?subject=Mutual%20NDA%20Briefing%20Request" class="pill-btn" data-en="Request Mutual NDA Briefing ↗" data-es="Solicitar Reunión Bajo NDA ↗">Request Mutual NDA Briefing ↗</a>
-</div>
-</div>
-</section>
-</main>
-<footer class="footer container">
-<p>
-<strong data-en="The Way Forward Eagle Pass" data-es="The Way Forward Eagle Pass">The Way Forward Eagle Pass</strong> •
-<span data-en="Heavy-Civil & Mission-Critical Infrastructure Framework (Eagle Pass, El Indio & Quemado, TX)" data-es="Marco de Infraestructura Civil y de Misión Crítica (Eagle Pass, El Indio y Quemado, TX)">Heavy-Civil & Mission-Critical Infrastructure Framework (Eagle Pass, El Indio & Quemado, TX)</span> •
-<a href="Ledger.html" style="color:var(--emerald); font-weight:700; text-decoration:none;">Public Ledger</a> •
-<a href="mailto:director@thewayforwardep.org" style="color:var(--cyan); font-weight:700; text-decoration:none;">director@thewayforwardep.org</a>
-</p>
-</footer>
-<script src="tracks-data.js"></script>
-<script src="app.js"></script>
+    <header class="top-nav">
+        <div class="container nav-inner">
+            <a href="index.html" class="brand">
+                <span class="brand-dot"></span>
+                <span>THE WAY FORWARD • EAGLE PASS</span>
+            </a>
+            <nav class="nav-pills">
+                <a href="#storm-test" class="pill-btn active" data-en="72-Hr Uri Test" data-es="Prueba 72-Hrs Uri">72-Hr Uri Test</a>
+                <a href="#solar-hubs" class="pill-btn" data-en="7 Solar Hubs" data-es="7 Nodos Solares">7 Solar Hubs</a>
+                <a href="#tracks-explorer" class="pill-btn" data-en="8-Track Telemetry" data-es="8 Rutas Técnicas">8-Track Telemetry</a>
+                <a href="#bill-savings" class="pill-btn" data-en="Bill Savings" data-es="Ahorro Mensual">Bill Savings</a>
+                <a href="#master-phases" class="pill-btn" data-en="4-Phase Plan" data-es="Plan 4 Fases">4-Phase Plan</a>
+                <a href="Ledger.html" class="pill-btn" data-en="Public Ledger ↗" data-es="Libro Público ↗">Public Ledger ↗</a>
+                <button type="button" class="pill-btn lang-btn active-lang" data-lang="en">EN</button>
+                <button type="button" class="pill-btn lang-btn" data-lang="es">Español</button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- HERO -->
+        <section class="hero">
+            <span class="kicker" data-en="AUTONOMOUS INFRASTRUCTURE COMMAND • MAVERICK COUNTY" data-es="COMANDO DE INFRAESTRUCTURA AUTÓNOMA • CONDADO DE MAVERICK">AUTONOMOUS INFRASTRUCTURE COMMAND • MAVERICK COUNTY</span>
+            <h1 data-en="Hardened Solar Microgrids, LFP Storage & Water Resilience — At $0.00 Local Tax Increase" data-es="Microrredes Solares Blindadas, Baterías LFP y Resiliencia de Agua — Con $0.00 de Aumento en Impuestos Locales">Hardened Solar Microgrids, LFP Storage & Water Resilience — At $0.00 Local Tax Increase</h1>
+            <p class="hero-sub" data-en="Engineered across open public acreage, EPISD school campuses, utility buffer lands, canal easements, and right-of-way corridors in Eagle Pass, El Indio, and Quemado to keep critical medical, 911, district-wide school, and water infrastructure running through 72+ hour grid failures while cutting monthly power costs." data-es="Diseñado sobre terrenos públicos abiertos, planteles escolares de EPISD, zonas de amortiguamiento, servidumbres de canales y corredores de derecho de vía en Eagle Pass, El Indio y Quemado para mantener operativos el hospital, 911, todas nuestras escuelas y bombas de agua durante apagones de 72+ horas mientras reduce los recibos mensuales de luz.">
+                Engineered across open public acreage, EPISD school campuses, utility buffer lands, canal easements, and right-of-way corridors in Eagle Pass, El Indio, and Quemado to keep critical medical, 911, district-wide school, and water infrastructure running through 72+ hour grid failures while cutting monthly power costs.
+            </p>
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                <a href="index.html" class="pill-btn" data-en="← Executive Landing Page" data-es="← Portada Ejecutiva">← Executive Landing Page</a>
+                <a href="Ledger.html" class="pill-btn" style="border-color: var(--emerald); color: var(--emerald);" data-en="Open 4-Lock Public Money Ledger ↗" data-es="Abrir Libro Público de 4 Candados ↗">Open 4-Lock Public Money Ledger ↗</a>
+            </div>
+            <div class="kpi-grid">
+                <div class="kpi-card">
+                    <span class="kpi-val">$0.00</span>
+                    <span class="kpi-lbl" data-en="Projected Local Tax Increase" data-es="Aumento Proyectado Impuesto Local">Projected Local Tax Increase</span>
+                </div>
+                <div class="kpi-card">
+                    <span class="kpi-val amber">0.011s</span>
+                    <span class="kpi-lbl" data-en="Microgrid Islanding Switchover" data-es="Transferencia Automática Microrred">Microgrid Islanding Switchover</span>
+                </div>
+                <div class="kpi-card">
+                    <span class="kpi-val cyan">13.0 MWh</span>
+                    <span class="kpi-lbl" data-en="Flood-Elevated LFP Battery Reserve" data-es="Reserva Baterías LFP Elevadas">Flood-Elevated LFP Battery Reserve</span>
+                </div>
+                <div class="kpi-card">
+                    <span class="kpi-val">7 Hubs + RO</span>
+                    <span class="kpi-lbl" data-en="Eagle Pass, El Indio & Quemado" data-es="Eagle Pass, El Indio y Quemado">Eagle Pass, El Indio & Quemado</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- 72-HOUR WINTER STORM URI SLIDER -->
+        <section class="section" id="storm-test">
+            <h2 class="section-title" data-en="72-Hour Winter Storm Uri Resilience Simulation" data-es="Simulación de Resiliencia de 72 Horas (Tormenta Invernal Uri)">72-Hour Winter Storm Uri Resilience Simulation</h2>
+            <p class="section-sub" data-en="Slide across the 5 storm checkpoints (Hour 0 to Hour 72) to compare February 2021 ERCOT grid failure against autonomous solar + LFP battery operation." data-es="Deslice por los 5 puntos críticos (Hora 0 a Hora 72) para comparar el apagón de febrero de 2021 contra la operación autónoma con energía solar y baterías LFP.">
+                Slide across the 5 storm checkpoints (Hour 0 to Hour 72) to compare February 2021 ERCOT grid failure against autonomous solar + LFP battery operation.
+            </p>
+            <div class="sim-controls">
+                <div class="sim-header">
+                    <span id="storm-title">Hour 0: Storm Front Hits Maverick County</span>
+                    <span id="storm-bat" style="color: var(--emerald);">Battery: 100% (13.0 MWh) • 72°F</span>
+                </div>
+                <input type="range" id="storm-slider" min="0" max="4" step="1" value="0" aria-label="72-hour storm timeline slider" />
+                <div style="display:flex; justify-content:space-between; font-size:0.78rem; color:var(--text-muted); margin-top:8px; font-weight:700;">
+                    <span>0h</span>
+                    <span>12h</span>
+                    <span>24h</span>
+                    <span>48h</span>
+                    <span>72h</span>
+                </div>
+            </div>
+            <div class="sim-compare">
+                <div class="sim-bad">
+                    <span class="badge-bad" data-en="2021 STATUS QUO • EXPOSED GRID" data-es="ESTADO 2021 • RED VULNERABLE">2021 STATUS QUO • EXPOSED GRID</span>
+                    <p id="storm-bad-text">Violent 4-second power flicker hits Eagle Pass homes as ERCOT grid frequency collapses.</p>
+                </div>
+                <div class="sim-good">
+                    <span class="badge-good" data-en="THE WAY FORWARD • HARDENED MICROGRID" data-es="THE WAY FORWARD • MICRORRED BLINDADA">THE WAY FORWARD • HARDENED MICROGRID</span>
+                    <p id="storm-good-text">0.011-second micro-flicker (10x faster than a blink). Hospital, 911, water pumps & all EPISD school resilience hubs stay 72°F warm & powered.</p>
+                </div>
+            </div>
+            <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:16px; margin-top:20px;">
+                <div class="card">
+                    <h3 style="font-size:1.05rem; color:var(--amber); margin-bottom:6px;" data-en="24-Inch Flood-Elevated LFP Battery Engineering" data-es="Ingeniería de Baterías LFP Elevadas 24 Pulgadas">24-Inch Flood-Elevated LFP Battery Engineering</h3>
+                    <p style="font-size:0.9rem; color:var(--text-muted);" data-en="Sealed Lithium Iron Phosphate (LFP) enclosures sit on elevated concrete pads above flood-plain thresholds with thermal freeze-armor protection." data-es="Contenedores sellados de Litio-Ferrofosfato (LFP) montados sobre bases elevadas contra inundaciones con blindaje térmico anticongelante.">
+                        Sealed Lithium Iron Phosphate (LFP) enclosures sit on elevated concrete pads above flood-plain thresholds with thermal freeze-armor protection.
+                    </p>
+                    <img class="showcase-img" src="assets/Battery%20placement%20.JPG" alt="Elevated LFP Battery Placement" loading="lazy" />
+                </div>
+                <div class="card">
+                    <h3 style="font-size:1.05rem; color:var(--cyan); margin-bottom:6px;" data-en="Flood-Zone & Severe Weather Site Hardening" data-es="Blindaje Contra Inundaciones y Clima Severo">Flood-Zone & Severe Weather Site Hardening</h3>
+                    <p style="font-size:0.9rem; color:var(--text-muted);" data-en="Detention buffer acreage and open utility corridors are engineered with high-clearance racking, hail-rated glass, and rapid water-shedding foundations." data-es="Terrenos públicos abiertos, zonas de amortiguamiento y corredores de servicios se diseñan con estructuras elevadas, paneles resistentes al granizo y drenaje rápido.">
+                        Detention buffer acreage and open utility corridors are engineered with high-clearance racking, hail-rated glass, and rapid water-shedding foundations.
+                    </p>
+                    <img class="showcase-img" src="assets/Flood%20sign.JPG" alt="Flood Hardening Site Benchmark" loading="lazy" />
+                </div>
+            </div>
+        </section>
+
+        <!-- 7 SOLAR HUBS BEFORE / AFTER GALLERY -->
+        <section class="section" id="solar-hubs">
+            <h2 class="section-title" data-en="7 Strategic Solar & Battery Hubs — Before & After" data-es="7 Nodos Estratégicos Solares y de Baterías — Antes y Después">7 Strategic Solar & Battery Hubs — Before & After</h2>
+            <p class="section-sub" data-en="Drag the amber handle across any hub photo (or tap Before / 50-50 / After) to inspect how open public acreage, school zones, and utility corridors convert into clean-power shields. Exact site GPS coordinates remain protected inside the NDA Vault." data-es="Arrastre el control ámbar sobre cualquier foto (o toque Antes / 50-50 / Después) para ver cómo terrenos públicos abiertos, zonas escolares y corredores de servicios se transforman en escudos de energía limpia. Las coordenadas GPS exactas permanecen protegidas bajo NDA.">
+                Drag the amber handle across any hub photo (or tap Before / 50-50 / After) to inspect how open public acreage, school zones, and utility corridors convert into clean-power shields. Exact site GPS coordinates remain protected inside the NDA Vault.
+            </p>
+            <div class="hubs-grid">
+                <!-- Hub 01: Hospital -->
+                <div class="ba-card">
+                    <div class="ba-wrap">
+                        <img src="assets/Hospital%20after.JPG" alt="Fort Duncan Hospital After Solar Canopy" />
+                        <img class="ba-before" src="assets/Hospital%20before.PNG" alt="Fort Duncan Hospital Before" />
+                        <div class="ba-line"></div>
+                        <div class="ba-knob">⇄</div>
+                    </div>
+                    <div class="ba-footer">
+                        <strong data-en="Hub 01 • Fort Duncan Medical Lifeline" data-es="Nodo 01 • Línea Médica Fort Duncan">Hub 01 • Fort Duncan Medical Lifeline</strong>
+                        <p style="font-size:0.84rem; color:var(--text-muted); margin-top:4px;" data-en="0.011s trauma & ICU backup microgrid + shaded medical parking canopies." data-es="Respaldo de 0.011s para emergencias y UCI + estacionamiento médico techado.">0.011s trauma & ICU backup microgrid + shaded medical parking canopies.</p>
+                        <div class="ba-btns">
+                            <button type="button" class="ba-quick" data-pos="100" data-en="Before" data-es="Antes">Before</button>
+                            <button type="button" class="ba-quick" data-pos="50">50 / 50</button>
+                            <button type="button" class="ba-quick" data-pos="0" data-en="After" data-es="Después">After</button>
+                        </div>
+                    </div>
+                </div>
+                <!-- Hub 02: Police HQ -->
+                <div class="ba-card">
+                    <div class="ba-wrap">
+                        <img src="assets/Police%20HQ%20after.jpg" alt="Police HQ After Solar Canopy" />
+                        <img class="ba-before" src="assets/Policehq%20before.PNG" alt="Police HQ Before" />
+                        <div class="ba-line"></div>
+                        <div class="ba-knob">⇄</div>
+                    </div>
+                    <div class="ba-footer">
+                        <strong data-en="Hub 02 • Police HQ, 911 & Fire Command" data-es="Nodo 02 • Policía, 911 y Bomberos">Hub 02 • Police HQ, 911 & Fire Command</strong>
+                        <p style="font-size:0.84rem; color:var(--text-muted); margin-top:4px;" data-en="Uninterrupted 911 dispatch & radio power with armored fleet canopies." data-es="Energía continua para despacho 911 y radios con techado blindado para patrullas.">Uninterrupted 911 dispatch & radio power with armored fleet canopies.</p>
+                        <div class="ba-btns">
+                            <button type="button" class="ba-quick" data-pos="100" data-en="Before" data-es="Antes">Before</button>
+                            <button type="button" class="ba-quick" data-pos="50">50 / 50</button>
+                            <button type="button" class="ba-quick" data-pos="0" data-en="After" data-es="Después">After</button>
+                        </div>
+                    </div>
+                </div>
+                <!-- Hub 03: EPISD District-Wide Campuses -->
+                <div class="ba-card">
+                    <div class="ba-wrap">
+                        <img src="assets/EPHS%20after.JPG" alt="EPISD Campus Solar & Backup Hub After" />
+                        <img class="ba-before" src="assets/EPHS%20before.jpg" alt="EPISD Flagship Campus Before" />
+                        <div class="ba-line"></div>
+                        <div class="ba-knob">⇄</div>
+                    </div>
+                    <div class="ba-footer">
+                        <strong data-en="Hub 03 • EPISD District-Wide School Solar & Backup Network" data-es="Nodo 03 • Red Solar y Respaldo en Escuelas de EPISD">Hub 03 • EPISD District-Wide School Solar & Backup Network</strong>
+                        <p style="font-size:0.84rem; color:var(--text-muted); margin-top:4px;" data-en="Solar canopies + LFP backup across elementaries, C.C. Winn & EPHS—cutting district utility bills and funding CTE trades." data-es="Techos solares + respaldo LFP en primarias, C.C. Winn y EPHS—reduciendo gastos de luz del distrito e impulsando oficios técnicos.">Solar canopies + LFP backup across elementaries, C.C. Winn & EPHS—cutting district utility bills and funding CTE trades.</p>
+                        <div class="ba-btns">
+                            <button type="button" class="ba-quick" data-pos="100" data-en="Before" data-es="Antes">Before</button>
+                            <button type="button" class="ba-quick" data-pos="50">50 / 50</button>
+                            <button type="button" class="ba-quick" data-pos="0" data-en="After" data-es="Después">After</button>
+                        </div>
+                    </div>
+                </div>
+                <!-- Hub 04: South EP -->
+                <div class="ba-card">
+                    <div class="ba-wrap">
+                        <img src="assets/South%20after.jpg" alt="South Eagle Pass Solar Field After" />
+                        <img class="ba-before" src="assets/South%20before.jpg" alt="South Eagle Pass Before" />
+                        <div class="ba-line"></div>
+                        <div class="ba-knob">⇄</div>
+                    </div>
+                    <div class="ba-footer">
+                        <strong data-en="Hub 04 • South Eagle Pass Solar Field" data-es="Nodo 04 • Campo Solar Sur Eagle Pass">Hub 04 • South Eagle Pass Solar Field</strong>
+                        <p style="font-size:0.84rem; color:var(--text-muted); margin-top:4px;" data-en="Bifacial array turning open southern corridor acreage into community bill-offset credits." data-es="Arreglo bifacial en corredor abierto del sur generando créditos de ahorro eléctrico.">Bifacial array turning open southern corridor acreage into community bill-offset credits.</p>
+                        <div class="ba-btns">
+                            <button type="button" class="ba-quick" data-pos="100" data-en="Before" data-es="Antes">Before</button>
+                            <button type="button" class="ba-quick" data-pos="50">50 / 50</button>
+                            <button type="button" class="ba-quick" data-pos="0" data-en="After" data-es="Después">After</button>
+                        </div>
+                    </div>
+                </div>
+                <!-- Hub 05: North EP -->
+                <div class="ba-card">
+                    <div class="ba-wrap">
+                        <img src="assets/North%20ep%20after.jpg" alt="North Eagle Pass Solar Hub After" />
+                        <img class="ba-before" src="assets/North%20ep%20before.jpg" alt="North Eagle Pass Before" />
+                        <div class="ba-line"></div>
+                        <div class="ba-knob">⇄</div>
+                    </div>
+                    <div class="ba-footer">
+                        <strong data-en="Hub 05 • North EP Solar & Water Booster Hub" data-es="Nodo 05 • Nodo Solar y Bombeo Norte EP">Hub 05 • North EP Solar & Water Booster Hub</strong>
+                        <p style="font-size:0.84rem; color:var(--text-muted); margin-top:4px;" data-en="3.5 MW array + LFP bank keeping northern water pressure active during blackouts." data-es="3.5 MW + baterías LFP manteniendo la presión de agua del norte en apagones.">3.5 MW array + LFP bank keeping northern water pressure active during blackouts.</p>
+                        <div class="ba-btns">
+                            <button type="button" class="ba-quick" data-pos="100" data-en="Before" data-es="Antes">Before</button>
+                            <button type="button" class="ba-quick" data-pos="50">50 / 50</button>
+                            <button type="button" class="ba-quick" data-pos="0" data-en="After" data-es="Después">After</button>
+                        </div>
+                    </div>
+                </div>
+                <!-- Hub 06: El Indio -->
+                <div class="ba-card">
+                    <div class="ba-wrap">
+                        <img src="assets/El%20Indio%20after.jpg" alt="El Indio Solar Field After" />
+                        <img class="ba-before" src="assets/El%20Indio%20before.jpg" alt="El Indio Before" />
+                        <div class="ba-line"></div>
+                        <div class="ba-knob">⇄</div>
+                    </div>
+                    <div class="ba-footer">
+                        <strong data-en="Hub 06 • El Indio Rural & Ag Solar Field" data-es="Nodo 06 • Campo Solar Rural El Indio">Hub 06 • El Indio Rural & Ag Solar Field</strong>
+                        <p style="font-size:0.84rem; color:var(--text-muted); margin-top:4px;" data-en="5.0 MW rural feeder stabilization, canal-corridor shade, and agricultural irrigation cost relief." data-es="5.0 MW de estabilización rural, sombra en corredores de canales y alivio en costos de bombeo agrícola.">5.0 MW rural feeder stabilization, canal-corridor shade, and agricultural irrigation cost relief.</p>
+                        <div class="ba-btns">
+                            <button type="button" class="ba-quick" data-pos="100" data-en="Before" data-es="Antes">Before</button>
+                            <button type="button" class="ba-quick" data-pos="50">50 / 50</button>
+                            <button type="button" class="ba-quick" data-pos="0" data-en="After" data-es="Después">After</button>
+                        </div>
+                    </div>
+                </div>
+                <!-- Hub 07: Quemado -->
+                <div class="ba-card">
+                    <div class="ba-wrap">
+                        <img src="assets/Quemado%20after.JPG" alt="Quemado Solar Hub After" />
+                        <img class="ba-before" src="assets/Quemado%20before.jpg" alt="Quemado Before" />
+                        <div class="ba-line"></div>
+                        <div class="ba-knob">⇄</div>
+                    </div>
+                    <div class="ba-footer">
+                        <strong data-en="Hub 07 • Quemado Northwest Resilience Hub" data-es="Nodo 07 • Centro de Resiliencia Quemado">Hub 07 • Quemado Northwest Resilience Hub</strong>
+                        <p style="font-size:0.84rem; color:var(--text-muted); margin-top:4px;" data-en="Independent 5.0 MWh energy island protecting rural north Maverick County." data-es="Isla energética de 5.0 MWh protegiendo a las familias del norte del condado.">Independent 5.0 MWh energy island protecting rural north Maverick County.</p>
+                        <div class="ba-btns">
+                            <button type="button" class="ba-quick" data-pos="100" data-en="Before" data-es="Antes">Before</button>
+                            <button type="button" class="ba-quick" data-pos="50">50 / 50</button>
+                            <button type="button" class="ba-quick" data-pos="0" data-en="After" data-es="Después">After</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 8 INFRASTRUCTURE TRACKS TELEMETRY -->
+        <section class="section" id="tracks-explorer">
+            <h2 class="section-title" data-en="8-Track Engineering & Grant Telemetry" data-es="Telemetría de Ingeniería y Subsidios (8 Rutas)">8-Track Engineering & Grant Telemetry</h2>
+            <p class="section-sub" data-en="Select each infrastructure track to inspect engineering specs, federal grant / BCR > 1.0 alignment, immediate community impact, and generational protection." data-es="Seleccione cada ruta de infraestructura para revisar ingeniería, alineación de subsidios federales, beneficio inmediato y legado comunitario.">
+                Select each infrastructure track to inspect engineering specs, federal grant / BCR > 1.0 alignment, immediate community impact, and generational protection.
+            </p>
+            <div class="tracks-layout">
+                <div class="track-tabs" id="track-tabs"></div>
+                <div class="track-panel" id="track-panel"></div>
+            </div>
+        </section>
+
+        <!-- HOUSEHOLD & MUNICIPAL BILL SAVINGS -->
+        <section class="section" id="bill-savings">
+            <h2 class="section-title" data-en="Monthly Electric Bill Offset Calculator & Municipal Savings" data-es="Calculadora de Ahorro en Recibo de Luz y Ahorro Municipal">Monthly Electric Bill Offset Calculator & Municipal Savings</h2>
+            <p class="section-sub" data-en="Modeled at full corridor community-solar and wholesale-rebate scale. Drag the slider to estimate potential household electric bill offsets alongside critical municipal facility projections." data-es="Modelado a escala completa del corredor solar comunitario y reembolsos mayoristas. Deslice para estimar el ahorro potencial familiar junto a las proyecciones en edificios públicos.">
+                Modeled at full corridor community-solar and wholesale-rebate scale. Drag the slider to estimate potential household electric bill offsets alongside critical municipal facility projections.
+            </p>
+            <div class="card" style="margin-bottom: 18px;">
+                <div class="sim-header">
+                    <span data-en="Current Average Monthly Electric Bill:" data-es="Recibo Mensual Promedio Actual:">Current Average Monthly Electric Bill:</span>
+                    <span id="bill-current" style="color: var(--amber); font-size: 1.25rem;">$240 / mo</span>
+                </div>
+                <input type="range" id="bill-slider" min="60" max="600" step="10" value="240" aria-label="Monthly electric bill slider" />
+                <div class="kpi-grid" style="margin-top: 16px;">
+                    <div class="kpi-card">
+                        <span class="kpi-val" id="bill-new">$12/mo</span>
+                        <span class="kpi-lbl" data-en="Target Net Bill at Full Scale (Modeled)" data-es="Recibo Neto Meta a Escala Completa (Estimado)">Target Net Bill at Full Scale (Modeled)</span>
+                    </div>
+                    <div class="kpi-card">
+                        <span class="kpi-val amber" id="bill-saved">$2,736/yr</span>
+                        <span class="kpi-lbl" data-en="Estimated Annual Family Relief" data-es="Ahorro Familiar Anual Estimado">Estimated Annual Family Relief</span>
+                    </div>
+                    <div class="kpi-card">
+                        <span class="kpi-val cyan">+$10,000/day</span>
+                        <span class="kpi-lbl" data-en="Full-Corridor Wholesale & REC Target" data-es="Meta Diaria Mayorista del Corredor">Full-Corridor Wholesale & REC Target</span>
+                    </div>
+                </div>
+            </div>
+            <div class="card" style="overflow-x: auto;">
+                <h3 style="margin-bottom: 12px; font-size: 1.1rem;" data-en="Modeled Critical Facility Monthly Utility Relief" data-es="Proyección Mensual de Ahorro en Instalaciones Críticas">Modeled Critical Facility Monthly Utility Relief</h3>
+                <table style="width:100%; border-collapse:collapse; text-align:left; font-size:0.92rem;">
+                    <thead>
+                        <tr style="border-bottom:1px solid var(--border-subtle); color:var(--amber);">
+                            <th style="padding:10px;" data-en="Critical Facility" data-es="Instalación Crítica">Critical Facility</th>
+                            <th style="padding:10px;" data-en="Est. Baseline Cost" data-es="Gasto Base Est.">Est. Baseline Cost</th>
+                            <th style="padding:10px;" data-en="Projected w/ Solar + LFP" data-es="Proyectado con Solar + LFP">Projected w/ Solar + LFP</th>
+                            <th style="padding:10px;" data-en="Est. Net Monthly Relief" data-es="Ahorro Neto Mensual Est.">Est. Net Monthly Relief</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr style="border-bottom:1px solid var(--border-subtle);">
+                            <td style="padding:10px;"><strong data-en="EPISD Campuses (EPHS Flagship Hub Benchmark; Scales to C.C. Winn & Elementaries)" data-es="Planteles EPISD (Base Nodo EPHS; Escalable a C.C. Winn y Primarias)">EPISD Campuses (EPHS Flagship Hub Benchmark; Scales to C.C. Winn & Elementaries)</strong></td>
+                            <td style="padding:10px;">~$18,000 / mo</td>
+                            <td style="padding:10px;">~$2,000 / mo</td>
+                            <td style="padding:10px; color:var(--emerald); font-weight:800;">~$16,000 / mo</td>
+                        </tr>
+                        <tr style="border-bottom:1px solid var(--border-subtle);">
+                            <td style="padding:10px;"><strong data-en="Water Treatment & Booster Pumping" data-es="Planta de Agua y Estaciones de Bombeo">Water Treatment & Booster Pumping</strong></td>
+                            <td style="padding:10px;">~$25,000 / mo</td>
+                            <td style="padding:10px;">~$3,000 / mo</td>
+                            <td style="padding:10px; color:var(--emerald); font-weight:800;">~$22,000 / mo</td>
+                        </tr>
+                        <tr>
+                            <td style="padding:10px;"><strong data-en="Police HQ, 911 Dispatch & Fire Station 1" data-es="Policía, Despacho 911 y Estación de Bomberos 1">Police HQ, 911 Dispatch & Fire Station 1</strong></td>
+                            <td style="padding:10px;">~$10,000 / mo</td>
+                            <td style="padding:10px;">~$1,000 / mo</td>
+                            <td style="padding:10px; color:var(--emerald); font-weight:800;">~$9,000 / mo</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- 4-PHASE EXECUTION ROADMAP & WORKFORCE MILESTONES -->
+        <section class="section" id="master-phases">
+            <h2 class="section-title" data-en="4-Phase Execution Roadmap & Local Workforce Pipeline" data-es="Ruta de Ejecución en 4 Fases y Fuerza Laboral Local">4-Phase Execution Roadmap & Local Workforce Pipeline</h2>
+            <p class="section-sub" data-en="Structured under a non-profit Community Land Trust with strict administrative firewalls, paid local technical certifications, and deliverable-verified contractual milestone incentives." data-es="Estructurado bajo un Fideicomiso Comunitario sin fines de lucro con candados administrativos, certificación pagada para trabajadores locales e incentivos contractuales por metas cumplidas.">
+                Structured under a non-profit Community Land Trust with strict administrative firewalls, paid local technical certifications, and deliverable-verified contractual milestone incentives.
+            </p>
+            <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(250px, 1fr)); gap:14px;">
+                <div class="card">
+                    <span class="kicker">PHASE 01 • MONTHS 1–6</span>
+                    <h3 style="margin-bottom:8px;" data-en="Coalition, CLT & Escrow Lock" data-es="Coalición, Fideicomiso y Candados">Coalition, CLT & Escrow Lock</h3>
+                    <p style="font-size:0.9rem; color:var(--text-muted);" data-en="Lock 501(c)(3) / Community Land Trust governance, Chapter 791 interlocal alignment, SAM.gov readiness, and dual-signature bank escrow." data-es="Formalizar gobernanza sin fines de lucro, acuerdos interlocales, registro en SAM.gov y cuenta bancaria de doble firma.">
+                        Lock 501(c)(3) / Community Land Trust governance, Chapter 791 interlocal alignment, SAM.gov readiness, and dual-signature bank escrow.
+                    </p>
+                </div>
+                <div class="card">
+                    <span class="kicker">PHASE 02 • MONTHS 7–18</span>
+                    <h3 style="margin-bottom:8px;" data-en="Flagship Pilot Node & 15-Crew Cohort" data-es="Nodo Piloto y Primera Cuadrilla Local">Flagship Pilot Node & 15-Crew Cohort</h3>
+                    <p style="font-size:0.9rem; color:var(--text-muted);" data-en="Deploy initial critical-lifeline solar canopy, LFP battery bank, and modular RO unit while training and certifying the paid 15-worker local pilot cohort." data-es="Construir el primer nodo solar con baterías LFP y unidad de ósmosis mientras se capacita y certifica con sueldo al primer grupo de 15 técnicos locales.">
+                        Deploy initial critical-lifeline solar canopy, LFP battery bank, and modular RO unit while training and certifying the paid 15-worker local pilot cohort.
+                    </p>
+                </div>
+                <div class="card">
+                    <span class="kicker">PHASE 03 • MONTHS 19–36</span>
+                    <h3 style="margin-bottom:8px;" data-en="7-Hub Maverick County Scale" data-es="Escala de 7 Nodos en Maverick County">7-Hub Maverick County Scale</h3>
+                    <p style="font-size:0.9rem; color:var(--text-muted);" data-en="Complete Eagle Pass, EPISD campuses, El Indio, and Quemado hubs, activate IRS Section 6417 Direct-Pay reimbursements, and launch community electric bill offsets." data-es="Completar los nodos de Eagle Pass, planteles de EPISD, El Indio y Quemado, activar reembolsos de Pago Directo y lanzar descuentos en recibos eléctricos.">
+                        Complete Eagle Pass, EPISD campuses, El Indio, and Quemado hubs, activate IRS Section 6417 Direct-Pay reimbursements, and launch community electric bill offsets.
+                    </p>
+                </div>
+                <div class="card">
+                    <span class="kicker">PHASE 04 • YEARS 3–5</span>
+                    <h3 style="margin-bottom:8px;" data-en="9-County Autonomous Corridor" data-es="Corredor Autónomo de 9 Condados">9-County Autonomous Corridor</h3>
+                    <p style="font-size:0.9rem; color:var(--text-muted);" data-en="Replicate across the 9-county border corridor toward the +$10,000/day endowment target with full maintenance operated by certified local crews." data-es="Expandir el modelo a los 9 condados fronterizos hacia la meta de +$10,000/día con operación total a cargo de técnicos locales certificados.">
+                        Replicate across the 9-county border corridor toward the +$10,000/day endowment target with full maintenance operated by certified local crews.
+                    </p>
+                </div>
+            </div>
+            <div class="story-box">
+                <h3 data-en="🔒 Proprietary Engineering Vault & Mutual NDA Gate" data-es="🔒 Bóveda de Ingeniería Propietaria y Acceso Bajo NDA">🔒 Proprietary Engineering Vault & Mutual NDA Gate</h3>
+                <p data-en="To safeguard infrastructure security and project intellectual property, exact corridor and site GPS coordinates, vendor bills of materials (BOMs), interconnection one-lines, and 0.011s switchgear schematics are excluded from public web files and shared strictly under an executed Mutual NDA." data-es="Para proteger la seguridad de la infraestructura y la propiedad intelectual del proyecto, las coordenadas GPS exactas de corredores y sitios, listas de materiales (BOMs) y diagramas de transferencia de 0.011s están excluidos de la web pública y se comparten únicamente bajo Acuerdo de Confidencialidad Mutuo (NDA).">
+                    To safeguard infrastructure security and project intellectual property, exact corridor and site GPS coordinates, vendor bills of materials (BOMs), interconnection one-lines, and 0.011s switchgear schematics are excluded from public web files and shared strictly under an executed Mutual NDA.
+                </p>
+                <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:12px;">
+                    <a href="Ledger.html" class="pill-btn active" data-en="Inspect Public Money & Milestone Ledger ↗" data-es="Revisar Libro Público e Incentivos ↗">Inspect Public Money & Milestone Ledger ↗</a>
+                    <a href="mailto:director@thewayforwardep.org?subject=Mutual%20NDA%20Briefing%20Request" class="pill-btn" data-en="Request Mutual NDA Briefing ↗" data-es="Solicitar Reunión Bajo NDA ↗">Request Mutual NDA Briefing ↗</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer container">
+        <p>
+            <strong data-en="The Way Forward Eagle Pass" data-es="The Way Forward Eagle Pass">The Way Forward Eagle Pass</strong> •
+            <span data-en="Heavy-Civil & Mission-Critical Infrastructure Framework (Eagle Pass, El Indio & Quemado, TX)" data-es="Marco de Infraestructura Civil y de Misión Crítica (Eagle Pass, El Indio y Quemado, TX)">Heavy-Civil & Mission-Critical Infrastructure Framework (Eagle Pass, El Indio & Quemado, TX)</span> •
+            <a href="Ledger.html" style="color:var(--emerald); font-weight:700; text-decoration:none;">Public Ledger</a> •
+            <a href="mailto:director@thewayforwardep.org" style="color:var(--cyan); font-weight:700; text-decoration:none;">director@thewayforwardep.org</a>
+        </p>
+    </footer>
+
+    <script src="tracks-data.js"></script>
+    <script src="app.js"></script>
 </body>
 </html>
