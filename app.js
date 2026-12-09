@@ -1,100 +1,228 @@
 document.addEventListener('DOMContentLoaded', () => {
-    // State Management
-    let isEs = false;
-    let activeHub = 't1';
-
-    // 1. Tab Switching (Section view toggles)
-    const navButtons = document.querySelectorAll('.nav-btn');
-    const sections = document.querySelectorAll('.section-content');
-
-    const switchTab = (targetId) => {
-        navButtons.forEach(b => b.classList.toggle('active', b.dataset.target === targetId));
-        sections.forEach(s => s.classList.toggle('active', s.id === targetId));
-    };
-
-    navButtons.forEach(btn => {
-        btn.addEventListener('click', () => switchTab(btn.dataset.target));
-    });
-
-    // 2. Hub & Image Selector (App click interaction)
-    const hubCards = document.querySelectorAll('.hub-card');
-    const displayImage = document.getElementById('hubDisplayImage');
-
-    const updateHubView = (trackId) => {
-        activeHub = trackId;
-        hubCards.forEach(card => {
-            const isActive = card.dataset.track === trackId;
-            card.classList.toggle('selected', isActive);
-            if (isActive && displayImage) {
-                displayImage.src = card.dataset.image;
-                displayImage.alt = card.dataset.alt;
-            }
-        });
-    };
-
-    hubCards.forEach(card => {
-        card.addEventListener('click', () => updateHubView(card.dataset.track));
-    });
-
-    // 3. Precinct Intake Form Handling
-    const hazardForm = document.getElementById('hazardForm');
-    if (hazardForm) {
-        hazardForm.addEventListener('submit', (e) => {
-            e.preventDefault();
-
-            const formData = {
-                submittedAt: new Date().toISOString(),
-                name: document.getElementById('name').value || 'Anonymous Community Member',
-                precinct: document.getElementById('precinct').value,
-                category: document.getElementById('category').value,
-                description: document.getElementById('description').value
-            };
-
-            console.info("Hazard Logged for Ledger Sync:", formData);
-
-            const submitBtn = document.getElementById('submitBtn');
-            const originalText = submitBtn.textContent;
-            
-            submitBtn.textContent = '✓ Logged to Precinct Intake';
-            submitBtn.style.backgroundColor = 'var(--accent-green)';
-            submitBtn.style.color = '#000';
-
-            hazardForm.reset();
-
-            setTimeout(() => {
-                submitBtn.textContent = originalText;
-                submitBtn.style.backgroundColor = '';
-                submitBtn.style.color = '';
-            }, 3000);
-        });
-    }
-
-    // 4. Bilingual Switcher (Text + Dynamic Elements)
-    const langBtn = document.getElementById('langBtn');
-    const updateInterfaceLanguage = (isSpanish) => {
-        const title = document.getElementById('heroTitle');
-        const subtitle = document.getElementById('heroSubtitle');
-
-        if (isSpanish) {
-            if (title) title.textContent = 'Convirtiendo dólares federales en acero, concreto y energía solar local.';
-            if (subtitle) subtitle.textContent = 'Somos una unidad de ejecución en terreno, no una campaña política. Al conectar fondos federales de mitigación de desastres directamente con los activos de servicios públicos de la ciudad y el condado, aliviamos la carga operativa sin tocar los ingresos fiscales locales.';
-        } else {
-            if (title) title.textContent = 'Turning federal dollars into local steel, concrete, and solar.';
-            if (subtitle) subtitle.textContent = 'We are a boots-on-the-ground execution unit—not a campaign. By matching federal disaster-mitigation grants directly to city and county utility assets, we relieve operational overhead without touching local tax revenue.';
-        }
-
-        // Re-trigger hub descriptions if they have data attributes
-        hubCards.forEach(card => {
-            const desc = card.querySelector('.hub-desc');
-            if (desc) desc.textContent = isSpanish ? card.dataset.descEs : card.dataset.descEn;
-        });
-    };
-
-    if (langBtn) {
-        langBtn.addEventListener('click', () => {
-            isEs = !isEs;
-            langBtn.textContent = isEs ? 'EN / ES' : 'ES / EN';
-            updateInterfaceLanguage(isEs);
-        });
-    }
+  initApp();
 });
+
+function initApp() {
+  setupLanguageSwitcher();
+  setupTabNavigation();
+  setupHubClickHandlers();
+  setupFormHandlers();
+  renderHubs();
+}
+
+/******************************************
+ * 1. BILINGUAL LANGUAGE SWITCHER
+ ******************************************/
+function setupLanguageSwitcher() {
+  const switchBtn = document.getElementById('lang-switch');
+  if (!switchBtn) return;
+
+  switchBtn.addEventListener('click', () => {
+    const currentLang = document.documentElement.lang || 'en';
+    const newLang = currentLang === 'en' ? 'es' : 'en';
+    applyLanguage(newLang);
+  });
+}
+
+function applyLanguage(lang) {
+  document.documentElement.lang = lang;
+  const switchBtn = document.getElementById('lang-switch');
+  if (switchBtn) {
+    switchBtn.textContent = lang === 'en' ? 'ES' : 'EN';
+    switchBtn.setAttribute('aria-label', lang === 'en' ? 'Cambiar a Español' : 'Switch to English');
+  }
+
+  document.querySelectorAll('[data-i18n-en]').forEach((el) => {
+    el.textContent = lang === 'en' ? el.getAttribute('data-i18n-en') : el.getAttribute('data-i18n-es');
+  });
+
+  document.querySelectorAll('[data-i18n-placeholder-en]').forEach((el) => {
+    el.placeholder = lang === 'en' ? el.getAttribute('data-i18n-placeholder-en') : el.getAttribute('data-i18n-placeholder-es');
+  });
+}
+
+/******************************************
+ * 2. TAB NAVIGATION
+ ******************************************/
+function setupTabNavigation() {
+  const navButtons = document.querySelectorAll('.nav-tab');
+  const sections = document.querySelectorAll('.app-section');
+
+  navButtons.forEach((button) => {
+    button.addEventListener('click', () => {
+      navButtons.forEach((btn) => btn.classList.remove('active'));
+      sections.forEach((sec) => sec.classList.remove('active'));
+
+      button.classList.add('active');
+      const targetId = button.getAttribute('data-target');
+      const targetSection = document.getElementById(targetId);
+      if (targetSection) {
+        targetSection.classList.add('active');
+      }
+    });
+  });
+}
+
+/******************************************
+ * 3. HUB CLICK HANDLERS & MEDIA SLIDERS
+ ******************************************/
+function setupHubClickHandlers() {
+  const hubCards = document.querySelectorAll('.hub-card');
+  const viewerModal = document.getElementById('hub-viewer-modal');
+  const closeBtn = document.querySelector('.modal-close');
+
+  hubCards.forEach((card) => {
+    card.addEventListener('click', () => {
+      const hubId = card.getAttribute('data-hub-id');
+      populateAndOpenViewer(hubId);
+    });
+  });
+
+  if (closeBtn && viewerModal) {
+    closeBtn.addEventListener('click', () => {
+      viewerModal.classList.remove('active');
+    });
+
+    viewerModal.addEventListener('click', (e) => {
+      if (e.target === viewerModal) {
+        viewerModal.classList.remove('active');
+      }
+    });
+  }
+}
+
+function initSlider(mediaArray) {
+  let currentIndex = 0;
+  const stageImg = document.getElementById('modal-main-image');
+  const captionEl = document.getElementById('modal-caption');
+  const prevBtn = document.getElementById('slider-prev');
+  const nextBtn = document.getElementById('slider-next');
+  const thumbnailsContainer = document.getElementById('slider-thumbnails');
+
+  if (!stageImg) return;
+
+  function updateSlide(index) {
+    currentIndex = index;
+    const media = mediaArray[currentIndex];
+    stageImg.src = media.url;
+    stageImg.alt = media.caption;
+    if (captionEl) captionEl.textContent = media.caption;
+
+    const thumbButtons = thumbnailsContainer.querySelectorAll('.thumb-btn');
+    thumbButtons.forEach((btn, idx) => {
+      btn.classList.toggle('active', idx === currentIndex);
+    });
+  }
+
+  prevBtn.onclick = () => {
+    const nextIdx = (currentIndex - 1 + mediaArray.length) % mediaArray.length;
+    updateSlide(nextIdx);
+  };
+
+  nextBtn.onclick = () => {
+    const nextIdx = (currentIndex + 1) % mediaArray.length;
+    updateSlide(nextIdx);
+  };
+
+  thumbnailsContainer.innerHTML = '';
+  mediaArray.forEach((media, idx) => {
+    const thumbBtn = document.createElement('button');
+    thumbBtn.className = `thumb-btn ${idx === 0 ? 'active' : ''}`;
+    const img = document.createElement('img');
+    img.src = media.url;
+    img.alt = 'Thumbnail';
+    thumbBtn.appendChild(img);
+    thumbBtn.onclick = () => updateSlide(idx);
+    thumbnailsContainer.appendChild(thumbBtn);
+  });
+
+  updateSlide(0);
+}
+
+/******************************************
+ * 4. PRECINCT FORM SUBMISSION HANDLER
+ ******************************************/
+function setupFormHandlers() {
+  const form = document.getElementById('precinct-form');
+  const toast = document.getElementById('intake-toast');
+
+  if (!form) return;
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+
+    const location = document.getElementById('field-location').value;
+    const priority = document.getElementById('field-priority').value;
+    const description = document.getElementById('field-description').value;
+    const contact = document.getElementById('field-contact').value;
+
+    const payload = {
+      timestamp: new Date().toISOString(),
+      location,
+      priority,
+      description,
+      contact
+    };
+
+    console.log('Dispatching operational payload:', payload);
+
+    if (toast) {
+      toast.classList.add('visible');
+      setTimeout(() => {
+        toast.classList.remove('visible');
+      }, 4000);
+    }
+
+    form.reset();
+  });
+}
+
+/******************************************
+ * 5. DYNAMIC HUBS & DATA RENDERING
+ ******************************************/
+function renderHubs() {
+  const container = document.getElementById('hubs-grid');
+  if (!container || typeof TRACK_DATA === 'undefined') return;
+
+  container.innerHTML = '';
+
+  TRACK_DATA.forEach((track) => {
+    const card = document.createElement('div');
+    card.className = 'hub-card';
+    card.setAttribute('data-hub-id', track.id);
+    card.innerHTML = `
+      <div class="hub-thumbnail-wrap">
+        <img src="${track.media[0]?.url || 'placeholder.jpg'}" alt="${track.title}" loading="lazy">
+        <span class="media-count-badge">${track.media.length}</span>
+      </div>
+      <div class="hub-body">
+        <span class="hub-tag">${track.tag}</span>
+        <h3>${track.title}</h3>
+        <p>${track.summary}</p>
+        <span class="hub-action">Open Specs & Gallery →</span>
+      </div>
+    `;
+
+    card.addEventListener('click', () => {
+      populateAndOpenViewer(track.id);
+    });
+
+    container.appendChild(card);
+  });
+}
+
+function populateAndOpenViewer(hubId) {
+  const viewerModal = document.getElementById('hub-viewer-modal');
+  const track = TRACK_DATA.find((t) => t.id === hubId);
+  if (!track || !viewerModal) return;
+
+  document.getElementById('modal-title').textContent = track.title;
+  document.getElementById('modal-subtitle').textContent = track.subtitle;
+  document.getElementById('modal-specs-list').innerHTML = track.specs
+    .map((spec) => `<li><strong>${spec.label}:</strong> ${spec.value}</li>`)
+    .join('');
+
+  initSlider(track.media);
+
+  viewerModal.classList.add('active');
+}
