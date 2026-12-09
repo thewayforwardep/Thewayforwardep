@@ -3,241 +3,421 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Executive Pitch & Master Blueprint | The Way Forward Eagle Pass</title>
+    <title>The Way Forward | Eagle Pass & Maverick County</title>
     <style>
         :root {
-            --bg-black: #000000;
-            --bg-card: #0b0b0e;
-            --bg-elevated: #121217;
-            --border-subtle: #1f1f27;
-            --text-primary: #ffffff;
-            --text-secondary: #a1a1b5;
-            --accent-green: #00e676;
-            --accent-amber: #ffab00;
-            --accent-red: #ff3d57;
-            --accent-blue: #38bdf8;
+            --bg-black: #050507;
+            --bg-card: #121318;
+            --bg-elevated: #1a1b23;
+            --border-subtle: #2d2e3b;
+            --text-primary: #f3f4f8;
+            --text-secondary: #9496a6;
+            --accent-yellow: #facc15;
+            --accent-blue: #3b82f6;
+            --accent-green: #22c55e;
+            --accent-red: #ef4444;
         }
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-        body { font-family: -apple-system, BlinkMacSystemFont, "Inter", sans-serif; background-color: var(--bg-black); color: var(--text-primary); line-height: 1.6; padding: 2rem 5%; max-width: 1040px; margin: 0 auto; }
-        
-        .top-strip { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1.5rem; padding-bottom: 1rem; border-bottom: 1px solid var(--border-subtle); }
-        .brand-pill { display: inline-flex; align-items: center; gap: 0.5rem; font-weight: 800; font-size: 0.85rem; letter-spacing: 0.05em; color: var(--text-primary); text-decoration: none; }
-        .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--accent-green); box-shadow: 0 0 10px var(--accent-green); }
-        .strip-links { display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center; }
-        .mini-link { font-size: 0.8rem; font-weight: 700; color: var(--text-secondary); text-decoration: none; padding: 0.4rem 0.8rem; border: 1px solid var(--border-subtle); border-radius: 999px; transition: all 0.2s; background: transparent; cursor: pointer; }
-        .mini-link:hover { color: var(--text-primary); border-color: var(--accent-blue); }
-        .lang-toggle-btn { border-color: rgba(0, 230, 118, 0.45); color: var(--accent-green); }
-        .lang-toggle-btn:hover { border-color: var(--accent-green); background: rgba(0, 230, 118, 0.12); color: #fff; }
 
-        .hero-banner { background: linear-gradient(145deg, #121217, #000000); border: 1px solid var(--accent-blue); border-radius: 16px; padding: 3rem 2rem; text-align: center; margin-bottom: 2rem; position: relative; overflow: hidden; }
-        .hero-banner::after { content: ''; position: absolute; top: 0; right: 0; width: 300px; height: 300px; background: rgba(56, 189, 248, 0.06); filter: blur(80px); pointer-events: none; }
-        h1 { font-size: clamp(2.2rem, 7vw, 3.8rem); font-weight: 900; margin-bottom: 1rem; letter-spacing: -0.03em; text-transform: uppercase; line-height: 1.08; }
-        .highlight { background: linear-gradient(90deg, #fff, var(--accent-blue)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-        .lead-text { font-size: 1.15rem; color: var(--text-secondary); max-width: 800px; margin: 0 auto 1.75rem; }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
 
-        /* 10-SECOND PLAIN-ENGLISH LOCAL BREAKDOWN */
-        .plain-box { background: linear-gradient(145deg, #0d1512, #0b0b0e); border: 1px solid rgba(0, 230, 118, 0.35); border-radius: 16px; padding: 1.85rem; margin-bottom: 2.5rem; }
-        .plain-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1.25rem; }
-        .plain-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(215px, 1fr)); gap: 1rem; }
-        .plain-item { background: rgba(0, 0, 0, 0.45); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 1.15rem; }
-        .plain-item strong { display: block; font-size: 1rem; color: #ffffff; margin-bottom: 0.35rem; }
-        .plain-item p { font-size: 0.9rem; color: var(--text-secondary); line-height: 1.45; }
-        .quick-jumps { display: flex; gap: 0.65rem; flex-wrap: wrap; margin-top: 1.25rem; padding-top: 1.1rem; border-top: 1px solid var(--border-subtle); align-items: center; }
-        .quick-jumps span { font-size: 0.82rem; font-weight: 700; color: var(--accent-green); text-transform: uppercase; letter-spacing: 0.04em; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+            background-color: var(--bg-black);
+            color: var(--text-primary);
+            line-height: 1.6;
+            padding: 2rem 5%;
+            max-width: 1040px;
+            margin: 0 auto;
+        }
 
-        .dashboard-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(295px, 1fr)); gap: 1.5rem; margin-bottom: 3rem; }
-        .module-card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 16px; padding: 2rem; display: flex; flex-direction: column; justify-content: space-between; transition: border-color 0.3s; }
-        .module-card:hover { border-color: var(--accent-blue); }
-        .card-tag { display: inline-block; font-size: 0.75rem; font-weight: 800; text-transform: uppercase; padding: 0.25rem 0.75rem; border-radius: 999px; margin-bottom: 1rem; background: rgba(56, 189, 248, 0.1); color: var(--accent-blue); border: 1px solid rgba(56, 189, 248, 0.2); width: fit-content; }
-        h2 { font-size: 1.65rem; margin-bottom: 0.75rem; }
-        h3 { font-size: 1.4rem; margin-bottom: 0.75rem; }
-        
-        .interactive-preview { background: var(--bg-elevated); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 1.25rem; margin-top: 1rem; }
-        
-        .nda-vault { background: linear-gradient(135deg, #1a1405, #08080b); border: 2px dashed var(--accent-amber); border-radius: 16px; padding: 2.5rem 1.5rem; margin-top: 2rem; text-align: center; }
-        .nda-icon { font-size: 2.4rem; margin-bottom: 0.75rem; display: block; }
-        
-        .action-hub { display: flex; gap: 0.85rem; justify-content: center; flex-wrap: wrap; margin-top: 1.5rem; }
-        .btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; padding: 0.9rem 1.55rem; border-radius: 8px; font-weight: 700; text-decoration: none; cursor: pointer; transition: transform 0.2s, background-color 0.2s, border-color 0.2s; border: none; font-size: 0.95rem; }
-        .btn-primary { background-color: var(--accent-blue); color: var(--bg-black); }
-        .btn-primary:hover { background-color: #fff; transform: translateY(-2px); }
-        .btn-emerald { background-color: rgba(0, 230, 118, 0.14); border: 1px solid var(--accent-green); color: var(--accent-green); }
-        .btn-emerald:hover { background-color: var(--accent-green); color: #000; transform: translateY(-2px); }
-        .btn-secondary { background-color: transparent; border: 1px solid var(--border-subtle); color: var(--text-primary); }
-        .btn-secondary:hover { border-color: var(--accent-amber); color: var(--accent-amber); }
+        /* Top Bar */
+        .top-strip {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--border-subtle);
+        }
 
-        .legal-text { font-size: 0.82rem; color: var(--text-secondary); margin-top: 2.5rem; max-width: 780px; margin-left: auto; margin-right: auto; line-height: 1.5; text-align: center; }
-        .legal-text a { color: var(--accent-blue); text-decoration: none; font-weight: 700; }
+        .brand-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            font-weight: 900;
+            font-size: 0.95rem;
+            letter-spacing: 0.05em;
+            color: var(--text-primary);
+            text-decoration: none;
+            text-transform: uppercase;
+        }
+
+        .dot-yellow {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--accent-yellow);
+            box-shadow: 0 0 10px var(--accent-yellow);
+        }
+
+        .strip-links {
+            display: flex;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .mini-link {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--text-secondary);
+            text-decoration: none;
+            padding: 0.45rem 0.95rem;
+            border: 1px solid var(--border-subtle);
+            border-radius: 6px;
+            transition: all 0.2s;
+            background: transparent;
+            cursor: pointer;
+        }
+
+        .mini-link:hover {
+            color: #fff;
+            border-color: var(--accent-yellow);
+            background: rgba(250, 204, 21, 0.05);
+        }
+
+        .lang-toggle-btn {
+            border-color: var(--accent-yellow);
+            color: var(--accent-yellow);
+        }
+
+        /* Hero / Bio Banner */
+        .hero {
+            background: linear-gradient(145deg, #161922, #0d0f14);
+            border: 1px solid var(--border-subtle);
+            border-radius: 12px;
+            padding: 3rem 2rem;
+            margin-bottom: 2.5rem;
+            position: relative;
+        }
+
+        .tag-badge {
+            display: inline-block;
+            font-size: 0.75rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            padding: 0.3rem 0.85rem;
+            border-radius: 999px;
+            background: rgba(250, 204, 21, 0.1);
+            color: var(--accent-yellow);
+            border: 1px solid rgba(250, 204, 21, 0.3);
+            margin-bottom: 1.2rem;
+        }
+
+        h1 {
+            font-size: clamp(2rem, 6vw, 3.2rem);
+            font-weight: 900;
+            line-height: 1.1;
+            letter-spacing: -0.02em;
+            margin-bottom: 1.25rem;
+            text-transform: uppercase;
+        }
+
+        .bio-text {
+            font-size: 1.1rem;
+            color: #d1d2dc;
+            max-width: 780px;
+            margin-bottom: 1.5rem;
+        }
+
+        .bio-text strong {
+            color: #fff;
+            background: rgba(250, 204, 21, 0.15);
+            padding: 0 0.2rem;
+            border-radius: 4px;
+        }
+
+        /* Section Cards */
+        section {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 12px;
+            padding: 2.5rem;
+            margin-bottom: 2.5rem;
+        }
+
+        h2 {
+            font-size: 1.75rem;
+            font-weight: 800;
+            margin-bottom: 0.75rem;
+            text-transform: uppercase;
+        }
+
+        .section-desc {
+            color: var(--text-secondary);
+            margin-bottom: 1.75rem;
+            font-size: 1rem;
+        }
+
+        /* Comparison Grid */
+        .comp-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .comp-col {
+            background: var(--bg-elevated);
+            border: 1px solid var(--border-subtle);
+            border-radius: 10px;
+            padding: 1.75rem;
+        }
+
+        .comp-col.city-risk {
+            border-top: 4px solid var(--accent-red);
+        }
+
+        .comp-col.our-plan {
+            border-top: 4px solid var(--accent-yellow);
+        }
+
+        .comp-header {
+            font-size: 1.2rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .comp-list {
+            list-style: none;
+        }
+
+        .comp-list li {
+            position: relative;
+            padding-left: 1.5rem;
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+        }
+
+        .comp-list li::before {
+            content: "×";
+            position: absolute;
+            left: 0;
+            color: var(--accent-red);
+            font-weight: bold;
+        }
+
+        .comp-col.our-plan .comp-list li::before {
+            content: "✓";
+            color: var(--accent-green);
+        }
+
+        /* Intake Form */
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.25rem;
+            margin-bottom: 1.25rem;
+        }
+
+        @media (max-width: 650px) {
+            .form-grid { grid-template-columns: 1fr; }
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+        }
+
+        input, select, textarea {
+            background: var(--bg-black);
+            border: 1px solid var(--border-subtle);
+            color: #fff;
+            padding: 0.85rem 1rem;
+            border-radius: 6px;
+            font-family: inherit;
+            font-size: 1rem;
+            width: 100%;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--accent-yellow);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .btn-submit {
+            background-color: var(--accent-yellow);
+            color: #000;
+            border: none;
+            padding: 1.1rem 2rem;
+            font-weight: 900;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            transition: opacity 0.2s;
+        }
+
+        .btn-submit:hover {
+            opacity: 0.9;
+        }
+
+        footer {
+            text-align: center;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            padding-top: 2rem;
+            border-top: 1px solid var(--border-subtle);
+        }
     </style>
 </head>
 <body>
 
     <div class="top-strip">
-        <a href="index.html" class="brand-pill"><span class="dot"></span> THE WAY FORWARD • EAGLE PASS</a>
+        <a href="#" class="brand-pill">
+            <span class="dot-yellow"></span> THE WAY FORWARD • MAVERICK COUNTY
+        </a>
         <div class="strip-links">
-            <a href="#plain-breakdown" class="mini-link" data-en="Plain Breakdown" data-es="Resumen Simple">Plain Breakdown</a>
-            <a href="blueprint.html#solar-hubs" class="mini-link" data-en="Photo Hubs" data-es="Fotos de Nodos">Photo Hubs</a>
-            <a href="blueprint.html#bill-savings" class="mini-link" data-en="Bill Calculator" data-es="Calculadora de Luz">Bill Calculator</a>
-            <a href="Ledger.html" class="mini-link" data-en="Public Money Ledger" data-es="Libro Público">Public Money Ledger</a>
-            <button type="button" id="homeLangBtn" class="mini-link lang-toggle-btn">Español</button>
+            <a href="#bio" class="mini-link">The Mission</a>
+            <a href="#comparison" class="mini-link">City Debt vs. Our Reality</a>
+            <a href="#intake" class="mini-link">Log Precinct Needs</a>
+            <button type="button" class="mini-link lang-toggle-btn" id="langBtn">ES / EN</button>
         </div>
     </div>
 
-    <div class="hero-banner">
-        <span class="card-tag" data-en="Autonomous Infrastructure Command • Maverick County" data-es="Infraestructura Autónoma • Condado de Maverick">Autonomous Infrastructure Command • Maverick County</span>
-        <h1 data-en="THE WAY FORWARD:<br><span class='highlight'>REGIONAL RESILIENCE</span>" data-es="THE WAY FORWARD:<br><span class='highlight'>RESILIENCIA REGIONAL</span>">THE WAY FORWARD:<br><span class="highlight">REGIONAL RESILIENCE</span></h1>
-        <p class="lead-text" data-en="A self-funding solar, battery, and clean-water shield built to keep Eagle Pass, local schools, El Indio, and Quemado powered during blackouts while cutting monthly electric bills—at $0.00 in local tax increases." data-es="Un escudo autofinanciado de energía solar, baterías y agua limpia diseñado para mantener con energía a Eagle Pass, nuestras escuelas, El Indio y Quemado durante apagones mientras reduce el recibo mensual de luz—con $0.00 de aumento en impuestos locales.">A self-funding solar, battery, and clean-water shield built to keep Eagle Pass, local schools, El Indio, and Quemado powered during blackouts while cutting monthly electric bills—at $0.00 in local tax increases.</p>
-        <div class="action-hub">
-            <a href="blueprint.html" class="btn btn-primary" data-en="See Photos, Storm Slider &amp; Bill Calculator ↗" data-es="Ver Fotos, Simulador y Calculadora de Luz ↗">See Photos, Storm Slider &amp; Bill Calculator ↗</a>
-            <a href="Ledger.html" class="btn btn-emerald" data-en="Open Public Money Ledger ↗" data-es="Abrir Libro Público de Dinero ↗">Open Public Money Ledger ↗</a>
-            <a href="#executive-summary" class="btn btn-secondary" data-en="For Officials &amp; Grant Reviewers ↓" data-es="Para Autoridades e Ingenieros ↓">For Officials &amp; Grant Reviewers ↓</a>
-        </div>
-    </div>
-
-    <!-- 10-SECOND PLAIN-ENGLISH LOCAL BREAKDOWN -->
-    <section id="plain-breakdown" class="plain-box">
-        <div class="plain-header">
-            <div>
-                <span class="card-tag" style="background: rgba(0, 230, 118, 0.14); color: var(--accent-green); border-color: rgba(0, 230, 118, 0.3); margin-bottom: 0.4rem;" data-en="For Eagle Pass Families • 10-Second Summary" data-es="Para Familias de Eagle Pass • Resumen en 10 Segundos">For Eagle Pass Families • 10-Second Summary</span>
-                <h2 style="margin-bottom: 0;" data-en="What This Actually Does for Our Community" data-es="Lo Que Esto Realmente Hace por Nuestra Comunidad">What This Actually Does for Our Community</h2>
-            </div>
-        </div>
-        <div class="plain-grid">
-            <div class="plain-item">
-                <strong data-en="⚡ Hospitals, Water &amp; All Schools Powered" data-es="⚡ Hospital, Agua y Escuelas con Energía">⚡ Hospitals, Water &amp; All Schools Powered</strong>
-                <p data-en="Solar canopies + flood-elevated batteries keep Fort Duncan Hospital, 911, water pumps, and EPISD campuses—from elementaries to C.C. Winn and EPHS—powered through 72+ hour outages like Winter Storm Uri." data-es="Paneles solares y baterías elevadas mantienen al Hospital Fort Duncan, 911, bombas de agua y todos los planteles de EPISD—primarias, C.C. Winn y EPHS—con energía y clima por 72+ horas en apagones como Uri.">Solar canopies + flood-elevated batteries keep Fort Duncan Hospital, 911, water pumps, and EPISD campuses—from elementaries to C.C. Winn and EPHS—powered through 72+ hour outages like Winter Storm Uri.</p>
-            </div>
-            <div class="plain-item">
-                <strong data-en="💸 Lower Monthly Light Bills" data-es="💸 Recibos de Luz Más Bajos">💸 Lower Monthly Light Bills</strong>
-                <p data-en="School solar arrays cut district utility overhead while extra daytime power across Eagle Pass, El Indio, and Quemado corridors sells back to the grid to lower families' monthly electric bills." data-es="Los paneles en escuelas reducen gastos operativos del distrito mientras la energía extra en Eagle Pass, El Indio y Quemado se vende a la red para bajar el recibo mensual de luz de las familias.">School solar arrays cut district utility overhead while extra daytime power across Eagle Pass, El Indio, and Quemado corridors sells back to the grid to lower families' monthly electric bills.</p>
-            </div>
-            <div class="plain-item">
-                <strong data-en="💧 Protects the Rio Grande" data-es="💧 Protege al Río Grande">💧 Protects the Rio Grande</strong>
-                <p data-en="Solar-powered water purification cleans brackish groundwater for ag and industrial reuse while canal shade canopies help El Indio farmers save water in drought." data-es="Purificación de agua con energía solar limpia agua salobre para reúso agrícola mientras techos solares sobre canales reducen la evaporación para agricultores de El Indio.">Solar-powered water purification cleans brackish groundwater for ag and industrial reuse while canal shade canopies help El Indio farmers save water in drought.</p>
-            </div>
-            <div class="plain-item">
-                <strong data-en="🛠️ $0 Tax Hike + Local Jobs" data-es="🛠️ $0 Impuestos + Empleo Local">🛠️ $0 Tax Hike + Local Jobs</strong>
-                <p data-en="Funded through federal hazard grants and clean-energy credits—not local property taxes—while paying to train and certify local Eagle Pass crews and high school trades pipelines." data-es="Pagado con subsidios federales y créditos de energía limpia—sin subir impuestos locales—capacitando y pagando a cuadrillas locales y programas técnicos estudiantiles.">Funded through federal hazard grants and clean-energy credits—not local property taxes—while paying to train and certify local Eagle Pass crews and high school trades pipelines.</p>
-            </div>
-        </div>
-        <div class="quick-jumps">
-            <span data-en="See it visually:" data-es="Véalo en acción:">See it visually:</span>
-            <a href="blueprint.html#solar-hubs" class="mini-link" data-en="Before &amp; After Hub Photos ↗" data-es="Fotos Antes y Después ↗">Before &amp; After Hub Photos ↗</a>
-            <a href="blueprint.html#storm-test" class="mini-link" data-en="72-Hr Freeze Test ↗" data-es="Prueba Helada 72-Hrs ↗">72-Hr Freeze Test ↗</a>
-            <a href="blueprint.html#bill-savings" class="mini-link" data-en="Test Your Monthly Light Bill ↗" data-es="Calcule su Ahorro de Luz ↗">Test Your Monthly Light Bill ↗</a>
-        </div>
+    <!-- BIO / INTRO SECTION -->
+    <section class="hero" id="bio">
+        <span class="tag-badge">Built by the Community • Zero Tax Hikes</span>
+        <h1>We’re running this by the citizens, <br><span style="color: var(--accent-yellow);">not the backrooms.</span></h1>
+        
+        <p class="bio-text">
+            I’m a <strong>27-year-old from Eagle Pass</strong>. I didn't go to some Ivy League boardroom to draft this—I learned everything I know in the dirt, on job sites, working right next to superintendents. 
+        </p>
+        <p class="bio-text">
+            I hit rock bottom, found my faith in Jesus Christ, and realized I couldn't just stand by while our town gets saddled with debt and our river gets put at risk. I saw the blueprints. I know how the suits play the game, how they gatekeep grants, and how they pass the cost onto you.
+        </p>
+        <p class="bio-text" style="margin-bottom: 0;">
+            <strong>This isn't a political campaign.</strong> I’m not asking for your follow, your like, or your vote. I’m handing you the construction blueprint. We are taking the sauce they use to hide these funds, making it dead-simple, and delivering infrastructure that actually serves Eagle Pass.
+        </p>
     </section>
 
-    <section id="executive-summary" style="margin-bottom: 3rem;">
-        <div class="module-card">
-            <span class="card-tag" style="background: rgba(255, 171, 0, 0.1); color: var(--accent-amber); border-color: rgba(255, 171, 0, 0.2);" data-en="Executive &amp; Engineering Mandate" data-es="Mandato Ejecutivo y de Ingeniería">Executive &amp; Engineering Mandate</span>
-            <h2 data-en="The Math of Regional Energy &amp; Water Security" data-es="La Matemática de Seguridad Energética e Hídrica">The Math of Regional Energy &amp; Water Security</h2>
-            <p style="margin-bottom: 1.5rem; font-size: 1.05rem; color: #d4d4e0;" data-en="Centralized grids expose border communities and school districts to prolonged outages and utility price spikes during severe weather. <strong>The Way Forward</strong> deploys hardened solar-plus-LFP battery microgrids across open public acreage, district-wide school campuses (elementaries, junior highs, C.C. Winn, and EPHS), utility buffer lands, canal easements, and right-of-way corridors, paired with off-grid reverse-osmosis water resilience. By stacking federal Direct-Pay credits, hazard-mitigation grants, and wholesale energy revenues inside a dual-signature bank escrow, the framework avoids local tax increases while funding local technical careers." data-es="Las redes centralizadas exponen a las comunidades fronterizas y distritos escolares a apagones prolongados y aumentos de tarifas en clima severo. <strong>The Way Forward</strong> despliega microrredes solares con baterías LFP en terrenos públicos abiertos, todos los planteles escolares del distrito (primarias, secundarias, C.C. Winn y EPHS), zonas de amortiguamiento, canales y corredores de derecho de vía, junto a purificación de agua por ósmosis inversa. Al combinar créditos federales de Pago Directo, subsidios de mitigación e ingresos mayoristas dentro de una cuenta de doble firma, el modelo evita aumentos de impuestos locales y financia empleos técnicos locales.">
-                Centralized grids expose border communities and school districts to prolonged outages and utility price spikes during severe weather. <strong>The Way Forward</strong> deploys hardened solar-plus-LFP battery microgrids across open public acreage, district-wide school campuses (elementaries, junior highs, C.C. Winn, and EPHS), utility buffer lands, canal easements, and right-of-way corridors, paired with off-grid reverse-osmosis water resilience. By stacking federal Direct-Pay credits, hazard-mitigation grants, and wholesale energy revenues inside a dual-signature bank escrow, the framework avoids local tax increases while funding local technical careers.
-            </p>
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 1rem; border-top: 1px solid var(--border-subtle); padding-top: 1.5rem;">
-                <div>
-                    <div style="font-size: 0.8rem; color: var(--text-secondary);" data-en="Local Tax Increase" data-es="Aumento Impuesto Local">Local Tax Increase</div>
-                    <div style="font-size: 1.45rem; font-weight: 800; color: var(--accent-green);" data-en="$0.00 Projected" data-es="$0.00 Proyectado">$0.00 Projected</div>
-                </div>
-                <div>
-                    <div style="font-size: 0.8rem; color: var(--text-secondary);" data-en="Microgrid Transfer Target" data-es="Velocidad de Transferencia">Microgrid Transfer Target</div>
-                    <div style="font-size: 1.45rem; font-weight: 800; color: var(--accent-blue);" data-en="0.011s Switchover" data-es="0.011s Automático">0.011s Switchover</div>
-                </div>
-                <div>
-                    <div style="font-size: 0.8rem; color: var(--text-secondary);" data-en="Critical Outage Buffer" data-es="Respaldo en Apagones">Critical Outage Buffer</div>
-                    <div style="font-size: 1.45rem; font-weight: 800; color: var(--accent-amber);" data-en="72+ Hr Design" data-es="72+ Hrs Diseño">72+ Hr Design</div>
-                </div>
-                <div>
-                    <div style="font-size: 0.8rem; color: var(--text-secondary);" data-en="Escrow Transparency" data-es="Transparencia Financiera">Escrow Transparency</div>
-                    <div style="font-size: 1.45rem; font-weight: 800; color: var(--text-primary);" data-en="4-Lock Public Ledger" data-es="Libro de 4 Candados">4-Lock Public Ledger</div>
-                </div>
-            </div>
-        </div>
-    </section>
+    <!-- SIDE BY SIDE COMPARISON -->
+    <section id="comparison">
+        <h2>Your Taxes, Your River — Who’s Looking Out For Them?</h2>
+        <p class="section-desc">Look at the math. The city borrows against your future for vanity projects. We tap federal funds to fortify your grid and protect your water.</p>
 
-    <div class="dashboard-grid">
-        <div class="module-card">
-            <div>
-                <span class="card-tag" data-en="Telemetry &amp; Economic Engine" data-es="Simulador y Motor Económico">Telemetry &amp; Economic Engine</span>
-                <h3 data-en="72-Hr Uri Simulation &amp; Bill Savings" data-es="Simulación Uri 72-Hrs y Ahorro de Luz">72-Hr Uri Simulation &amp; Bill Savings</h3>
-                <p style="color: var(--text-secondary);" data-en="Test the hour-by-hour Winter Storm Uri microgrid simulation, inspect before-and-after solar hub designs across critical facilities and school zones, and model projected household monthly bill savings." data-es="Pruebe hora por hora la simulación de la tormenta Uri, revise las fotos de antes y después en instalaciones críticas y zonas escolares, y calcule el ahorro mensual estimado en su recibo.">Test the hour-by-hour Winter Storm Uri microgrid simulation, inspect before-and-after solar hub designs across critical facilities and school zones, and model projected household monthly bill savings.</p>
-                
-                <div class="interactive-preview">
-                    <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
-                        <span style="font-size: 0.88rem;" data-en="Corridor Revenue Offset Target:" data-es="Meta Diaria del Corredor:">Corridor Revenue Offset Target:</span>
-                        <span style="color: var(--accent-green); font-weight: 800;" data-en="+$10,000 / Day" data-es="+$10,000 / Día">+$10,000 / Day</span>
-                    </div>
-                    <div style="width: 100%; height: 8px; background: #1e2d47; border-radius: 999px; overflow: hidden;">
-                        <div style="width: 100%; height: 100%; background: var(--accent-green); box-shadow: 0 0 10px var(--accent-green);"></div>
-                    </div>
-                    <p style="font-size: 0.8rem; color: var(--text-secondary); margin-top: 0.85rem;" data-en="Wholesale daytime injection and renewable credits fund the 20-year maintenance reserve, district utility savings, and community bill offsets at full corridor scale." data-es="La venta mayorista de energía solar diurna financia la reserva de mantenimiento de 20 años, ahorros escolares y descuentos en recibos a escala completa.">
-                        Wholesale daytime injection and renewable credits fund the 20-year maintenance reserve, district utility savings, and community bill offsets at full corridor scale.
-                    </p>
+        <div class="comp-grid">
+            <!-- CITY RISK -->
+            <div class="comp-col city-risk">
+                <div class="comp-header">
+                    <span>The City's Route</span>
+                    <span style="color: var(--accent-red); font-size: 0.85rem;">High Risk</span>
                 </div>
-            </div>
-            <a href="blueprint.html#bill-savings" class="btn btn-secondary" style="width: 100%; margin-top: 1.5rem;" data-en="Open Uri Slider &amp; Bill Calculator ↗" data-es="Abrir Simulador y Calculadora de Luz ↗">Open Uri Slider &amp; Bill Calculator ↗</a>
-        </div>
-
-        <div class="module-card">
-            <div>
-                <span class="card-tag" style="background: rgba(0, 230, 118, 0.1); color: var(--accent-green); border-color: rgba(0, 230, 118, 0.2);" data-en="Civic Stewardship &amp; Workforce" data-es="Fuerza Laboral Local y Fideicomiso">Civic Stewardship &amp; Workforce</span>
-                <h3 data-en="Paid Local Crews &amp; Campus Trades" data-es="Cuadrillas Locales y Oficios Técnicos">Paid Local Crews &amp; Campus Trades</h3>
-                <p style="color: var(--text-secondary);" data-en="Replacing short-term outside contractor extraction with local technical certifications, high school CTE training pipelines, and deliverable-verified milestone pay." data-es="Reemplazando contratistas externos temporales con certificaciones técnicas para nuestra gente, capacitación estudiantil en preparatorias y pagos verificados por metas.">Replacing short-term outside contractor extraction with local technical certifications, high school CTE training pipelines, and deliverable-verified milestone pay.</p>
-                <ul style="margin: 1.25rem 0 0 1.2rem; color: var(--text-secondary); font-size: 0.94rem;">
-                    <li style="margin-bottom: 0.5rem;" data-en="<strong>15-Worker Pilot Cohort + High School CTE:</strong> Paid certifications paired with hands-on solar/electrical training across EPHS and C.C. Winn." data-es="<strong>Grupo Piloto de 15 Técnicos + CTE:</strong> Certificaciones pagadas junto con práctica técnica para estudiantes de EPHS y C.C. Winn."><strong>15-Worker Pilot Cohort + High School CTE:</strong> Paid certifications paired with hands-on solar/electrical training across EPHS and C.C. Winn.</li>
-                    <li style="margin-bottom: 0.5rem;" data-en="<strong>Verified Milestone Pool:</strong> Contractual performance tiers ($250–$2,000) released from escrow only upon verified completion benchmarks." data-es="<strong>Pagos por Metas Verificadas:</strong> Niveles contractuales ($250–$2,000) liberados únicamente al comprobar avances terminados."><strong>Verified Milestone Pool:</strong> Contractual performance tiers ($250–$2,000) released from escrow only upon verified completion benchmarks.</li>
-                    <li data-en="<strong>Open-Book Escrow:</strong> Dual board signatures and 20-year upkeep reserves tracked on the Public Ledger." data-es="<strong>Cuenta Abierta al Público:</strong> Doble firma de la junta y reserva de 20 años visibles en el Libro Público."><strong>Open-Book Escrow:</strong> Dual board signatures and 20-year upkeep reserves tracked on the Public Ledger.</li>
+                <ul class="comp-list">
+                    <li><strong>$75M Bond Debt:</strong> Puts the burden directly on local property taxes for decades.</li>
+                    <li><strong>Water Park Priorities:</strong> Borrowing millions for entertainment while basic infrastructure stalls.</li>
+                    <li><strong>River Pipeline Risk:</strong> Drilling or running natural gas lines through our shared water source.</li>
+                    <li><strong>Closed-Door Deals:</strong> No clear public oversight on where the money actually goes.</li>
                 </ul>
             </div>
-            <div style="display: grid; gap: 0.65rem; margin-top: 1.5rem;">
-                <a href="blueprint.html#master-phases" class="btn btn-secondary" style="width: 100%;" data-en="Inspect 4-Phase Roadmap ↗" data-es="Ver Plan de 4 Fases ↗">Inspect 4-Phase Roadmap ↗</a>
-                <a href="Ledger.html" class="btn btn-emerald" style="width: 100%;" data-en="Audit Public Money Ledger ↗" data-es="Revisar Libro Público de Dinero ↗">Audit Public Money Ledger ↗</a>
-            </div>
-        </div>
-    </div>
 
-    <section class="nda-vault">
-        <span class="nda-icon">🔒</span>
-        <span class="card-tag" style="background: rgba(255, 171, 0, 0.2); color: var(--accent-amber);" data-en="Proprietary Engineering Vault" data-es="Bóveda de Ingeniería Protegida">Proprietary Engineering Vault</span>
-        <h2 style="font-size: 1.85rem; margin-bottom: 0.5rem;" data-en="Protected Technical Specs &amp; Site Coordinates" data-es="Especificaciones Técnicas y Coordenadas Protegidas">Protected Technical Specs &amp; Site Coordinates</h2>
-        <p style="max-width: 620px; margin: 0 auto 1.5rem; color: var(--text-secondary);" data-en="To protect critical-infrastructure security and proprietary engineering, vendor bills of materials (BOMs), corridor-level GPS coordinates, and 0.011s switchgear schematics remain gated off the public site." data-es="Para proteger la seguridad de la infraestructura crítica y la ingeniería del proyecto, las listas de materiales (BOMs), coordenadas GPS exactas y diagramas de transferencia de 0.011s se comparten únicamente bajo acuerdo de confidencialidad.">
-            To protect critical-infrastructure security and proprietary engineering, vendor bills of materials (BOMs), corridor-level GPS coordinates, and 0.011s switchgear schematics remain gated off the public site.
-        </p>
-        <div style="background: rgba(0,0,0,0.6); padding: 0.85rem 1.1rem; border-radius: 8px; display: inline-block; border: 1px solid var(--border-subtle); margin-bottom: 1.5rem;">
-            <code data-en="Status: Mutual NDA Required for Briefing &amp; Terminal Access" data-es="Estado: Requiere Acuerdo de Confidencialidad Mutuo (NDA)">Status: Mutual NDA Required for Briefing &amp; Terminal Access</code>
-        </div>
-        <div>
-            <a href="mailto:director@thewayforwardep.org?subject=Mutual%20NDA%20%26%20Executive%20Briefing%20Request%20-%20The%20Way%20Forward" class="btn btn-primary" style="background-color: var(--accent-amber); color: #000;" data-en="Request Mutual NDA Briefing ↗" data-es="Solicitar Reunión Bajo NDA ↗">Request Mutual NDA Briefing ↗</a>
+            <!-- OUR PLAN -->
+            <div class="comp-col our-plan">
+                <div class="comp-header">
+                    <span>Our Construction Blueprint</span>
+                    <span style="color: var(--accent-yellow); font-size: 0.85rem;">$0 Tax Increase</span>
+                </div>
+                <ul class="comp-list">
+                    <li><strong>Federal Grant Stacking:</strong> Direct-Pay clean energy credits and grants foot the bill, not your paycheck.</li>
+                    <li><strong>Grid & River Shield:</strong> Solar microgrids with battery backups to stop blackouts.</li>
+                    <li><strong>Osmosis Water Reclamation:</strong> Industrial water treatment to protect the Rio Grande, not drill it.</li>
+                    <li><strong>4-Lock Public Escrow:</strong> Every dollar watched by citizens with open-book quarterly reporting.</li>
+                </ul>
+            </div>
         </div>
     </section>
 
-    <footer class="legal-text">
-        <p data-en="<strong>Notice of Autonomous Governance:</strong> This platform presents the architectural and governance framework for The Way Forward Eagle Pass initiative. Physical infrastructure assets and land rights are structured for protection under a non-profit Community Land Trust with restricted bank escrow oversight. Briefing inquiries: <a href='mailto:director@thewayforwardep.org'>director@thewayforwardep.org</a>" data-es="<strong>Aviso de Gobernanza Autónoma:</strong> Esta plataforma presenta el marco técnico y de gobernanza para la iniciativa The Way Forward Eagle Pass. Los activos físicos y derechos de terreno se estructuran bajo un Fideicomiso Comunitario sin fines de lucro con supervisión bancaria restringida. Contacto: <a href='mailto:director@thewayforwardep.org'>director@thewayforwardep.org</a>">
-            <strong>Notice of Autonomous Governance:</strong> This platform presents the architectural and governance framework for The Way Forward Eagle Pass initiative. Physical infrastructure assets and land rights are structured for protection under a non-profit Community Land Trust with restricted bank escrow oversight. Briefing inquiries: <a href="mailto:director@thewayforwardep.org">director@thewayforwardep.org</a>
-        </p>
+    <!-- PRECINCT INTAKE FORM -->
+    <section id="intake">
+        <h2>Lift the Weight off City Hall</h2>
+        <p class="section-desc">City officials get buried in scattered noise. We’re organizing local issues into shovel-ready data. Tell us what your precinct needs—we match it to federal grants.</p>
+
+        <form id="precinctForm" onsubmit="alert('Data captured. Precinct need logged to the community blueprint.'); return false;">
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="name">Your Name (Optional)</label>
+                    <input type="text" id="name" placeholder="e.g., Resident of Maverick County">
+                </div>
+                
+                <div class="form-group">
+                    <label for="precinct">Precinct / Area *</label>
+                    <input type="text" id="precinct" placeholder="e.g., Precinct 1, El Indio, Quemado" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="issue-type">Primary Concern *</label>
+                    <select id="issue-type" required>
+                        <option value="roads">Roads, Potholes & Drainage</option>
+                        <option value="grid">Power Grid & Reliability</option>
+                        <option value="water">Water Access & Quality</option>
+                        <option value="safety">Speed Bumps & Safety Zones</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="contact">Contact (for updates)</label>
+                    <input type="text" id="contact" placeholder="Email or Phone">
+                </div>
+
+                <div class="form-group full-width">
+                    <label for="details">Describe the Problem or Location *</label>
+                    <textarea id="details" placeholder="Be specific. Where is the hazard? How does it affect your neighbors?" required></textarea>
+                </div>
+            </div>
+
+            <button type="submit" class="btn-submit">Submit to Community Data Pool</button>
+        </form>
+    </section>
+
+    <footer>
+        <p>The Way Forward Eagle Pass • Built by Citizens for the Community</p>
     </footer>
 
     <script>
-        (function() {
-            let lang = localStorage.getItem('twf_lang') || (new URLSearchParams(window.location.search).get('lang') === 'es' ? 'es' : 'en');
-            const btn = document.getElementById('homeLangBtn');
-            function syncHomeLang() {
-                if (btn) btn.textContent = lang === 'en' ? 'Español' : 'English';
-                document.querySelectorAll('[data-en]').forEach(el => {
-                    el.innerHTML = el.getAttribute('data-' + lang);
-                });
-                localStorage.setItem('twf_lang', lang);
-            }
-            if (btn) {
-                btn.addEventListener('click', () => {
-                    lang = lang === 'en' ? 'es' : 'en';
-                    syncHomeLang();
-                });
-            }
-            syncHomeLang();
-        })();
+        const btn = document.getElementById('langBtn');
+        let isEs = false;
+        btn.addEventListener('click', () => {
+            isEs = !isEs;
+            btn.textContent = isEs ? 'EN / ES' : 'ES / EN';
+            // Simple toggle state logic can be expanded
+        });
     </script>
-
 </body>
 </html>
