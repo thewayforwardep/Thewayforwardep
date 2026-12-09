@@ -1,362 +1,351 @@
-<!DOCTYPE html>
-<html lang="en">
+<!DOCTYPE html><html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>The Way Forward | Eagle Pass, Quemado, El Indio</title>
+    <title>Maverick County Water & Energy Initiative | Operational Blueprint</title>
     <style>
         :root {
-            --primary: #1A2833;
-            --accent: #E5A93B;
-            --surface: #F8F9FA;
-            --text-dark: #1E293B;
-            --text-light: #64748B;
-            --bg-dark: #0D1318;
-            --text-white: #FFFFFF;
-        }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            --bg-dark: #1A1A1A;
+            --bg-card: #2A2A2A;
+            --text-main: #FFFFFF;
+            --text-dim: #A0A0A0;
+            --accent-orange: #FF6600;
+            --accent-border: #FF8533;
+            /* Dynamic SVG variables */
+            --river-color: #4A6B5D; /* Murky initial */
+            --visibility-rain: 0;
+            --visibility-fog: 0;
+            --visibility-snow: 0;
+            --power-flow: 0.1;
         }
 
         body {
-            background-color: var(--surface);
-            color: var(--text-dark);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            margin: 0;
+            padding: 0;
             line-height: 1.6;
-            font-size: 16px;
         }
 
-        .container {
-            max-width: 1000px;
-            margin: 0 auto;
-            padding: 0 20px;
-        }
-
-        /* Navigation */
-        nav {
-            background: var(--bg-dark);
-            color: var(--text-white);
-            padding: 20px 0;
-            border-bottom: 3px solid var(--accent);
-        }
-
-        nav .container {
+        header {
             display: flex;
             justify-content: space-between;
             align-items: center;
+            padding: 1.5rem 5%;
+            background: rgba(26, 26, 26, 0.95);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 2px solid var(--accent-orange);
         }
 
-        .brand {
-            font-weight: 800;
-            font-size: 1.25rem;
-            letter-spacing: -0.5px;
-            color: var(--text-white);
-        }
+        .logo { font-weight: 800; font-size: 1.5rem; letter-spacing: 1px; }
+        .logo span { color: var(--accent-orange); }
 
-        .nav-links {
-            list-style: none;
-            display: flex;
-            gap: 20px;
-        }
-
-        .nav-links a {
-            color: var(--text-white);
+        .btn-access {
+            background-color: var(--accent-orange);
+            color: #fff;
+            padding: 0.8rem 1.5rem;
             text-decoration: none;
-            font-size: 0.9rem;
-            font-weight: 500;
-            opacity: 0.8;
-            transition: opacity 0.2s;
+            font-weight: 700;
+            border-radius: 4px;
+            text-transform: uppercase;
         }
 
-        .nav-links a:hover {
-            opacity: 1;
+        .mandate-banner {
+            background: linear-gradient(90deg, var(--accent-orange), #ff8c00);
+            color: #000;
+            text-align: center;
+            padding: 0.8rem 5%;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
         }
 
-        /* Hero Section */
+        .section-padding { padding: 5rem 5%; max-width: 1200px; margin: 0 auto; }
+        .section-title { text-align: center; font-size: 2.5rem; margin-bottom: 3rem; text-transform: uppercase; }
+
+        /* Hero */
         .hero {
-            background: linear-gradient(135deg, #0F172A 0%, #1E293B 100%);
-            color: var(--text-white);
-            padding: 80px 0;
+            padding: 5rem 5%;
             text-align: center;
+            border-bottom: 1px solid #3A3A3A;
+            background: linear-gradient(rgba(26, 26, 26, 0.9), rgba(26, 26, 26, 0.9)), radial-gradient(circle at center, #2A2A2A 0%, #1A1A1A 100%);
+        }
+        .hero.rain { --visibility-rain: 1; }
+        .hero.fog { --visibility-fog: 0.6; }
+        .hero.snow { --visibility-snow: 1; }
+
+        .hero h1 { font-size: 3.5rem; margin: 0 0 1rem 0; }
+        .hero p { max-width: 800px; margin: 0 auto; font-size: 1.25rem; color: #E0E0E0; }
+
+        /* Interactive Controls */
+        .control-grid {
+            text-align: center;
+            background: #222;
+            padding: 2rem 5%;
+            border-bottom: 2px solid var(--accent-orange);
         }
 
-        .hero h1 {
-            font-size: 3rem;
-            font-weight: 800;
-            line-height: 1.1;
-            letter-spacing: -1px;
-            margin-bottom: 20px;
-            max-width: 800px;
-            margin-left: auto;
-            margin-right: auto;
+        .control-grid h3 { margin-top: 0; color: var(--text-dim); text-transform: uppercase; font-size: 0.9rem; letter-spacing: 2px; }
+
+        .btn-control {
+            background: #333;
+            border: 1px solid #555;
+            color: #fff;
+            padding: 0.8rem 1.5rem;
+            margin: 0.5rem;
+            cursor: pointer;
+            border-radius: 4px;
+            font-weight: 600;
+            transition: all 0.3s;
         }
 
-        .hero p.subtitle {
-            font-size: 1.25rem;
-            color: #94A3B8;
-            max-width: 650px;
-            margin: 0 auto 30px;
+        .btn-control:hover, .btn-control.active {
+            background: var(--accent-orange);
+            border-color: var(--accent-orange);
         }
 
-        .hero-badge {
-            display: inline-block;
-            background: rgba(229, 169, 59, 0.1);
-            border: 1px solid var(--accent);
-            color: var(--accent);
-            padding: 6px 16px;
-            border-radius: 50px;
-            font-size: 0.85rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            margin-bottom: 25px;
+        .btn-control.clean { border-color: #2e8b57; }
+        .btn-control.clean.active { background: #2e8b57; }
+
+        /* SVG Schematic Container */
+        .schematic-wrapper {
+            background: #111;
+            padding: 3rem 0;
+            position: relative;
+            overflow: hidden;
         }
 
-        /* Section Layouts */
-        section {
-            padding: 60px 0;
-            border-bottom: 1px solid #E2E8F0;
-        }
-
-        .bio-section {
-            background: #FFFFFF;
-        }
-
-        .bio-grid {
-            display: grid;
-            grid-template-columns: 1fr 2fr;
-            gap: 40px;
-            align-items: center;
-        }
-
-        @media (max-width: 768px) {
-            .bio-grid {
-                grid-template-columns: 1fr;
-            }
-            .hero h1 {
-                font-size: 2.2rem;
-            }
-        }
-
-        .bio-tag {
-            font-size: 0.8rem;
-            font-weight: 700;
-            color: var(--accent);
-            text-transform: uppercase;
-            letter-spacing: 1px;
+        svg {
+            width: 100%;
+            height: auto;
+            max-width: 1200px;
             display: block;
-            margin-bottom: 10px;
-        }
-
-        .section-title {
-            font-size: 2rem;
-            font-weight: 800;
-            letter-spacing: -0.5px;
-            color: var(--text-dark);
-            margin-bottom: 15px;
-        }
-
-        .bio-text p {
-            margin-bottom: 20px;
-            font-size: 1.1rem;
-            color: var(--text-dark);
-        }
-
-        /* Ledger Dashboard Preview */
-        .ledger-section {
-            background-color: var(--surface);
-        }
-
-        .ledger-intro {
-            text-align: center;
-            max-width: 700px;
-            margin: 0 auto 40px;
-        }
-
-        .ledger-cards {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 20px;
-        }
-
-        @media (max-width: 768px) {
-            .ledger-cards {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        .card {
-            background: #FFFFFF;
-            padding: 30px;
-            border-radius: 8px;
-            border-top: 4px solid var(--primary);
-            box-shadow: 0 4px 6px rgba(0,0,0,0.02);
-        }
-
-        .card h3 {
-            font-size: 1.1rem;
-            margin-bottom: 10px;
-            color: var(--text-dark);
-        }
-
-        .card p {
-            font-size: 0.95rem;
-            color: var(--text-light);
-        }
-
-        /* Infinite Loop Section */
-        .loop-section {
-            background: #FFFFFF;
-        }
-
-        .loop-cards {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 30px;
-            margin-top: 40px;
-        }
-
-        @media (max-width: 768px) {
-            .loop-cards {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        /* Governance / NDA Section */
-        .governance-section {
-            background-color: var(--surface);
-        }
-
-        .governance-card {
-            background: #FFFFFF;
-            padding: 40px;
-            border-radius: 8px;
-            border-left: 4px solid var(--primary);
-            box-shadow: 0 4px 6px rgba(0,0,0,0.02);
-            max-width: 800px;
             margin: 0 auto;
+            background: #161616;
+            border-radius: 4px;
+            border: 1px solid #333;
         }
 
-        .governance-card p {
-            margin-bottom: 20px;
-            color: var(--text-dark);
+        /* SVG Dynamic Styles */
+        .river-path {
+            fill: none;
+            stroke: var(--river-color);
+            stroke-width: 12;
+            transition: stroke 1.5s ease-in-out;
+            stroke-linecap: round;
         }
 
-        /* Footer */
-        footer {
-            background: var(--bg-dark);
-            color: var(--text-light);
-            padding: 40px 0;
-            text-align: center;
-            font-size: 0.9rem;
+        .power-line {
+            fill: none;
+            stroke: var(--accent-orange);
+            stroke-width: 3;
+            stroke-dasharray: 8, 8;
+            animation: flow 2s linear infinite;
+            opacity: var(--power-flow);
         }
+
+        @keyframes flow {
+            to { stroke-dashoffset: -32; }
+        }
+
+        /* Weather Layer Overlays */
+        .weather-layer {
+            transition: opacity 0.5s ease-in-out;
+            pointer-events: none;
+        }
+
+        .rain-layer { opacity: var(--visibility-rain); }
+        .fog-layer { opacity: var(--visibility-fog); }
+        .snow-layer { opacity: var(--visibility-snow); }
+
+        /* Impact Section */
+        .tiers-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 2rem; }
+        .tier-card {
+            background-color: var(--bg-card);
+            padding: 2.5rem 2rem;
+            border-radius: 4px;
+            border-top: 4px solid var(--accent-orange);
+        }
+        .tier-card h2 { color: var(--accent-orange); margin-top: 0; }
+
     </style>
 </head>
 <body>
 
-    <nav>
-        <div class="container">
-            <div class="brand">THE WAY FORWARD</div>
-            <ul class="nav-links">
-                <li><a href="#mission">Mission</a></li>
-                <li><a href="#about">The Builder</a></li>
-                <li><a href="#ledger">The Ledger</a></li>
-                <li><a href="#loop">The Loop</a></li>
-                <li><a href="#governance">Governance</a></li>
-            </ul>
-        </div>
-    </nav>
-
-    <header class="hero" id="mission">
-        <div class="container">
-            <span class="hero-badge">Community-Owned. Zero Tax Burden.</span>
-            <h1>Our water and energy belong to our families, not outside interests.</h1>
-            <p class="subtitle">We are building a self-sustaining loop to protect our supply, keep every dollar local, and eliminate property taxes for our community.</p>
-        </div>
+    <header>
+        <div class="logo">MAVERICK<span>WATER</span></div>
+        <a href="#gate" class="btn-access">Official Access</a>
     </header>
 
-    <section class="bio-section" id="about">
-        <div class="container bio-grid">
-            <div class="bio-visual">
-                <span class="bio-tag">Field-Tested Leadership</span>
-                <h2 class="section-title">Built in the dirt, not a boardroom.</h2>
+    <div class="mandate-banner">
+        2026 Mandate in Effect • Zero-Tax Regional Infrastructure Deployment
+    </div>
+
+    <section class="hero" id="hero-section">
+        <h1>Securing Our Water. Powering Our Future.</h1>
+        <p>A non-extractive, dual-track infrastructure model engineered for Maverick County. Utilizing federal grants and public-private structures to build resilience without debt or tax increases.</p>
+    </section>
+
+    <!-- Interactive Simulation Controls -->
+    <div class="control-grid">
+        <h3>System Diagnostics & Environmental Stress Simulation</h3>
+        <button class="btn-control active" onclick="setWeather('clear')">Standard Operation</button>
+        <button class="btn-control" onclick="setWeather('rain')">Simulate Heavy Rain</button>
+        <button class="btn-control" onclick="setWeather('fog')">Simulate Dense Fog</button>
+        <button class="btn-control" onclick="setWeather('snow')">Simulate Sub-Zero Freeze</button>
+        <button class="btn-control clean" id="clean-btn" onclick="triggerPurification()">Validate Water Purification</button>
+    </div>
+
+    <!-- Animated Closed-Loop Schematic -->
+    <div class="schematic-wrapper">
+        <svg viewBox="0 0 1200 600" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <linearGradient id="powerGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#FF6600"/>
+                    <stop offset="100%" stop-color="#FFB380"/>
+                </linearGradient>
+            </defs>
+
+            <!-- Background Elements -->
+            <rect width="1200" height="600" fill="#141414" />
+            <text x="50" y="40" fill="#555" font-family="monospace">SYSTEM TOPOLOGY: BI-DIRECTIONAL RESOURCE & POWER GRID</text>
+
+            <!-- Base River Flow -->
+            <path class="river-path" d="M 50 150 Q 350 100, 600 200 T 1150 150" />
+            <text x="70" y="110" fill="#888" font-family="sans-serif" font-size="12">RIO GRANDE (SURFACE INTAKE)</text>
+
+            <!-- Track 1: Canal Solar Canopy to Pump -->
+            <rect x="250" y="250" width="150" height="40" rx="4" fill="#2A2A2A" stroke="#FF6600" stroke-width="2"/>
+            <text x="275" y="275" fill="#FFF" font-family="sans-serif" font-size="12" font-weight="bold">CANAL SOLAR CANOPY</text>
+            <path class="power-line" d="M 325 250 L 325 120 L 600 120" /> <!-- Power to Hub -->
+
+            <!-- Track 2: Brackish RO Plant -->
+            <rect x="525" y="350" width="150" height="80" rx="4" fill="#2A2A2A" stroke="#333" stroke-width="2"/>
+            <text x="550" y="380" fill="#FFF" font-family="sans-serif" font-size="12" font-weight="bold">BRACKISH RO PLANT</text>
+            <text x="545" y="405" fill="#A0A0A0" font-family="sans-serif" font-size="10">AQUIFER DESALINATION</text>
+
+            <!-- Intake/Discharge Lines -->
+            <path d="M 600 200 L 600 350" fill="none" stroke="#666" stroke-width="4" />
+            <path d="M 600 450 L 600 520" fill="none" stroke="#4A6B5D" stroke-width="4" stroke-dasharray="4,4" />
+            <text x="615" y="490" fill="#4A6B5D" font-family="sans-serif" font-size="10">MANAGED RECHARGE</text>
+
+            <!-- Microgrid Distribution -->
+            <rect x="850" y="250" width="200" height="100" rx="4" fill="#2A2A2A" stroke="#FF6600" stroke-width="2"/>
+            <text x="880" y="290" fill="#FFF" font-family="sans-serif" font-size="14" font-weight="bold">CITY MICROGRID</text>
+            <text x="870" y="320" fill="#FF8533" font-family="sans-serif" font-size="11">BASELOAD STABILIZED</text>
+
+            <!-- Power Transmission Lines -->
+            <path class="power-line" d="M 675 390 L 850 300" />
+            <path class="power-line" d="M 1050 300 L 1120 300 L 1120 500 L 600 500" />
+
+            <!-- WEATHER OVERLAYS -->
+            <!-- Rain Layer -->
+            <g class="weather-layer rain-layer">
+                <line x1="100" y1="0" x2="100" y2="600" stroke="rgba(173,216,230,0.4)" stroke-width="2"/>
+                <line x1="300" y1="0" x2="300" y2="600" stroke="rgba(173,216,230,0.4)" stroke-width="2"/>
+                <line x1="500" y1="0" x2="500" y2="600" stroke="rgba(173,216,230,0.4)" stroke-width="2"/>
+                <line x1="700" y1="0" x2="700" y2="600" stroke="rgba(173,216,230,0.4)" stroke-width="2"/>
+                <line x1="900" y1="0" x2="900" y2="600" stroke="rgba(173,216,230,0.4)" stroke-width="2"/>
+                <line x1="1100" y1="0" x2="1100" y2="600" stroke="rgba(173,216,230,0.4)" stroke-width="2"/>
+            </g>
+
+            <!-- Fog Layer -->
+            <rect class="weather-layer fog-layer" width="1200" height="600" fill="rgba(200,200,200,0.3)" />
+
+            <!-- Snow Layer -->
+            <g class="weather-layer snow-layer">
+                <circle cx="150" cy="100" r="4" fill="#FFFFFF"/>
+                <circle cx="450" cy="300" r="6" fill="#FFFFFF"/>
+                <circle cx="750" cy="200" r="5" fill="#FFFFFF"/>
+                <circle cx="1050" cy="450" r="4" fill="#FFFFFF"/>
+                <circle cx="250" cy="400" r="5" fill="#FFFFFF"/>
+            </g>
+
+        </svg>
+    </div>
+
+    <!-- Program Impact Sections -->
+    <section class="section-padding">
+        <h2 class="section-title">Program Architecture</h2>
+        <div class="tiers-grid">
+            <div class="tier-card">
+                <h2>For Your Home</h2>
+                <p>Direct protection for local residences and agricultural homesteads. We isolate critical microgrids to eliminate brownouts and safeguard household water supplies.</p>
             </div>
-            <div class="bio-text">
-                <p>I’ve spent my life building what others just talk about—from water plants and roads to data centers. I know how they’re built, where the money gets bled dry, and how to actually handle state aid properly.</p>
-                <p>No middlemen, no waste—just the work. I know how the game is played, and I’m rewriting it so every dollar stays with the people who actually live here.</p>
+            <div class="tier-card">
+                <h2>For Our City</h2>
+                <p>A turnkey public-private partnership. We absorb the technical and financial risk, providing leadership with audit-ready infrastructure that fulfills civic mandates.</p>
+            </div>
+            <div class="tier-card">
+                <h2>For Texas</h2>
+                <p>Direct alignment with state water planning. We conserve existing surface water through canal enclosures while utilizing deep aquifers to secure long-term capacity.</p>
+            </div>
+            <div class="tier-card">
+                <h2>For Federal Grants</h2>
+                <p>Structured specifically for federal direct-pay and resilience funding. Bypasses corporate intermediaries to ensure capital is fully deployed into local assets.</p>
             </div>
         </div>
     </section>
 
-    <section class="ledger-section" id="ledger">
-        <div class="container">
-            <div class="ledger-intro">
-                <span class="bio-tag">The Four-Lock Ledger</span>
-                <h2 class="section-title">Unbreakable Financial Clarity</h2>
-                <p>Public infrastructure should be an open book. We replace backroom deals with real-time math that proves how the system pays for itself.</p>
-            </div>
-
-            <div class="ledger-cards">
-                <div class="card">
-                    <h3>Hard Pay Caps</h3>
-                    <p>Every rate, material cost, and labor tier is strictly capped and published upfront based on 2 CFR Part 200 standards. No surprises.</p>
-                </div>
-                <div class="card">
-                    <h3>Two-Key Bank Escrow</h3>
-                    <p>Funds don't sit in government slush funds. Capital is locked in third-party escrow, released only against verified project milestones.</p>
-                </div>
-                <div class="card">
-                    <h3>Zero Tax Math</h3>
-                    <p>Revenue generated from solar microgrids and grid-balancing directly offsets municipal costs—replacing property tax collection entirely.</p>
-                </div>
-            </div>
+    <!-- Gated Access Section -->
+    <section id="gate" class="section-padding" style="background:#161616; border-top:1px solid #333;">
+        <div style="max-width: 600px; margin: 0 auto; border: 1px solid var(--accent-orange); padding: 3rem; border-radius: 4px; text-align: center;">
+            <h3 style="margin-top:0; color:var(--accent-orange);">Official Technical Access</h3>
+            <p>Unlock financial ledgers, engineering schematics, and grant frameworks.</p>
+            <form>
+                <input type="text" placeholder="Name" style="width:100%; padding:10px; margin-bottom:1rem; background:#1A1A1A; border:1px solid #555; color:#fff; box-sizing:border-box;">
+                <input type="email" placeholder="Email" style="width:100%; padding:10px; margin-bottom:1rem; background:#1A1A1A; border:1px solid #555; color:#fff; box-sizing:border-box;">
+                <button type="submit" style="width:100%; padding:1rem; background:var(--accent-orange); border:none; color:#fff; font-weight:bold; cursor:pointer;">REQUEST PORTAL ACCESS</button>
+            </form>
         </div>
     </section>
 
-    <section class="loop-section" id="loop">
-        <div class="container">
-            <span class="bio-tag">The Infinite Loop</span>
-            <h2 class="section-title">Sunlight to Soil Safety</h2>
+    <script>
+        function setWeather(condition) {
+            // Reset active states
+            document.querySelectorAll('.btn-control').forEach(btn => btn.classList.remove('active'));
             
-            <div class="loop-cards">
-                <div class="card">
-                    <h3>01. Solar Capture</h3>
-                    <p>Microarrays capture peak sun, powering the entire extraction hub without touching municipal power lines. Zero grid strain.</p>
-                </div>
-                
-                <div class="card">
-                    <h3>02. Precision Osmosis</h3>
-                    <p>Raw water is stripped of river sediment and TDS, then balanced with calcium and magnesium. Designed for soil health, not just volume.</p>
-                </div>
+            const root = document.documentElement;
+            const hero = document.getElementById('hero-section');
+            
+            // Reset layers
+            root.style.setProperty('--visibility-rain', '0');
+            root.style.setProperty('--visibility-fog', '0');
+            root.style.setProperty('--visibility-snow', '0');
+            root.style.setProperty('--power-flow', '0.8');
 
-                <div class="card">
-                    <h3>03. The Infinite Return</h3>
-                    <p>Clean water feeds crops, while runoff is captured, retreated, and looped back into the system. Zero waste, zero outside reliance.</p>
-                </div>
-            </div>
-        </div>
-    </section>
+            if (condition === 'clear') {
+                event.target.classList.add('active');
+            } else if (condition === 'rain') {
+                root.style.setProperty('--visibility-rain', '1');
+                root.style.setProperty('--power-flow', '0.6'); // Diminished solar
+                event.target.classList.add('active');
+            } else if (condition === 'fog') {
+                root.style.setProperty('--visibility-fog', '0.5');
+                root.style.setProperty('--power-flow', '0.4');
+                event.target.classList.add('active');
+            } else if (condition === 'snow') {
+                root.style.setProperty('--visibility-snow', '1');
+                root.style.setProperty('--power-flow', '0.2');
+                event.target.classList.add('active');
+            }
+        }
 
-    <section class="governance-section" id="governance">
-        <div class="container">
-            <div class="governance-card">
-                <span class="bio-tag">Public Trust, Private Lockout</span>
-                <h2 class="section-title" style="color: var(--text-dark);">The Governance Shield</h2>
-                <p>We are building a utility, not a corporate enterprise. To ensure this infrastructure remains exclusively in the hands of the community, all technical specs and financial models are protected under an NDA specifically designed as a public shield.</p>
-                <p>This agreement does not hide information from the public—it blocks private equity and outside interests from seizing or monetizing the design before it is locked into local control.</p>
-                <p><strong>Open Door for Local Leadership:</strong> My focus is entirely on the long-term survival and prosperity of our region. I have no personal financial stake to chase. If local officials—from the county to the utility districts—are ready to review the math and execute for the people, my door is open. Sign the agreement, review the specs, and let’s get to work.</p>
-            </div>
-        </div>
-    </section>
-
-    <footer>
-        <div class="container">
-            <p>&copy; 2026 The Way Forward. Serving Eagle Pass, Quemado, and El Indio.</p>
-        </div>
-    </footer>
-
+        function triggerPurification() {
+            const root = document.documentElement;
+            const btn = document.getElementById('clean-btn');
+            
+            // Transition river from murky (#4A6B5D) to clean blue (#0077BE)
+            root.style.setProperty('--river-color', '#0077BE');
+            btn.classList.add('active');
+            
+            setTimeout(() => {
+                btn.textContent = "Purification Validated";
+            }, 500);
+        }
+    </script>
 </body>
 </html>
