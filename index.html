@@ -1,190 +1,249 @@
 <!DOCTYPE html>
-<html lang="en" class="h-full">
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>The Way Forward EP • Civic Infrastructure & Safety</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-  <script src="https://unpkg.com/lucide@latest"></script>
-  <style>
-    :root {
-      --tx-navy-dark: #081F40;
-      --tx-navy: #0B2D5B;
-      --tx-safety-orange: #C84B0F;
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Way Forward EP • Maverick County & Eagle Pass</title>
+
+    <style>
+        :root {
+            --primary: #0A2540;
+            --secondary: #D96B27;
+            --bg-light: #F8F9FA;
+            --text-dark: #212529;
+            --text-light: #FFFFFF;
+            --border: #DEE2E6;
+            --accent: #008080;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+        body { background-color: var(--bg-light); color: var(--text-dark); line-height: 1.6; }
+        
+        /* Marquee Bar */
+        .marquee-container { background: var(--primary); color: var(--text-light); padding: 10px 0; overflow: hidden; border-bottom: 2px solid var(--secondary); font-size: 0.9rem; }
+        .marquee { display: flex; width: 200%; animation: marquee 30s linear infinite; white-space: nowrap; }
+        .marquee-item { margin: 0 40px; display: inline-flex; align-items: center; gap: 8px; }
+        .marquee-item strong { color: var(--secondary); }
+        @keyframes marquee { 0% { transform: translateX(0%); } 100% { transform: translateX(-50%); } }
+
+        /* Navigation */
+        header { background: #FFFFFF; border-bottom: 1px solid var(--border); padding: 20px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; }
+        .brand { font-size: 1.5rem; font-weight: 800; color: var(--primary); }
+        .brand span { color: var(--secondary); }
+        .nav-links { display: flex; gap: 20px; align-items: center; }
+        .nav-links a { text-decoration: none; color: var(--text-dark); font-weight: 600; font-size: 0.9rem; }
+        .btn-ledger { background: var(--secondary); color: white; padding: 10px 20px; text-decoration: none; border-radius: 4px; font-weight: 700; font-size: 0.9rem; transition: background 0.3s; }
+        .btn-ledger:hover { background: #B3551C; }
+
+        /* Hero / Overview */
+        .hero { padding: 40px 20px; max-width: 1200px; margin: 0 auto; text-align: center; }
+        .hero h1 { font-size: 2.5rem; color: var(--primary); margin-bottom: 20px; }
+        .hero p { font-size: 1.1rem; color: #555; max-width: 800px; margin: 0 auto 30px; }
+
+        /* Grid Layout */
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; margin-bottom: 40px; }
+        .card { background: white; padding: 20px; border-radius: 8px; border: 1px solid var(--border); box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
+        .card h3 { margin-bottom: 10px; color: var(--primary); border-bottom: 2px solid var(--bg-light); padding-bottom: 8px; }
+        .card.highlight { border-top: 4px solid var(--secondary); }
+
+        /* Sections */
+        .section { padding: 40px 0; }
+        .section-title { font-size: 2rem; color: var(--primary); margin-bottom: 30px; text-align: center; }
+        
+        /* Form Styling */
+        .form-container { max-width: 600px; margin: 0 auto; background: white; padding: 30px; border-radius: 8px; border: 1px solid var(--border); box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; margin-bottom: 5px; font-weight: 600; font-size: 0.9rem; }
+        .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 12px; border: 1px solid var(--border); border-radius: 4px; font-size: 1rem; }
+        .form-group textarea { height: 120px; }
+        .submit-btn { background: var(--primary); color: white; padding: 15px 30px; border: none; border-radius: 4px; font-size: 1rem; font-weight: 700; width: 100%; cursor: pointer; transition: background 0.3s; }
+        .submit-btn:hover { background: #07192C; }
+
+        footer { background: var(--primary); color: white; text-align: center; padding: 30px; margin-top: 50px; font-size: 0.9rem; }
+    </style>
 </head>
-<body class="bg-slate-50 text-slate-900 flex flex-col min-h-screen font-sans">
+<body>
 
-  <!-- Top Utility Bar -->
-  <div class="bg-[#081F40] text-slate-200 text-xs border-b border-slate-700">
-    <div class="max-w-7xl mx-auto px-4 py-1.5 flex flex-wrap justify-between items-center gap-2">
-      <span id="utility-label" class="font-medium">EAGLE PASS & MAVERICK COUNTY, TX</span>
-      <div class="flex items-center gap-4">
-        <span id="utility-status" class="text-orange-400 font-semibold uppercase tracking-wider">PUBLIC INFORMATION PORTAL</span>
-        <div class="flex border border-slate-600 rounded overflow-hidden">
-          <button id="btn-lang-en" class="px-2.5 py-1 font-semibold bg-[#D95D14] text-white transition-colors">EN</button>
-          <button id="btn-lang-es" class="px-2.5 py-1 font-semibold bg-transparent text-slate-200 hover:bg-slate-700 transition-colors">ES</button>
+    <!-- LIVE MARQUEE DATA BAR -->
+    <div class="marquee-container">
+        <div class="marquee">
+            <div class="marquee-item"><strong>RIVER STATUS:</strong> Rio Grande baseflow under severe 3-5 yr irreversible draw threat • Brackish RO shift active</div>
+            <div class="marquee-item"><strong>IMPACT FEE RULE:</strong> Commercial expansion legally bound to fund buffer batteries</div>
+            <div class="marquee-item"><strong>SAFETY CODES:</strong> 100% TxDOT TMUTCD barriers, LFP UL 9540A, and NFPA 70E mandatory • Zero tax hikes</div>
+            <div class="marquee-item"><strong>RIVER STATUS:</strong> Rio Grande baseflow under severe 3-5 yr irreversible draw threat • Brackish RO shift active</div>
+            <div class="marquee-item"><strong>IMPACT FEE RULE:</strong> Commercial expansion legally bound to fund buffer batteries</div>
+            <div class="marquee-item"><strong>SAFETY CODES:</strong> 100% TxDOT TMUTCD barriers, LFP UL 9540A, and NFPA 70E mandatory • Zero tax hikes</div>
         </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- TXDOT Safety Orange & Navy Stripe Accent -->
-  <div class="h-1 w-full bg-gradient-to-r from-[#0B2D5B] via-[#0B2D5B] to-[#C84B0F]"></div>
-
-  <!-- Sticky Navigation Header -->
-  <header class="bg-[#0B2D5B] text-white shadow-md sticky top-0 z-40">
-    <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between gap-4">
-      
-      <!-- Brand -->
-      <button id="brand-home-btn" class="flex items-center gap-2.5 text-left group">
-        <div class="w-9 h-9 rounded bg-[#C84B0F] flex items-center justify-center font-black text-white text-lg shadow">
-          EP
-        </div>
-        <div>
-          <span class="block font-black text-lg tracking-wide leading-none">THE WAY FORWARD</span>
-          <span id="brand-sub" class="block text-xs text-slate-300 font-medium">Maverick County & Eagle Pass</span>
-        </div>
-      </button>
-
-      <!-- Desktop Navigation Tabs -->
-      <nav class="hidden lg:flex items-center gap-1 bg-[#081F40]/60 p-1 rounded-lg border border-slate-700/50">
-        <button class="nav-tab px-3 py-2 rounded text-sm font-semibold bg-[#1E4976] text-white border-b-2 border-[#D95D14] transition-colors whitespace-nowrap" data-tab="overview">Overview</button>
-        <button class="nav-tab px-3 py-2 rounded text-sm font-semibold text-slate-200 hover:bg-[#1E4976] hover:text-white transition-colors whitespace-nowrap" data-tab="safety">Road & Work-Zone Safety</button>
-        <button class="nav-tab px-3 py-2 rounded text-sm font-semibold text-slate-200 hover:bg-[#1E4976] hover:text-white transition-colors whitespace-nowrap" data-tab="hubs">Energy & Water Hubs</button>
-        <button class="nav-tab px-3 py-2 rounded text-sm font-semibold text-slate-200 hover:bg-[#1E4976] hover:text-white transition-colors whitespace-nowrap" data-tab="funding">Funding & Escrow</button>
-        <button class="nav-tab px-3 py-2 rounded text-sm font-semibold text-slate-200 hover:bg-[#1E4976] hover:text-white transition-colors whitespace-nowrap" data-tab="oversight">Public Oversight</button>
-      </nav>
-
-      <!-- CTA / Partner Action -->
-      <div class="flex items-center gap-3">
-        <button id="open-partner-modal" class="bg-[#C84B0F] hover:bg-orange-800 text-white font-semibold px-4 py-2 rounded text-sm transition-colors flex items-center gap-2 whitespace-nowrap shadow">
-          <i data-lucide="handshake" class="w-4 h-4"></i>
-          <span id="cta-partner-label">Submit Input / Partner</span>
-        </button>
-        <button id="mobile-menu-btn" class="lg:hidden p-2 rounded text-slate-300 hover:text-white hover:bg-slate-700">
-          <i data-lucide="menu" class="w-6 h-6"></i>
-        </button>
-      </div>
-
     </div>
 
-    <!-- Mobile Navigation Drawer -->
-    <div id="mobile-menu" class="lg:hidden hidden bg-[#081F40] border-t border-slate-700 px-4 py-3 space-y-1">
-      <button class="mobile-nav-tab block w-full text-left px-3 py-2 rounded text-sm font-semibold bg-[#1E4976] text-white border-l-4 border-[#D95D14]" data-tab="overview">Overview</button>
-      <button class="mobile-nav-tab block w-full text-left px-3 py-2 rounded text-sm font-semibold text-slate-200 hover:bg-[#1E4976]" data-tab="safety">Road & Work-Zone Safety</button>
-      <button class="mobile-nav-tab block w-full text-left px-3 py-2 rounded text-sm font-semibold text-slate-200 hover:bg-[#1E4976]" data-tab="hubs">Energy & Water Hubs</button>
-      <button class="mobile-nav-tab block w-full text-left px-3 py-2 rounded text-sm font-semibold text-slate-200 hover:bg-[#1E4976]" data-tab="funding">Funding & Escrow</button>
-      <button class="mobile-nav-tab block w-full text-left px-3 py-2 rounded text-sm font-semibold text-slate-200 hover:bg-[#1E4976]" data-tab="oversight">Public Oversight</button>
-      <div class="pt-2 border-t border-slate-700/60">
-        <button id="mobile-partner-btn" class="w-full bg-[#C84B0F] text-white font-semibold px-4 py-2.5 rounded text-sm flex items-center justify-center gap-2">
-          <i data-lucide="handshake" class="w-4 h-4"></i>
-          <span>Submit Input / Partner</span>
-        </button>
-      </div>
-    </div>
-  </header>
-
-  <!-- Main Viewport Container (Rendered by app.js) -->
-  <main id="view-container" class="flex-grow max-w-7xl w-full mx-auto p-4 md:p-6 space-y-8">
-    <!-- Dynamic Content Loads Here -->
-  </main>
-
-  <!-- Footer -->
-  <footer class="bg-[#0B2D5B] text-slate-300 text-sm mt-12 border-t-4 border-[#C84B0F]">
-    <div class="max-w-7xl mx-auto px-4 py-8 grid grid-cols-1 md:grid-cols-3 gap-8">
-      <div>
-        <h4 class="font-bold text-white text-base mb-2">THE WAY FORWARD EP</h4>
-        <p id="footer-desc" class="text-xs text-slate-400 leading-relaxed">
-          A community-led civic infrastructure and safety plan for Eagle Pass and Maverick County, Texas. Built around zero local tax hikes, public land sharing, and strict work-zone safety.
-        </p>
-      </div>
-      <div>
-        <h4 id="footer-links-title" class="font-bold text-white text-base mb-2">Information Pages</h4>
-        <div class="flex flex-col space-y-1 text-xs text-slate-400">
-          <button class="footer-nav-link text-left hover:text-white transition-colors" data-tab="overview">Plan Overview & Commitments</button>
-          <button class="footer-nav-link text-left hover:text-white transition-colors" data-tab="safety">Road Safety & Data Framework</button>
-          <button class="footer-nav-link text-left hover:text-white transition-colors" data-tab="hubs">Energy & Water Resilience Hubs</button>
-          <button class="footer-nav-link text-left hover:text-white transition-colors" data-tab="funding">Federal Funding Stack & Escrow</button>
-          <button class="footer-nav-link text-left hover:text-white transition-colors" data-tab="oversight">Public Oversight & Citizen Board</button>
+    <!-- HEADER & LEDGER LINK -->
+    <header>
+        <div class="brand">THE WAY FORWARD <span>EP</span></div>
+        <div class="nav-links">
+            <a href="#overview">Plan Overview</a>
+            <a href="#hubs">The 9 Hubs</a>
+            <a href="#safety">Safety & Standards</a>
+            <a href="#contact">Submit Input</a>
+            <a href="ledger.html" class="btn-ledger">Open Public Ledger</a>
         </div>
-      </div>
-      <div>
-        <h4 id="footer-standards-title" class="font-bold text-white text-base mb-2">Accountability Standards</h4>
-        <ul class="text-xs text-slate-400 space-y-1">
-          <li class="flex items-center gap-1.5"><i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-green-500"></i> Zero Local Property Tax Increases</li>
-          <li class="flex items-center gap-1.5"><i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-green-500"></i> Open Book Federal Grant Tracking</li>
-          <li class="flex items-center gap-1.5"><i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-green-500"></i> Upfront Work-Zone Safety Funding</li>
-          <li class="flex items-center gap-1.5"><i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-green-500"></i> Bilingual Public Scorecards</li>
-        </ul>
-      </div>
-    </div>
-    <div class="bg-[#081F40] py-4 px-4 text-center text-xs text-slate-500">
-      <p>&copy; The Way Forward EP. Built for Eagle Pass and Maverick County, Texas.</p>
-    </div>
-  </footer>
+    </header>
 
-  <!-- Community Input / Partner Modal -->
-  <div id="partner-modal" class="fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm hidden flex items-center justify-center p-4">
-    <div class="bg-white rounded-lg shadow-xl max-w-lg w-full overflow-hidden border border-slate-200">
-      
-      <!-- Modal Header -->
-      <div class="bg-[#0B2D5B] text-white px-6 py-4 flex items-center justify-between">
-        <h3 id="modal-title" class="font-bold text-base">Submit Community Input or Partner Inquiry</h3>
-        <button id="close-partner-modal" class="text-slate-300 hover:text-white">
-          <i data-lucide="x" class="w-5 h-5"></i>
-        </button>
-      </div>
+    <!-- HERO SECTION -->
+    <section class="hero" id="overview">
+        <h1>Bilingual Civic Infrastructure &amp; Safety Plan</h1>
+        <p>A community-led framework for Eagle Pass and Maverick County, Texas. Built strictly around zero local property tax hikes, municipal buffer land sharing, mandatory impact fees for commercial growth, and 100% bid-funded work-zone safety.</p>
+    </section>
 
-      <!-- Modal Body -->
-      <form id="partner-form" class="p-6 space-y-4">
-        <div>
-          <label id="lbl-partner-name" class="block text-xs font-semibold text-slate-700 mb-1">Name or Organization</label>
-          <input type="text" id="partner-name" required class="w-full px-3 py-2 border border-slate-300 rounded text-sm focus:outline-none focus:border-[#C84B0F]">
+    <!-- COMMITMENTS & MANDATES SECTION -->
+    <section class="section container">
+        <h2 class="section-title">Core Civic Commitments</h2>
+        <div class="grid">
+            <div class="card highlight">
+                <h3>0% Property Tax Hikes</h3>
+                <p>All infrastructure is funded through federal IRC Sec. 6417 Direct Pay (30%+ tax credit), state Ch. 302 ESPC quotes, and mandatory commercial impact fees. Homeowners never carry the debt.</p>
+            </div>
+            <div class="card highlight">
+                <h3>Zero Liens on Private Homes</h3>
+                <p>All microgrids, battery storage, and RO equipment sit strictly on municipal buffer lands. Our equipment will never place a lien, tax burden, or encumbrance on private property.</p>
+            </div>
+            <div class="card highlight">
+                <h3>Impact Fee Mandate</h3>
+                <p>Incoming industrial and commercial developments must pay infrastructure impact fees dedicated solely to expanding power and water capacity, ensuring growth pays for itself.</p>
+            </div>
+            <div class="card highlight">
+                <h3>100% Bid-Funded Safety</h3>
+                <p>Contractor bids must explicitly include TxDOT traffic barriers, South Texas heat mitigation, NFPA 70E arc-flash gear, and specialized LFP battery fire training. Safety is never cut to pad profit.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- RESILIENCE HUBS (ALL 9 HUBS) -->
+    <section class="section container" id="hubs">
+        <h2 class="section-title">The Nine Resilience Hubs</h2>
+        
+        <h3>Track 1: Electric Microgrids &amp; Storage (BESS)</h3>
+        <div class="grid" style="margin-top: 20px;">
+            <div class="card">
+                <h3>01. Fort Duncan Medical Center</h3>
+                <p>Critical microgrid anchor. Dual-feed reliability with UL 1741 anti-islanding. Designed for 72-hour emergency independence during ERCOT grid collapses.</p>
+            </div>
+            <div class="card">
+                <h3>02. Police &amp; 911 Emergency HQ</h3>
+                <p>Dedicated backup battery hub ensuring dispatch and emergency operations remain fully online when surrounding circuits fail.</p>
+            </div>
+            <div class="card">
+                <h3>03. Eagle Pass High School (EPHS)</h3>
+                <p>Solar and battery backup for community shelter operations, cooling infrastructure, and disaster staging.</p>
+            </div>
+            <div class="card">
+                <h3>04. Municipal Water Works</h3>
+                <p>Hardened microgrid protecting primary municipal pumping and treatment operations from local blackout disruptions.</p>
+            </div>
+            <div class="card">
+                <h3>05. Regional Battery Storage (BESS Hubs)</h3>
+                <p>Standalone utility-scale LFP battery arrays on municipal buffer lands. Performs daily 15-minute utility peak-shaving while holding emergency reserve.</p>
+            </div>
         </div>
 
-        <div>
-          <label id="lbl-partner-role" class="block text-xs font-semibold text-slate-700 mb-1">Role</label>
-          <select id="partner-role" class="w-full px-3 py-2 border border-slate-300 rounded text-sm focus:outline-none focus:border-[#C84B0F]">
-            <option value="Resident">Resident / Community Member</option>
-            <option value="Local Agency">Local Agency / Board</option>
-            <option value="Technical Partner">Technical / Engineering Partner</option>
-            <option value="Grant Specialist">Grant Specialist</option>
-          </select>
+        <h3 style="margin-top: 40px;">Track 2: Canal Solar &amp; Water Security</h3>
+        <div class="grid" style="margin-top: 20px;">
+            <div class="card">
+                <h3>06. El Indio Canal Solar</h3>
+                <p>Covers 33%-50% of the irrigation canal. Eliminates millions of gallons of evaporation, shades out weeds, cools panels from below, and maintains water oxygen. Side clearance preserved for MCWCID #1 maintenance.</p>
+            </div>
+            <div class="card">
+                <h3>07. Quemado Canal Solar</h3>
+                <p>Mirrors the El Indio installation. Generates clean power while physically shielding vital agricultural and utility water conveyance from South Texas heat.</p>
+            </div>
         </div>
 
-        <div>
-          <label id="lbl-partner-topic" class="block text-xs font-semibold text-slate-700 mb-1">Topic</label>
-          <select id="partner-topic" class="w-full px-3 py-2 border border-slate-300 rounded text-sm focus:outline-none focus:border-[#C84B0F]">
-            <option value="Road Safety Input">Road Safety Input</option>
-            <option value="Energy/Water Hub Inquiry">Energy/Water Hub Inquiry</option>
-            <option value="Public Oversight / Audit">Public Oversight / Audit</option>
-            <option value="General Support">General Support</option>
-          </select>
+        <h3 style="margin-top: 40px;">Track 3: Closed-Loop Brackish RO Desalination</h3>
+        <div class="grid" style="margin-top: 20px;">
+            <div class="card">
+                <h3>08. Rosita Valley RO Skid</h3>
+                <p>10,000 GPD modular reverse osmosis unit tapping deep brackish groundwater. Bypasses surface water draw. Includes strict TCEQ brine management plan (lined evaporation ponds / permitted sewer blending).</p>
+            </div>
+            <div class="card">
+                <h3>09. Seco Mines RO Skid</h3>
+                <p>10,000 GPD modular reverse osmosis unit. Provides localized, drought-proof tap water. Strictly engineered to return treated wastewater to the riverbed, creating a closed-loop and maintaining ecosystem baseflow.</p>
+            </div>
         </div>
+    </section>
 
-        <div>
-          <label id="lbl-partner-msg" class="block text-xs font-semibold text-slate-700 mb-1">Details / Location / Question</label>
-          <textarea id="partner-msg" rows="4" required class="w-full px-3 py-2 border border-slate-300 rounded text-sm focus:outline-none focus:border-[#C84B0F]"></textarea>
+    <!-- SAFETY & ENGINEERING STANDARDS -->
+    <section class="section container" id="safety" style="background: #FFF3CD; padding: 40px; border-radius: 8px; border: 1px solid #FFEEBA;">
+        <h2 class="section-title" style="color: #856404;">Safety &amp; Engineering Standards</h2>
+        <div class="grid">
+            <div class="card">
+                <h3>Grid &amp; Fire Engineering</h3>
+                <p><strong>Anti-Islanding:</strong> NEC 705.40 &amp; UL 1741 compliant inverters to prevent back-feeding downed lines.<br>
+                <strong>Fire Safety:</strong> Lithium-Iron-Phosphate (LFP) chemistry only (UL 9540A &amp; NFPA 855 compliant). Dedicated pre-launch training and gas-detection gear for the Eagle Pass Fire Department.</p>
+            </div>
+            <div class="card">
+                <h3>Work-Zone Safety (100% Bid-Funded)</h3>
+                <p>Contractors are legally bound via bid items to provide: TxDOT TMUTCD-compliant physical barriers on high-speed roadways, mandatory South Texas heat/shade/ice stations, NFPA 70E arc-flash gear, and zero compromise on crew safety.</p>
+            </div>
+            <div class="card">
+                <h3>Flood &amp; Hail Hardening</h3>
+                <p><strong>Flood Protection:</strong> Pad elevations sit 2-3 ft above 100-year and 500-year Rio Grande floodplains (protecting past the July 2026 19.44 ft crest).<br>
+                <strong>Hail Rating:</strong> All solar arrays must carry Class 4 South Texas hail ratings.</p>
+            </div>
+            <div class="card">
+                <h3>Decommissioning &amp; Sinking Fund</h3>
+                <p><strong>TX Utilities Code Ch. 303:</strong> Mandatory, non-waivable full end-of-life battery recycling, 3-ft foundation removal, and soil restoration.<br>
+                <strong>Escrow Sinking Fund:</strong> 10% of grant/financing holds in escrow exclusively for 10-12 year inverter/battery replacement and RO membrane overhauls.</p>
+            </div>
         </div>
+    </section>
 
-        <!-- Modal Footer Actions -->
-        <div class="flex items-center justify-end gap-3 pt-4 border-t border-slate-100">
-          <button type="button" id="cancel-partner-modal" class="px-4 py-2 border border-slate-300 rounded text-sm font-medium text-slate-700 hover:bg-slate-50">Cancel</button>
-          <button type="submit" id="submit-partner-btn" class="px-4 py-2 bg-[#C84B0F] hover:bg-orange-800 text-white rounded text-sm font-semibold shadow">Submit Record</button>
+    <!-- COMMUNITY INPUT & PARTNERSHIP FORM -->
+    <section class="section" id="contact">
+        <div class="form-container">
+            <h2 style="text-align: center; margin-bottom: 10px; color: var(--primary);">Submit Community Input or Alliance Request</h2>
+            <p style="text-align: center; color: #666; margin-bottom: 30px; font-size: 0.9rem;">Directly reaches Project Director verification.</p>
+            
+            <form action="mailto:director@thewayforwardep.org" method="POST" enctype="text/plain">
+                <div class="form-group">
+                    <label for="name">Name or Organization</label>
+                    <input type="text" id="name" name="Name_Or_Organization" required placeholder="Your name or group...">
+                </div>
+                
+                <div class="form-group">
+                    <label for="role">Role / Stakeholder Type</label>
+                    <select id="role" name="Role" required>
+                        <option value="Resident / Citizen">Resident / Citizen</option>
+                        <option value="City / County Official">City / County Official</option>
+                        <option value="Nonprofit / NGO">Nonprofit / NGO</option>
+                        <option value="Commercial Developer">Commercial Developer</option>
+                        <option value="Contractor / Vendor">Contractor / Vendor</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="topic">Topic</label>
+                    <select id="topic" name="Topic" required>
+                        <option value="General Comment">General Comment</option>
+                        <option value="Buffer Land / Property Protection">Buffer Land / Property Protection</option>
+                        <option value="Water / RO Integration">Water / RO Integration</option>
+                        <option value="Grid / BESS Hub">Grid / BESS Hub</option>
+                        <option value="Partnership / Alliance Request">Partnership / Alliance Request</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="details">Details / Location / Question</label>
+                    <textarea id="details" name="Details" required placeholder="Provide specific feedback, intersection, or organizational alignment..."></textarea>
+                </div>
+
+                <button type="submit" class="submit-btn">Submit Register / Send Message</button>
+            </form>
         </div>
-      </form>
+    </section>
 
-    </div>
-  </div>
-
-  <!-- Toast Notification -->
-  <div id="toast" class="fixed bottom-5 right-5 bg-[#0B2D5B] text-white px-4 py-3 rounded-lg shadow-lg text-sm border-l-4 border-[#C84B0F] hidden z-50"></div>
-
-  <!-- Application Bundle -->
-  <script src="app.js"></script>
+    <footer>
+        <p>&copy; The Way Forward EP. Built for Eagle Pass and Maverick County, Texas.</p>
+        <p style="font-size: 0.8rem; opacity: 0.8; margin-top: 10px;">Zero local property tax increases • Public oversight • Open-book ledger tracking</p>
+    </footer>
 
 </body>
 </html>
