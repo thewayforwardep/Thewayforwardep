@@ -1,4 +1,4 @@
-<<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -207,6 +207,24 @@
             color: var(--text-light);
         }
 
+        /* Infinite Loop Section */
+        .loop-section {
+            background: #FFFFFF;
+        }
+
+        .loop-cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        @media (max-width: 768px) {
+            .loop-cards {
+                grid-template-columns: 1fr;
+            }
+        }
+
         /* Footer */
         footer {
             background: var(--bg-dark);
@@ -226,6 +244,7 @@
                 <li><a href="#mission">Mission</a></li>
                 <li><a href="#about">The Builder</a></li>
                 <li><a href="#ledger">The Ledger</a></li>
+                <li><a href="#loop">The Loop</a></li>
             </ul>
         </div>
     </nav>
@@ -271,6 +290,30 @@
                 <div class="card">
                     <h3>Zero Tax Math</h3>
                     <p>Revenue generated from solar microgrids and grid-balancing directly offsets municipal costs—replacing property tax collection entirely.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="loop-section" id="loop">
+        <div class="container">
+            <span class="bio-tag">The Infinite Loop</span>
+            <h2 class="section-title">Sunlight to Soil Safety</h2>
+            
+            <div class="loop-cards">
+                <div class="card">
+                    <h3>01. Solar Capture</h3>
+                    <p>Microarrays capture peak sun, powering the entire extraction hub without touching municipal power lines. Zero grid strain.</p>
+                </div>
+                
+                <div class="card">
+                    <h3>02. Precision Osmosis</h3>
+                    <p>Raw water is stripped of river sediment and TDS, then balanced with calcium and magnesium. Designed for soil health, not just volume.</p>
+                </div>
+
+                <div class="card">
+                    <h3>03. The Infinite Return</h3>
+                    <p>Clean water feeds crops, while runoff is captured, retreated, and looped back into the system. Zero waste, zero outside reliance.</p>
                 </div>
             </div>
         </div>
