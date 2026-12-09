@@ -1,102 +1,190 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="h-full">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>The Way Forward EP | Municipal Relief & Infrastructure Stack</title>
-    <link rel="stylesheet" href="styles.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Way Forward EP • Civic Infrastructure & Safety</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    :root {
+      --tx-navy-dark: #081F40;
+      --tx-navy: #0B2D5B;
+      --tx-safety-orange: #C84B0F;
+    }
+  </style>
 </head>
-<body>
+<body class="bg-slate-50 text-slate-900 flex flex-col min-h-screen font-sans">
 
-    <div class="top-strip">
-        <a href="#" class="brand-pill">
-            <span class="dot-yellow"></span> THE WAY FORWARD • MAVERICK COUNTY
-        </a>
-        <div class="strip-links">
-            <a href="Ledger.html" class="mini-link">Open Ledger →</a>
-            <button type="button" class="mini-link" id="langBtn">ES / EN</button>
+  <!-- Top Utility Bar -->
+  <div class="bg-[#081F40] text-slate-200 text-xs border-b border-slate-700">
+    <div class="max-w-7xl mx-auto px-4 py-1.5 flex flex-wrap justify-between items-center gap-2">
+      <span id="utility-label" class="font-medium">EAGLE PASS & MAVERICK COUNTY, TX</span>
+      <div class="flex items-center gap-4">
+        <span id="utility-status" class="text-orange-400 font-semibold uppercase tracking-wider">PUBLIC INFORMATION PORTAL</span>
+        <div class="flex border border-slate-600 rounded overflow-hidden">
+          <button id="btn-lang-en" class="px-2.5 py-1 font-semibold bg-[#D95D14] text-white transition-colors">EN</button>
+          <button id="btn-lang-es" class="px-2.5 py-1 font-semibold bg-transparent text-slate-200 hover:bg-slate-700 transition-colors">ES</button>
         </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TXDOT Safety Orange & Navy Stripe Accent -->
+  <div class="h-1 w-full bg-gradient-to-r from-[#0B2D5B] via-[#0B2D5B] to-[#C84B0F]"></div>
+
+  <!-- Sticky Navigation Header -->
+  <header class="bg-[#0B2D5B] text-white shadow-md sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between gap-4">
+      
+      <!-- Brand -->
+      <button id="brand-home-btn" class="flex items-center gap-2.5 text-left group">
+        <div class="w-9 h-9 rounded bg-[#C84B0F] flex items-center justify-center font-black text-white text-lg shadow">
+          EP
+        </div>
+        <div>
+          <span class="block font-black text-lg tracking-wide leading-none">THE WAY FORWARD</span>
+          <span id="brand-sub" class="block text-xs text-slate-300 font-medium">Maverick County & Eagle Pass</span>
+        </div>
+      </button>
+
+      <!-- Desktop Navigation Tabs -->
+      <nav class="hidden lg:flex items-center gap-1 bg-[#081F40]/60 p-1 rounded-lg border border-slate-700/50">
+        <button class="nav-tab px-3 py-2 rounded text-sm font-semibold bg-[#1E4976] text-white border-b-2 border-[#D95D14] transition-colors whitespace-nowrap" data-tab="overview">Overview</button>
+        <button class="nav-tab px-3 py-2 rounded text-sm font-semibold text-slate-200 hover:bg-[#1E4976] hover:text-white transition-colors whitespace-nowrap" data-tab="safety">Road & Work-Zone Safety</button>
+        <button class="nav-tab px-3 py-2 rounded text-sm font-semibold text-slate-200 hover:bg-[#1E4976] hover:text-white transition-colors whitespace-nowrap" data-tab="hubs">Energy & Water Hubs</button>
+        <button class="nav-tab px-3 py-2 rounded text-sm font-semibold text-slate-200 hover:bg-[#1E4976] hover:text-white transition-colors whitespace-nowrap" data-tab="funding">Funding & Escrow</button>
+        <button class="nav-tab px-3 py-2 rounded text-sm font-semibold text-slate-200 hover:bg-[#1E4976] hover:text-white transition-colors whitespace-nowrap" data-tab="oversight">Public Oversight</button>
+      </nav>
+
+      <!-- CTA / Partner Action -->
+      <div class="flex items-center gap-3">
+        <button id="open-partner-modal" class="bg-[#C84B0F] hover:bg-orange-800 text-white font-semibold px-4 py-2 rounded text-sm transition-colors flex items-center gap-2 whitespace-nowrap shadow">
+          <i data-lucide="handshake" class="w-4 h-4"></i>
+          <span id="cta-partner-label">Submit Input / Partner</span>
+        </button>
+        <button id="mobile-menu-btn" class="lg:hidden p-2 rounded text-slate-300 hover:text-white hover:bg-slate-700">
+          <i data-lucide="menu" class="w-6 h-6"></i>
+        </button>
+      </div>
+
     </div>
 
-    <div class="relief-banner">
-        <strong>OPERATIONAL RELIEF VALVE:</strong> This initiative imposes zero cost, zero competition, and zero administrative burden on City/County staff. We execute external grant-stacking engineering so local leadership can focus on governance while infrastructure gets hardened.
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="lg:hidden hidden bg-[#081F40] border-t border-slate-700 px-4 py-3 space-y-1">
+      <button class="mobile-nav-tab block w-full text-left px-3 py-2 rounded text-sm font-semibold bg-[#1E4976] text-white border-l-4 border-[#D95D14]" data-tab="overview">Overview</button>
+      <button class="mobile-nav-tab block w-full text-left px-3 py-2 rounded text-sm font-semibold text-slate-200 hover:bg-[#1E4976]" data-tab="safety">Road & Work-Zone Safety</button>
+      <button class="mobile-nav-tab block w-full text-left px-3 py-2 rounded text-sm font-semibold text-slate-200 hover:bg-[#1E4976]" data-tab="hubs">Energy & Water Hubs</button>
+      <button class="mobile-nav-tab block w-full text-left px-3 py-2 rounded text-sm font-semibold text-slate-200 hover:bg-[#1E4976]" data-tab="funding">Funding & Escrow</button>
+      <button class="mobile-nav-tab block w-full text-left px-3 py-2 rounded text-sm font-semibold text-slate-200 hover:bg-[#1E4976]" data-tab="oversight">Public Oversight</button>
+      <div class="pt-2 border-t border-slate-700/60">
+        <button id="mobile-partner-btn" class="w-full bg-[#C84B0F] text-white font-semibold px-4 py-2.5 rounded text-sm flex items-center justify-center gap-2">
+          <i data-lucide="handshake" class="w-4 h-4"></i>
+          <span>Submit Input / Partner</span>
+        </button>
+      </div>
     </div>
+  </header>
 
-    <section class="hero">
-        <span class="tag-badge">Civil Infrastructure • Grant Stacked • Non-Political</span>
-        <h1 id="heroTitle">Turning federal dollars into local steel, concrete, and solar.</h1>
-        <p class="subtitle" id="heroSubtitle">We are a boots-on-the-ground execution unit—not a campaign. By matching federal disaster-mitigation grants directly to city and county utility assets, we relieve operational overhead without touching local tax revenue.</p>
+  <!-- Main Viewport Container (Rendered by app.js) -->
+  <main id="view-container" class="flex-grow max-w-7xl w-full mx-auto p-4 md:p-6 space-y-8">
+    <!-- Dynamic Content Loads Here -->
+  </main>
 
-        <div class="hero-bio">
-            <p><strong>Operator's Note:</strong> I'm a 27-year-old construction superintendent living and working right here in Maverick County. I know the dirt, the flood zones, and the real cost of inaction. This platform exists for one reason: to channel non-local engineering and grant capital into grid and water resilience. No social media clout, no political office, no empty promises—just pure execution.</p>
+  <!-- Footer -->
+  <footer class="bg-[#0B2D5B] text-slate-300 text-sm mt-12 border-t-4 border-[#C84B0F]">
+    <div class="max-w-7xl mx-auto px-4 py-8 grid grid-cols-1 md:grid-cols-3 gap-8">
+      <div>
+        <h4 class="font-bold text-white text-base mb-2">THE WAY FORWARD EP</h4>
+        <p id="footer-desc" class="text-xs text-slate-400 leading-relaxed">
+          A community-led civic infrastructure and safety plan for Eagle Pass and Maverick County, Texas. Built around zero local tax hikes, public land sharing, and strict work-zone safety.
+        </p>
+      </div>
+      <div>
+        <h4 id="footer-links-title" class="font-bold text-white text-base mb-2">Information Pages</h4>
+        <div class="flex flex-col space-y-1 text-xs text-slate-400">
+          <button class="footer-nav-link text-left hover:text-white transition-colors" data-tab="overview">Plan Overview & Commitments</button>
+          <button class="footer-nav-link text-left hover:text-white transition-colors" data-tab="safety">Road Safety & Data Framework</button>
+          <button class="footer-nav-link text-left hover:text-white transition-colors" data-tab="hubs">Energy & Water Resilience Hubs</button>
+          <button class="footer-nav-link text-left hover:text-white transition-colors" data-tab="funding">Federal Funding Stack & Escrow</button>
+          <button class="footer-nav-link text-left hover:text-white transition-colors" data-tab="oversight">Public Oversight & Citizen Board</button>
         </div>
-    </section>
+      </div>
+      <div>
+        <h4 id="footer-standards-title" class="font-bold text-white text-base mb-2">Accountability Standards</h4>
+        <ul class="text-xs text-slate-400 space-y-1">
+          <li class="flex items-center gap-1.5"><i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-green-500"></i> Zero Local Property Tax Increases</li>
+          <li class="flex items-center gap-1.5"><i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-green-500"></i> Open Book Federal Grant Tracking</li>
+          <li class="flex items-center gap-1.5"><i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-green-500"></i> Upfront Work-Zone Safety Funding</li>
+          <li class="flex items-center gap-1.5"><i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-green-500"></i> Bilingual Public Scorecards</li>
+        </ul>
+      </div>
+    </div>
+    <div class="bg-[#081F40] py-4 px-4 text-center text-xs text-slate-500">
+      <p>&copy; The Way Forward EP. Built for Eagle Pass and Maverick County, Texas.</p>
+    </div>
+  </footer>
 
-    <nav>
-        <button class="nav-btn active" data-target="problemSection">THE REALITY VS. THE PLAN</button>
-        <button class="nav-btn" data-target="intakeSection">PRECINCT HAZARD INTAKE</button>
-    </nav>
+  <!-- Community Input / Partner Modal -->
+  <div id="partner-modal" class="fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-lg shadow-xl max-w-lg w-full overflow-hidden border border-slate-200">
+      
+      <!-- Modal Header -->
+      <div class="bg-[#0B2D5B] text-white px-6 py-4 flex items-center justify-between">
+        <h3 id="modal-title" class="font-bold text-base">Submit Community Input or Partner Inquiry</h3>
+        <button id="close-partner-modal" class="text-slate-300 hover:text-white">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
 
-    <main>
-        <!-- Problem vs Solution Section -->
-        <section id="problemSection" class="section-content active">
-            <div class="grid-2">
-                <div class="card" style="border-top: 4px solid var(--accent-red);">
-                    <h3>The Municipal Friction</h3>
-                    <p style="color: var(--text-secondary);">Local infrastructure suffers from reactive patching, budget constraints, and debt financing. High-interest municipal bonds for water and power transfer long-term liability directly to taxpayers, leaving critical systems vulnerable to freeze and flood events.</p>
-                </div>
-                <div class="card" style="border-top: 4px solid var(--accent-green);">
-                    <h3>The Grant-Stacking Relief Valve</h3>
-                    <p style="color: var(--text-secondary);">We bypass municipal debt entirely. By layering FEMA Hazard Mitigation funds with IRS Section 6417 Direct-Pay credits and USDA rural utility grants, we fund hardened solar microgrids and RO water purification at zero net cost to local taxpayers.</p>
-                </div>
-            </div>
-        </section>
+      <!-- Modal Body -->
+      <form id="partner-form" class="p-6 space-y-4">
+        <div>
+          <label id="lbl-partner-name" class="block text-xs font-semibold text-slate-700 mb-1">Name or Organization</label>
+          <input type="text" id="partner-name" required class="w-full px-3 py-2 border border-slate-300 rounded text-sm focus:outline-none focus:border-[#C84B0F]">
+        </div>
 
-        <!-- Intake Form Section -->
-        <section id="intakeSection" class="section-content">
-            <form class="hazard-form" id="hazardForm">
-                <div class="form-group">
-                    <label for="name">Your Name (Optional)</label>
-                    <input type="text" id="name" placeholder="Leave blank to submit anonymously">
-                </div>
+        <div>
+          <label id="lbl-partner-role" class="block text-xs font-semibold text-slate-700 mb-1">Role</label>
+          <select id="partner-role" class="w-full px-3 py-2 border border-slate-300 rounded text-sm focus:outline-none focus:border-[#C84B0F]">
+            <option value="Resident">Resident / Community Member</option>
+            <option value="Local Agency">Local Agency / Board</option>
+            <option value="Technical Partner">Technical / Engineering Partner</option>
+            <option value="Grant Specialist">Grant Specialist</option>
+          </select>
+        </div>
 
-                <div class="form-group">
-                    <label for="precinct">Precinct / Sector</label>
-                    <select id="precinct" required>
-                        <option value="">Select Precinct...</option>
-                        <option value="City of Eagle Pass - Central">City of Eagle Pass - Central</option>
-                        <option value="County Precinct 1 (North/Rural)">County Precinct 1 (North/Rural)</option>
-                        <option value="County Precinct 2 (East/South)">County Precinct 2 (East/South)</option>
-                        <option value="County Precinct 3 (El Indio Corridor)">County Precinct 3 (El Indio Corridor)</option>
-                        <option value="County Precinct 4 (Quemado/Northwest)">County Precinct 4 (Quemado/Northwest)</option>
-                    </select>
-                </div>
+        <div>
+          <label id="lbl-partner-topic" class="block text-xs font-semibold text-slate-700 mb-1">Topic</label>
+          <select id="partner-topic" class="w-full px-3 py-2 border border-slate-300 rounded text-sm focus:outline-none focus:border-[#C84B0F]">
+            <option value="Road Safety Input">Road Safety Input</option>
+            <option value="Energy/Water Hub Inquiry">Energy/Water Hub Inquiry</option>
+            <option value="Public Oversight / Audit">Public Oversight / Audit</option>
+            <option value="General Support">General Support</option>
+          </select>
+        </div>
 
-                <div class="form-group">
-                    <label for="category">Hazard Type</label>
-                    <select id="category" required>
-                        <option value="">Select Category...</option>
-                        <option value="Drainage / Flooding">Drainage / Flooding</option>
-                        <option value="Grid Vulnerability / Outages">Grid Vulnerability / Outages</option>
-                        <option value="Water Pressure / Piping">Water Pressure / Piping</option>
-                        <option value="Road / Access Hazard">Road / Access Hazard</option>
-                    </select>
-                </div>
+        <div>
+          <label id="lbl-partner-msg" class="block text-xs font-semibold text-slate-700 mb-1">Details / Location / Question</label>
+          <textarea id="partner-msg" rows="4" required class="w-full px-3 py-2 border border-slate-300 rounded text-sm focus:outline-none focus:border-[#C84B0F]"></textarea>
+        </div>
 
-                <div class="form-group">
-                    <label for="description">Specific Location & Operational Impact</label>
-                    <textarea id="description" rows="4" required placeholder="Describe the exact location and how it fails during severe weather..."></textarea>
-                </div>
+        <!-- Modal Footer Actions -->
+        <div class="flex items-center justify-end gap-3 pt-4 border-t border-slate-100">
+          <button type="button" id="cancel-partner-modal" class="px-4 py-2 border border-slate-300 rounded text-sm font-medium text-slate-700 hover:bg-slate-50">Cancel</button>
+          <button type="submit" id="submit-partner-btn" class="px-4 py-2 bg-[#C84B0F] hover:bg-orange-800 text-white rounded text-sm font-semibold shadow">Submit Record</button>
+        </div>
+      </form>
 
-                <button type="submit" class="submit-btn" id="submitBtn">Submit for Ledger Tracking</button>
-            </form>
-        </section>
-    </main>
+    </div>
+  </div>
 
-    <footer>
-        <p>The Way Forward Eagle Pass • Engineering Solutions, Zero Debt</p>
-    </footer>
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 bg-[#0B2D5B] text-white px-4 py-3 rounded-lg shadow-lg text-sm border-l-4 border-[#C84B0F] hidden z-50"></div>
 
-    <script src="app.js"></script>
+  <!-- Application Bundle -->
+  <script src="app.js"></script>
+
 </body>
 </html>
