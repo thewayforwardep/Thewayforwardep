@@ -7,59 +7,64 @@
 
     <style>
         :root {
-            --primary: #0A2540;
-            --secondary: #D96B27;
-            --bg-light: #F8F9FA;
-            --text-dark: #212529;
-            --text-light: #FFFFFF;
-            --border: #DEE2E6;
-            --accent: #008080;
+            --bg-dark: #1e1e1e;
+            --surface-dark: #2d2d2d;
+            --text-dark: #e0e0e0;
+            --text-muted: #a0a0a0;
+            --orange: #D96B27;
+            --border: #404040;
+            --blue: #2BB673;
         }
+
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-        body { background-color: var(--bg-light); color: var(--text-dark); line-height: 1.6; }
+        body { background-color: var(--bg-dark); color: var(--text-dark); line-height: 1.6; }
         
         /* Marquee Bar */
-        .marquee-container { background: var(--primary); color: var(--text-light); padding: 10px 0; overflow: hidden; border-bottom: 2px solid var(--secondary); font-size: 0.9rem; }
-        .marquee { display: flex; width: 200%; animation: marquee 30s linear infinite; white-space: nowrap; }
-        .marquee-item { margin: 0 40px; display: inline-flex; align-items: center; gap: 8px; }
-        .marquee-item strong { color: var(--secondary); }
+        .marquee-container { background: #121212; color: var(--text-dark); padding: 12px 0; overflow: hidden; border-bottom: 2px solid var(--orange); font-size: 0.85rem; }
+        .marquee { display: flex; width: 200%; animation: marquee 35s linear infinite; white-space: nowrap; }
+        .marquee-item { margin: 0 30px; display: inline-flex; align-items: center; gap: 8px; }
+        .marquee-item strong { color: var(--orange); }
+        .data-link { color: #6ee7b7; text-decoration: underline; font-size: 0.8rem; }
         @keyframes marquee { 0% { transform: translateX(0%); } 100% { transform: translateX(-50%); } }
 
         /* Navigation */
-        header { background: #FFFFFF; border-bottom: 1px solid var(--border); padding: 20px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; }
-        .brand { font-size: 1.5rem; font-weight: 800; color: var(--primary); }
-        .brand span { color: var(--secondary); }
+        header { background: var(--surface-dark); border-bottom: 1px solid var(--border); padding: 20px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; box-shadow: 0 4px 10px rgba(0,0,0,0.3); }
+        .brand { font-size: 1.5rem; font-weight: 800; color: white; }
+        .brand span { color: var(--orange); }
         .nav-links { display: flex; gap: 20px; align-items: center; }
-        .nav-links a { text-decoration: none; color: var(--text-dark); font-weight: 600; font-size: 0.9rem; }
-        .btn-ledger { background: var(--secondary); color: white; padding: 10px 20px; text-decoration: none; border-radius: 4px; font-weight: 700; font-size: 0.9rem; transition: background 0.3s; }
-        .btn-ledger:hover { background: #B3551C; }
+        .nav-links a { text-decoration: none; color: var(--text-dark); font-weight: 600; font-size: 0.9rem; transition: color 0.2s; }
+        .nav-links a:hover { color: var(--orange); }
+        .btn-ledger { background: var(--orange); color: white; padding: 10px 16px; text-decoration: none; border-radius: 4px; font-weight: 700; font-size: 0.9rem; transition: background 0.3s; }
+        .btn-ledger:hover { background: #b3551c; }
 
         /* Hero / Overview */
-        .hero { padding: 40px 20px; max-width: 1200px; margin: 0 auto; text-align: center; }
-        .hero h1 { font-size: 2.5rem; color: var(--primary); margin-bottom: 20px; }
-        .hero p { font-size: 1.1rem; color: #555; max-width: 800px; margin: 0 auto 30px; }
+        .hero { padding: 50px 20px; max-width: 1000px; margin: 0 auto; text-align: center; }
+        .hero h1 { font-size: 2.5rem; color: white; margin-bottom: 20px; }
+        .hero p { font-size: 1.1rem; color: var(--text-muted); max-width: 800px; margin: 0 auto 30px; }
 
         /* Grid Layout */
         .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
         .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; margin-bottom: 40px; }
-        .card { background: white; padding: 20px; border-radius: 8px; border: 1px solid var(--border); box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
-        .card h3 { margin-bottom: 10px; color: var(--primary); border-bottom: 2px solid var(--bg-light); padding-bottom: 8px; }
-        .card.highlight { border-top: 4px solid var(--secondary); }
+        .card { background: var(--surface-dark); padding: 25px; border-radius: 8px; border: 1px solid var(--border); box-shadow: 0 4px 6px rgba(0,0,0,0.2); transition: transform 0.2s, border-color 0.2s; }
+        .card:hover { transform: translateY(-2px); border-color: var(--orange); }
+        .card h3 { margin-bottom: 15px; color: white; border-bottom: 1px solid var(--border); padding-bottom: 10px; font-size: 1.2rem; }
+        .card.highlight { border-top: 4px solid var(--orange); }
 
         /* Sections */
-        .section { padding: 40px 0; }
-        .section-title { font-size: 2rem; color: var(--primary); margin-bottom: 30px; text-align: center; }
+        .section { padding: 50px 0; }
+        .section-title { font-size: 2rem; color: white; margin-bottom: 30px; text-align: center; }
         
         /* Form Styling */
-        .form-container { max-width: 600px; margin: 0 auto; background: white; padding: 30px; border-radius: 8px; border: 1px solid var(--border); box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
-        .form-group { margin-bottom: 20px; }
-        .form-group label { display: block; margin-bottom: 5px; font-weight: 600; font-size: 0.9rem; }
-        .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 12px; border: 1px solid var(--border); border-radius: 4px; font-size: 1rem; }
-        .form-group textarea { height: 120px; }
-        .submit-btn { background: var(--primary); color: white; padding: 15px 30px; border: none; border-radius: 4px; font-size: 1rem; font-weight: 700; width: 100%; cursor: pointer; transition: background 0.3s; }
-        .submit-btn:hover { background: #07192C; }
+        .form-container { max-width: 650px; margin: 0 auto; background: var(--surface-dark); padding: 40px; border-radius: 8px; border: 1px solid var(--border); box-shadow: 0 4px 12px rgba(0,0,0,0.3); }
+        .form-group { margin-bottom: 25px; }
+        .form-group label { display: block; margin-bottom: 8px; font-weight: 600; font-size: 0.95rem; color: white; }
+        .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 14px; border: 1px solid var(--border); border-radius: 4px; font-size: 1rem; background: #1e1e1e; color: white; }
+        .form-group textarea { height: 140px; resize: vertical; }
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus { outline: none; border-color: var(--orange); }
+        .submit-btn { background: var(--orange); color: white; padding: 16px; border: none; border-radius: 4px; font-size: 1rem; font-weight: 700; width: 100%; cursor: pointer; transition: background 0.3s; }
+        .submit-btn:hover { background: #b3551c; }
 
-        footer { background: var(--primary); color: white; text-align: center; padding: 30px; margin-top: 50px; font-size: 0.9rem; }
+        footer { background: #121212; color: var(--text-muted); text-align: center; padding: 40px; margin-top: 60px; font-size: 0.9rem; border-top: 1px solid var(--border); }
     </style>
 </head>
 <body>
@@ -67,12 +72,12 @@
     <!-- LIVE MARQUEE DATA BAR -->
     <div class="marquee-container">
         <div class="marquee">
-            <div class="marquee-item"><strong>RIVER STATUS:</strong> Rio Grande baseflow under severe 3-5 yr irreversible draw threat • Brackish RO shift active</div>
-            <div class="marquee-item"><strong>IMPACT FEE RULE:</strong> Commercial expansion legally bound to fund buffer batteries</div>
-            <div class="marquee-item"><strong>SAFETY CODES:</strong> 100% TxDOT TMUTCD barriers, LFP UL 9540A, and NFPA 70E mandatory • Zero tax hikes</div>
-            <div class="marquee-item"><strong>RIVER STATUS:</strong> Rio Grande baseflow under severe 3-5 yr irreversible draw threat • Brackish RO shift active</div>
-            <div class="marquee-item"><strong>IMPACT FEE RULE:</strong> Commercial expansion legally bound to fund buffer batteries</div>
-            <div class="marquee-item"><strong>SAFETY CODES:</strong> 100% TxDOT TMUTCD barriers, LFP UL 9540A, and NFPA 70E mandatory • Zero tax hikes</div>
+            <div class="marquee-item"><strong>RIVER STATUS:</strong> Rio Grande baseflow under severe 3-5 yr irreversible draw threat. <a href="https://waterdata.usgs.gov" target="_blank" class="data-link">USGS Source</a></div>
+            <div class="marquee-item"><strong>IMPACT FEE RULE:</strong> Commercial expansion legally bound to fund buffer batteries. </div>
+            <div class="marquee-item"><strong>SAFETY CODES:</strong> 100% TxDOT TMUTCD barriers, LFP UL 9540A, and NFPA 70E mandatory. Zero tax hikes. <a href="https://www.weather.gov" target="_blank" class="data-link">NOAA Source</a></div>
+            <div class="marquee-item"><strong>RIVER STATUS:</strong> Rio Grande baseflow under severe 3-5 yr irreversible draw threat. <a href="https://waterdata.usgs.gov" target="_blank" class="data-link">USGS Source</a></div>
+            <div class="marquee-item"><strong>IMPACT FEE RULE:</strong> Commercial expansion legally bound to fund buffer batteries. </div>
+            <div class="marquee-item"><strong>SAFETY CODES:</strong> 100% TxDOT TMUTCD barriers, LFP UL 9540A, and NFPA 70E mandatory. Zero tax hikes. <a href="https://www.weather.gov" target="_blank" class="data-link">NOAA Source</a></div>
         </div>
     </div>
 
@@ -100,19 +105,19 @@
         <div class="grid">
             <div class="card highlight">
                 <h3>0% Property Tax Hikes</h3>
-                <p>All infrastructure is funded through federal IRC Sec. 6417 Direct Pay (30%+ tax credit), state Ch. 302 ESPC quotes, and mandatory commercial impact fees. Homeowners never carry the debt.</p>
+                <p style="color: var(--text-muted);">All infrastructure is funded through federal IRC Sec. 6417 Direct Pay (30%+ tax credit), state Ch. 302 ESPC quotes, and mandatory commercial impact fees. Homeowners never carry the debt.</p>
             </div>
             <div class="card highlight">
                 <h3>Zero Liens on Private Homes</h3>
-                <p>All microgrids, battery storage, and RO equipment sit strictly on municipal buffer lands. Our equipment will never place a lien, tax burden, or encumbrance on private property.</p>
+                <p style="color: var(--text-muted);">All microgrids, battery storage, and RO equipment sit strictly on municipal buffer lands. Our equipment will never place a lien, tax burden, or encumbrance on private property.</p>
             </div>
             <div class="card highlight">
                 <h3>Impact Fee Mandate</h3>
-                <p>Incoming industrial and commercial developments must pay infrastructure impact fees dedicated solely to expanding power and water capacity, ensuring growth pays for itself.</p>
+                <p style="color: var(--text-muted);">Incoming industrial and commercial developments must pay infrastructure impact fees dedicated solely to expanding power and water capacity, ensuring growth pays for itself.</p>
             </div>
             <div class="card highlight">
                 <h3>100% Bid-Funded Safety</h3>
-                <p>Contractor bids must explicitly include TxDOT traffic barriers, South Texas heat mitigation, NFPA 70E arc-flash gear, and specialized LFP battery fire training. Safety is never cut to pad profit.</p>
+                <p style="color: var(--text-muted);">Contractor bids must explicitly include TxDOT traffic barriers, South Texas heat mitigation, NFPA 70E arc-flash gear, and specialized LFP battery fire training. Safety is never cut to pad profit.</p>
             </div>
         </div>
     </section>
@@ -126,26 +131,26 @@
     </section>
 
     <!-- SAFETY & ENGINEERING STANDARDS -->
-    <section class="section container" id="safety" style="background: #FFF3CD; padding: 40px; border-radius: 8px; border: 1px solid #FFEEBA;">
-        <h2 class="section-title" style="color: #856404;">Safety &amp; Engineering Standards</h2>
+    <section class="section container" id="safety" style="background: rgba(217, 107, 39, 0.05); border-top: 1px solid var(--orange); border-bottom: 1px solid var(--orange); padding: 50px 0;">
+        <h2 class="section-title">Safety &amp; Engineering Standards</h2>
         <div class="grid">
             <div class="card">
                 <h3>Grid &amp; Fire Engineering</h3>
-                <p><strong>Anti-Islanding:</strong> NEC 705.40 &amp; UL 1741 compliant inverters to prevent back-feeding downed lines.<br>
+                <p style="color: var(--text-muted);"><strong>Anti-Islanding:</strong> NEC 705.40 &amp; UL 1741 compliant inverters to prevent back-feeding downed lines.<br>
                 <strong>Fire Safety:</strong> Lithium-Iron-Phosphate (LFP) chemistry only (UL 9540A &amp; NFPA 855 compliant). Dedicated pre-launch training and gas-detection gear for the Eagle Pass Fire Department.</p>
             </div>
             <div class="card">
                 <h3>Work-Zone Safety (100% Bid-Funded)</h3>
-                <p>Contractors are legally bound via bid items to provide: TxDOT TMUTCD-compliant physical barriers on high-speed roadways, mandatory South Texas heat/shade/ice stations, NFPA 70E arc-flash gear, and zero compromise on crew safety.</p>
+                <p style="color: var(--text-muted);">Contractors are legally bound via bid items to provide: TxDOT TMUTCD-compliant physical barriers on high-speed roadways, mandatory South Texas heat/shade/ice stations, NFPA 70E arc-flash gear, and zero compromise on crew safety.</p>
             </div>
             <div class="card">
                 <h3>Flood &amp; Hail Hardening</h3>
-                <p><strong>Flood Protection:</strong> Pad elevations sit 2-3 ft above 100-year and 500-year Rio Grande floodplains (protecting past the July 2026 19.44 ft crest).<br>
+                <p style="color: var(--text-muted);"><strong>Flood Protection:</strong> Pad elevations sit 2-3 ft above 100-year and 500-year Rio Grande floodplains (protecting past the July 2026 19.44 ft crest).<br>
                 <strong>Hail Rating:</strong> All solar arrays must carry Class 4 South Texas hail ratings.</p>
             </div>
             <div class="card">
                 <h3>Decommissioning &amp; Sinking Fund</h3>
-                <p><strong>TX Utilities Code Ch. 303:</strong> Mandatory, non-waivable full end-of-life battery recycling, 3-ft foundation removal, and soil restoration.<br>
+                <p style="color: var(--text-muted);"><strong>TX Utilities Code Ch. 303:</strong> Mandatory, non-waivable full end-of-life battery recycling, 3-ft foundation removal, and soil restoration.<br>
                 <strong>Escrow Sinking Fund:</strong> 10% of grant/financing holds in escrow exclusively for 10-12 year inverter/battery replacement and RO membrane overhauls.</p>
             </div>
         </div>
@@ -154,12 +159,12 @@
     <!-- COMMUNITY INPUT & PARTNERSHIP FORM -->
     <section class="section" id="contact">
         <div class="form-container">
-            <h2 style="text-align: center; margin-bottom: 10px; color: var(--primary);">Submit Community Input or Alliance Request</h2>
-            <p style="text-align: center; color: #666; margin-bottom: 30px; font-size: 0.9rem;">Directly reaches Project Director verification.</p>
+            <h2 style="text-align: center; margin-bottom: 10px; color: white;">Submit Community Input or Alliance Request</h2>
+            <p style="text-align: center; color: var(--text-muted); margin-bottom: 30px; font-size: 0.9rem;">Directly reaches Project Director verification.</p>
             
             <form action="mailto:director@thewayforwardep.org" method="POST" enctype="text/plain">
                 <div class="form-group">
-                    <label for="name">Name or Organization</label>
+                    <label for="name">Name y Organización</label>
                     <input type="text" id="name" name="Name_Or_Organization" required placeholder="Your name or group...">
                 </div>
                 
@@ -178,7 +183,7 @@
                     <label for="topic">Topic</label>
                     <select id="topic" name="Topic" required>
                         <option value="General Comment">General Comment</option>
-                        <option value="Buffer Land / Property Protection">Buffer Land / Property Protection</option>
+                        <option value="Property Protection">Property Protection</option>
                         <option value="Water / RO Integration">Water / RO Integration</option>
                         <option value="Grid / BESS Hub">Grid / BESS Hub</option>
                         <option value="Partnership / Alliance Request">Partnership / Alliance Request</option>
@@ -197,8 +202,9 @@
 
     <footer>
         <p>&copy; The Way Forward EP. Built for Eagle Pass and Maverick County, Texas.</p>
-        <p style="font-size: 0.8rem; opacity: 0.8; margin-top: 10px;">Zero local property tax increases • Public oversight • Open-book ledger tracking</p>
+        <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 10px;">Zero local property tax increases • Public oversight • Open-book ledger tracking</p>
     </footer>
 
+    <script type="module" src="app.js"></script>
 </body>
 </html>
