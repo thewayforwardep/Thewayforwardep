@@ -1,107 +1,169 @@
-// Master Data Store - The Way Forward, Inc.
+// Complete Data Store — The Way Forward
+// Fully maps hub infrastructure, grants, escrow routing, and educational loops.
 
-export const tracksData = {
-  escrowSplits: {
-    '64': { operational: 0.64, reserve: 0.28, escrow: 0.08, monitoring: 0.00, capitalized: 1.00 },
-    '28': { operational: 0.28, reserve: 0.64, escrow: 0.08, monitoring: 0.00, capitalized: 1.00 },
-    '8': { operational: 0.08, reserve: 0.28, escrow: 0.64, monitoring: 0.00, capitalized: 1.00 },
-    '0': { operational: 0.00, reserve: 0.00, escrow: 0.00, monitoring: 0.00, capitalized: 0.00 },
-    '100': { operational: 1.00, reserve: 1.00, escrow: 1.00, monitoring: 1.00, capitalized: 1.00 }
-  },
-
-  hubs: [
+// Hubs & Before/After Asset Mapping
+const HUBS = [
     {
-      id: 'hub-alpha',
-      name: { en: 'Central Water Authority', es: 'Autoridad Central del Agua' },
-      location: 'San Antonio, TX',
-      allocation: 2500000
+        id: "HUB-01",
+        name: "Fort Duncan Medical",
+        before: "assets/hospital before.PNG",
+        after: "assets/hospital after.JPG"
     },
     {
-      id: 'hub-beta',
-      name: { en: 'Regional Grid & Solar Interconnect', es: 'Interconexión de Red Regional y Solar' },
-      location: 'South Sector, TX',
-      allocation: 1800000
+        id: "HUB-02",
+        name: "Police HQ / 911",
+        before: "assets/policehq before.PNG",
+        after: "assets/police hq after.jpg"
+    },
+    {
+        id: "HUB-03",
+        name: "EPHS Shelter",
+        before: "assets/ephs before.jpg",
+        after: "assets/ephs after.JPG"
+    },
+    {
+        id: "HUB-04",
+        name: "North Eagle Pass",
+        before: "assets/north ep before.jpg",
+        after: "assets/north ep after.jpg"
+    },
+    {
+        id: "HUB-05",
+        name: "South Eagle Pass",
+        before: "assets/south before.jpg",
+        after: "assets/south after.jpg"
+    },
+    {
+        id: "HUB-06",
+        name: "El Indio",
+        before: "assets/el indio before.jpg",
+        after: "assets/el indio after.jpg"
+    },
+    {
+        id: "HUB-07",
+        name: "Quemado",
+        before: "assets/quemado before.jpg",
+        after: "assets/quemado after.jpg"
     }
-  ],
+];
 
-  grantLedger: {
-    master: [
-      { timestamp: '2026-12-10T02:00:00Z', grantId: 'FED-2026-894', amount: 5000000, routingTarget: 'Master Escrow', state: 'VERIFIED' },
-      { timestamp: '2026-12-10T02:15:00Z', grantId: 'FED-2026-902', amount: 3500000, routingTarget: 'Master Escrow', state: 'VERIFIED' }
-    ],
-    splitView: [
-      { timestamp: '2026-12-10T02:05:00Z', grantId: 'FED-2026-894-A', amount: 3200000, routingTarget: 'Operational Reserve', state: 'ROUTED' },
-      { timestamp: '2026-12-10T02:06:00Z', grantId: 'FED-2026-894-B', amount: 1400000, routingTarget: 'Capital Reserve', state: 'ROUTED' },
-      { timestamp: '2026-12-10T02:07:00Z', grantId: 'FED-2026-894-C', amount: 400000, routingTarget: 'Escrow Lock', state: 'LOCKED' }
-    ]
-  },
-
-  impactThresholds: {
-    '64': {
-      analysis: {
-        en: '64% Operational Priority: Directs the majority of fluid capital into active municipal utility infrastructure, ensuring immediate operational readiness and reduced system latency.',
-        es: 'Prioridad Operativa del 64%: Dirige la mayor parte del capital líquido a la infraestructura municipal activa, garantizando la preparación operativa inmediata y reduciendo la latencia del sistema.'
-      }
-    },
-    '28': {
-      analysis: {
-        en: '28% Reserve Allocation: Fortifies long-term institutional resilience, securing liquidity against grid volatility and capital expenditures.',
-        es: 'Asignación de Reserva del 28%: Fortalece la resiliencia institucional a largo plazo, asegurando la liquidez frente a la volatilidad de la red y los gastos de capital.'
-      }
-    },
-    '8': {
-      analysis: {
-        en: '8% Escrow Lock: Provides algorithmic verification and audit security, enforcing strict compliance before tranche release.',
-        es: 'Bloqueo de Depósito en Garantía del 8%: Proporciona verificación algorítmica y seguridad de auditoría, haciendo cumplir el cumplimiento estricto antes de la liberación del tramo.'
-      }
-    },
-    '0': {
-      analysis: {
-        en: 'Zero Allocation Floor: Strict capital containment mode. Halts non-essential routing during audit verification cycles.',
-        es: 'Piso de Asignación Cero: Modo estricto de contención de capital. Detiene el enrutamiento no esencial durante los ciclos de verificación de auditoría.'
-      }
-    },
-    '100': {
-      analysis: {
-        en: '100% Consolidated View: Total institutional visibility. Displays unallocated capital paired simultaneously with routed operational assets.',
-        es: 'Vista Consolidada al 100%: Visibilidad institucional total. Muestra el capital no asignado emparejado simultáneamente con activos operativos enrutados.'
-      }
-    }
-  },
-
-  secondaryNodes: [
+// Master Grant Ledger & Track Routing
+const GRANTS = [
     {
-      id: 'solar',
-      title: { en: 'Solar Microgrid Array', es: 'Matriz de Microrred Solar' },
-      type: 'PV-GEN',
-      metrics: '4.2 MW Peak Output'
+        id: "EP-W-01",
+        title: "NEWPP Water Expansion Linkage",
+        agency: "TWDB",
+        amount: "$14,200,000",
+        track: "WATER",
+        status: "SECURED"
     },
     {
-      id: 'ro',
-      title: { en: 'Reverse Osmosis Facility', es: 'Instalación de Ósmosis Inversa' },
-      type: 'FILTRATION',
-      metrics: '12M GPD Capacity'
+        id: "EP-G-02",
+        title: "Substation Hardening & Microgrid",
+        agency: "DOE",
+        amount: "$8,500,000",
+        track: "GRID",
+        status: "ACTIVE"
     },
     {
-      id: 'discharge',
-      title: { en: 'Environmental River Discharge', es: 'Descarga Ambiental al Río' },
-      type: 'ECO-FLOW',
-      metrics: 'Zero-Impact Outflow'
-    }
-  ],
-
-  translations: {
-    en: {
-      header: {
-        title: 'Municipal Infrastructure & Grant Escrow Portal',
-        subtitle: 'Institutional Routing, Audit Verification, and Environmental Eco-Nodes'
-      }
+        id: "EP-B-03",
+        title: "Middle-Mile Fiber Backbone",
+        agency: "NTIA",
+        amount: "$6,100,000",
+        track: "BROADBAND",
+        status: "PENDING"
     },
-    es: {
-      header: {
-        title: 'Portal de Infraestructura Municipal y Depósito en Garantía',
-        subtitle: 'Enrutamiento Institucional, Verificación de Auditoría y Eco-Nodos Ambientales'
-      }
+    {
+        id: "EP-R-04",
+        title: "Flood Mitigation & Drainage Control",
+        agency: "FEMA",
+        amount: "$4,800,000",
+        track: "RESIL",
+        status: "ACTIVE"
     }
-  }
+];
+
+// Operational Impact Definitions & Community Safeguards
+const BUCKET_IMPACTS = {
+    "acc-1": {
+        name: "Account #1",
+        split: "8%",
+        title: "Admin, Tech & Director Pay",
+        impact: "Directly funds our in-house operations without corporate middleman markups. Virtual card locked to Gusto & CPA. Keeps talent local."
+    },
+    "acc-2": {
+        name: "Account #2",
+        split: "$0",
+        title: "Direct Family Aid",
+        impact: "Immediate food and fuel security for Maverick County families in crisis. Zero overhead."
+    },
+    "acc-3": {
+        name: "Account #3",
+        split: "64%",
+        title: "Materials & Subs",
+        impact: "Locks capital directly into local supply chains, prioritizing regional vendors over national middlemen. BuyBoard/Sourcewell hardware."
+    },
+    "acc-4": {
+        name: "Account #4",
+        split: "28%",
+        title: "Local W-2 Payroll",
+        impact: "Creates stable, living-wage jobs, ensuring project cash circulates immediately within Maverick County households. Friday direct deposit."
+    },
+    "acc-5": {
+        name: "Account #5",
+        split: "100%",
+        title: "20-Yr Endowment",
+        impact: "Captures IRS § 6417 Direct Pay refunds into reserve. Builds generational wealth and self-reliance, ensuring zero future tax burden."
+    }
+};
+
+// Physical Loop Educational Content (Did You Know / Ecosystem Nodes)
+const ECO_NODES = [
+    {
+        title: "01. Solar Infrastructure",
+        annotation: "Energy Generation: Utility-scale solar installations feed local substations directly, bypassing transmission loss."
+    },
+    {
+        title: "02. Reverse Osmosis",
+        annotation: "Water Purification: Solar-powered RO facilities process raw water sources, removing contaminants before distribution."
+    },
+    {
+        title: "03. River Discharge",
+        annotation: "Systemic Return: Treated, tested water returns to local waterways, actively restoring flow and downstream quality."
+    }
+];
+
+const FLASHCARDS = [
+    {
+        title: "Dual-Signature Controls",
+        text: "No single person controls the funds. Every transaction requires concurrent authorization via independent escrow ledgers."
+    },
+    {
+        title: "IRS § 6417 Direct Pay",
+        text: "Unlike tax credits sold to Wall Street, Direct Pay locks 100% of the cash value directly into our 20-year endowment."
+    },
+    {
+        title: "Local W-2 Velocity",
+        text: "Every dollar paid to local workers circulates through Maverick County businesses an estimated 4 to 5 times before exiting."
+    }
+];
+
+// Bilingual UI Strings
+const TRANSLATIONS = {
+    EN: {
+        tabInfra: "Infrastructure & Ops",
+        tabLedger: "Grant Ledger",
+        tabForm: "Stakeholder Review",
+        titleInfra: "Three-Key Escrow & Ecosystem Mechanics",
+        titleLedger: "Master Grant Ledger",
+        titleForm: "Stakeholder Review Portal"
+    },
+    ES: {
+        tabInfra: "Infraestructura y Operaciones",
+        tabLedger: "Registro de Subvenciones",
+        tabForm: "Revisión de Partes Interesadas",
+        titleInfra: "Mecánica Institucional y Enrutamiento de Depósitos",
+        titleLedger: "Registro Maestro de Subvenciones",
+        titleForm: "Portal de Revisión de Partes Interesadas"
+    }
 };
