@@ -6,44 +6,44 @@ const HUBS = [
     {
         id: "HUB-01",
         name: "Fort Duncan Medical",
-        before: "Hospital before.PNG",
-        after: "Hospital after.JPG"
+        before: "assets/hospital before.jpg",
+        after: "assets/hospital after.jpg"
     },
     {
         id: "HUB-02",
         name: "Police HQ / 911",
-        before: "Policehq before.PNG",
-        after: "Police HQ after.jpg"
+        before: "assets/policehq before.jpg",
+        after: "assets/police hq after.jpg"
     },
     {
         id: "HUB-03",
         name: "EPHS Shelter",
-        before: "EPHS before.jpg",
-        after: "EPHS after.JPG"
+        before: "assets/ephs before.jpg",
+        after: "assets/ephs after.jpg"
     },
     {
         id: "HUB-04",
         name: "North Eagle Pass",
-        before: "North ep before.jpg",
-        after: "North ep after.jpg"
+        before: "assets/north ep before.jpg",
+        after: "assets/north ep after.jpg"
     },
     {
         id: "HUB-05",
         name: "South Eagle Pass",
-        before: "South before.jpg",
-        after: "South after.jpg"
+        before: "assets/south before.jpg",
+        after: "assets/south after.jpg"
     },
     {
         id: "HUB-06",
         name: "El Indio",
-        before: "El Indio before.jpg",
-        after: "El Indio after.jpg"
+        before: "assets/el indio before.jpg",
+        after: "assets/el indio after.jpg"
     },
     {
         id: "HUB-07",
         name: "Quemado",
-        before: "Quemado before.jpg",
-        after: "Quemado after.jpg"
+        before: "assets/quemado before.jpg",
+        after: "assets/quemado after.jpg"
     }
 ];
 
