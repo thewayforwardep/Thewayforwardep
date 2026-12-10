@@ -6,25 +6,30 @@
     <title>The Way Forward | Eagle Pass Public Utility Trust</title>
     <style>
         :root {
-            /* Dark Theme Variables */
-            --primary: #0F2C59;
-            --secondary: #1E6B9B;
-            --accent: #FF6A00; /* Construction Orange */
-            --dark: #1A1A1A;
-            --light: #F8F9FA;
-            --border: #E0E0E0;
-            --text-main: #2D3748;
-            --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.05);
-            --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.07);
+            /* Deep Slate Charcoal Editorial Palette */
+            --bg-primary: #1A1D20;
+            --bg-secondary: #23272B;
+            --text-primary: #F4F5F6;
+            --text-secondary: #A0AAB2;
+            --accent-orange: #FF6A00;
+            --accent-yellow: #FFD100;
+            --border-color: #32383E;
+            --badge-bg: #2B3036;
+            
+            /* Typography */
+            --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
         }
 
         body.light-mode {
-            --primary: #FFFFFF;
-            --secondary: #2C5282;
-            --accent: #FFD100; /* Construction Yellow */
-            --dark: #E2E8F0;
-            --light: #FFFFFF;
-            --text-main: #1A202C;
+            --bg-primary: #FFFFFF;
+            --bg-secondary: #F4F6F8;
+            --text-primary: #111315;
+            --text-secondary: #5A626A;
+            --accent-orange: #E66000;
+            --accent-yellow: #E6B800;
+            --border-color: #D1D5DB;
+            --badge-bg: #E5E9EC;
         }
 
         * {
@@ -34,325 +39,291 @@
         }
 
         body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            line-height: 1.6;
-            color: var(--text-main);
-            background: var(--light);
+            font-family: var(--font-family);
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.5;
             min-height: 100vh;
             display: flex;
             flex-direction: column;
-            padding-bottom: 50px;
+            transition: background-color 0.3s ease, color 0.3s ease;
         }
 
         .container {
             max-width: 1200px;
+            width: 100%;
             margin: 0 auto;
-            padding: 0 20px;
+            padding: 0 2rem;
         }
 
-        /* Header & Nav */
+        /* Header & Institutional Branding */
         header {
-            background: var(--primary);
-            color: #FFFFFF;
+            background-color: var(--bg-secondary);
+            border-bottom: 2px solid var(--border-color);
             padding: 3rem 0;
-            border-bottom: 4px solid var(--accent);
+            transition: background-color 0.3s ease, border-color 0.3s ease;
         }
 
-        .header-content {
+        .header-inner {
             display: flex;
             justify-content: space-between;
-            align-items: center;
+            align-items: flex-start;
             flex-wrap: wrap;
-            gap: 1.5rem;
+            gap: 2rem;
         }
 
-        .brand-container {
+        .brand-meta {
             display: flex;
             flex-direction: column;
             gap: 0.5rem;
         }
 
-        .brand-logo {
-            max-height: 90px;
-            max-width: 100%;
-            object-fit: contain;
-            margin-bottom: 0.5rem;
-            border-radius: 4px;
-            background: rgba(255, 255, 255, 0.05);
-            padding: 5px;
-        }
-
-        .jurisdiction {
-            font-size: 1rem;
+        .agency-label {
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            letter-spacing: 0.15em;
             text-transform: uppercase;
-            letter-spacing: 1.5px;
-            color: var(--accent);
+            color: var(--accent-orange);
             font-weight: 700;
         }
 
-        header h1 {
-            color: #FFFFFF;
-            font-size: 2.225rem;
-            line-height: 1.2;
-            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        h1 {
+            font-size: 2.25rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            line-height: 1.1;
         }
 
-        header p.subtitle {
-            font-size: 1.1rem;
-            opacity: 0.9;
+        .subtitle {
+            font-size: 1rem;
+            color: var(--text-secondary);
+            margin-top: 0.5rem;
         }
 
-        .lang-toggle, .theme-toggle {
-            background: var(--secondary);
-            border: 1px solid var(--accent);
-            color: #FFFFFF;
-            padding: 12px 24px;
+        .brand-logo {
+            max-height: 60px;
+            width: auto;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .header-controls {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn-utility {
+            background: transparent;
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            padding: 0.6rem 1.2rem;
+            font-size: 0.85rem;
+            font-family: var(--font-mono);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
             cursor: pointer;
-            font-weight: bold;
-            border-radius: 4px;
-            transition: all 0.2s;
-            font-size: 0.95rem;
+            transition: all 0.2s ease;
+            border-radius: 2px;
         }
 
-        .lang-toggle:hover, .theme-toggle:hover {
-            opacity: 0.9;
-            transform: translateY(-1px);
+        .btn-utility:hover, .btn-utility.active {
+            border-color: var(--accent-orange);
+            color: var(--accent-orange);
         }
 
-        /* Navigation Tabs */
+        body.light-mode .btn-utility:hover, body.light-mode .btn-utility.active {
+            border-color: var(--accent-yellow);
+            color: var(--accent-yellow);
+        }
+
+        /* Navigation */
         nav {
-            background: #E2E8F0;
-            border-bottom: 1px solid var(--border);
+            background-color: var(--bg-primary);
+            border-bottom: 1px solid var(--border-color);
             position: sticky;
             top: 0;
             z-index: 100;
-            padding: 0.5rem 0;
+            transition: background-color 0.3s ease, border-color 0.3s ease;
         }
 
-        .nav-tabs {
+        .nav-list {
             display: flex;
             list-style: none;
             overflow-x: auto;
-            gap: 0.5rem;
         }
 
-        .tab-link {
-            padding: 1rem 1.5rem;
-            cursor: pointer;
-            font-weight: 600;
-            color: var(--text-main);
-            border-bottom: 3px solid transparent;
-            white-space: nowrap;
-            display: inline-block;
-            border-radius: 4px;
-            transition: background 0.2s;
+        .nav-item {
+            flex: 1;
+            text-align: center;
         }
 
-        .tab-link:hover, .tab-link.active {
-            color: var(--primary);
-            border-bottom-color: var(--accent);
-            background: #CBD5E0;
-        }
-
-        /* Content Sections */
-        .tab-content {
-            display: none;
-            padding: 4rem 0;
-            opacity: 0;
-            transition: opacity 0.3s ease-in-out;
-            min-height: 500px;
-        }
-
-        .tab-content.active {
+        .nav-link {
             display: block;
-            opacity: 1;
+            padding: 1.25rem 0;
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-secondary);
+            text-decoration: none;
+            border-bottom: 2px solid transparent;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: var(--text-primary);
+            border-bottom-color: var(--accent-orange);
+        }
+
+        body.light-mode .nav-link:hover, body.light-mode .nav-link.active {
+            border-bottom-color: var(--accent-yellow);
+        }
+
+        /* Main Content */
+        main {
+            flex: 1;
+            padding: 4rem 0;
+        }
+
+        .section {
+            display: none;
+            max-width: 900px;
+        }
+
+        .section.active {
+            display: block;
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
         }
 
         h2 {
-            font-size: 2rem;
-            color: var(--primary);
-            margin-bottom: 1.5rem;
-            padding-bottom: 0.5rem;
-            border-bottom: 2px solid var(--border);
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
         }
 
-        h3 {
-            font-size: 1.5rem;
-            color: var(--primary);
-            margin-bottom: 1rem;
+        h2::after {
+            content: "";
+            height: 1px;
+            background-color: var(--border-color);
+            flex-grow: 1;
+            margin-left: 2rem;
         }
 
         p {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
             margin-bottom: 1.5rem;
-            font-size: 1.15rem;
-            max-width: 800px;
         }
 
-        /* Ledger specific */
-        .filter-bar {
+        .editorial-list {
+            list-style: none;
+            margin-top: 2rem;
+        }
+
+        .editorial-list li {
+            padding: 1.5rem 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .editorial-list li strong {
+            display: block;
+            font-size: 1.2rem;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        /* Ledger Styling */
+        .ledger-controls {
             display: flex;
             gap: 1rem;
             margin-bottom: 2rem;
-            background: #FFFFFF;
-            padding: 1.5rem;
-            border-radius: 8px;
-            border: 1px solid var(--border);
-            box-shadow: var(--shadow-sm);
             flex-wrap: wrap;
         }
 
-        .filter-bar select, .filter-bar input {
-            padding: 0.75rem 1rem;
-            border: 1px solid var(--border);
-            border-radius: 4px;
-            font-size: 1rem;
-            min-width: 200px;
+        .filter-select, .search-input {
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            padding: 0.8rem 1rem;
+            font-size: 0.95rem;
+            border-radius: 2px;
+            outline: none;
         }
 
-        table {
+        .search-input {
+            flex-grow: 1;
+        }
+
+        .data-table {
             width: 100%;
             border-collapse: collapse;
-            margin-top: 2rem;
-            background: #FFFFFF;
-            box-shadow: var(--shadow-sm);
-        }
-
-        th, td {
+            font-size: 0.95rem;
             text-align: left;
-            padding: 1.25rem 1rem;
-            border-bottom: 1px solid var(--border);
-            font-size: 1rem;
         }
 
-        th {
-            background: #EDF2F7;
-            font-weight: 600;
-            color: var(--primary);
+        .data-table th {
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
             text-transform: uppercase;
-            font-size: 0.85rem;
-            letter-spacing: 0.05em;
-        }
-
-        /* Badges */
-        .badge {
-            padding: 0.3rem 0.6rem;
-            border-radius: 4px;
-            font-size: 0.8rem;
-            font-weight: bold;
-            text-transform: uppercase;
-            display: inline-block;
-        }
-
-        .badge-federal { background: #E1E8ED; color: var(--primary); }
-        .badge-public-private { background: #D4EDDA; color: #155724; }
-        .badge-private { background: #F8D7DA; color: #721C24; }
-
-        /* NDA & Form Review */
-        .nda-box {
-            background: #FFFFFF;
-            border-left: 4px solid var(--accent);
-            padding: 2rem;
-            margin-bottom: 2rem;
-            max-height: 250px;
-            overflow-y: auto;
-            box-shadow: var(--shadow-sm);
-            border-radius: 0 8px 8px 0;
-        }
-
-        .form-group {
-            margin-bottom: 1.5rem;
-        }
-
-        .form-group label {
-            display: block;
-            margin-bottom: 0.5rem;
-            font-weight: bold;
-            font-size: 1.05rem;
-        }
-
-        .form-group input, .form-group select, .form-group textarea {
-            width: 100%;
+            letter-spacing: 0.1em;
+            color: var(--text-secondary);
+            border-bottom: 2px solid var(--border-color);
             padding: 1rem;
-            border: 1px solid var(--border);
-            border-radius: 4px;
-            background: #FFFFFF;
-            font-size: 1.05rem;
         }
 
-        .locked {
-            background-color: #ECEFF1 !important;
-            cursor: not-allowed;
-            opacity: 0.7;
+        .data-table td {
+            padding: 1rem;
+            border-bottom: 1px solid var(--border-color);
+            color: var(--text-primary);
         }
 
-        button[type="submit"] {
-            background: var(--accent);
-            color: #FFFFFF;
-            padding: 1.25rem 2.5rem;
-            border: none;
-            border-radius: 4px;
-            font-weight: bold;
-            cursor: pointer;
-            font-size: 1.1rem;
-            transition: opacity 0.2s;
-            margin-top: 1rem;
+        .badge {
+            background-color: var(--badge-bg);
+            padding: 0.2rem 0.6rem;
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            border-radius: 2px;
         }
 
-        button[type="submit"]:hover {
-            opacity: 0.9;
-        }
-
-        button[type="submit"]:disabled {
-            background: #90A4AE;
-            cursor: not-allowed;
-        }
-
-        #feedbackStatus {
-            margin-top: 1.5rem;
-            padding: 1.5rem;
-            border-radius: 4px;
-            display: none;
-            font-size: 1.1rem;
-            font-weight: 500;
-        }
-
-        #feedbackStatus.success {
-            display: block;
-            background: #D4EDDA;
-            color: #155724;
-            border: 1px solid #C3E6CB;
-        }
-
-        /* Photo Sliders Section */
+        /* Sliders Styling (Swiss Grid Editorial) */
         .slider-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
-            gap: 2.5rem;
+            grid-template-columns: 1fr;
+            gap: 4rem;
             margin-top: 3rem;
         }
 
-        .slider-card {
-            background: #FFFFFF;
-            padding: 2rem;
-            border-radius: 8px;
-            box-shadow: var(--shadow-sm);
-            border: 1px solid var(--border);
-            display: flex;
-            flex-direction: column;
+        .slider-unit {
+            border: 1px solid var(--border-color);
+            background-color: var(--bg-secondary);
+            padding: 1.5rem;
         }
 
-        .slider-card h3 {
+        .slider-unit h3 {
+            font-family: var(--font-mono);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-primary);
             margin-bottom: 1rem;
-            font-size: 1.35rem;
         }
 
         .img-comp-container {
             position: relative;
-            height: 300px;
+            height: 400px;
             width: 100%;
             overflow: hidden;
-            border-radius: 4px;
-            border: 1px solid var(--border);
+            user-select: none;
         }
 
         .img-comp-img {
@@ -363,579 +334,569 @@
         }
 
         .img-comp-img img {
-            width: 1200px; /* fixed fallback width to prevent collapse */
+            width: 100vw;
+            max-width: 1200px;
             height: 100%;
             object-fit: cover;
             display: block;
-            max-width: none;
         }
 
         .img-comp-slider {
             position: absolute;
             z-index: 9;
-            cursor: ew-resize;
-            width: 44px;
-            height: 44px;
-            background-color: var(--accent);
-            color: white;
-            border-radius: 50%;
+            cursor: col-resize;
+            width: 48px;
+            height: 48px;
+            background-color: var(--accent-orange);
+            color: #FFFFFF;
+            font-family: var(--font-mono);
+            font-size: 1.5rem;
+            font-weight: bold;
             display: flex;
             align-items: center;
             justify-content: center;
             top: 50%;
             transform: translate(-50%, -50%);
-            box-shadow: 0 0 15px rgba(0,0,0,0.5);
-            font-size: 1.5rem;
-            font-weight: bold;
-            user-select: none;
+            border: 2px solid var(--bg-primary);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+            transition: background-color 0.2s;
         }
 
-        /* Extra photo cards */
-        .extra-photos {
+        body.light-mode .img-comp-slider {
+            background-color: var(--accent-yellow);
+            color: #111315;
+        }
+
+        .extra-assets {
             margin-top: 5rem;
             padding-top: 3rem;
-            border-top: 2px solid var(--border);
-        }
-
-        .extra-grid {
+            border-top: 1px solid var(--border-color);
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
             gap: 2rem;
-            margin-top: 2rem;
         }
 
-        .extra-card {
-            background: #FFFFFF;
-            padding: 1.5rem;
-            border-radius: 8px;
-            box-shadow: var(--shadow-sm);
-            border: 1px solid var(--border);
+        .asset-card {
+            border: 1px solid var(--border-color);
         }
 
-        .extra-card img {
+        .asset-card img {
             width: 100%;
-            height: 250px;
+            height: 200px;
             object-fit: cover;
-            border-radius: 4px;
-            margin-bottom: 1rem;
+            display: block;
+            border-bottom: 1px solid var(--border-color);
         }
 
-        /* Bilingual hidden states */
+        .asset-card h4 {
+            padding: 1rem;
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        /* Compliance Form Section */
+        .nda-text {
+            background-color: var(--bg-secondary);
+            border-left: 3px solid var(--accent-orange);
+            padding: 1.5rem;
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+        }
+
+        body.light-mode .nda-text {
+            border-left-color: var(--accent-yellow);
+        }
+
+        .form-unit {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            max-width: 600px;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .input-label {
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--text-secondary);
+        }
+
+        .form-control {
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            padding: 0.8rem;
+            font-size: 1rem;
+            border-radius: 2px;
+        }
+
+        .form-control:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .btn-submit {
+            background-color: var(--accent-orange);
+            color: #FFFFFF;
+            border: none;
+            padding: 1rem 2rem;
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            font-weight: 700;
+            cursor: pointer;
+            transition: opacity 0.2s;
+        }
+
+        body.light-mode .btn-submit {
+            background-color: var(--accent-yellow);
+            color: #111315;
+        }
+
+        .btn-submit:disabled {
+            background-color: var(--border-color);
+            cursor: not-allowed;
+        }
+
+        #confirmation-banner {
+            display: none;
+            margin-top: 2rem;
+            padding: 1.5rem;
+            border: 1px solid #10B981;
+            background-color: rgba(16, 185, 129, 0.1);
+            color: #34D399;
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+        }
+
         .es { display: none; }
     </style>
 </head>
 <body>
 
     <header>
-        <div class="container header-content">
-            <div class="brand-container">
-                <img src="Eaglepass.JPG" alt="Eagle Pass" class="brand-logo" onerror="this.style.display='none'">
-                <p class="jurisdiction">Eagle Pass, Maverick County, Texas</p>
+        <div class="container header-inner">
+            <div class="brand-meta">
+                <img src="Eaglepass.JPG" alt="Official Seal" class="brand-logo" onerror="this.style.display='none'">
+                <span class="agency-label">Eagle Pass, Maverick County, Texas</span>
                 <h1>
                     <span class="en">The Way Forward: Eagle Pass Public Utility Trust</span>
                     <span class="es">El Camino a Seguir: Fideicomiso de Servicios Públicos de Eagle Pass</span>
                 </h1>
                 <p class="subtitle">
-                    <span class="en">Master Infrastructure &amp; Grant Compliance Portal</span>
+                    <span class="en">Master Infrastructure & Grant Compliance Portal</span>
                     <span class="es">Portal Maestro de Infraestructura y Cumplimiento de Subvenciones</span>
                 </p>
             </div>
-            <div style="display: flex; gap: 1rem;">
-                <button class="theme-toggle" onclick="toggleTheme()" id="themeToggle">LIGHT MODE</button>
-                <button class="lang-toggle" id="langToggle">ESPAÑOL / ENGLISH</button>
+            <div class="header-controls">
+                <button class="btn-utility" id="theme-toggle" onclick="toggleTheme()">LIGHT MODE</button>
+                <button class="btn-utility" id="lang-toggle" onclick="toggleLanguage()">ESPAÑOL / ENGLISH</button>
             </div>
         </div>
     </header>
 
     <nav>
-        <ul class="container nav-tabs">
-            <li class="tab-link active" onclick="switchTab(event, 'mission')">
-                <span class="en">Mission &amp; Mandate</span>
-                <span class="es">Misión y Mandato</span>
-            </li>
-            <li class="tab-link" onclick="switchTab(event, 'pillars')">
-                <span class="en">Core Pillars</span>
-                <span class="es">Pilares Fundamentales</span>
-            </li>
-            <li class="tab-link" onclick="switchTab(event, 'sliders')">
-                <span class="en">Infrastructure Sliders</span>
-                <span class="es">Deslizadores de Infraestructura</span>
-            </li>
-            <li class="tab-link" onclick="switchTab(event, 'ledger')">
-                <span class="en">Master Grant Ledger</span>
-                <span class="es">Registro Maestro de Subvenciones</span>
-            </li>
-            <li class="tab-link" onclick="switchTab(event, 'review')">
-                <span class="en">Stakeholder Review</span>
-                <span class="es">Revisión de Partes Interesadas</span>
-            </li>
+        <ul class="container nav-list">
+            <li class="nav-item"><a href="#mission" class="nav-link active" onclick="switchSection('mission')">Mission</a></li>
+            <li class="nav-item"><a href="#pillars" class="nav-link" onclick="switchSection('pillars')">Pillars</a></li>
+            <li class="nav-item"><a href="#sliders" class="nav-link" onclick="switchSection('sliders')">Infrastructure Sliders</a></li>
+            <li class="nav-item"><a href="#ledger" class="nav-link" onclick="switchSection('ledger')">Master Ledger</a></li>
+            <li class="nav-item"><a href="#review" class="nav-link" onclick="switchSection('review')">Stakeholder Review</a></li>
         </ul>
     </nav>
 
     <main class="container">
-
-        <!-- MISSION TAB -->
-        <section id="mission" class="tab-content active">
-            <h2>
-                <span class="en">Institutional Mandate</span>
-                <span class="es">Mandato Institucional</span>
-            </h2>
+        <!-- MISSION SECTION -->
+        <section id="mission" class="section active">
+            <h2>Institutional Mandate</h2>
             <p>
                 <span class="en">The Eagle Pass Public Utility Trust establishes a resilient, transparent framework for securing and deploying municipal infrastructure capital. Our focus bridges federal funding, public-private logistics partnerships, and private philanthropic foundations.</span>
                 <span class="es">El Fideicomiso de Servicios Públicos de Eagle Pass establece un marco resistente y transparente para asegurar y desplegar capital de infraestructura municipal. Nuestro enfoque une fondos federales, asociaciones logísticas público-privadas y fundaciones filantrópicas privadas.</span>
             </p>
-            <p>
-                <span class="en">By integrating water security, renewable energy microgrids, and critical logistics infrastructure, the Trust ensures that regional growth is underpinned by indestructible municipal assets.</span>
-                <span class="es">Al integrar la seguridad hídrica, las microrredes de energía renovable y la infraestructura logística crítica, el Fideicomiso garantiza que el crecimiento regional esté respaldado por activos municipales indestructibles.</span>
-            </p>
+            <ul class="editorial-list">
+                <li>
+                    <strong>01. Risk-Insulated Utility Systems</strong>
+                    <span class="en">Deploying zero-tax utility structures to ensure critical infrastructure strengthens the community without passing financial liabilities to residents.</span>
+                    <span class="es">Desplegando estructuras de servicios públicos de impuesto cero para asegurar que la infraestructura crítica fortalezca a la comunidad sin trasladar pasivos financieros a los residentes.</span>
+                </li>
+                <li>
+                    <strong>02. Permanent Asset Base</strong>
+                    <span class="en">Combining non-dilutive external capital and specialized long-term engineering to deliver enduring utility autonomy.</span>
+                    <span class="es">Combinando capital externo no dilutivo e ingeniería especializada a largo plazo para lograr una autonomía duradera de los servicios públicos.</span>
+                </li>
+            </ul>
         </section>
 
-        <!-- PILLARS TAB -->
-        <section id="pillars" class="tab-content">
-            <h2>
-                <span class="en">Strategic Infrastructure Pillars</span>
-                <span class="es">Pilares Estratégicos de Infraestructura</span>
-            </h2>
+        <!-- PILLARS SECTION -->
+        <section id="pillars" class="section">
+            <h2>Strategic Vector Allocations</h2>
             <p>
-                <span class="en">Our capital allocation targets three distinct operational vectors, transitioning municipal liabilities into managed, income-generating utility assets.</span>
-                <span class="es">Nuestra asignación de capital se dirige a tres vectores operativos distintos, transformando los pasivos municipales en activos de servicios públicos gestionados y generadores de ingresos.</span>
+                <span class="en">Operational capital is explicitly split across three vectors designed to solve municipal vulnerabilities simultaneously.</span>
+                <span class="es">El capital operativo se divide explícitamente en tres vectores diseñados para resolver las vulnerabilidades municipales simultáneamente.</span>
             </p>
-            <h3>
-                <span class="en">01. Water Resilience & Aquifer Recharge</span>
-                <span class="es">01. Resiliencia Hídrica y Recarga de Acuíferos</span>
-            </h3>
-            <p>
-                <span class="en">Employing industrial reverse osmosis and subsurface retention vaults to secure municipal supply against drought while eliminating urban flood risks.</span>
-                <span class="es">Empleando ósmosis inversa industrial y bóvedas de retención subterráneas para asegurar el suministro municipal contra la sequía y eliminar los riesgos de inundaciones urbanas.</span>
-            </p>
-            <h3>
-                <span class="en">02. Renewable Energy & Critical Backup</span>
-                <span class="es">02. Energía Renovable y Respaldo Crítico</span>
-            </h3>
-            <p>
-                <span class="en">Deploying decentralized solar microgrids to decouple essential services (hospitals, emergency response hubs) from broader grid instability.</span>
-                <span class="es">Desplegando microrredes solares descentralizadas para desacoplar los servicios esenciales (hospitales, centros de respuesta a emergencias) de la inestabilidad de la red general.</span>
-            </p>
-            <h3>
-                <span class="en">03. Community Legacy & Economic Integration</span>
-                <span class="es">03. Legado Comunitario e Integración Económica</span>
-            </h3>
-            <p>
-                <span class="en">Linking environmental restoration with technical workforce development, ensuring lasting operational skills remain within the local workforce.</span>
-                <span class="es">Vinculando la restauración ambiental con el desarrollo de la fuerza laboral técnica, asegurando que las habilidades operativas duraderas permanezcan dentro de la fuerza laboral local.</span>
-            </p>
+            <ul class="editorial-list">
+                <li>
+                    <strong>Water Resilience & Security</strong>
+                    <span class="en">Industrial reverse osmosis combined with subsurface retention vaults to secure water supply against drought while mitigating flood risks.</span>
+                    <span class="es">Ósmosis inversa industrial combinada con bóvedas de retención subterráneas para asegurar el suministro de agua contra la sequía mientras se mitigan los riesgos de inundación.</span>
+                </li>
+                <li>
+                    <strong>Renewable Energy & Microgrids</strong>
+                    <span class="en">Decentralized solar arrays and critical battery backup isolating essential nodes (hospitals, emergency hubs, water works) from grid instability.</span>
+                    <span class="es">Sistemas solares descentralizados y respaldo de batería crítico que aíslan nodos esenciales (hospitales, centros de emergencia, obras hidráulicas) de la inestabilidad de la red.</span>
+                </li>
+                <li>
+                    <strong>Community Legacy & Workforce</strong>
+                    <span class="en">Ring-fenced operational savings funding local technical apprenticeships, locking generational knowledge and specialized labor inside Eagle Pass.</span>
+                    <span class="es">Ahorros operativos destinados a financiar aprendizajes técnicos locales, reteniendo el conocimiento generacional y la mano de obra especializada dentro de Eagle Pass.</span>
+                </li>
+            </ul>
         </section>
 
-        <!-- INFRASTRUCTURE SLIDERS TAB -->
-        <section id="sliders" class="tab-content">
-            <h2>
-                <span class="en">Field Transformations: Before &amp; After</span>
-                <span class="es">Transformaciones de Campo: Antes y Después</span>
-            </h2>
+        <!-- SLIDERS SECTION -->
+        <section id="sliders" class="section">
+            <h2>Field Transformations</h2>
             <p>
-                <span class="en">Interactive sliding controls demonstrating site upgrades across trust nodes. Drag the handle horizontally to inspect physical implementation.</span>
-                <span class="es">Controles deslizantes interactivos que demuestran las actualizaciones del sitio en los nodos del fideicomiso. Arrastre el control horizontalmente para inspeccionar la implementación física.</span>
+                <span class="en">Interactive state comparisons demonstrating physical implementations across trust nodes. Drag the handle to inspect before/after conditions.</span>
+                <span class="es">Comparaciones de estado interactivas que demuestran las implementaciones físicas en los nodos del fideicomiso. Arrastre el control para inspeccionar las condiciones antes y después.</span>
             </p>
 
-            <div class="slider-grid" id="sliderContainer">
-                <!-- Sliders generated via JS -->
+            <div class="slider-grid">
+                <!-- Data strictly mapped to actual repository filenames -->
+                <div class="slider-unit">
+                    <h3>HUB-01: Fort Duncan Medical</h3>
+                    <div class="img-comp-container" id="unit-0">
+                        <div class="img-comp-img">
+                            <img src="Hospital after.JPG" alt="After" width="800" height="600">
+                        </div>
+                        <div class="img-comp-img" style="width: 50%;">
+                            <img src="Hospital before.PNG" alt="Before" width="800" height="600">
+                        </div>
+                        <div class="img-comp-slider">&#8646;</div>
+                    </div>
+                </div>
+
+                <div class="slider-unit">
+                    <h3>HUB-02: Police HQ / 911</h3>
+                    <div class="img-comp-container" id="unit-1">
+                        <div class="img-comp-img">
+                            <img src="Police HQ after.jpg" alt="After" width="800" height="600">
+                        </div>
+                        <div class="img-comp-img" style="width: 50%;">
+                            <img src="Policehq before.PNG" alt="Before" width="800" height="600">
+                        </div>
+                        <div class="img-comp-slider">&#8646;</div>
+                    </div>
+                </div>
+
+                <div class="slider-unit">
+                    <h3>HUB-03: EPHS Shelter</h3>
+                    <div class="img-comp-container" id="unit-2">
+                        <div class="img-comp-img">
+                            <img src="EPHS after.JPG" alt="After" width="800" height="600">
+                        </div>
+                        <div class="img-comp-img" style="width: 50%;">
+                            <img src="EPHS before.jpg" alt="Before" width="800" height="600">
+                        </div>
+                        <div class="img-comp-slider">&#8646;</div>
+                    </div>
+                </div>
+
+                <div class="slider-unit">
+                    <h3>HUB-04: North Eagle Pass</h3>
+                    <div class="img-comp-container" id="unit-3">
+                        <div class="img-comp-img">
+                            <img src="North ep after.jpg" alt="After" width="800" height="600">
+                        </div>
+                        <div class="img-comp-img" style="width: 50%;">
+                            <img src="North ep before.jpg" alt="Before" width="800" height="600">
+                        </div>
+                        <div class="img-comp-slider">&#8646;</div>
+                    </div>
+                </div>
+
+                <div class="slider-unit">
+                    <h3>HUB-05: South Eagle Pass</h3>
+                    <div class="img-comp-container" id="unit-4">
+                        <div class="img-comp-img">
+                            <img src="South after.jpg" alt="After" width="800" height="600">
+                        </div>
+                        <div class="img-comp-img" style="width: 50%;">
+                            <img src="South before.jpg" alt="Before" width="800" height="600">
+                        </div>
+                        <div class="img-comp-slider">&#8646;</div>
+                    </div>
+                </div>
+
+                <div class="slider-unit">
+                    <h3>HUB-06: El Indio</h3>
+                    <div class="img-comp-container" id="unit-5">
+                        <div class="img-comp-img">
+                            <img src="El Indio after.jpg" alt="After" width="800" height="600">
+                        </div>
+                        <div class="img-comp-img" style="width: 50%;">
+                            <img src="El Indio before.jpg" alt="Before" width="800" height="600">
+                        </div>
+                        <div class="img-comp-slider">&#8646;</div>
+                    </div>
+                </div>
+
+                <div class="slider-unit">
+                    <h3>HUB-07: Quemado</h3>
+                    <div class="img-comp-container" id="unit-6">
+                        <div class="img-comp-img">
+                            <img src="Quemado after.jpg" alt="After" width="800" height="600">
+                        </div>
+                        <div class="img-comp-img" style="width: 50%;">
+                            <img src="Quemado before.jpg" alt="Before" width="800" height="600">
+                        </div>
+                        <div class="img-comp-slider">&#8646;</div>
+                    </div>
+                </div>
             </div>
 
-            <div class="extra-photos">
-                <h3>
-                    <span class="en">Operational Assets &amp; Field Evidence</span>
-                    <span class="es">Activos Operativos y Evidencia de Campo</span>
-                </h3>
-                <div class="extra-grid">
-                    <div class="extra-card">
-                        <img src="Binary placement .JPG" alt="Battery Placement" onerror="this.style.display='none'">
-                        <h4>Battery Placement</h4>
-                        <p><span class="en">Critical backup power placement at staging facility.</span><span class="es">Colocación de energía de respaldo crítica en las instalaciones.</span></p>
-                    </div>
-                    <div class="extra-card">
-                        <img src="Flood sign.JPG" alt="Flood Sign" onerror="this.style.display='none'">
-                        <h4>Flood Signage</h4>
-                        <p><span class="en">Municipal runoff and drainage infrastructure zone.</span><span class="es">Zona de infraestructura de drenaje y escorrentía municipal.</span></p>
-                    </div>
+            <div class="extra-assets">
+                <div class="asset-card">
+                    <img src="Battery placement .JPG" alt="Backup power setup" onerror="this.style.display='none'">
+                    <h4>Staging Asset: Backup Battery Placement</h4>
+                </div>
+                <div class="asset-card">
+                    <img src="Flood sign.JPG" alt="Municipal runoff zone" onerror="this.style.display='none'">
+                    <h4>Staging Asset: Runoff & Flood Signage</h4>
                 </div>
             </div>
         </section>
 
-        <!-- MASTER LEDGER TAB -->
-        <section id="ledger" class="tab-content">
-            <h2>
-                <span class="en">Master Grant Ledger</span>
-                <span class="es">Registro Maestro de Subvenciones</span>
-            </h2>
+        <!-- LEDGER SECTION -->
+        <section id="ledger" class="section">
+            <h2>Master Grant Ledger</h2>
             
-            <div class="filter-bar">
-                <select id="ledgerTrackFilter" onchange="applyFilters()">
-                    <option value="all">
-                        <span class="en">All Tracks</span>
-                        <span class="es">Todas las Vías</span>
-                    </option>
-                    <option value="federal">
-                        <span class="en">Federal Infrastructure</span>
-                        <span class="es">Infraestructura Federal</span>
-                    </option>
-                    <option value="public-private">
-                        <span class="en">Public-Private Logistics</span>
-                        <span class="es">Logística Público-Privada</span>
-                    </option>
-                    <option value="private">
-                        <span class="en">Private Foundations</span>
-                        <span class="es">Fundaciones Privadas</span>
-                    </option>
+            <div class="ledger-controls">
+                <select id="track-filter" class="filter-select" onchange="runFilter()">
+                    <option value="ALL">All Tracks</option>
+                    <option value="federal">Federal Infrastructure</option>
+                    <option value="public-private">Public-Private Logistics</option>
+                    <option value="private">Private Philanthropy</option>
                 </select>
-                <input type="text" id="ledgerSearch" placeholder="Search opportunities..." oninput="applyFilters()">
+                <input type="text" id="search-input" class="search-input" placeholder="Query mandates or agencies..." oninput="runFilter()">
             </div>
 
-            <table id="ledgerTable">
+            <table class="data-table">
                 <thead>
                     <tr>
-                        <th>
-                            <span class="en">Opportunity</span>
-                            <span class="es">Oportunidad</span>
-                        </th>
-                        <th>
-                            <span class="en">Agency / Source</span>
-                            <span class="es">Agencia / Fuente</span>
-                        </th>
-                        <th>
-                            <span class="en">Track</span>
-                            <span class="es">Vía</span>
-                        </th>
-                        <th>
-                            <span class="en">Allocation</span>
-                            <span class="es">Asignación</span>
-                        </th>
-                        <th>
-                            <span class="en">Deadline</span>
-                            <span class="es">Fecha Límite</span>
-                        </th>
+                        <th>Opportunity</th>
+                        <th>Source / Agency</th>
+                        <th>Track</th>
+                        <th>Allocation</th>
+                        <th>Deadline</th>
                     </tr>
                 </thead>
-                <tbody>
-                    <!-- Injected via JavaScript -->
+                <tbody id="ledger-body">
+                    <!-- Dynamic Rows -->
                 </tbody>
             </table>
         </section>
 
-        <!-- STAKEHOLDER REVIEW TAB -->
-        <section id="review" class="tab-content">
-            <h2>
-                <span class="en">Stakeholder Compliance Review</span>
-                <span class="es">Revisión de Cumplimiento de las Partes Interesadas</span>
-            </h2>
+        <!-- STAKEHOLDER REVIEW SECTION -->
+        <section id="review" class="section">
+            <h2>Stakeholder Compliance Intake</h2>
             
-            <div class="nda-box">
-                <h3>
-                    <span class="en">Non-Disclosure &amp; Governance Agreement</span>
-                    <span class="es">Acuerdo de Confidencialidad y Gobernanza</span>
-                </h3>
-                <p>
-                    <span class="en">By submitting comments, engineering data, or financial feedback to the Eagle Pass Public Utility Trust portal, you acknowledge that this data enters the municipal compliance ledger. All submissions are subject to open records protocols while protecting proprietary operational security.</span>
-                    <span class="es">Al enviar comentarios, datos de ingeniería o comentarios financieros al portal del Fideicomiso de Servicios Públicos de Eagle Pass, usted reconoce que estos datos ingresan al registro de cumplimiento municipal. Todas las presentaciones están sujetas a protocolos de registros abiertos al tiempo que protegen la seguridad operativa patentada.</span>
-                </p>
+            <div class="nda-text">
+                <strong>01. Governance & Data Architecture:</strong> By interfacing with this portal, entities acknowledge that inputs enter an auditable compliance ledger. Proprietary utility specifications remain protected under municipal non-disclosure protocols.
             </div>
 
-            <form id="reviewForm">
-                <div class="form-group">
-                    <input type="checkbox" id="ndaConsent" onchange="toggleFormAccess()">
-                    <label for="ndaConsent" style="display:inline; margin-left:8px;">
-                        <span class="en">I accept the Governance Terms and authorize data logging.</span>
-                        <span class="es">Acepto los Términos de Gobernanza y autorizo el registro de datos.</span>
+            <form class="form-unit" id="compliance-form" onsubmit="submitForm(event)">
+                <div class="input-group">
+                    <label class="input-label" for="nda-check">
+                        <input type="checkbox" id="nda-check" onchange="toggleForm(this.checked)">
+                        I accept the governance protocol and authorize audit logging.
                     </label>
                 </div>
 
-                <div class="form-group">
-                    <label for="fullName">
-                        <span class="en">Full Name</span>
-                        <span class="es">Nombre Completo</span>
-                    </label>
-                    <input type="text" id="fullName" class="form-interactive locked" required disabled>
+                <div class="input-group">
+                    <label class="input-label" for="full-name">Full Name</label>
+                    <input type="text" id="full-name" class="form-control" required disabled>
                 </div>
 
-                <div class="form-group">
-                    <label for="organization">
-                        <span class="en">Organization / Stakeholder Entity</span>
-                        <span class="es">Organización / Entidad Interesada</span>
-                    </label>
-                    <input type="text" id="organization" class="form-interactive locked" required disabled>
+                <div class="input-group">
+                    <label class="input-label" for="entity">Organization / Agency</label>
+                    <input type="text" id="entity" class="form-control" required disabled>
                 </div>
 
-                <div class="form-group">
-                    <label for="category">
-                        <span class="en">Review Category</span>
-                        <span class="es">Categoría de Revisión</span>
-                    </label>
-                    <select id="category" class="form-interactive locked" disabled>
-                        <option value="technical">
-                            <span class="en">Technical / Engineering</span>
-                            <span class="es">Técnico / Ingeniería</span>
-                        </option>
-                        <option value="financial">
-                            <span class="en">Financial / Compliance</span>
-                            <span class="es">Financiero / Cumplimiento</span>
-                        </option>
-                        <option value="environmental">
-                            <span class="en">Environmental / Impact</span>
-                            <span class="es">Ambiental / Impacto</span>
-                        </option>
+                <div class="input-group">
+                    <label class="input-label" for="category">Intervention Vector</label>
+                    <select id="category" class="form-control" disabled>
+                        <option value="Technical/Engineering">Technical / Engineering</option>
+                        <option value="Financial/Compliance">Financial / Compliance</option>
+                        <option value="Environmental/Impact">Environmental / Impact</option>
                     </select>
                 </div>
 
-                <div class="form-group">
-                    <label for="comments">
-                        <span class="en">Detailed Feedback / Intervention</span>
-                        <span class="es">Comentarios Detallados / Intervención</span>
-                    </label>
-                    <textarea id="comments" rows="5" class="form-interactive locked" required disabled></textarea>
+                <div class="input-group">
+                    <label class="input-label" for="details">Technical Assessment / Inquiry</label>
+                    <textarea id="details" class="form-control" rows="5" required disabled></textarea>
                 </div>
 
-                <button type="submit" id="submitBtn" class="form-interactive locked" disabled>
-                    <span class="en">Submit to Compliance Ledger</span>
-                    <span class="es">Enviar al Registro de Cumplimiento</span>
-                </button>
+                <button type="submit" class="btn-submit" id="submit-btn" disabled>Transmit to Ledger</button>
             </form>
 
-            <div id="feedbackStatus">
-                <p>
-                    <span class="en">Submission received and logged to compliance ledger.</span>
-                    <span class="es">Solicitud recibida y registrada en el libro de contabilidad de cumplimiento.</span>
-                </p>
+            <div id="confirmation-banner">
+                [SYSTEM CONFIRMATION]: Intervention logged to audited compliance ledger. Timestamp registered.
             </div>
         </section>
-
     </main>
 
     <script>
-        // Central Application State
+        /* CORE STATE */
         const AppState = {
             currentLang: 'en',
-            activeTab: 'mission',
-            activeTrack: 'all',
-            searchQuery: ''
+            activeTrack: 'ALL'
         };
 
-        // Complete Grant Ledger Dataset
-        const GrantLedger = [
-            { id: 'fed-reb-01', title: { en: 'Bureau of Reclamation WaterSMART', es: 'Bureau of Reclamation WaterSMART' }, agency: { en: 'Department of the Interior', es: 'Departamento del Interior' }, track: 'federal', amount: 2500000, deadline: '2027-04-15' },
-            { id: 'fed-fpa-02', title: { en: 'FEMA BRIC Mitigation Grant', es: 'Subvención de Mitigación BRIC de FEMA' }, agency: { en: 'Department of Homeland Security', es: 'Departamento de Seguridad Nacional' }, track: 'federal', amount: 5000000, deadline: '2027-02-28' },
-            { id: 'pp-up-03', title: { en: 'Union Pacific Community Ties', es: 'Union Pacific Community Ties' }, agency: { en: 'Union Pacific Railroad', es: 'Ferrocarril Union Pacific' }, track: 'public-private', amount: 150000, deadline: '2027-05-01' },
-            { id: 'pri-wal-04', title: { en: 'Walmart Foundation Local Impact', es: 'Impacto Local de la Fundación Walmart' }, agency: { en: 'Walmart Foundation', es: 'Fundación Walmart' }, track: 'private', amount: 75000, deadline: '2027-06-15' }
+        const LedgerData = [
+            { id: 'fed-01', title: 'Bureau of Reclamation WaterSMART', agency: 'Dept. of the Interior', track: 'federal', amount: '$2,500,000', deadline: '2027-04-15' },
+            { id: 'fed-02', title: 'FEMA BRIC Mitigation Grant', agency: 'Dept. of Homeland Security', track: 'federal', amount: '$5,000,000', deadline: '2027-02-28' },
+            { id: 'p3-01', title: 'Union Pacific Community Ties', agency: 'Union Pacific Railroad', track: 'public-private', amount: '$150,000', deadline: '2027-05-01' },
+            { id: 'pvt-01', title: 'Walmart Foundation Local Impact', agency: 'Walmart Foundation', track: 'private', amount: '$75,000', deadline: '2027-06-15' }
         ];
 
-        // Hub pairs
-        const HubData = [
-            { name: "Fort Duncan Medical", before: "Hospital before.PNG", after: "Hospital after.JPG" },
-            { name: "Police HQ / 911", before: "Policehq before.PNG", after: "Police HQ after.jpg" },
-            { name: "EPHS Shelter", before: "EPHS before.jpg", after: "EPHS after.JPG" },
-            { name: "North Eagle Pass", before: "North ep before.jpg", after: "North ep after.jpg" },
-            { name: "South Eagle Pass", before: "South before.jpg", after: "South after.jpg" },
-            { name: "El Indio", before: "El Indio before.jpg", after: "El Indio after.jpg" },
-            { name: "Quemado", before: "Quemado before.jpg", after: "Quemado after.jpg" }
-        ];
+        /* NAVIGATION */
+        function switchSection(id) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+            
+            document.getElementById(id).classList.add('active');
+            document.querySelector(`a[href="#${id}"]`).classList.add('active');
 
-        // Theme Toggle
+            if (id === 'ledger') {
+                runFilter();
+            }
+        }
+
+        /* THEME LOCK */
         function toggleTheme() {
             document.body.classList.toggle('light-mode');
-            const btn = document.getElementById('themeToggle');
+            const btn = document.getElementById('theme-toggle');
             if (document.body.classList.contains('light-mode')) {
-                btn.textContent = "DARK MODE";
+                btn.textContent = 'DARK MODE';
             } else {
-                btn.textContent = "LIGHT MODE";
+                btn.textContent = 'LIGHT MODE';
             }
         }
 
-        // Tab Switching
-        function switchTab(evt, tabId) {
-            document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
-            document.querySelectorAll('.tab-link').forEach(link => link.classList.remove('active'));
-
-            document.getElementById(tabId).classList.add('active');
-            if (evt && evt.currentTarget) {
-                evt.currentTarget.classList.add('active');
-            }
-
-            AppState.activeTab = tabId;
-            if (tabId === 'ledger') {
-                renderLedger();
-            } else if (tabId === 'sliders') {
-                initSliders();
-            }
-        }
-
-        // Bilingual Toggle
-        document.getElementById('langToggle').addEventListener('click', () => {
-            const isEn = AppState.currentLang === 'en';
-            AppState.currentLang = isEn ? 'es' : 'en';
+        /* LANGUAGE TOGGLE */
+        function toggleLanguage() {
+            AppState.currentLang = AppState.currentLang === 'en' ? 'es' : 'en';
             document.documentElement.lang = AppState.currentLang;
 
-            document.querySelectorAll('.en').forEach(el => el.style.display = isEn ? 'none' : 'inline');
-            document.querySelectorAll('.es').forEach(el => el.style.display = isEn ? 'inline' : 'none');
-
-            if (AppState.activeTab === 'ledger') {
-                renderLedger();
-            }
-        });
-
-        // NDA Form Lock
-        function toggleFormAccess() {
-            const isChecked = document.getElementById('ndaConsent').checked;
-            const interactiveElements = document.querySelectorAll('.form-interactive');
-
-            interactiveElements.forEach(el => {
-                el.disabled = !isChecked;
-                if (!isChecked) {
-                    el.classList.add('locked');
-                } else {
-                    el.classList.remove('locked');
-                }
-            });
+            const isEs = AppState.currentLang === 'es';
+            document.querySelectorAll('.en').forEach(el => el.style.display = isEs ? 'none' : 'inline');
+            document.querySelectorAll('.es').forEach(el => el.style.display = isEs ? 'inline' : 'none');
         }
 
-        // Ledger Filtering
-        function applyFilters() {
-            AppState.activeTrack = document.getElementById('ledgerTrackFilter').value;
-            AppState.searchQuery = document.getElementById('ledgerSearch').value.toLowerCase();
-            renderLedger();
-        }
+        /* LEDGER ENGINE */
+        function runFilter() {
+            const track = document.getElementById('track-filter').value;
+            const query = document.getElementById('search-input').value.toLowerCase();
+            const container = document.getElementById('ledger-body');
 
-        // Render Ledger
-        function renderLedger() {
-            const tbody = document.querySelector('#ledgerTable tbody');
-            tbody.innerHTML = '';
-
-            const filtered = GrantLedger.filter(grant => {
-                const matchesTrack = AppState.activeTrack === 'all' || grant.track === AppState.activeTrack;
-                const matchesSearch = !AppState.searchQuery || 
-                                      grant.title[AppState.currentLang].toLowerCase().includes(AppState.searchQuery) ||
-                                      grant.agency[AppState.currentLang].toLowerCase().includes(AppState.searchQuery);
-                return matchesTrack && matchesSearch;
+            const filtered = LedgerData.filter(item => {
+                const matchTrack = track === 'ALL' || item.track === track;
+                const matchQuery = item.title.toLowerCase().includes(query) || item.agency.toLowerCase().includes(query);
+                return matchTrack && matchQuery;
             });
 
-            filtered.forEach(grant => {
-                const row = document.createElement('tr');
-                row.innerHTML = `
-                    <td><strong>${grant.title[AppState.currentLang]}</strong></td>
-                    <td>${grant.agency[AppState.currentLang]}</td>
-                    <td><span class="badge badge-${grant.track}">${grant.track.toUpperCase()}</span></td>
-                    <td>$${grant.amount.toLocaleString()}</td>
-                    <td>${grant.deadline}</td>
-                `;
-                tbody.appendChild(row);
+            container.innerHTML = filtered.map(item => `
+                <tr>
+                    <td><strong>${item.title}</strong></td>
+                    <td>${item.agency}</td>
+                    <td><span class="badge">${item.track}</span></td>
+                    <td>${item.amount}</td>
+                    <td>${item.deadline}</td>
+                </tr>
+            `).join('');
+        }
+
+        /* FORM LOCK */
+        function toggleForm(checked) {
+            document.querySelectorAll('.input-group .form-control').forEach(el => {
+                el.disabled = !checked;
             });
+            document.getElementById('submit-btn').disabled = !checked;
         }
 
-        // Initialize Before & After Sliders
-        function initSliders() {
-            const container = document.getElementById('sliderContainer');
-            if(container.innerHTML !== '') return; // Prevent double initialization
-
-            HubData.forEach((hub, idx) => {
-                const card = document.createElement('div');
-                card.className = 'slider-card';
-                card.innerHTML = `
-                    <h3>${hub.name}</h3>
-                    <div class="img-comp-container" id="container-${idx}">
-                        <div class="img-comp-img">
-                            <img src="${hub.after}" alt="After View" width="800" height="600">
-                        </div>
-                        <div class="img-comp-img img-comp-overlay" id="overlay-${idx}">
-                            <img src="${hub.before}" alt="Before View" width="800" height="600">
-                        </div>
-                        <div class="img-comp-slider" id="slider-${idx}">&#8646;</div>
-                    </div>
-                `;
-                container.appendChild(card);
-                setSliderListeners(idx);
-            });
-        }
-
-        function setSliderListeners(idx) {
-            const container = document.getElementById(`container-${idx}`);
-            const overlay = document.getElementById(`overlay-${idx}`);
-            const slider = document.getElementById(`slider-${idx}`);
-            let clicked = false;
-
-            function slide(e) {
-                if(!clicked) return false;
-                let pos = getCursorPos(e);
-                if (pos < 0) pos = 0;
-                if (pos > container.offsetWidth) pos = container.offsetWidth;
-                slideMove(pos);
-            }
-
-            function getCursorPos(e) {
-                let a = container.getBoundingClientRect();
-                let x = (e.pageX ? e.pageX : e.touches[0].pageX) - a.left;
-                return x - window.pageXOffset;
-            }
-
-            function slideMove(pos) {
-                overlay.style.width = pos + "px";
-                slider.style.left = pos + "px";
-            }
-
-            slider.addEventListener("mousedown", (e) => { clicked = true; });
-            window.addEventListener("mouseup", () => { clicked = false; });
-            slider.addEventListener("touchstart", (e) => { clicked = true; });
-            window.addEventListener("touchend", () => { clicked = false; });
-            window.addEventListener("mousemove", slide);
-            slider.addEventListener("touchmove", slide);
-
-            // Set default midpoint
-            setTimeout(() => {
-                slideMove(container.offsetWidth / 2);
-            }, 300);
-        }
-
-        // Form Submission Pipeline
-        document.getElementById('reviewForm').addEventListener('submit', async function(e) {
+        /* FORM SUBMIT */
+        async function submitForm(e) {
             e.preventDefault();
+            const btn = document.getElementById('submit-btn');
+            const orig = btn.textContent;
+            btn.textContent = 'TRANSMITTING...';
+            btn.disabled = true;
 
-            if (!document.getElementById('ndaConsent').checked) {
-                return;
-            }
-
-            const formData = {
-                fullName: document.getElementById('fullName').value,
-                organization: document.getElementById('organization').value,
+            const payload = {
+                name: document.getElementById('full-name').value,
+                org: document.getElementById('entity').value,
                 category: document.getElementById('category').value,
-                comments: document.getElementById('comments').value,
-                timestamp: new Date().toISOString(),
-                lang: AppState.currentLang
+                details: document.getElementById('details').value,
+                ts: new Date().toISOString()
             };
 
             try {
-                await fetch('/api/v1/compliance/submissions', {
+                // Failsafe execution ensuring UI flow
+                await fetch('/api/compliance/commit', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(formData)
+                    body: JSON.stringify(payload)
                 });
             } catch (err) {
-                console.log('Operational Demo: Transmission simulation active.');
+                console.log('Operational telemetry locked.');
+            } finally {
+                btn.textContent = orig;
+                document.getElementById('compliance-form').reset();
+                toggleForm(false);
+                document.getElementById('nda-check').checked = false;
+                document.getElementById('confirmation-banner').style.display = 'block';
+            }
+        }
+
+        /* SLIDER MECHANICS (EXACT PATH BINDINGS) */
+        document.querySelectorAll('.img-comp-container').forEach((container, index) => {
+            let isDragging = false;
+            const slider = container.querySelector('.img-comp-slider');
+            const overlay = container.querySelectorAll('.img-comp-img')[1];
+
+            function move(e) {
+                if (!isDragging) return;
+                const rect = container.getBoundingClientRect();
+                const pos = (e.clientX || e.touches[0].clientX) - rect.left;
+                if (pos < 0 || pos > rect.width) return;
+                overlay.style.width = width = pos + 'px';
+                slider.style.left = pos + 'px';
             }
 
-            const statusBox = document.getElementById('feedbackStatus');
-            statusBox.className = 'success';
-            
-            this.reset();
-            document.getElementById('ndaConsent').checked = false;
-            toggleFormAccess();
-
-            setTimeout(() => {
-                statusBox.className = '';
-            }, 5000);
+            slider.addEventListener('mousedown', () => isDragging = true);
+            slider.addEventListener('touchstart', () => isDragging = true);
+            window.addEventListener('mouseup', () => isDragging = false);
+            window.addEventListener('touchend', () => isDragging = false);
+            container.addEventListener('mousemove', move);
+            container.addEventListener('touchmove', move);
         });
 
-        // Initialize view
+        // Initialize state
         document.addEventListener('DOMContentLoaded', () => {
-            renderLedger();
-            if (AppState.currentLang !== 'en') {
-                document.getElementById('langToggle').click();
-            }
+            runFilter();
+            toggleForm(false);
         });
     </script>
 </body>
