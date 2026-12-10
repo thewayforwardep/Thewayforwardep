@@ -1,31 +1,26 @@
-<!DOCTYPE html><html lang="en">
+<!DOCTYPE html>
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Maverick County Water & Energy Initiative | Operational Blueprint</title>
-    <style>
+    <title>Eagle Pass Public Utility Trust</title>
+    <<style>
         :root {
-            --bg-dark: #1A1A1A;
-            --bg-card: #2A2A2A;
-            --text-main: #FFFFFF;
-            --text-dim: #A0A0A0;
-            --accent-orange: #FF6600;
-            --accent-border: #FF8533;
-            /* Dynamic SVG variables */
-            --river-color: #4A6B5D; /* Murky initial */
-            --visibility-rain: 0;
-            --visibility-fog: 0;
-            --visibility-snow: 0;
-            --power-flow: 0.1;
+            --primary: #1a365d;
+            --accent: #008080;
+            --text-color: #2d3748;
+            --bg-light: #f7fafc;
+            --bg-card: #ffffff;
+            --border-color: #cbd5e0;
         }
 
         body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            background-color: var(--bg-dark);
-            color: var(--text-main);
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
             margin: 0;
             padding: 0;
-            line-height: 1.6;
+            background-color: var(--bg-light);
         }
 
         header {
@@ -33,319 +28,326 @@
             justify-content: space-between;
             align-items: center;
             padding: 1.5rem 5%;
-            background: rgba(26, 26, 26, 0.95);
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            border-bottom: 2px solid var(--accent-orange);
+            background-color: var(--primary);
+            color: white;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
         }
 
-        .logo { font-weight: 800; font-size: 1.5rem; letter-spacing: 1px; }
-        .logo span { color: var(--accent-orange); }
-
-        .btn-access {
-            background-color: var(--accent-orange);
-            color: #fff;
-            padding: 0.8rem 1.5rem;
-            text-decoration: none;
-            font-weight: 700;
-            border-radius: 4px;
-            text-transform: uppercase;
-        }
-
-        .mandate-banner {
-            background: linear-gradient(90deg, var(--accent-orange), #ff8c00);
-            color: #000;
-            text-align: center;
-            padding: 0.8rem 5%;
-            font-weight: 800;
-            text-transform: uppercase;
+        header h1 {
+            margin: 0;
+            font-size: 1.5rem;
             letter-spacing: 0.5px;
         }
 
-        .section-padding { padding: 5rem 5%; max-width: 1200px; margin: 0 auto; }
-        .section-title { text-align: center; font-size: 2.5rem; margin-bottom: 3rem; text-transform: uppercase; }
-
-        /* Hero */
-        .hero {
-            padding: 5rem 5%;
-            text-align: center;
-            border-bottom: 1px solid #3A3A3A;
-            background: linear-gradient(rgba(26, 26, 26, 0.9), rgba(26, 26, 26, 0.9)), radial-gradient(circle at center, #2A2A2A 0%, #1A1A1A 100%);
-        }
-        .hero.rain { --visibility-rain: 1; }
-        .hero.fog { --visibility-fog: 0.6; }
-        .hero.snow { --visibility-snow: 1; }
-
-        .hero h1 { font-size: 3.5rem; margin: 0 0 1rem 0; }
-        .hero p { max-width: 800px; margin: 0 auto; font-size: 1.25rem; color: #E0E0E0; }
-
-        /* Interactive Controls */
-        .control-grid {
-            text-align: center;
-            background: #222;
-            padding: 2rem 5%;
-            border-bottom: 2px solid var(--accent-orange);
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
         }
 
-        .control-grid h3 { margin-top: 0; color: var(--text-dim); text-transform: uppercase; font-size: 0.9rem; letter-spacing: 2px; }
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+            margin: 0;
+            padding: 0;
+        }
 
-        .btn-control {
-            background: #333;
-            border: 1px solid #555;
-            color: #fff;
-            padding: 0.8rem 1.5rem;
-            margin: 0.5rem;
-            cursor: pointer;
-            border-radius: 4px;
+        nav a {
+            color: white;
+            text-decoration: none;
             font-weight: 600;
-            transition: all 0.3s;
+            cursor: pointer;
+            transition: color 0.3s ease;
         }
 
-        .btn-control:hover, .btn-control.active {
-            background: var(--accent-orange);
-            border-color: var(--accent-orange);
+        nav a:hover {
+            color: var(--accent);
         }
 
-        .btn-control.clean { border-color: #2e8b57; }
-        .btn-control.clean.active { background: #2e8b57; }
-
-        /* SVG Schematic Container */
-        .schematic-wrapper {
-            background: #111;
-            padding: 3rem 0;
-            position: relative;
-            overflow: hidden;
+        .lang-toggle {
+            cursor: pointer;
+            background-color: var(--accent);
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            font-weight: bold;
+            font-size: 0.9rem;
+            transition: background-color 0.3s ease;
         }
 
-        svg {
-            width: 100%;
-            height: auto;
+        .lang-toggle:hover {
+            background-color: #005f5f;
+        }
+
+        section {
+            padding: 5rem 10%;
             max-width: 1200px;
-            display: block;
             margin: 0 auto;
-            background: #161616;
-            border-radius: 4px;
-            border: 1px solid #333;
         }
 
-        /* SVG Dynamic Styles */
-        .river-path {
-            fill: none;
-            stroke: var(--river-color);
-            stroke-width: 12;
-            transition: stroke 1.5s ease-in-out;
-            stroke-linecap: round;
+        .tab-buttons {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 2rem;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 1rem;
         }
 
-        .power-line {
-            fill: none;
-            stroke: var(--accent-orange);
-            stroke-width: 3;
-            stroke-dasharray: 8, 8;
-            animation: flow 2s linear infinite;
-            opacity: var(--power-flow);
+        .tab-btn {
+            padding: 12px 24px;
+            border: none;
+            background-color: #e2e8f0;
+            color: var(--text-color);
+            cursor: pointer;
+            border-radius: 4px 4px 0 0;
+            font-weight: bold;
+            transition: all 0.3s ease;
         }
 
-        @keyframes flow {
-            to { stroke-dashoffset: -32; }
+        .tab-btn.active, .tab-btn:hover {
+            background-color: var(--primary);
+            color: white;
         }
 
-        /* Weather Layer Overlays */
-        .weather-layer {
-            transition: opacity 0.5s ease-in-out;
-            pointer-events: none;
-        }
-
-        .rain-layer { opacity: var(--visibility-rain); }
-        .fog-layer { opacity: var(--visibility-fog); }
-        .snow-layer { opacity: var(--visibility-snow); }
-
-        /* Impact Section */
-        .tiers-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 2rem; }
-        .tier-card {
+        .tab-content {
+            display: none;
             background-color: var(--bg-card);
-            padding: 2.5rem 2rem;
-            border-radius: 4px;
-            border-top: 4px solid var(--accent-orange);
+            padding: 3rem;
+            border-radius: 0 8px 8px 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            animation: fadeIn 0.5s ease;
         }
-        .tier-card h2 { color: var(--accent-orange); margin-top: 0; }
 
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h2 {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-top: 0;
+            margin-bottom: 1.5rem;
+        }
+
+        h3 {
+            font-size: 1.5rem;
+            color: var(--accent);
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        p {
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 2rem;
+            background-color: white;
+        }
+
+        th, td {
+            text-align: left;
+            padding: 16px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        th {
+            background-color: #edf2f7;
+            color: var(--primary);
+            font-weight: bold;
+        }
+
+        .pillar-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .pillar-card {
+            background: #f7fafc;
+            padding: 2rem;
+            border-left: 4px solid var(--accent);
+            border-radius: 0 8px 8px 0;
+        }
+
+        footer {
+            background-color: var(--primary);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 5rem;
+            font-size: 0.9rem;
+        }
+
+        .es {
+            display: none;
+        }
     </style>
 </head>
 <body>
 
     <header>
-        <div class="logo">MAVERICK<span>WATER</span></div>
-        <a href="#gate" class="btn-access">Official Access</a>
+        <h1>Eagle Pass Public Utility Trust</h1>
+        <nav>
+            <ul>
+                <li><a onclick="showTab('mission')">Mission</a></li>
+                <li><a onclick="showTab('pillars')">Core Pillars</a></li>
+                <li><a onclick="showTab('impact')">Measurable Impact</a></li>
+                <li><a onclick="showTab('community')">Community & Legacy</a></li>
+            </ul>
+            <button class="lang-toggle" onclick="toggleLanguage()">EN / <span style="opacity: 0.7;">ES</span></button>
+        </nav>
     </header>
 
-    <div class="mandate-banner">
-        2026 Mandate in Effect • Zero-Tax Regional Infrastructure Deployment
-    </div>
+    <main>
+        <!-- Mission Section -->
+        <section id="mission" class="tab-content active">
+            <h2 class="en">Institutional-Grade Infrastructure for Eagle Pass</h2>
+            <h2 class="es" style="display:none;">Infraestructura de Grado Institucional para Eagle Pass</h2>
+            
+            <p class="en">Deploying zero-tax, risk-insulated utility systems to secure our region's future. The Eagle Pass Public Utility Trust operates on a simple premise: critical infrastructure should strengthen the community without placing a financial burden on its residents.</p>
+            <p class="es" style="display:none;">Desplegando sistemas de servicios públicos de impuesto cero y aislados de riesgo para asegurar el futuro de nuestra región. El Fideicomiso de Servicios Públicos de Eagle Pass opera bajo una premisa simple: la infraestructura crítica debe fortalecer a la comunidad sin imponer una carga financiera a sus residentes.</p>
 
-    <section class="hero" id="hero-section">
-        <h1>Securing Our Water. Powering Our Future.</h1>
-        <p>A non-extractive, dual-track infrastructure model engineered for Maverick County. Utilizing federal grants and public-private structures to build resilience without debt or tax increases.</p>
-    </section>
+            <p class="en">By leveraging non-dilutive external capital, specialized engineering, and independent operational models, we deliver water security, grid resilience, and ecological restoration as a unified, permanent asset base.</p>
+            <p class="es" style="display:none;">Aprovechando capital externo no dilutivo, ingeniería especializada y modelos operativos independientes, entregamos seguridad hídrica, resiliencia de la red y restauración ecológica como una base de activos unificada y permanente.</p>
+        </section>
 
-    <!-- Interactive Simulation Controls -->
-    <div class="control-grid">
-        <h3>System Diagnostics & Environmental Stress Simulation</h3>
-        <button class="btn-control active" onclick="setWeather('clear')">Standard Operation</button>
-        <button class="btn-control" onclick="setWeather('rain')">Simulate Heavy Rain</button>
-        <button class="btn-control" onclick="setWeather('fog')">Simulate Dense Fog</button>
-        <button class="btn-control" onclick="setWeather('snow')">Simulate Sub-Zero Freeze</button>
-        <button class="btn-control clean" id="clean-btn" onclick="triggerPurification()">Validate Water Purification</button>
-    </div>
+        <!-- Pillars Section -->
+        <section id="pillars" class="tab-content">
+            <h2 class="en">Our Core Pillars</h2>
+            <h2 class="es" style="display:none;">Nuestros Pilares Fundamentales</h2>
+            <p class="en">Our architecture is designed to address multiple municipal vulnerabilities simultaneously, turning systemic liabilities into localized strengths.</p>
+            <p class="es" style="display:none;">Nuestra arquitectura está diseñada para abordar múltiples vulnerabilidades municipales simultáneamente, convirtiendo pasivos sistémicos en fortalezas locales.</p>
 
-    <!-- Animated Closed-Loop Schematic -->
-    <div class="schematic-wrapper">
-        <svg viewBox="0 0 1200 600" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-                <linearGradient id="powerGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                    <stop offset="0%" stop-color="#FF6600"/>
-                    <stop offset="100%" stop-color="#FFB380"/>
-                </linearGradient>
-            </defs>
+            <div class="pillar-grid">
+                <div class="pillar-card">
+                    <h3 class="en">Water Resilience</h3>
+                    <h3 class="es" style="display:none;">Resiliencia Hídrica</h3>
+                    <p class="en">Industrial-grade reverse osmosis secures municipal supply against drought and contamination. Paired with subsurface retention vaults and engineered stormwater drainage, we mitigate flood risks while routing clean water into managed recharge zones, ensuring every drop is captured.</p>
+                    <p class="es" style="display:none;">La ósmosis inversa de grado industrial asegura el suministro municipal contra sequías y contaminación. Junto con bóvedas de retención subterráneas y drenaje pluvial diseñado, mitigamos los riesgos de inundación mientras dirigimos agua limpia hacia zonas de recarga gestionadas, asegurando que cada gota sea capturada.</p>
+                </div>
 
-            <!-- Background Elements -->
-            <rect width="1200" height="600" fill="#141414" />
-            <text x="50" y="40" fill="#555" font-family="monospace">SYSTEM TOPOLOGY: BI-DIRECTIONAL RESOURCE & POWER GRID</text>
+                <div class="pillar-card">
+                    <h3 class="en">Renewable Energy</h3>
+                    <h3 class="es" style="display:none;">Energía Renovable</h3>
+                    <p class="en">Decentralized solar microgrids and critical backup infrastructure ensure hospitals, emergency services, and primary utility nodes remain operational during grid failures. Non-exporting inverters prevent grid interference while driving long-term energy independence.</p>
+                    <p class="es" style="display:none;">Las microrredes solares descentralizadas y la infraestructura de respaldo crítica aseguran que los hospitales, servicios de emergencia y nodos de servicios públicos primarios permanezcan operativos durante fallas en la red. Los inversores sin exportación evitan la interferencia en la red mientras impulsan la independencia energética a largo plazo.</p>
+                </div>
 
-            <!-- Base River Flow -->
-            <path class="river-path" d="M 50 150 Q 350 100, 600 200 T 1150 150" />
-            <text x="70" y="110" fill="#888" font-family="sans-serif" font-size="12">RIO GRANDE (SURFACE INTAKE)</text>
-
-            <!-- Track 1: Canal Solar Canopy to Pump -->
-            <rect x="250" y="250" width="150" height="40" rx="4" fill="#2A2A2A" stroke="#FF6600" stroke-width="2"/>
-            <text x="275" y="275" fill="#FFF" font-family="sans-serif" font-size="12" font-weight="bold">CANAL SOLAR CANOPY</text>
-            <path class="power-line" d="M 325 250 L 325 120 L 600 120" /> <!-- Power to Hub -->
-
-            <!-- Track 2: Brackish RO Plant -->
-            <rect x="525" y="350" width="150" height="80" rx="4" fill="#2A2A2A" stroke="#333" stroke-width="2"/>
-            <text x="550" y="380" fill="#FFF" font-family="sans-serif" font-size="12" font-weight="bold">BRACKISH RO PLANT</text>
-            <text x="545" y="405" fill="#A0A0A0" font-family="sans-serif" font-size="10">AQUIFER DESALINATION</text>
-
-            <!-- Intake/Discharge Lines -->
-            <path d="M 600 200 L 600 350" fill="none" stroke="#666" stroke-width="4" />
-            <path d="M 600 450 L 600 520" fill="none" stroke="#4A6B5D" stroke-width="4" stroke-dasharray="4,4" />
-            <text x="615" y="490" fill="#4A6B5D" font-family="sans-serif" font-size="10">MANAGED RECHARGE</text>
-
-            <!-- Microgrid Distribution -->
-            <rect x="850" y="250" width="200" height="100" rx="4" fill="#2A2A2A" stroke="#FF6600" stroke-width="2"/>
-            <text x="880" y="290" fill="#FFF" font-family="sans-serif" font-size="14" font-weight="bold">CITY MICROGRID</text>
-            <text x="870" y="320" fill="#FF8533" font-family="sans-serif" font-size="11">BASELOAD STABILIZED</text>
-
-            <!-- Power Transmission Lines -->
-            <path class="power-line" d="M 675 390 L 850 300" />
-            <path class="power-line" d="M 1050 300 L 1120 300 L 1120 500 L 600 500" />
-
-            <!-- WEATHER OVERLAYS -->
-            <!-- Rain Layer -->
-            <g class="weather-layer rain-layer">
-                <line x1="100" y1="0" x2="100" y2="600" stroke="rgba(173,216,230,0.4)" stroke-width="2"/>
-                <line x1="300" y1="0" x2="300" y2="600" stroke="rgba(173,216,230,0.4)" stroke-width="2"/>
-                <line x1="500" y1="0" x2="500" y2="600" stroke="rgba(173,216,230,0.4)" stroke-width="2"/>
-                <line x1="700" y1="0" x2="700" y2="600" stroke="rgba(173,216,230,0.4)" stroke-width="2"/>
-                <line x1="900" y1="0" x2="900" y2="600" stroke="rgba(173,216,230,0.4)" stroke-width="2"/>
-                <line x1="1100" y1="0" x2="1100" y2="600" stroke="rgba(173,216,230,0.4)" stroke-width="2"/>
-            </g>
-
-            <!-- Fog Layer -->
-            <rect class="weather-layer fog-layer" width="1200" height="600" fill="rgba(200,200,200,0.3)" />
-
-            <!-- Snow Layer -->
-            <g class="weather-layer snow-layer">
-                <circle cx="150" cy="100" r="4" fill="#FFFFFF"/>
-                <circle cx="450" cy="300" r="6" fill="#FFFFFF"/>
-                <circle cx="750" cy="200" r="5" fill="#FFFFFF"/>
-                <circle cx="1050" cy="450" r="4" fill="#FFFFFF"/>
-                <circle cx="250" cy="400" r="5" fill="#FFFFFF"/>
-            </g>
-
-        </svg>
-    </div>
-
-    <!-- Program Impact Sections -->
-    <section class="section-padding">
-        <h2 class="section-title">Program Architecture</h2>
-        <div class="tiers-grid">
-            <div class="tier-card">
-                <h2>For Your Home</h2>
-                <p>Direct protection for local residences and agricultural homesteads. We isolate critical microgrids to eliminate brownouts and safeguard household water supplies.</p>
+                <div class="pillar-card">
+                    <h3 class="en">Community Legacy</h3>
+                    <h3 class="es" style="display:none;">Legado Comunitario</h3>
+                    <p class="en">Multi-generational ecological restoration, lake revitalization, and active public spaces transform utility infrastructure into permanent, multi-purpose community assets. We replace transient contracting with local technical apprenticeships, ensuring wealth and expertise remain in Eagle Pass.</p>
+                    <p class="es" style="display:none;">La restauración ecológica multigeneracional, la revitalización de lagos y los espacios públicos activos transforman la infraestructura de servicios públicos en activos comunitarios permanentes y multipropósito. Reemplazamos la contratación transitoria con aprendizajes técnicos locales, asegurando que la riqueza y la experiencia permanezcan en Eagle Pass.</p>
+                </div>
             </div>
-            <div class="tier-card">
-                <h2>For Our City</h2>
-                <p>A turnkey public-private partnership. We absorb the technical and financial risk, providing leadership with audit-ready infrastructure that fulfills civic mandates.</p>
-            </div>
-            <div class="tier-card">
-                <h2>For Texas</h2>
-                <p>Direct alignment with state water planning. We conserve existing surface water through canal enclosures while utilizing deep aquifers to secure long-term capacity.</p>
-            </div>
-            <div class="tier-card">
-                <h2>For Federal Grants</h2>
-                <p>Structured specifically for federal direct-pay and resilience funding. Bypasses corporate intermediaries to ensure capital is fully deployed into local assets.</p>
-            </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Gated Access Section -->
-    <section id="gate" class="section-padding" style="background:#161616; border-top:1px solid #333;">
-        <div style="max-width: 600px; margin: 0 auto; border: 1px solid var(--accent-orange); padding: 3rem; border-radius: 4px; text-align: center;">
-            <h3 style="margin-top:0; color:var(--accent-orange);">Official Technical Access</h3>
-            <p>Unlock financial ledgers, engineering schematics, and grant frameworks.</p>
-            <form>
-                <input type="text" placeholder="Name" style="width:100%; padding:10px; margin-bottom:1rem; background:#1A1A1A; border:1px solid #555; color:#fff; box-sizing:border-box;">
-                <input type="email" placeholder="Email" style="width:100%; padding:10px; margin-bottom:1rem; background:#1A1A1A; border:1px solid #555; color:#fff; box-sizing:border-box;">
-                <button type="submit" style="width:100%; padding:1rem; background:var(--accent-orange); border:none; color:#fff; font-weight:bold; cursor:pointer;">REQUEST PORTAL ACCESS</button>
-            </form>
-        </div>
-    </section>
+        <!-- Impact Section -->
+        <section id="impact" class="tab-content">
+            <h2 class="en">Measurable Impact</h2>
+            <h2 class="es" style="display:none;">Impacto Medible</h2>
+            
+            <p class="en">Every deployment is tracked through an immutable, audit-ready data architecture. This ensures full transparency for grant providers, municipal partners, and the public.</p>
+            <p class="es" style="display:none;">Cada despliegue se rastrea a través de una arquitectura de datos inmutable y lista para auditorías. Esto garantiza una total transparencia para los proveedores de subvenciones, socios municipales y el público.</p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th class="en">Metric</th><th class="es" style="display:none;">Métrica</th>
+                        <th class="en">Target</th><th class="es" style="display:none;">Objetivo</th>
+                        <th class="en">System Outcome</th><th class="es" style="display:none;">Resultado del Sistema</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="en">Water Independence</td><td class="es" style="display:none;">Independencia Hídrica</td>
+                        <td class="en">100% Drought Resilience</td><td class="es" style="display:none;">100% Resiliencia a Sequías</td>
+                        <td class="en">Protected Municipal Supply</td><td class="es" style="display:none;">Suministro Municipal Protegido</td>
+                    </tr>
+                    <tr>
+                        <td class="en">Grid Reliability</td><td class="es" style="display:none;">Confiabilidad de la Red</td>
+                        <td class="en">Zero Downtime</td><td class="es" style="display:none;">Cero Tiempo de Inactividad</td>
+                        <td class="en">Critical Infrastructure Redundancy</td><td class="es" style="display:none;">Redundancia de Infraestructura Crítica</td>
+                    </tr>
+                    <tr>
+                        <td class="en">Tax Burden</td><td class="es" style="display:none;">Carga Fiscal</td>
+                        <td class="en">0% Increase via Special Purpose Entity</td><td class="es" style="display:none;">0% Aumento mediante Entidad de Propósito Especial</td>
+                        <td class="en">Self-Sustaining Utility Trust</td><td class="es" style="display:none;">Fideicomiso de Servicios Públicos Autosuficiente</td>
+                    </tr>
+                    <tr>
+                        <td class="en">Workforce Sustainability</td><td class="es" style="display:none;">Sostenibilidad Laboral</td>
+                        <td class="en">100% Local Apprenticeship Transition</td><td class="es" style="display:none;">100% Transición de Aprendizaje Local</td>
+                        <td class="en">Permanent O&M Salaries</td><td class="es" style="display:none;">Salarios Permanentes de Operación y Mantenimiento</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- Community Section -->
+        <section id="community" class="tab-content">
+            <h2 class="en">Community & Intergenerational Legacy</h2>
+            <h2 class="es" style="display:none;">Comunidad y Legado Intergeneracional</h2>
+            
+            <p class="en">Our commitment extends beyond engineering metrics. By integrating subsurface retention with surface-level ecological spaces, we create environments that serve public health, recreation, and local wildlife.</p>
+            <p class="es" style="display:none;">Nuestro compromiso se extiende más allá de las métricas de ingeniería. Al integrar la retención subterránea con espacios ecológicos a nivel de superficie, creamos entornos que sirven a la salud pública, la recreación y la vida silvestre local.</p>
+
+            <p class="en">The operational savings generated by lowering municipal utility costs are directly ring-fenced to fund local technical apprenticeships. This loop ensures that the children and future generations of Eagle Pass inherit both an indestructible infrastructure and a high-skilled, localized economy.</p>
+            <p class="es" style="display:none;">Los ahorros operativos generados al reducir los costos de servicios públicos municipales se destinan directamente a financiar aprendizajes técnicos locales. Este ciclo asegura que los niños y las generaciones futuras de Eagle Pass hereden tanto una infraestructura indestructible como una economía localizada de alta especialización.</p>
+        </section>
+    </main>
+
+    <footer>
+        <p class="en">&copy; 2026 Eagle Pass Public Utility Trust. All rights reserved. Engineering a permanent, self-sustaining future.</p>
+        <p class="es" style="display:none;">&copy; 2026 Fideicomiso de Servicios Públicos de Eagle Pass. Todos los derechos reservados. Diseñando un futuro permanente y autosuficiente.</p>
+    </footer>
 
     <script>
-        function setWeather(condition) {
-            // Reset active states
-            document.querySelectorAll('.btn-control').forEach(btn => btn.classList.remove('active'));
-            
-            const root = document.documentElement;
-            const hero = document.getElementById('hero-section');
-            
-            // Reset layers
-            root.style.setProperty('--visibility-rain', '0');
-            root.style.setProperty('--visibility-fog', '0');
-            root.style.setProperty('--visibility-snow', '0');
-            root.style.setProperty('--power-flow', '0.8');
+        function showTab(tabId) {
+            // Remove active class from all tabs and buttons
+            document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+            document.querySelectorAll('nav a').forEach(link => link.style.color = 'white');
 
-            if (condition === 'clear') {
-                event.target.classList.add('active');
-            } else if (condition === 'rain') {
-                root.style.setProperty('--visibility-rain', '1');
-                root.style.setProperty('--power-flow', '0.6'); // Diminished solar
-                event.target.classList.add('active');
-            } else if (condition === 'fog') {
-                root.style.setProperty('--visibility-fog', '0.5');
-                root.style.setProperty('--power-flow', '0.4');
-                event.target.classList.add('active');
-            } else if (condition === 'snow') {
-                root.style.setProperty('--visibility-snow', '1');
-                root.style.setProperty('--power-flow', '0.2');
-                event.target.classList.add('active');
+            // Add active class to target tab
+            const targetTab = document.getElementById(tabId);
+            if (targetTab) {
+                targetTab.classList.add('active');
             }
         }
 
-        function triggerPurification() {
-            const root = document.documentElement;
-            const btn = document.getElementById('clean-btn');
+        function toggleLanguage() {
+            const enElements = document.querySelectorAll('.en');
+            const esElements = document.querySelectorAll('.es');
             
-            // Transition river from murky (#4A6B5D) to clean blue (#0077BE)
-            root.style.setProperty('--river-color', '#0077BE');
-            btn.classList.add('active');
-            
-            setTimeout(() => {
-                btn.textContent = "Purification Validated";
-            }, 500);
+            // Determine current state based on first element
+            const isSpanishVisible = esElements[0].style.display !== 'none';
+
+            if (isSpanishVisible) {
+                // Switch to English
+                enElements.forEach(el => el.style.display = 'block');
+                esElements.forEach(el => el.style.display = 'none');
+            } else {
+                // Switch to Spanish
+                enElements.forEach(el => el.style.display = 'none');
+                esElements.forEach(el => el.style.display = 'block');
+            }
         }
+
+        // Initialize default view
+        document.addEventListener('DOMContentLoaded', () => {
+            showTab('mission');
+        });
     </script>
 </body>
 </html>
