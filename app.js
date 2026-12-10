@@ -1,4 +1,4 @@
-// Complete Application Logic - The Way Forward
+// Complete Application Logic — The Way Forward
 // Handles state, tabs, slider mechanics, and compliance intake.
 
 // Data Store
