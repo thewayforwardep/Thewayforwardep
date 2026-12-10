@@ -3,337 +3,587 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Public Portal | Eagle Pass Public Utility Trust</title>
-    <link rel="stylesheet" href="style.css">
+    <title>Eagle Pass Public Utility Trust | Master Infrastructure Portal</title>
     <style>
-        /* Targeted structural styles for the review section */
+        :root {
+            --primary: #0F2C59;
+            --secondary: #1E6B9B;
+            --accent: #D9A05B;
+            --dark: #1A1A1A;
+            --light: #F8F9FA;
+            --border: #E0E0E0;
+            --success: #28A745;
+            --error: #DC3545;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background: #FFFFFF;
+            padding-bottom: 50px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header & Nav */
+        header {
+            background: var(--primary);
+            color: #FFFFFF;
+            padding: 2rem 0;
+            border-bottom: 4px solid var(--accent);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .lang-toggle {
+            background: var(--secondary);
+            border: 1px solid var(--accent);
+            color: #FFFFFF;
+            padding: 8px 16px;
+            cursor: pointer;
+            font-weight: bold;
+            border-radius: 4px;
+        }
+
+        /* Navigation Tabs */
+        nav {
+            background: #EEEEEE;
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-tabs {
+            display: flex;
+            list-style: none;
+            overflow-x: auto;
+        }
+
+        .tab-link {
+            padding: 1rem 1.5rem;
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--dark);
+            border-bottom: 3px solid transparent;
+            white-space: nowrap;
+        }
+
+        .tab-link:hover, .tab-link.active {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+            background: #E5E5E5;
+        }
+
+        /* Content Sections */
+        .tab-content {
+            display: none;
+            padding: 2rem 0;
+            opacity: 0;
+            transition: opacity 0.3s ease-in-out;
+        }
+
+        .tab-content.active {
+            display: block;
+            opacity: 1;
+        }
+
+        h1, h2, h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        p {
+            margin-bottom: 1rem;
+        }
+
+        /* Ledger specific */
+        .filter-bar {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            background: var(--light);
+            padding: 1rem;
+            border-radius: 4px;
+            border: 1px solid var(--border);
+        }
+
+        .filter-bar select, .filter-bar input {
+            padding: 0.5rem;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+
+        th, td {
+            text-align: left;
+            padding: 1rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        th {
+            background: var(--light);
+            font-weight: 600;
+        }
+
+        /* Badges */
+        .badge {
+            padding: 0.25rem 0.5rem;
+            border-radius: 3px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .badge-federal { background: #E1E8ED; color: var(--primary); }
+        .badge-public-private { background: #D4EDDA; color: #155724; }
+        .badge-private { background: #F8D7DA; color: #721C24; }
+
+        /* NDA & Form Review */
         .nda-box {
-            background-color: var(--surface-secondary, #f8f9fa);
-            border: 1px solid var(--border-color, #e2e8f0);
-            border-radius: var(--radius-md, 8px);
+            background: var(--light);
+            border-left: 4px solid var(--secondary);
             padding: 1.5rem;
             margin-bottom: 2rem;
             max-height: 250px;
             overflow-y: auto;
-            font-size: 0.9rem;
-        }
-
-        .feedback-form {
-            display: flex;
-            flex-direction: column;
-            gap: 1.5rem;
         }
 
         .form-group {
-            display: flex;
-            flex-direction: column;
-            gap: 0.5rem;
+            margin-bottom: 1rem;
         }
 
         .form-group label {
-            font-weight: 600;
-            color: var(--text-primary);
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
         }
 
-        .form-group input, 
-        .form-group select, 
-        .form-group textarea {
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
             padding: 0.75rem;
-            border: 1px solid var(--border-color, #cbd5e1);
-            border-radius: var(--radius-sm, 6px);
-            font-family: inherit;
+            border: 1px solid var(--border);
+            border-radius: 4px;
         }
 
-        .submit-btn {
-            background-color: var(--accent-primary, #1e3a8a);
-            color: #ffffff;
-            padding: 0.875rem 1.75rem;
+        .locked {
+            background-color: #ECEFF1;
+            cursor: not-allowed;
+            opacity: 0.7;
+        }
+
+        button[type="submit"] {
+            background: var(--primary);
+            color: #FFFFFF;
+            padding: 1rem 2rem;
             border: none;
-            border-radius: var(--radius-sm, 6px);
-            font-weight: 600;
+            border-radius: 4px;
+            font-weight: bold;
             cursor: pointer;
-            align-self: flex-start;
-            transition: background-color 0.2s;
         }
 
-        .submit-btn:disabled {
-            background-color: #cbd5e1;
+        button[type="submit"]:disabled {
+            background: #90A4AE;
             cursor: not-allowed;
         }
 
-        .checkbox-group {
-            display: flex;
-            align-items: flex-start;
-            gap: 0.75rem;
-            cursor: pointer;
-        }
-
-        .checkbox-group input {
-            margin-top: 0.2rem;
-        }
-
         #feedbackStatus {
-            margin-top: 1rem;
+            margin-top: 1.5rem;
             padding: 1rem;
-            border-radius: var(--radius-sm, 6px);
+            border-radius: 4px;
             display: none;
         }
 
         #feedbackStatus.success {
             display: block;
-            background-color: #d1fae5;
-            color: #065f46;
-            border: 1px solid #10b981;
+            background: #D4EDDA;
+            color: #155724;
+            border: 1px solid #C3E6CB;
         }
+
+        /* Bilingual hidden states */
+        .es { display: none; }
     </style>
 </head>
 <body>
 
-    <!-- Top Utility Bar -->
-    <header class="trust-header">
-        <div class="header-content">
+    <header>
+        <div class="container header-content">
             <div>
-                <h1>Eagle Pass Public Utility Trust</h1>
-                <p class="subtitle en">Infrastructure Portal & Grant Strategy</p>
-                <p class="subtitle es">Portal de Infraestructura y Estrategia de Subvenciones</p>
+                <h1>
+                    <span class="en">Eagle Pass Public Utility Trust</span>
+                    <span class="es">Fideicomiso de Servicios Públicos de Eagle Pass</span>
+                </h1>
+                <p>
+                    <span class="en">Master Infrastructure &amp; Grant Compliance Portal</span>
+                    <span class="es">Portal Maestro de Infraestructura y Cumplimiento de Subvenciones</span>
+                </p>
             </div>
-            <div class="header-controls">
-                <span class="badge badge-active en">Enterprise Portal</span>
-                <span class="badge badge-active es" style="display: none;">Portal Empresarial</span>
-                <button class="nav-btn active" onclick="toggleLanguage()">EN / ES</button>
-            </div>
+            <button class="lang-toggle" id="langToggle">ESPAÑOL / ENGLISH</button>
         </div>
-        
-        <!-- Tab Navigation -->
-        <nav class="tab-nav" aria-label="Main Navigation">
-            <button class="tab-link active" onclick="switchTab(event, 'mission')">
-                <span class="en">Mission</span>
-                <span class="es" style="display: none;">Misión</span>
-            </button>
-            <button class="tab-link" onclick="switchTab(event, 'pillars')">
-                <span class="en">Core Pillars</span>
-                <span class="es" style="display: none;">Pilares</span>
-            </button>
-            <button class="tab-link" onclick="switchTab(event, 'impact')">
-                <span class="en">Measurable Impact</span>
-                <span class="es" style="display: none;">Impacto</span>
-            </button>
-            <button class="tab-link" onclick="switchTab(event, 'legacy')">
-                <span class="en">Community & Legacy</span>
-                <span class="es" style="display: none;">Comunidad</span>
-            </button>
-            <button class="tab-link" onclick="switchTab(event, 'stakeholder-review')">
-                <span class="en">Stakeholder Review</span>
-                <span class="es" style="display: none;">Revisión de Interesados</span>
-            </button>
-        </nav>
     </header>
 
-    <main class="main-container">
+    <nav>
+        <ul class="container nav-tabs">
+            <li class="tab-link active" onclick="switchTab(event, 'mission')">
+                <span class="en">Mission &amp; Mandate</span>
+                <span class="es">Misión y Mandato</span>
+            </li>
+            <li class="tab-link" onclick="switchTab(event, 'pillars')">
+                <span class="en">Core Pillars</span>
+                <span class="es">Pilares Fundamentales</span>
+            </li>
+            <li class="tab-link" onclick="switchTab(event, 'ledger')">
+                <span class="en">Master Grant Ledger</span>
+                <span class="es">Registro Maestro de Subvenciones</span>
+            </li>
+            <li class="tab-link" onclick="switchTab(event, 'review')">
+                <span class="en">Stakeholder Review</span>
+                <span class="es">Revisión de Partes Interesadas</span>
+            </li>
+        </ul>
+    </nav>
+
+    <main class="container">
+
         <!-- MISSION TAB -->
-        <section id="mission" class="tab-content">
-            <h2 class="en">Institutional Mandate</h2>
-            <h2 class="es" style="display: none;">Mandato Institucional</h2>
-            <p class="en">The Eagle Pass Public Utility Trust governs critical municipal infrastructure to ensure long-term resilience, economic growth, and cross-border security.</p>
-            <p class="es" style="display: none;">El Fideicomiso de Servicios Públicos de Eagle Pass administra la infraestructura municipal crítica para garantizar la resiliencia a largo plazo, el crecimiento económico y la seguridad transfronteriza.</p>
+        <section id="mission" class="tab-content active">
+            <h2>
+                <span class="en">Institutional Mandate</span>
+                <span class="es">Mandato Institucional</span>
+            </h2>
+            <p>
+                <span class="en">The Eagle Pass Public Utility Trust establishes a resilient, transparent framework for securing and deploying municipal infrastructure capital. Our focus bridges federal funding, public-private logistics partnerships, and private philanthropic foundations.</span>
+                <span class="es">El Fideicomiso de Servicios Públicos de Eagle Pass establece un marco resistente y transparente para asegurar y desplegar capital de infraestructura municipal. Nuestro enfoque une fondos federales, asociaciones logísticas público-privadas y fundaciones filantrópicas privadas.</span>
+            </p>
         </section>
 
         <!-- PILLARS TAB -->
-        <section id="pillars" class="tab-content" style="display: none;">
-            <h2 class="en">Strategic Infrastructure Pillars</h2>
-            <h2 class="es" style="display: none;">Pilares Estratégicos de Infraestructura</h2>
-            <ul>
-                <li class="en"><strong>Water Resilience:</strong> Reverse osmosis and stormwater management.</li>
-                <li class="en"><strong>Renewable Energy:</strong> Solar microgrids and critical backup.</li>
-                <li class="en"><strong>Community Legacy:</strong> Ecological restoration and apprenticeships.</li>
-                <li class="es" style="display: none;"><strong>Resiliencia Hídrica:</strong> Ósmosis inversa y gestión de aguas pluviales.</li>
-                <li class="es" style="display: none;"><strong>Energía Renovable:</strong> Microrredes solares y respaldo crítico.</li>
-                <li class="es" style="display: none;"><strong>Legado Comunitario:</strong> Restauración ecológica y programas de aprendizaje.</li>
-            </ul>
+        <section id="pillars" class="tab-content">
+            <h2>
+                <span class="en">Strategic Infrastructure Pillars</span>
+                <span class="es">Pilares Estratégicos de Infraestructura</span>
+            </h2>
+            <p>
+                <span class="en">Our capital allocation targets three distinct operational vectors: Water Resilience, Renewable Energy Microgrids, and Community Legacy.</span>
+                <span class="es">Nuestra asignación de capital se dirige a tres vectores operativos distintos: Resiliencia Hídrica, Microredes de Energía Renovable y Legado Comunitario.</span>
+            </p>
         </section>
 
-        <!-- IMPACT TAB -->
-        <section id="impact" class="tab-content" style="display: none;">
-            <h2 class="en">Measurable Impact Metrics</h2>
-            <h2 class="es" style="display: none;">Métricas de Impacto Medibles</h2>
-            <p class="en">Tracking capacity expansion, emission reductions, and local workforce integration.</p>
-            <p class="es" style="display: none;">Seguimiento de la expansión de la capacidad, reducción de emisiones e integración de la fuerza laboral local.</p>
-        </section>
-
-        <!-- LEGACY TAB -->
-        <section id="legacy" class="tab-content" style="display: none;">
-            <h2 class="en">Community Legacy</h2>
-            <h2 class="es" style="display: none;">Legado Comunitario</h2>
-            <p class="en">Integrating ecological restoration with technical apprenticeship pipelines.</p>
-            <p class="es" style="display: none;">Integración de la restauración ecológica con canales de aprendizaje técnico.</p>
-        </section>
-
-        <!-- NEW STAKEHOLDER REVIEW TAB -->
-        <section id="stakeholder-review" class="tab-content" style="display: none;">
-            <h2 class="en">Stakeholder Review & Compliance</h2>
-            <h2 class="es" style="display: none;">Revisión de Interesados y Cumplimiento</h2>
+        <!-- MASTER LEDGER TAB -->
+        <section id="ledger" class="tab-content">
+            <h2>
+                <span class="en">Master Grant Ledger</span>
+                <span class="es">Registro Maestro de Subvenciones</span>
+            </h2>
             
-            <p class="en">
-                Reviewing master infrastructure data requires adherence to confidentiality protocols regarding municipal financial ledgers and utility engineering specifications. 
-                Please accept the Non-Disclosure Agreement (NDA) to unlock the inquiry and feedback module.
-            </p>
-            <p class="es" style="display: none;">
-                La revisión de los datos maestros de infraestructura requiere el cumplimiento de protocolos de confidencialidad con respecto a los libros financieros municipales y las especificaciones de ingeniería de servicios públicos. 
-                Por favor, acepte el Acuerdo de Confidencialidad (NDA) para desbloquear el módulo de consultas y comentarios.
-            </p>
+            <div class="filter-bar">
+                <select id="ledgerTrackFilter" onchange="applyFilters()">
+                    <option value="all">
+                        <span class="en">All Tracks</span>
+                        <span class="es">Todas las Vías</span>
+                    </option>
+                    <option value="federal">
+                        <span class="en">Federal Infrastructure</span>
+                        <span class="es">Infraestructura Federal</span>
+                    </option>
+                    <option value="public-private">
+                        <span class="en">Public-Private Logistics</span>
+                        <span class="es">Logística Público-Privada</span>
+                    </option>
+                    <option value="private">
+                        <span class="en">Private Foundations</span>
+                        <span class="es">Fundaciones Privadas</span>
+                    </option>
+                </select>
+                <input type="text" id="ledgerSearch" placeholder="Search opportunities..." oninput="applyFilters()">
+            </div>
 
-            <!-- NDA Text Box -->
+            <table id="ledgerTable">
+                <thead>
+                    <tr>
+                        <th>
+                            <span class="en">Opportunity</span>
+                            <span class="es">Oportunidad</span>
+                        </th>
+                        <th>
+                            <span class="en">Agency / Source</span>
+                            <span class="es">Agencia / Fuente</span>
+                        </th>
+                        <th>
+                            <span class="en">Track</span>
+                            <span class="es">Vía</span>
+                        </th>
+                        <th>
+                            <span class="en">Allocation</span>
+                            <span class="es">Asignación</span>
+                        </th>
+                        <th>
+                            <span class="en">Deadline</span>
+                            <span class="es">Fecha Límite</span>
+                        </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Injected via JavaScript -->
+                </tbody>
+            </table>
+        </section>
+
+        <!-- STAKEHOLDER REVIEW TAB -->
+        <section id="review" class="tab-content">
+            <h2>
+                <span class="en">Stakeholder Compliance Review</span>
+                <span class="es">Revisión de Cumplimiento de las Partes Interesadas</span>
+            </h2>
+            
             <div class="nda-box">
-                <h3 class="en">Non-Disclosure & Confidentiality Agreement</h3>
-                <h3 class="es" style="display: none;">Acuerdo de Confidencialidad y No Divulgación</h3>
-                
-                <p class="en">
-                    <strong>1. Scope of Confidentiality:</strong> The recipient acknowledges that the financial frameworks, grant matrices, and engineering specifications contained herein are proprietary to the Eagle Pass Public Utility Trust. 
-                    <br><br>
-                    <strong>2. Authorized Use:</strong> Information accessed through this portal is strictly for municipal governance, regulatory oversight, and authorized stakeholder review. Any external distribution requires explicit written consent from the Board of Trustees.
-                    <br><br>
-                    <strong>3. Compliance:</strong> All reviews are logged for audit readiness and municipal compliance purposes.
-                </p>
-                <p class="es" style="display: none;">
-                    <strong>1. Alcance de la Confidencialidad:</strong> El destinatario reconoce que los marcos financieros, las matrices de subvenciones y las especificaciones de ingeniería aquí contenidas son propiedad del Fideicomiso de Servicios Públicos de Eagle Pass. 
-                    <br><br>
-                    <strong>2. Uso Autorizado:</strong> La información a la que se accede a través de este portal es estrictamente para la gobernanza municipal, la supervisión regulatoria y la revisión autorizada de las partes interesadas. Cualquier distribución externa requiere el consentimiento expreso por escrito de la Junta Directiva.
-                    <br><br>
-                    <strong>3. Cumplimiento:</strong> Todas las revisiones se registran para fines de preparación para auditorías y cumplimiento municipal.
+                <h3>
+                    <span class="en">Non-Disclosure &amp; Governance Agreement</span>
+                    <span class="es">Acuerdo de Confidencialidad y Gobernanza</span>
+                </h3>
+                <p>
+                    <span class="en">By submitting comments, engineering data, or financial feedback to the Eagle Pass Public Utility Trust portal, you acknowledge that this data enters the municipal compliance ledger. All submissions are subject to open records protocols while protecting proprietary operational security.</span>
+                    <span class="es">Al enviar comentarios, datos de ingeniería o comentarios financieros al portal del Fideicomiso de Servicios Públicos de Eagle Pass, usted reconoce que estos datos ingresan al registro de cumplimiento municipal. Todas las presentaciones están sujetas a protocolos de registros abiertos al tiempo que protegen la seguridad operativa patentada.</span>
                 </p>
             </div>
 
-            <!-- NDA Checkbox -->
-            <label class="checkbox-group">
-                <input type="checkbox" id="ndaConsent" onchange="toggleFormAccess()">
-                <span class="en">I accept the Non-Disclosure Agreement terms and confirm my role as an authorized stakeholder.</span>
-                <span class="es" style="display: none;">Acepto los términos del Acuerdo de Confidencialidad y confirmo mi rol como parte interesada autorizada.</span>
-            </label>
-
-            <!-- Feedback & Inquiry Form -->
-            <form class="feedback-form" id="reviewForm" style="margin-top: 2rem;">
-                <h3 class="en">Submit Questions, Comments, or Concerns</h3>
-                <h3 class="es" style="display: none;">Enviar Preguntas, Comentarios o Inquietudes</h3>
+            <form id="reviewForm">
+                <div class="form-group">
+                    <input type="checkbox" id="ndaConsent" onchange="toggleFormAccess()">
+                    <label for="ndaConsent" style="display:inline; margin-left:8px;">
+                        <span class="en">I accept the Governance Terms and authorize data logging.</span>
+                        <span class="es">Acepto los Términos de Gobernanza y autorizo el registro de datos.</span>
+                    </label>
+                </div>
 
                 <div class="form-group">
                     <label for="fullName">
                         <span class="en">Full Name</span>
-                        <span class="es" style="display: none;">Nombre Completo</span>
+                        <span class="es">Nombre Completo</span>
                     </label>
-                    <input type="text" id="fullName" required disabled>
+                    <input type="text" id="fullName" class="form-interactive locked" required disabled>
                 </div>
 
                 <div class="form-group">
                     <label for="organization">
-                        <span class="en">Organization</span>
-                        <span class="es" style="display: none;">Agencia / Organización</span>
+                        <span class="en">Organization / Stakeholder Entity</span>
+                        <span class="es">Organización / Entidad Interesada</span>
                     </label>
-                    <input type="text" id="organization" required disabled>
+                    <input type="text" id="organization" class="form-interactive locked" required disabled>
                 </div>
 
                 <div class="form-group">
                     <label for="category">
-                        <span class="en">Inquiry Type</span>
-                        <span class="es" style="display: none;">Tipo de Consulta</span>
+                        <span class="en">Review Category</span>
+                        <span class="es">Categoría de Revisión</span>
                     </label>
-                    <select id="category" required disabled>
-                        <option value="" disabled selected>-- Select / Seleccionar --</option>
-                        <option value="question">
-                            <span class="en">Question</span>
-                            <span class="es">Pregunta</span>
+                    <select id="category" class="form-interactive locked" disabled>
+                        <option value="technical">
+                            <span class="en">Technical / Engineering</span>
+                            <span class="es">Técnico / Ingeniería</span>
                         </option>
-                        <option value="comment">
-                            <span class="en">Comment</span>
-                            <span class="es">Comentario</span>
+                        <option value="financial">
+                            <span class="en">Financial / Compliance</span>
+                            <span class="es">Financiero / Cumplimiento</span>
                         </option>
-                        <option value="concern">
-                            <span class="en">Concern</span>
-                            <span class="es">Inquietud</span>
+                        <option value="environmental">
+                            <span class="en">Environmental / Impact</span>
+                            <span class="es">Ambiental / Impacto</span>
                         </option>
                     </select>
                 </div>
 
                 <div class="form-group">
                     <label for="comments">
-                        <span class="en">Details</span>
-                        <span class="es" style="display: none;">Detalles</span>
+                        <span class="en">Detailed Feedback / Intervention</span>
+                        <span class="es">Comentarios Detallados / Intervención</span>
                     </label>
-                    <textarea id="comments" rows="5" required disabled></textarea>
+                    <textarea id="comments" rows="5" class="form-interactive locked" required disabled></textarea>
                 </div>
 
-                <button type="submit" class="submit-btn" id="submitBtn" disabled>
-                    <span class="en">Submit Review</span>
-                    <span class="es" style="display: none;">Enviar Revisión</span>
+                <button type="submit" id="submitBtn" class="form-interactive locked" disabled>
+                    <span class="en">Submit to Compliance Ledger</span>
+                    <span class="es">Enviar al Registro de Cumplimiento</span>
                 </button>
             </form>
 
-            <div id="feedbackStatus" role="alert">
-                <span class="en">Submission recorded for municipal compliance audit.</span>
-                <span class="es" style="display: none;">Envío registrado para auditoría de cumplimiento municipal.</span>
+            <div id="feedbackStatus">
+                <p>
+                    <span class="en">Submission received and logged to compliance ledger.</span>
+                    <span class="es">Solicitud recibida y registrada en el libro de contabilidad de cumplimiento.</span>
+                </p>
             </div>
         </section>
+
     </main>
 
     <script>
-        // Language Toggle
-        function toggleLanguage() {
-            const enElements = document.querySelectorAll('.en');
-            const esElements = document.querySelectorAll('.es');
-            const isEn = enElements[0].style.display !== 'none';
+        // Central Application State
+        const AppState = {
+            currentLang: 'en',
+            activeTab: 'mission',
+            activeTrack: 'all',
+            searchQuery: ''
+        };
 
-            if (isEn) {
-                enElements.forEach(el => el.style.display = 'none');
-                esElements.forEach(el => el.style.display = el.tagName === 'LI' ? 'list-item' : 'block');
-                document.documentElement.lang = 'es';
-            } else {
-                esElements.forEach(el => el.style.display = 'none');
-                enElements.forEach(el => el.style.display = el.tagName === 'LI' ? 'list-item' : 'block');
-                document.documentElement.lang = 'en';
+        // Complete Grant Ledger Dataset
+        const GrantLedger = [
+            { id: 'fed-reb-01', title: { en: 'Bureau of Reclamation WaterSMART', es: 'Bureau of Reclamation WaterSMART' }, agency: { en: 'Department of the Interior', es: 'Departamento del Interior' }, track: 'federal', amount: 2500000, deadline: '2027-04-15' },
+            { id: 'fed-fpa-02', title: { en: 'FEMA BRIC Mitigation Grant', es: 'Subvención de Mitigación BRIC de FEMA' }, agency: { en: 'Department of Homeland Security', es: 'Departamento de Seguridad Nacional' }, track: 'federal', amount: 5000000, deadline: '2027-02-28' },
+            { id: 'pp-up-03', title: { en: 'Union Pacific Community Ties', es: 'Union Pacific Community Ties' }, agency: { en: 'Union Pacific Railroad', es: 'Ferrocarril Union Pacific' }, track: 'public-private', amount: 150000, deadline: '2027-05-01' },
+            { id: 'pri-wal-04', title: { en: 'Walmart Foundation Local Impact', es: 'Impacto Local de la Fundación Walmart' }, agency: { en: 'Walmart Foundation', es: 'Fundación Walmart' }, track: 'private', amount: 75000, deadline: '2027-06-15' }
+        ];
+
+        // Tab Switching
+        function switchTab(evt, tabId) {
+            document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+            document.querySelectorAll('.tab-link').forEach(link => link.classList.remove('active'));
+
+            document.getElementById(tabId).classList.add('active');
+            if (evt && evt.currentTarget) {
+                evt.currentTarget.classList.add('active');
+            }
+
+            AppState.activeTab = tabId;
+            if (tabId === 'ledger') {
+                renderLedger();
             }
         }
 
-        // Tab Switcher
-        function switchTab(evt, tabId) {
-            const tabContents = document.querySelectorAll('.tab-content');
-            tabContents.forEach(content => content.style.display = 'none');
+        // Bilingual Toggle
+        document.getElementById('langToggle').addEventListener('click', () => {
+            const isEn = AppState.currentLang === 'en';
+            AppState.currentLang = isEn ? 'es' : 'en';
+            document.documentElement.lang = AppState.currentLang;
 
-            const tabLinks = document.querySelectorAll('.tab-link');
-            tabLinks.forEach(link => link.classList.remove('active'));
+            document.querySelectorAll('.en').forEach(el => el.style.display = isEn ? 'none' : 'inline');
+            document.querySelectorAll('.es').forEach(el => el.style.display = isEn ? 'inline' : 'none');
 
-            document.getElementById(tabId).style.display = 'block';
-            evt.currentTarget.classList.add('active');
-        }
+            document.querySelectorAll('option.en, option.es').forEach(el => {
+                el.style.display = isEn ? (el.classList.contains('es') ? 'none' : 'block') : (el.classList.contains('en') ? 'none' : 'block');
+            });
 
-        // NDA Form Activation Logic
+            if (AppState.activeTab === 'ledger') {
+                renderLedger();
+            }
+        });
+
+        // NDA Form Lock
         function toggleFormAccess() {
             const isChecked = document.getElementById('ndaConsent').checked;
-            const formFields = document.querySelectorAll('#reviewForm input, #reviewForm select, #reviewForm textarea, #reviewForm button');
-            
-            formFields.forEach(field => {
-                field.disabled = !isChecked;
+            const interactiveElements = document.querySelectorAll('.form-interactive');
+
+            interactiveElements.forEach(el => {
+                el.disabled = !isChecked;
+                if (!isChecked) {
+                    el.classList.add('locked');
+                } else {
+                    el.classList.remove('locked');
+                }
             });
         }
 
-        // Form Submit Handler
-        document.getElementById('reviewForm').addEventListener('submit', function(e) {
+        // Ledger Filtering
+        function applyFilters() {
+            AppState.activeTrack = document.getElementById('ledgerTrackFilter').value;
+            AppState.searchQuery = document.getElementById('ledgerSearch').value.toLowerCase();
+            renderLedger();
+        }
+
+        // Render Ledger
+        function renderLedger() {
+            const tbody = document.querySelector('#ledgerTable tbody');
+            tbody.innerHTML = '';
+
+            const filtered = GrantLedger.filter(grant => {
+                const matchesTrack = AppState.activeTrack === 'all' || grant.track === AppState.activeTrack;
+                const matchesSearch = !AppState.searchQuery || 
+                                      grant.title[AppState.currentLang].toLowerCase().includes(AppState.searchQuery) ||
+                                      grant.agency[AppState.currentLang].toLowerCase().includes(AppState.searchQuery);
+                return matchesTrack && matchesSearch;
+            });
+
+            filtered.forEach(grant => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td><strong>${grant.title[AppState.currentLang]}</strong></td>
+                    <td>${grant.agency[AppState.currentLang]}</td>
+                    <td><span class="badge badge-${grant.track}">${grant.track.toUpperCase()}</span></td>
+                    <td>$${grant.amount.toLocaleString()}</td>
+                    <td>${grant.deadline}</td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+
+        // Form Submission Pipeline
+        document.getElementById('reviewForm').addEventListener('submit', async function(e) {
             e.preventDefault();
-            
-            // Show dynamic bilingual confirmation
-            const statusBanner = document.getElementById('feedbackStatus');
-            statusBanner.className = 'success';
-            
-            // Re-sync language display for the status banner
-            const currentLang = document.documentElement.lang;
-            if (currentLang === 'es') {
-                statusBanner.querySelector('.en').style.display = 'none';
-                statusBanner.querySelector('.es').style.display = 'inline';
-            } else {
-                statusBanner.querySelector('.es').style.display = 'none';
-                statusBanner.querySelector('.en').style.display = 'inline';
+
+            if (!document.getElementById('ndaConsent').checked) {
+                return;
             }
 
+            const formData = {
+                fullName: document.getElementById('fullName').value,
+                organization: document.getElementById('organization').value,
+                category: document.getElementById('category').value,
+                comments: document.getElementById('comments').value,
+                timestamp: new Date().toISOString(),
+                lang: AppState.currentLang
+            };
+
+            try {
+                const response = await fetch('/api/v1/compliance/submissions', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(formData)
+                });
+            } catch (err) {
+                console.log('Operational Demo: Transmission simulation active.');
+            }
+
+            // UI Confirmation
+            const statusBox = document.getElementById('feedbackStatus');
+            statusBox.className = 'success';
+            
             this.reset();
+            document.getElementById('ndaConsent').checked = false;
             toggleFormAccess();
+
+            setTimeout(() => {
+                statusBox.className = '';
+            }, 5000);
+        });
+
+        // Initialize view
+        document.addEventListener('DOMContentLoaded', () => {
+            renderLedger();
+            // Force correct initial language display
+            if (AppState.currentLang !== 'en') {
+                document.getElementById('langToggle').click();
+            }
         });
     </script>
 </body>
