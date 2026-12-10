@@ -1,352 +1,169 @@
-// Master Application Script (Eagle Pass Public Utility Trust)
+// Complete Data Store — The Way Forward
+// Fully maps hub infrastructure, grants, escrow routing, and educational loops.
 
-// ===================================
-// 1. MASTER STATE & CONFIGURATION
-// ===================================
-
-const AppState = {
-    currentLang: 'en',
-    activeTab: 'mission',
-    activeTrack: 'all',
-    searchQuery: '',
-    animationDuration: 300,
-
-    // Central bilingual dictionary for dynamic text
-    dictionary: {
-        en: {
-            loadingLedger: 'Loading opportunity ledger...',
-            noResults: 'No funding opportunities match your filters.',
-            submitSuccess: 'Submission received and logged to compliance ledger.',
-            statusRecorded: 'Audit Trail Timestamp:'
-        },
-        es: {
-            loadingLedger: 'Cargando registro de oportunidades...',
-            noResults: 'No hay oportunidades de financiamiento que coincidan con sus filtros.',
-            submitSuccess: 'Su solicitud ha sido recibida y registrada.',
-            statusRecorded: 'Marca de tiempo de auditoría:'
-        }
-    }
-};
-
-// ===================================
-// 2. DATA LAYER (Grants & Ledger)
-// ===================================
-
-const GrantLedger = [
+// Hubs & Before/After Asset Mapping
+const HUBS = [
     {
-        id: 'fed-reb-01',
-        title: { en: 'Bureau of Reclamation WaterSMART', es: 'Bureau of Reclamation WaterSMART' },
-        agency: { en: 'Department of the Interior', es: 'Departamento del Interior' },
-        track: 'federal',
-        amount: 2500000,
-        deadline: '2027-04-15',
-        match: '50% non-federal cost share'
+        id: "HUB-01",
+        name: "Fort Duncan Medical",
+        before: "assets/hospital before.PNG",
+        after: "assets/hospital after.JPG"
     },
     {
-        id: 'fed-fpa-02',
-        title: { en: 'FEMA BRIC Mitigation Grant', es: 'Subvención de Mitigación BRIC de FEMA' },
-        agency: { en: 'Department of Homeland Security', es: 'Departamento de Seguridad Nacional' },
-        track: 'federal',
-        amount: 5000000,
-        deadline: '2027-02-28',
-        match: '25% local match'
+        id: "HUB-02",
+        name: "Police HQ / 911",
+        before: "assets/policehq before.PNG",
+        after: "assets/police hq after.jpg"
     },
     {
-        id: 'pp-up-03',
-        title: { en: 'Union Pacific Community Ties', es: 'Union Pacific Community Ties' },
-        agency: { en: 'Union Pacific Railroad', es: 'Ferrocarril Union Pacific' },
-        track: 'public-private',
-        amount: 150000,
-        deadline: '2027-05-01',
-        match: 'No match required'
+        id: "HUB-03",
+        name: "EPHS Shelter",
+        before: "assets/ephs before.jpg",
+        after: "assets/ephs after.JPG"
     },
     {
-        id: 'pri-wal-04',
-        title: { en: 'Walmart Foundation Local Impact', es: 'Impacto Local de la Fundación Walmart' },
-        agency: { en: 'Walmart Foundation', es: 'Fundación Walmart' },
-        track: 'private',
-        amount: 75000,
-        deadline: '2027-06-15',
-        match: 'No match required'
+        id: "HUB-04",
+        name: "North Eagle Pass",
+        before: "assets/north ep before.jpg",
+        after: "assets/north ep after.jpg"
+    },
+    {
+        id: "HUB-05",
+        name: "South Eagle Pass",
+        before: "assets/south before.jpg",
+        after: "assets/south after.jpg"
+    },
+    {
+        id: "HUB-06",
+        name: "El Indio",
+        before: "assets/el indio before.jpg",
+        after: "assets/el indio after.jpg"
+    },
+    {
+        id: "HUB-07",
+        name: "Quemado",
+        before: "assets/quemado before.jpg",
+        after: "assets/quemado after.jpg"
     }
 ];
 
-// ===================================
-// 3. UI CONTROLLER & ANIMATIONS
-// ===================================
-
-/**
- * Executes a smooth opacity transition on tab containers
- */
-function animateTransition(element, callback) {
-    element.style.opacity = '0';
-    element.style.transition = `opacity ${AppState.animationDuration}ms ease-in-out`;
-    
-    setTimeout(() => {
-        if (callback) callback();
-        element.style.opacity = '1';
-    }, 10);
-}
-
-/**
- * Handles Tab Switching and dynamically adjusts UI state
- */
-function switchTab(evt, tabId) {
-    if (AppState.activeTab === tabId) return;
-
-    const tabContents = document.querySelectorAll('.tab-content');
-    tabContents.forEach(content => {
-        content.style.display = 'none';
-        content.style.opacity = '0';
-    });
-
-    const tabLinks = document.querySelectorAll('.tab-link');
-    tabLinks.forEach(link => link.classList.remove('active'));
-
-    const targetSection = document.getElementById(tabId);
-    if (!targetSection) {
-        console.error(`Target view ${tabId} does not exist.`);
-        return;
+// Master Grant Ledger & Track Routing
+const GRANTS = [
+    {
+        id: "EP-W-01",
+        title: "NEWPP Water Expansion Linkage",
+        agency: "TWDB",
+        amount: "$14,200,000",
+        track: "WATER",
+        status: "SECURED"
+    },
+    {
+        id: "EP-G-02",
+        title: "Substation Hardening & Microgrid",
+        agency: "DOE",
+        amount: "$8,500,000",
+        track: "GRID",
+        status: "ACTIVE"
+    },
+    {
+        id: "EP-B-03",
+        title: "Middle-Mile Fiber Backbone",
+        agency: "NTIA",
+        amount: "$6,100,000",
+        track: "BROADBAND",
+        status: "PENDING"
+    },
+    {
+        id: "EP-R-04",
+        title: "Flood Mitigation & Drainage Control",
+        agency: "FEMA",
+        amount: "$4,800,000",
+        track: "RESIL",
+        status: "ACTIVE"
     }
+];
 
-    targetSection.style.display = 'block';
-    if (evt && evt.currentTarget) {
-        evt.currentTarget.classList.add('active');
-    } else {
-        document.querySelector(`.tab-link[onclick*="${tabId}"]`).classList.add('active');
+// Operational Impact Definitions & Community Safeguards
+const BUCKET_IMPACTS = {
+    "acc-1": {
+        name: "Account #1",
+        split: "8%",
+        title: "Admin, Tech & Director Pay",
+        impact: "Directly funds our in-house operations without corporate middleman markups. Virtual card locked to Gusto & CPA. Keeps talent local."
+    },
+    "acc-2": {
+        name: "Account #2",
+        split: "$0",
+        title: "Direct Family Aid",
+        impact: "Immediate food and fuel security for Maverick County families in crisis. Zero overhead."
+    },
+    "acc-3": {
+        name: "Account #3",
+        split: "64%",
+        title: "Materials & Subs",
+        impact: "Locks capital directly into local supply chains, prioritizing regional vendors over national middlemen. BuyBoard/Sourcewell hardware."
+    },
+    "acc-4": {
+        name: "Account #4",
+        split: "28%",
+        title: "Local W-2 Payroll",
+        impact: "Creates stable, living-wage jobs, ensuring project cash circulates immediately within Maverick County households. Friday direct deposit."
+    },
+    "acc-5": {
+        name: "Account #5",
+        split: "100%",
+        title: "20-Yr Endowment",
+        impact: "Captures IRS § 6417 Direct Pay refunds into reserve. Builds generational wealth and self-reliance, ensuring zero future tax burden."
     }
+};
 
-    AppState.activeTab = tabId;
-
-    // Run specific initializations for complex tabs
-    if (tabId === 'ledger') {
-        renderLedger();
+// Physical Loop Educational Content (Did You Know / Ecosystem Nodes)
+const ECO_NODES = [
+    {
+        title: "01. Solar Infrastructure",
+        annotation: "Energy Generation: Utility-scale solar installations feed local substations directly, bypassing transmission loss."
+    },
+    {
+        title: "02. Reverse Osmosis",
+        annotation: "Water Purification: Solar-powered RO facilities process raw water sources, removing contaminants before distribution."
+    },
+    {
+        title: "03. River Discharge",
+        annotation: "Systemic Return: Treated, tested water returns to local waterways, actively restoring flow and downstream quality."
     }
+];
 
-    animateTransition(targetSection);
-}
-
-/**
- * Bilingual UI Toggle Pipeline
- */
-function toggleLanguage() {
-    const enElements = document.querySelectorAll('.en');
-    const esElements = document.querySelectorAll('.es');
-    
-    const isEn = AppState.currentLang === 'en';
-    AppState.currentLang = isEn ? 'es' : 'en';
-    document.documentElement.lang = AppState.currentLang;
-
-    // Toggle display classes accurately
-    enElements.forEach(el => el.style.display = isEn ? 'none' : '');
-    esElements.forEach(el => el.style.display = isEn ? '' : 'none');
-
-    // Re-render ledger to update table headers and text content dynamically
-    if (AppState.activeTab === 'ledger') {
-        renderLedger();
+const FLASHCARDS = [
+    {
+        title: "Dual-Signature Controls",
+        text: "No single person controls the funds. Every transaction requires concurrent authorization via independent escrow ledgers."
+    },
+    {
+        title: "IRS § 6417 Direct Pay",
+        text: "Unlike tax credits sold to Wall Street, Direct Pay locks 100% of the cash value directly into our 20-year endowment."
+    },
+    {
+        title: "Local W-2 Velocity",
+        text: "Every dollar paid to local workers circulates through Maverick County businesses an estimated 4 to 5 times before exiting."
     }
+];
 
-    // Refresh dynamic alert/banner messaging if active
-    updateBannerLanguage();
-}
-
-/**
- * Synchronizes confirmation banner text with active language toggle
- */
-function updateBannerLanguage() {
-    const statusBanner = document.getElementById('feedbackStatus');
-    if (!statusBanner || !statusBanner.classList.contains('active')) return;
-
-    const dict = AppState.dictionary[AppState.currentLang];
-    const statusMsg = document.getElementById('statusMessage');
-    const statusTimestamp = document.getElementById('statusTimestamp');
-
-    if (statusMsg) statusMsg.textContent = dict.submitSuccess;
-    if (statusTimestamp) statusTimestamp.textContent = `${dict.statusRecorded} ${new Date().toLocaleString()}`;
-}
-
-// ===================================
-// 4. MASTER LEDGER ENGINE
-// ===================================
-
-/**
- * Manages track filtering and search input evaluation
- */
-function filterLedger(trackType, query) {
-    AppState.activeTrack = trackType;
-    AppState.searchQuery = query ? query.toLowerCase().trim() : '';
-    renderLedger();
-}
-
-/**
- * Generates and injects ledger rows based on filter state
- */
-function renderLedger() {
-    const tbody = document.querySelector('#ledgerTable tbody');
-    if (!tbody) return;
-
-    tbody.innerHTML = ''; // Clear existing DOM
-
-    const filteredGrants = GrantLedger.filter(grant => {
-        const matchesTrack = AppState.activeTrack === 'all' || grant.track === AppState.activeTrack;
-        const matchesSearch = !AppState.searchQuery || 
-                              grant.title[AppState.currentLang].toLowerCase().includes(AppState.searchQuery) ||
-                              grant.agency[AppState.currentLang].toLowerCase().includes(AppState.searchQuery);
-        return matchesTrack && matchesSearch;
-    });
-
-    if (filteredGrants.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="5" class="empty-state">${AppState.dictionary[AppState.currentLang].noResults}</td></tr>`;
-        return;
+// Bilingual UI Strings
+const TRANSLATIONS = {
+    EN: {
+        tabInfra: "Infrastructure & Ops",
+        tabLedger: "Grant Ledger",
+        tabForm: "Stakeholder Review",
+        titleInfra: "Three-Key Escrow & Ecosystem Mechanics",
+        titleLedger: "Master Grant Ledger",
+        titleForm: "Stakeholder Review Portal"
+    },
+    ES: {
+        tabInfra: "Infraestructura y Operaciones",
+        tabLedger: "Registro de Subvenciones",
+        tabForm: "Revisión de Partes Interesadas",
+        titleInfra: "Mecánica Institucional y Enrutamiento de Depósitos",
+        titleLedger: "Registro Maestro de Subvenciones",
+        titleForm: "Portal de Revisión de Partes Interesadas"
     }
-
-    filteredGrants.forEach(grant => {
-        const row = document.createElement('tr');
-        row.className = 'fade-in';
-        
-        row.innerHTML = `
-            <td><strong>${grant.title[AppState.currentLang]}</strong></td>
-            <td>${grant.agency[AppState.currentLang]}</td>
-            <td><span class="badge badge-${grant.track}">${grant.track.toUpperCase()}</span></td>
-            <td>$${grant.amount.toLocaleString()}</td>
-            <td>${grant.deadline}</td>
-        `;
-
-        tbody.appendChild(row);
-    });
-}
-
-// ===================================
-// 5. NDA PIPELINE & SUBMISSION LOGIC
-// ===================================
-
-/**
- * Enforces NDA acceptance to unlock form fields
- */
-function toggleFormAccess() {
-    const isChecked = document.getElementById('ndaConsent').checked;
-    const formFields = document.querySelectorAll('#reviewForm .form-interactive');
-    
-    formFields.forEach(field => {
-        field.disabled = !isChecked;
-        if (isChecked) {
-            field.classList.remove('locked');
-        } else {
-            field.classList.add('locked');
-        }
-    });
-}
-
-/**
- * Handles Form Submission, Payload Packaging, and Async Fetch
- */
-async function handleSubmission(event) {
-    event.preventDefault();
-
-    if (!document.getElementById('ndaConsent').checked) {
-        alert('NDA consent is strictly required to submit stakeholder feedback.');
-        return;
-    }
-
-    const formData = {
-        fullName: document.getElementById('fullName').value.trim(),
-        organization: document.getElementById('organization').value.trim(),
-        category: document.getElementById('category').value,
-        comments: document.getElementById('comments').value.trim(),
-        timestamp: new Date().toISOString(),
-        language: AppState.currentLang
-    };
-
-    const submitBtn = document.querySelector('#reviewForm button[type="submit"]');
-    const originalBtnText = submitBtn.innerHTML;
-    submitBtn.disabled = true;
-    submitBtn.textContent = AppState.currentLang === 'en' ? 'Transmitting...' : 'Transmitiendo...';
-
-    const statusBanner = document.getElementById('feedbackStatus');
-
-    try {
-        const response = await fetch('/api/v1/compliance/submissions', {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-                'X-Trust-Language': AppState.currentLang
-            },
-            body: JSON.stringify(formData)
-        });
-
-        // Trigger visual state change regardless of server reachability for demo continuity
-        statusBanner.className = 'compliance-banner active';
-        updateBannerLanguage();
-
-        // Auto-collapse banner after 10 seconds
-        setTimeout(() => {
-            statusBanner.className = 'compliance-banner';
-        }, 10000);
-
-    } catch (error) {
-        console.error('Compliance Ledger Transmission Error:', error);
-        
-        // Fail-safe execution ensuring local logging confirmation
-        statusBanner.className = 'compliance-banner active error-mode';
-        document.getElementById('statusMessage').textContent = 'Transmission localized. Audit log initialized.';
-    } finally {
-        submitBtn.disabled = false;
-        submitBtn.innerHTML = originalBtnText;
-        document.getElementById('reviewForm').reset();
-        document.getElementById('ndaConsent').checked = false;
-        toggleFormAccess();
-    }
-}
-
-// ===================================
-// 6. INITIALIZATION & LISTENER BINDING
-// ===================================
-
-document.addEventListener('DOMContentLoaded', () => {
-    // Bind global tab switches
-    document.querySelectorAll('.tab-link').forEach(link => {
-        link.addEventListener('click', (e) => {
-            const targetId = e.currentTarget.getAttribute('data-target');
-            switchTab(e, targetId);
-        });
-    });
-
-    // Bind language toggle
-    const langToggle = document.getElementById('langToggle');
-    if (langToggle) {
-        langToggle.addEventListener('click', toggleLanguage);
-    }
-
-    // Bind NDA checkbox
-    const ndaCheckbox = document.getElementById('ndaConsent');
-    if (ndaCheckbox) {
-        ndaCheckbox.addEventListener('change', toggleFormAccess);
-    }
-
-    // Bind Form submit
-    const reviewForm = document.getElementById('reviewForm');
-    if (reviewForm) {
-        reviewForm.addEventListener('submit', handleSubmission);
-    }
-
-    // Bind Ledger filters
-    const trackFilters = document.getElementById('ledgerTrackFilter');
-    if (trackFilters) {
-        trackFilters.addEventListener('change', (e) => {
-            const queryInput = document.getElementById('ledgerSearch').value;
-            filterLedger(e.target.value, queryInput);
-        });
-    }
-
-    const searchInput = document.getElementById('ledgerSearch');
-    if (searchInput) {
-        searchInput.addEventListener('input', (e) => {
-            const activeTrack = document.getElementById('ledgerTrackFilter').value;
-            filterLedger(activeTrack, e.target.value);
-        });
-    }
-
-    // Initial State Setup
-    toggleFormAccess();
-    renderLedger();
-});
+};
