@@ -3,233 +3,203 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Secondary Projects | The Way Forward</title>
-    <style>
-        :root {
-            --primary: #1A2833;
-            --accent: #E5A93B;
-            --surface: #F8F9FA;
-            --text-dark: #1E293B;
-            --text-light: #64748B;
-            --bg-dark: #0D1318;
-            --text-white: #FFFFFF;
-        }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-        }
-
-        body {
-            background-color: var(--surface);
-            color: var(--text-dark);
-            line-height: 1.6;
-            font-size: 16px;
-        }
-
-        .container {
-            max-width: 1000px;
-            margin: 0 auto;
-            padding: 0 20px;
-        }
-
-        /* Navigation */
-        nav {
-            background: var(--bg-dark);
-            color: var(--text-white);
-            padding: 20px 0;
-            border-bottom: 3px solid var(--accent);
-        }
-
-        nav .container {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .brand {
-            font-weight: 800;
-            font-size: 1.25rem;
-            letter-spacing: -0.5px;
-            color: var(--text-white);
-            text-decoration: none;
-        }
-
-        .nav-links {
-            list-style: none;
-            display: flex;
-            gap: 20px;
-        }
-
-        .nav-links a {
-            color: var(--text-white);
-            text-decoration: none;
-            font-size: 0.9rem;
-            font-weight: 500;
-            opacity: 0.8;
-            transition: opacity 0.2s;
-        }
-
-        .nav-links a:hover {
-            opacity: 1;
-        }
-
-        /* Header */
-        header {
-            padding: 60px 0;
-            background: #FFFFFF;
-            border-bottom: 1px solid #E2E8F0;
-        }
-
-        .section-tag {
-            font-size: 0.8rem;
-            font-weight: 700;
-            color: var(--accent);
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            display: block;
-            margin-bottom: 10px;
-        }
-
-        .section-title {
-            font-size: 2.5rem;
-            font-weight: 800;
-            letter-spacing: -0.5px;
-            color: var(--text-dark);
-            margin-bottom: 15px;
-        }
-
-        /* Project Grid */
-        .projects-section {
-            padding: 60px 0;
-        }
-
-        .projects-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 30px;
-        }
-
-        @media (max-width: 768px) {
-            .projects-grid {
-                grid-template-columns: 1fr;
-            }
-            .section-title {
-                font-size: 2rem;
-            }
-        }
-
-        .project-card {
-            background: #FFFFFF;
-            padding: 30px;
-            border-radius: 8px;
-            border-left: 4px solid var(--accent);
-            box-shadow: 0 4px 6px rgba(0,0,0,0.02);
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-        }
-
-        .project-card h3 {
-            font-size: 1.25rem;
-            margin-bottom: 15px;
-            color: var(--text-dark);
-        }
-
-        .project-card p {
-            font-size: 0.95rem;
-            color: var(--text-light);
-            margin-bottom: 20px;
-        }
-
-        .meta {
-            font-size: 0.85rem;
-            font-weight: 600;
-            color: var(--primary);
-            text-transform: uppercase;
-            background: rgba(229, 169, 59, 0.1);
-            padding: 5px 10px;
-            border-radius: 4px;
-            align-self: flex-start;
-        }
-
-        /* Footer */
-        footer {
-            background: var(--bg-dark);
-            color: var(--text-light);
-            padding: 40px 0;
-            text-align: center;
-            font-size: 0.9rem;
-            margin-top: 60px;
-        }
-    </style>
+    <title>Eagle Pass Public Utility Trust | Regional Initiative</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <nav>
-        <div class="container">
-            <a href="index.html" class="brand">THE WAY FORWARD</a>
-            <ul class="nav-links">
-                <li><a href="index.html">Back to Main Hub</a></li>
-            </ul>
-        </div>
-    </nav>
-
     <header>
-        <div class="container">
-            <span class="section-tag">Community Integration</span>
-            <h1 class="section-title">Secondary Infrastructure & Shared Space</h1>
-            <p style="color: var(--text-light); max-width: 700px;">Infrastructure isn't just about utility lines—it's about building space for the community. Here is how buffer lands and auxiliary assets are engineered for public benefit.</p>
+        <div class="header-container">
+            <h1>Eagle Pass Public Utility Trust</h1>
+            <nav aria-label="Main Navigation">
+                <ul>
+                    <li><a href="#mission" onclick="showTab('mission')" aria-current="page">Mission</a></li>
+                    <li><a href="#pillars" onclick="showTab('pillars')">Core Pillars</a></li>
+                    <li><a href="#impact" onclick="showTab('impact')">Measurable Impact</a></li>
+                    <li><a href="#community" onclick="showTab('community')">Community & Legacy</a></li>
+                </ul>
+                <button class="lang-toggle" onclick="toggleLanguage()" aria-label="Toggle language between English and Spanish">
+                    EN / <span style="opacity: 0.7;">ES</span>
+                </button>
+            </nav>
         </div>
     </header>
 
-    <section class="projects-section">
-        <div class="container">
-            <div class="projects-grid">
-                
-                <div class="project-card">
-                    <div>
-                        <h3>Rucker at the Border (Lakefront Recreation)</h3>
-                        <p>The solar microgrid buffer zones around the lake integrate directly into public recreation spaces. By positioning high-efficiency solar canopies over perimeter walkways and court areas, the project provides shade, security lighting, and dedicated sports zones without encroaching on the water's edge.</p>
-                    </div>
-                    <span class="meta">Dual-Use Infrastructure</span>
-                </div>
+    <main>
+        <!-- Mission Section -->
+        <section id="mission" class="tab-content active" aria-labelledby="mission-heading">
+            <h2 id="mission-heading" class="en">Institutional-Grade Infrastructure for Eagle Pass</h2>
+            <h2 id="mission-heading-es" class="es" style="display:none;">Infraestructura de Grado Institucional para Eagle Pass</h2>
+            
+            <p class="en">Deploying zero-tax, risk-insulated utility systems to secure our region's future. The Eagle Pass Public Utility Trust operates on a simple premise: critical infrastructure should strengthen the community without placing a financial burden on its residents.</p>
+            <p class="es" style="display:none;">Desplegando sistemas de servicios públicos de impuesto cero y aislados de riesgo para asegurar el futuro de nuestra región. El Fideicomiso de Servicios Públicos de Eagle Pass opera bajo una premisa simple: la infraestructura crítica debe fortalecer a la comunidad sin imponer una carga financiera a sus residentes.</p>
 
-                <div class="project-card">
-                    <div>
-                        <h3>Municipal Fleet Electrification</h3>
-                        <p>The surplus power generated by grid-balancing doesn't just offset electric bills—it directly fuels the maintenance fleet. Dedicated charging hubs within the water and road maintenance yards ensure operational vehicles run on locally generated power, slashing fuel overhead.</p>
-                    </div>
-                    <span class="meta">Operational Self-Sustainability</span>
-                </div>
+            <p class="en">By leveraging non-dilutive external capital, specialized engineering, and independent operational models, we deliver water security, grid resilience, and ecological restoration as a unified, permanent asset base.</p>
+            <p class="es" style="display:none;">Aprovechando capital externo no dilutivo, ingeniería especializada y modelos operativos independientes, entregamos seguridad hídrica, resiliencia de la red y restauración ecológica como una base de activos unificada y permanente.</p>
+        </section>
 
-                <div class="project-card">
-                    <div>
-                        <h3>Green Buffer Multi-Use Corridors</h3>
-                        <p>Buffer lands required for utility setbacks are engineered as accessible community greenways. Rather than fenced-off dirt lots, these zones utilize native drought-tolerant landscaping and perimeter paths, turning necessary zoning setbacks into functional town parkland.</p>
-                    </div>
-                    <span class="meta">Civic Value Capture</span>
-                </div>
+        <!-- Pillars Section -->
+        <section id="pillars" class="tab-content" aria-labelledby="pillars-heading">
+            <h2 id="pillars-heading" class="en">Our Core Pillars</h2>
+            <h2 id="pillars-heading-es" class="es" style="display:none;">Nuestros Pilares Fundamentales</h2>
+            
+            <p class="en">Our architecture is designed to address multiple municipal vulnerabilities simultaneously, turning systemic liabilities into localized strengths.</p>
+            <p class="es" style="display:none;">Nuestra arquitectura está diseñada para abordar múltiples vulnerabilidades municipales simultáneamente, convirtiendo pasivos sistémicos en fortalezas locales.</p>
 
-                <div class="project-card">
-                    <div>
-                        <h3>Distributed Water Access Points</h3>
-                        <p>By shifting to an osmosis loop, the system creates localized, high-purity water stations for municipal services. These access points reduce haul times for road crews and city maintenance, routing treated water efficiently across the district.</p>
-                    </div>
-                    <span class="meta">Resource Optimization</span>
-                </div>
+            <div class="pillar-grid">
+                <article class="pillar-card">
+                    <h3 class="en">Water Resilience</h3>
+                    <h3 class="es" style="display:none;">Resiliencia Hídrica</h3>
+                    <p class="en">Industrial-grade reverse osmosis secures municipal supply against drought and contamination. Paired with subsurface retention vaults and engineered stormwater drainage, we mitigate flood risks while routing clean water into managed recharge zones, ensuring every drop is captured.</p>
+                    <p class="es" style="display:none;">La ósmosis inversa de grado industrial asegura el suministro municipal contra sequías y contaminación. Junto con bóvedas de retención subterráneas y drenaje pluvial diseñado, mitigamos los riesgos de inundación mientras dirigimos agua limpia hacia zonas de recarga gestionadas, asegurando que cada gota sea capturada.</p>
+                </article>
 
+                <article class="pillar-card">
+                    <h3 class="en">Renewable Energy</h3>
+                    <h3 class="es" style="display:none;">Energía Renovable</h3>
+                    <p class="en">Decentralized solar microgrids and critical backup infrastructure ensure hospitals, emergency services, and primary utility nodes remain operational during grid failures. Non-exporting inverters prevent grid interference while driving long-term energy independence.</p>
+                    <p class="es" style="display:none;">Las microrredes solares descentralizadas y la infraestructura de respaldo crítica aseguran que los hospitales, servicios de emergencia y nodos de servicios públicos primarios permanezcan operativos durante fallas en la red. Los inversores sin exportación evitan la interferencia en la red mientras impulsan la independencia energética a largo plazo.</p>
+                </article>
+
+                <article class="pillar-card">
+                    <h3 class="en">Community Legacy</h3>
+                    <h3 class="es" style="display:none;">Legado Comunitario</h3>
+                    <p class="en">Multi-generational ecological restoration, lake revitalization, and active public spaces transform utility infrastructure into permanent, multi-purpose community assets. We replace transient contracting with local technical apprenticeships, ensuring wealth and expertise remain in Eagle Pass.</p>
+                    <p class="es" style="display:none;">La restauración ecológica multigeneracional, la revitalización de lagos y los espacios públicos activos transforman la infraestructura de servicios públicos en activos comunitarios permanentes y multipropósito. Reemplazamos la contratación transitoria con aprendizajes técnicos locales, asegurando que la riqueza y la experiencia permanezcan en Eagle Pass.</p>
+                </article>
             </div>
-        </div>
-    </section>
+        </section>
+
+        <!-- Impact Section -->
+        <section id="impact" class="tab-content" aria-labelledby="impact-heading">
+            <h2 id="impact-heading" class="en">Measurable Impact</h2>
+            <h2 id="impact-heading-es" class="es" style="display:none;">Impacto Medible</h2>
+            
+            <p class="en">Every deployment is tracked through an immutable, audit-ready data architecture. This ensures full transparency for grant providers, municipal partners, and the public.</p>
+            <p class="es" style="display:none;">Cada despliegue se rastrea a través de una arquitectura de datos inmutable y lista para auditorías. Esto garantiza una total transparencia para los proveedores de subvenciones, socios municipales y el público.</p>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th class="en">Metric</th><th class="es" style="display:none;">Métrica</th>
+                            <th class="en">Target</th><th class="es" style="display:none;">Objetivo</th>
+                            <th class="en">System Outcome</th><th class="es" style="display:none;">Resultado del Sistema</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>
+                                <strong class="en">Water Independence</strong>
+                                <strong class="es" style="display:none;">Independencia Hídrica</strong>
+                            </td>
+                            <td>100% Drought Resilience</td>
+                            <td>
+                                <span class="en">Protected Municipal Supply</span>
+                                <span class="es" style="display:none;">Suministro Municipal Protegido</span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <strong class="en">Grid Reliability</strong>
+                                <strong class="es" style="display:none;">Confiabilidad de la Red</strong>
+                            </td>
+                            <td>Zero Downtime</td>
+                            <td>
+                                <span class="en">Critical Infrastructure Redundancy</span>
+                                <span class="es" style="display:none;">Redundancia de Infraestructura Crítica</span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <strong class="en">Tax Burden</strong>
+                                <strong class="es" style="display:none;">Carga Fiscal</strong>
+                            </td>
+                            <td>
+                                <span class="en">0% Increase via Special Purpose Entity</span>
+                                <span class="es" style="display:none;">0% Aumento mediante Entidad de Propósito Especial</span>
+                            </td>
+                            <td>
+                                <span class="en">Self-Sustaining Utility Trust</span>
+                                <span class="es" style="display:none;">Fideicomiso de Servicios Públicos Autosuficiente</span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <strong class="en">Workforce Sustainability</strong>
+                                <strong class="es" style="display:none;">Sostenibilidad Laboral</strong>
+                            </td>
+                            <td>
+                                <span class="en">100% Local Apprenticeship Transition</span>
+                                <span class="es" style="display:none;">100% Transición de Aprendizaje Local</span>
+                            </td>
+                            <td>
+                                <span class="en">Permanent O&M Salaries</span>
+                                <span class="es" style="display:none;">Salarios Permanentes de Operación y Mantenimiento</span>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Community Section -->
+        <section id="community" class="tab-content" aria-labelledby="community-heading">
+            <h2 id="community-heading" class="en">Community & Intergenerational Legacy</h2>
+            <h2 id="community-heading-es" class="es" style="display:none;">Comunidad y Legado Intergeneracional</h2>
+            
+            <p class="en">Our commitment extends beyond engineering metrics. By integrating subsurface retention with surface-level ecological spaces, we create environments that serve public health, recreation, and local wildlife.</p>
+            <p class="es" style="display:none;">Nuestro compromiso se extiende más allá de las métricas de ingeniería. Al integrar la retención subterránea con espacios ecológicos a nivel de superficie, creamos entornos que sirven a la salud pública, la recreación y la vida silvestre local.</p>
+
+            <p class="en">The operational savings generated by lowering municipal utility costs are directly ring-fenced to fund local technical apprenticeships. This loop ensures that the children and future generations of Eagle Pass inherit both an indestructible infrastructure and a high-skilled, localized economy.</p>
+            <p class="es" style="display:none;">Los ahorros operativos generados al reducir los costos de servicios públicos municipales se destinan directamente a financiar aprendizajes técnicos locales. Este ciclo asegura que los niños y las generaciones futuras de Eagle Pass hereden tanto una infraestructura indestructible como una economía localizada de alta especialización.</p>
+        </section>
+    </main>
 
     <footer>
-        <div class="container">
-            <p>&copy; 2026 The Way Forward. Serving Eagle Pass, Quemado, and El Indio.</p>
+        <div class="footer-content">
+            <p class="en">&copy; 2026 Eagle Pass Public Utility Trust. All rights reserved. Engineering a permanent, self-sustaining future.</p>
+            <p class="es" style="display:none;">&copy; 2026 Fideicomiso de Servicios Públicos de Eagle Pass. Todos los derechos reservados. Diseñando un futuro permanente y autosuficiente.</p>
         </div>
     </footer>
 
+    <script>
+        function showTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            document.querySelectorAll('nav a').forEach(link => {
+                link.setAttribute('aria-current', 'false');
+            });
+
+            const targetTab = document.getElementById(tabId);
+            if (targetTab) {
+                targetTab.classList.add('active');
+            }
+            const activeLink = document.querySelector(`nav a[href="#${tabId}"]`);
+            if (activeLink) {
+                activeLink.setAttribute('aria-current', 'page');
+            }
+        }
+
+        function toggleLanguage() {
+            const enElements = document.querySelectorAll('.en');
+            const esElements = document.querySelectorAll('.es');
+            
+            const isSpanishVisible = esElements[0].style.display !== 'none';
+
+            if (isSpanishVisible) {
+                enElements.forEach(el => el.style.display = 'block');
+                esElements.forEach(el => el.style.display = 'none');
+            } else {
+                enElements.forEach(el => el.style.display = 'none');
+                esElements.forEach(el => el.style.display = 'block');
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            showTab('mission');
+        });
+    </script>
 </body>
 </html>
