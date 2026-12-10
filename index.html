@@ -37,11 +37,7 @@
         }
 
         /* Header & Nav */
-        header {<p class="jurisdiction">
-    Eagle Pass, Maverick County, Texas
-</p>```
-
-Style that `.jurisdiction` with a slightly smaller, lighter font to anchor the branding without competing with the main title.
+        header {
             background: var(--primary);
             color: #FFFFFF;
             padding: 2rem 0;
@@ -52,6 +48,15 @@ Style that `.jurisdiction` with a slightly smaller, lighter font to anchor the b
             display: flex;
             justify-content: space-between;
             align-items: center;
+        }
+
+        .jurisdiction {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--accent);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
         }
 
         .lang-toggle {
@@ -234,6 +239,7 @@ Style that `.jurisdiction` with a slightly smaller, lighter font to anchor the b
     <header>
         <div class="container header-content">
             <div>
+                <p class="jurisdiction">Eagle Pass, Maverick County, Texas</p>
                 <h1>
                     <span class="en">Eagle Pass Public Utility Trust</span>
                     <span class="es">Fideicomiso de Servicios Públicos de Eagle Pass</span>
