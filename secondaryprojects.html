@@ -1,209 +1,138 @@
-// MASTER TRACKS DATA ARCHITECTURE
-// Integrated Asset Mapping, Operational Ledgers, Environmental Loops, and Secondary Projects
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Way Forward, Inc. | Operational Portal</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
 
-const HUBS = [
-    {
-        id: "maverick-01",
-        name: "Eagle Pass Surface Water Station Alpha",
-        coordinates: ["28.7090° N", "100.5159° W"],
-        type: "INTAKE & TREATMENT",
-        status: "OPERATIONAL",
-        flowRateCFS: 14.2,
-        sensors: ["TURBIDITY_01", "PH_01", "CONDUCTIVITY_01"],
-        destination: "ro-plant-02"
-    },
-    {
-        id: "ro-plant-02",
-        name: "Maverick County Osmosis Hub Beta",
-        coordinates: ["28.7150° N", "100.5090° W"],
-        type: "DESAL & PURIFICATION",
-        status: "OPERATIONAL",
-        recoveryRate: 0.82,
-        powerDrawKW: 450,
-        destination: "river-discharge-03"
-    },
-    {
-        id: "river-discharge-03",
-        name: "Rio Grande Return & Recharge Node Gamma",
-        coordinates: ["28.7020° N", "100.5210° W"],
-        type: "ENVIRONMENTAL RETURN",
-        status: "OPERATIONAL",
-        tdsReductionPPM: 120,
-        flowVerification: "AUTOMATED_METRIC"
-    }
-];
+  <!-- Header / Navigation -->
+  <header class="site-header">
+    <div class="logo">The Way Forward, Inc.</div>
+    <nav aria-label="Main Navigation">
+      <button class="nav-tab active" data-target="tracks">Primary Tracks</button>
+      <button class="nav-tab" data-target="secondary-projects">Secondary Initiatives</button>
+    </nav>
+  </header>
 
-const GRANTS = [
-    {
-        id: "TWF-MRGDC-2026-001",
-        fewer: "MRGDC Regional Scale-Up",
-        title: "9-County Critical Environmental Infrastructure Blueprint",
-        amountTotal: 96050000,
-        category: "WATER_GRID",
-        status: "ACTIVE",
-        allocationBucket: "MATERIALS"
-    },
-    {
-        id: "TWF-IRSR-6417-09",
-        fewer: "IRS Direct Pay § 6417",
-        title: "Commercial Clean Vehicle & Solar Microgrid Credit",
-        amountTotal: 1250000,
-        category: "CLEAN_ENERGY",
-        status: "SECURED",
-        allocationBucket: "CAPITAL"
-    },
-    {
-        id: "TWF-EPA-SRF-04",
-        fewer: "EPA State Revolving Fund",
-        title: "Border Water Assurance & Pumping Rehabilitation",
-        amountTotal: 4500000,
-        category: "WATER_GRID",
-        status: "PENDING",
-        allocationBucket: "MATERIALS"
-    }
-];
+  <main>
+    <!-- Primary Tracks Section -->
+    <section id="tracks" class="section-container active">
+      <div class="section-header">
+        <h2>Regional Scale-Up &amp; Execution</h2>
+        <p>Maverick County &amp; MRGDC Infrastructure Corridors</p>
+      </div>
+      <!-- Primary Track Cards Go Here -->
+    </section>
 
-const BUCKET_IMPACTS = {
-    materials: {
-        label: "MATERIALS & CRITICAL INFRASTRUCTURE",
-        percentage: 0.64,
-        safeguard: "Strictly bound to physical assets—pipes, pumps, solar arrays, and SCADA telemetry hardware.",
-        prohibition: "ZERO funds allocated to executive salaries or indirect overhead."
-    },
-    payroll: {
-        label: "LOCAL W-2 FIELD PAYROLL",
-        percentage: 0.28,
-        safeguard: "Direct deployment of local Maverick County technicians, water plant operators, and paving crews.",
-        credentialCheck: "Verified against OSHA-10, FEMA NDEMU, EPA 2 CFR Part 200, and UT Arlington Safety standards."
-    },
-    admin: {
-        label: "ADMINISTRATIVE & COMPLIANCE CAP",
-        percentage: 0.08,
-        safeguard: "Capped strictly at 8% for third-party single audits, legal compliance, and ledger reconciliation.",
-        transparency: "Open-book accounting via Relay Financial architecture."
-    }
-};
+    <!-- Secondary Projects Section -->
+    <section id="secondary-projects" class="section-container">
+      <div class="section-header">
+        <h2>Secondary Infrastructure &amp; Scale-Up Initiatives</h2>
+        <p>Localized Resilience &amp; Operational Backing Layers</p>
+      </div>
 
-const ECO_NODES = [
-    {
-        id: "eco-solar",
-        title: "Photovoltaic Power Loop",
-        loopType: "ENERGY",
-        description: "Bifacial solar arrays offset daytime peak loads on reverse osmosis pumping nodes, reducing grid dependency.",
-        visualClass: "solar"
-    },
-    {
-        id: "eco-ro",
-        title: "Reverse Osmosis Hydro-Loop",
-        loopType: "WATER",
-        description: "Multi-stage membrane filtration treats raw Rio Grande diversions, separating brine for industrial reuse.",
-        visualClass: "ro"
-    },
-    {
-        id: "eco-river",
-        title: "Regulated Discharge & Recharge",
-        loopType: "ECOLOGICAL",
-        description: "Treated brine streams undergo mineral balancing prior to monitored return to maintain river baseline metrics.",
-        visualClass: "river"
-    }
-];
+      <div class="projects-grid">
+        <!-- Micro-Grid Storage Array -->
+        <article class="project-card" data-id="micro-grid-array">
+          <div class="card-header">
+            <span class="loc-tag">Eagle Pass East</span>
+            <span class="status-tag pulse-active">Phase 1 Engineering</span>
+          </div>
+          <h3>Micro-Grid Storage Array</h3>
+          <div class="budget-badge">$1.4M Allocation</div>
+          <p class="description">Distributed solar-plus-storage buffering critical utility infrastructure against grid volatility.</p>
+          <div class="specs-grid">
+            <div class="spec-item">
+              <span class="spec-label">Capacity</span>
+              <span class="spec-value">500kWh</span>
+            </div>
+            <div class="spec-item">
+              <span class="spec-label">Solar Ratio</span>
+              <span class="spec-value">100%</span>
+            </div>
+            <div class="spec-item">
+              <span class="spec-label">Grid Independence</span>
+              <span class="spec-value">7 days</span>
+            </div>
+          </div>
+          <div class="metrics-bar">
+            <span class="metric"><strong>42%</strong> peak demand</span>
+            <span class="metric highlight"><strong>$12,400/mo</strong> savings</span>
+          </div>
+          <div class="card-footer">
+            <button class="action-btn" data-modal="micro-grid-array">Inspect Specs</button>
+          </div>
+        </article>
 
-const FLASHCARDS = [
-    {
-        id: "fc-01",
-        title: "Zero Cash Match Strategy",
-        body: "Federal statutory authorities (such as USDA RD and EPA SRF provisions) allow public-private and non-profit entities to satisfy match requirements through third-party in-kind contributions and verified engineering assets rather than liquid cash."
-    },
-    {
-        id: "fc-02",
-        title: "Relay 5-Bucket Architecture",
-        body: "Automated programmatic escrow splits incoming capital instantly: 64% Materials, 28% Local W-2 Payroll, and 8% Admin Cap. Executive salaries are structurally locked out of direct aid and grant disbursements."
-    },
-    {
-        id: "fc-03",
-        title: "Everardo Moreno Field Protocol",
-        body: "All field deployments require dual-verification under EPA 2 CFR Part 200 guidelines, cross-referencing GPS telemetry, digital receipt capture, and OSHA-certified safety compliance before funds clear operational holds."
-    }
-];
+        <!-- Fleet Telemetry &amp; Dext Sync -->
+        <article class="project-card" data-id="fleet-telemetry-dext">
+          <div class="card-header">
+            <span class="loc-tag">Maverick County</span>
+            <span class="status-tag">Active Deployment</span>
+          </div>
+          <h3>Fleet Telemetry &amp; Dext Sync</h3>
+          <div class="budget-badge">$280K Allocation</div>
+          <p class="description">Real-time engine telemetry and automated expense routing paired with Dext for immediate field-to-ledger material tracking.</p>
+          <div class="specs-grid">
+            <div class="spec-item">
+              <span class="spec-label">Assets</span>
+              <span class="spec-value">14 Heavy</span>
+            </div>
+            <div class="spec-item">
+              <span class="spec-label">Sync</span>
+              <span class="spec-value">Real-time</span>
+            </div>
+            <div class="spec-item">
+              <span class="spec-label">Compliance</span>
+              <span class="spec-value">EPA 2 CFR 200</span>
+            </div>
+          </div>
+          <div class="metrics-bar">
+            <span class="metric"><strong>85%</strong> faster audit</span>
+            <span class="metric"><strong>0%</strong> lost receipts</span>
+          </div>
+          <div class="card-footer">
+            <button class="action-btn" data-modal="fleet-telemetry-dext">Inspect Specs</button>
+          </div>
+        </article>
 
-const TRANSLATIONS = {
-    en: {
-        navOps: "Operations",
-        navLedger: "Master Ledger",
-        navEco: "Ecosystem",
-        statusActive: "OPERATIONAL",
-        statusPending: "PENDING",
-        impactTitle: "Programmatic Impact Allocation"
-    },
-    es: {
-        navOps: "Operaciones",
-        navLedger: "Libro Mayor",
-        navEco: "Ecosistema",
-        statusActive: "OPERATIVO",
-        statusPending: "PENDIENTE",
-        impactTitle: "Asignación de Impacto Programático"
-    }
-};
+        <!-- Rural Broadband Middle-Mile -->
+        <article class="project-card" data-id="rural-broadband-middle">
+          <div class="card-header">
+            <span class="loc-tag">North Maverick Corridor</span>
+            <span class="status-tag">Permitting</span>
+          </div>
+          <h3>Rural Broadband Middle-Mile</h3>
+          <div class="budget-badge">$3.2M Allocation</div>
+          <p class="description">High-capacity fiber middle-mile linking remote pumping stations and educational outposts with redundant backhaul.</p>
+          <div class="specs-grid">
+            <div class="spec-item">
+              <span class="spec-label">Fiber</span>
+              <span class="spec-value">28 mi</span>
+            </div>
+            <div class="spec-item">
+              <span class="spec-label">Latency</span>
+              <span class="spec-value">&lt; 4ms</span>
+            </div>
+            <div class="spec-item">
+              <span class="spec-label">Uptime</span>
+              <span class="spec-value">99.99%</span>
+            </div>
+          </div>
+          <div class="metrics-bar">
+            <span class="metric"><strong>12</strong> facilities</span>
+            <span class="metric">Dual-ring redundancy</span>
+          </div>
+          <div class="card-footer">
+            <button class="action-btn" data-modal="rural-broadband-middle">Inspect Specs</button>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
 
-// SECONDARY PROJECTS ARCHITECTURE
-const SECONDARY_PROJECTS = [
-    {
-        id: "sec-01",
-        title: "Micro-Grid Storage Array",
-        category: "GRID RESILIENCE",
-        location: "Maverick County Substation B",
-        status: "ACTIVE",
-        allocation: 350000,
-        description: "Industrial battery backup integration paired with localized solar generation to stabilize critical water pumping nodes during grid fluctuations.",
-        metrics: {
-            capacity: "500 kWh",
-            uptimeTarget: "99.99%",
-            partner: "Eagle Pass Utility Trust"
-        },
-        animation: {
-            entrance: "slide-up-fade",
-            pulseRate: "2s",
-            accentBorder: "var(--accent-orange)"
-        }
-    },
-    {
-        id: "sec-02",
-        title: "Fleet Telemetry & Dext Sync",
-        category: "OPERATIONAL COMPLIANCE",
-        location: "Field Operations Fleet",
-        status: "ACTIVE",
-        allocation: 120000,
-        description: "Automated GPS and receipt capture integration locking field expenditure data directly to Relay and QuickBooks for real-time audit readiness.",
-        metrics: {
-            unitsConnected: "14 Vehicles",
-            syncFrequency: "Real-Time / Dext",
-            complyStandard: "EPA 2 CFR Part 200"
-        },
-        animation: {
-            entrance: "slide-up-fade",
-            pulseRate: "3s",
-            accentBorder: "var(--bucket-blue)"
-        }
-    },
-    {
-        id: "sec-03",
-        title: "Rural Broadband Middle-Mile",
-        category: "CONNECTIVITY",
-        location: "Rio Grande Sector Corridor",
-        status: "PENDING",
-        allocation: 2100000,
-        description: "High-speed fiber and fixed-wireless relay deployment ensuring operational telemetry and emergency communication across unserved county pockets.",
-        metrics: {
-            coverageRadius: "45 sq miles",
-            latency: "< 15ms",
-            fiberBackbone: "128 Dark Fiber"
-        },
-        animation: {
-            entrance: "slide-up-fade",
-            pulseRate: "4s",
-            accentBorder: "var(--bucket-purple)"
-        }
-    }
-];
-
-export { HUBS, GRANTS, BUCKET_IMPACTS, ECO_NODES, FLASHCARDS, TRANSLATIONS, SECONDARY_PROJECTS };
+  <script src="app.js"></script>
+</body>
+</html>
