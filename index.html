@@ -3,350 +3,337 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Eagle Pass Public Utility Trust</title>
-    <<style>
-        :root {
-            --primary: #1a365d;
-            --accent: #008080;
-            --text-color: #2d3748;
-            --bg-light: #f7fafc;
-            --bg-card: #ffffff;
-            --border-color: #cbd5e0;
+    <title>Public Portal | Eagle Pass Public Utility Trust</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Targeted structural styles for the review section */
+        .nda-box {
+            background-color: var(--surface-secondary, #f8f9fa);
+            border: 1px solid var(--border-color, #e2e8f0);
+            border-radius: var(--radius-md, 8px);
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            max-height: 250px;
+            overflow-y: auto;
+            font-size: 0.9rem;
         }
 
-        body {
-            font-family: 'Helvetica Neue', Arial, sans-serif;
-            line-height: 1.6;
-            color: var(--text-color);
-            margin: 0;
-            padding: 0;
-            background-color: var(--bg-light);
-        }
-
-        header {
+        .feedback-form {
             display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 1.5rem 5%;
-            background-color: var(--primary);
-            color: white;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-        }
-
-        header h1 {
-            margin: 0;
-            font-size: 1.5rem;
-            letter-spacing: 0.5px;
-        }
-
-        nav {
-            display: flex;
-            align-items: center;
-            gap: 2rem;
-        }
-
-        nav ul {
-            display: flex;
-            list-style: none;
+            flex-direction: column;
             gap: 1.5rem;
-            margin: 0;
-            padding: 0;
         }
 
-        nav a {
-            color: white;
-            text-decoration: none;
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .form-group label {
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .form-group input, 
+        .form-group select, 
+        .form-group textarea {
+            padding: 0.75rem;
+            border: 1px solid var(--border-color, #cbd5e1);
+            border-radius: var(--radius-sm, 6px);
+            font-family: inherit;
+        }
+
+        .submit-btn {
+            background-color: var(--accent-primary, #1e3a8a);
+            color: #ffffff;
+            padding: 0.875rem 1.75rem;
+            border: none;
+            border-radius: var(--radius-sm, 6px);
             font-weight: 600;
             cursor: pointer;
-            transition: color 0.3s ease;
+            align-self: flex-start;
+            transition: background-color 0.2s;
         }
 
-        nav a:hover {
-            color: var(--accent);
+        .submit-btn:disabled {
+            background-color: #cbd5e1;
+            cursor: not-allowed;
         }
 
-        .lang-toggle {
-            cursor: pointer;
-            background-color: var(--accent);
-            color: white;
-            padding: 10px 20px;
-            border: none;
-            border-radius: 4px;
-            font-weight: bold;
-            font-size: 0.9rem;
-            transition: background-color 0.3s ease;
-        }
-
-        .lang-toggle:hover {
-            background-color: #005f5f;
-        }
-
-        section {
-            padding: 5rem 10%;
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-
-        .tab-buttons {
+        .checkbox-group {
             display: flex;
-            gap: 10px;
-            margin-bottom: 2rem;
-            border-bottom: 2px solid var(--border-color);
-            padding-bottom: 1rem;
-        }
-
-        .tab-btn {
-            padding: 12px 24px;
-            border: none;
-            background-color: #e2e8f0;
-            color: var(--text-color);
+            align-items: flex-start;
+            gap: 0.75rem;
             cursor: pointer;
-            border-radius: 4px 4px 0 0;
-            font-weight: bold;
-            transition: all 0.3s ease;
         }
 
-        .tab-btn.active, .tab-btn:hover {
-            background-color: var(--primary);
-            color: white;
+        .checkbox-group input {
+            margin-top: 0.2rem;
         }
 
-        .tab-content {
+        #feedbackStatus {
+            margin-top: 1rem;
+            padding: 1rem;
+            border-radius: var(--radius-sm, 6px);
             display: none;
-            background-color: var(--bg-card);
-            padding: 3rem;
-            border-radius: 0 8px 8px 8px;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
-            animation: fadeIn 0.5s ease;
         }
 
-        .tab-content.active {
+        #feedbackStatus.success {
             display: block;
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        h2 {
-            font-size: 2rem;
-            color: var(--primary);
-            margin-top: 0;
-            margin-bottom: 1.5rem;
-        }
-
-        h3 {
-            font-size: 1.5rem;
-            color: var(--accent);
-            margin-top: 2rem;
-            margin-bottom: 1rem;
-        }
-
-        p {
-            margin-bottom: 1.5rem;
-            font-size: 1.1rem;
-        }
-
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            margin-top: 2rem;
-            background-color: white;
-        }
-
-        th, td {
-            text-align: left;
-            padding: 16px;
-            border-bottom: 1px solid var(--border-color);
-        }
-
-        th {
-            background-color: #edf2f7;
-            color: var(--primary);
-            font-weight: bold;
-        }
-
-        .pillar-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem;
-            margin-top: 2rem;
-        }
-
-        .pillar-card {
-            background: #f7fafc;
-            padding: 2rem;
-            border-left: 4px solid var(--accent);
-            border-radius: 0 8px 8px 0;
-        }
-
-        footer {
-            background-color: var(--primary);
-            color: white;
-            text-align: center;
-            padding: 2rem;
-            margin-top: 5rem;
-            font-size: 0.9rem;
-        }
-
-        .es {
-            display: none;
+            background-color: #d1fae5;
+            color: #065f46;
+            border: 1px solid #10b981;
         }
     </style>
 </head>
 <body>
 
-    <header>
-        <h1>Eagle Pass Public Utility Trust</h1>
-        <nav>
-            <ul>
-                <li><a onclick="showTab('mission')">Mission</a></li>
-                <li><a onclick="showTab('pillars')">Core Pillars</a></li>
-                <li><a onclick="showTab('impact')">Measurable Impact</a></li>
-                <li><a onclick="showTab('community')">Community & Legacy</a></li>
-            </ul>
-            <button class="lang-toggle" onclick="toggleLanguage()">EN / <span style="opacity: 0.7;">ES</span></button>
+    <!-- Top Utility Bar -->
+    <header class="trust-header">
+        <div class="header-content">
+            <div>
+                <h1>Eagle Pass Public Utility Trust</h1>
+                <p class="subtitle en">Infrastructure Portal & Grant Strategy</p>
+                <p class="subtitle es">Portal de Infraestructura y Estrategia de Subvenciones</p>
+            </div>
+            <div class="header-controls">
+                <span class="badge badge-active en">Enterprise Portal</span>
+                <span class="badge badge-active es" style="display: none;">Portal Empresarial</span>
+                <button class="nav-btn active" onclick="toggleLanguage()">EN / ES</button>
+            </div>
+        </div>
+        
+        <!-- Tab Navigation -->
+        <nav class="tab-nav" aria-label="Main Navigation">
+            <button class="tab-link active" onclick="switchTab(event, 'mission')">
+                <span class="en">Mission</span>
+                <span class="es" style="display: none;">Misión</span>
+            </button>
+            <button class="tab-link" onclick="switchTab(event, 'pillars')">
+                <span class="en">Core Pillars</span>
+                <span class="es" style="display: none;">Pilares</span>
+            </button>
+            <button class="tab-link" onclick="switchTab(event, 'impact')">
+                <span class="en">Measurable Impact</span>
+                <span class="es" style="display: none;">Impacto</span>
+            </button>
+            <button class="tab-link" onclick="switchTab(event, 'legacy')">
+                <span class="en">Community & Legacy</span>
+                <span class="es" style="display: none;">Comunidad</span>
+            </button>
+            <button class="tab-link" onclick="switchTab(event, 'stakeholder-review')">
+                <span class="en">Stakeholder Review</span>
+                <span class="es" style="display: none;">Revisión de Interesados</span>
+            </button>
         </nav>
     </header>
 
-    <main>
-        <!-- Mission Section -->
-        <section id="mission" class="tab-content active">
-            <h2 class="en">Institutional-Grade Infrastructure for Eagle Pass</h2>
-            <h2 class="es" style="display:none;">Infraestructura de Grado Institucional para Eagle Pass</h2>
-            
-            <p class="en">Deploying zero-tax, risk-insulated utility systems to secure our region's future. The Eagle Pass Public Utility Trust operates on a simple premise: critical infrastructure should strengthen the community without placing a financial burden on its residents.</p>
-            <p class="es" style="display:none;">Desplegando sistemas de servicios públicos de impuesto cero y aislados de riesgo para asegurar el futuro de nuestra región. El Fideicomiso de Servicios Públicos de Eagle Pass opera bajo una premisa simple: la infraestructura crítica debe fortalecer a la comunidad sin imponer una carga financiera a sus residentes.</p>
-
-            <p class="en">By leveraging non-dilutive external capital, specialized engineering, and independent operational models, we deliver water security, grid resilience, and ecological restoration as a unified, permanent asset base.</p>
-            <p class="es" style="display:none;">Aprovechando capital externo no dilutivo, ingeniería especializada y modelos operativos independientes, entregamos seguridad hídrica, resiliencia de la red y restauración ecológica como una base de activos unificada y permanente.</p>
+    <main class="main-container">
+        <!-- MISSION TAB -->
+        <section id="mission" class="tab-content">
+            <h2 class="en">Institutional Mandate</h2>
+            <h2 class="es" style="display: none;">Mandato Institucional</h2>
+            <p class="en">The Eagle Pass Public Utility Trust governs critical municipal infrastructure to ensure long-term resilience, economic growth, and cross-border security.</p>
+            <p class="es" style="display: none;">El Fideicomiso de Servicios Públicos de Eagle Pass administra la infraestructura municipal crítica para garantizar la resiliencia a largo plazo, el crecimiento económico y la seguridad transfronteriza.</p>
         </section>
 
-        <!-- Pillars Section -->
-        <section id="pillars" class="tab-content">
-            <h2 class="en">Our Core Pillars</h2>
-            <h2 class="es" style="display:none;">Nuestros Pilares Fundamentales</h2>
-            <p class="en">Our architecture is designed to address multiple municipal vulnerabilities simultaneously, turning systemic liabilities into localized strengths.</p>
-            <p class="es" style="display:none;">Nuestra arquitectura está diseñada para abordar múltiples vulnerabilidades municipales simultáneamente, convirtiendo pasivos sistémicos en fortalezas locales.</p>
+        <!-- PILLARS TAB -->
+        <section id="pillars" class="tab-content" style="display: none;">
+            <h2 class="en">Strategic Infrastructure Pillars</h2>
+            <h2 class="es" style="display: none;">Pilares Estratégicos de Infraestructura</h2>
+            <ul>
+                <li class="en"><strong>Water Resilience:</strong> Reverse osmosis and stormwater management.</li>
+                <li class="en"><strong>Renewable Energy:</strong> Solar microgrids and critical backup.</li>
+                <li class="en"><strong>Community Legacy:</strong> Ecological restoration and apprenticeships.</li>
+                <li class="es" style="display: none;"><strong>Resiliencia Hídrica:</strong> Ósmosis inversa y gestión de aguas pluviales.</li>
+                <li class="es" style="display: none;"><strong>Energía Renovable:</strong> Microrredes solares y respaldo crítico.</li>
+                <li class="es" style="display: none;"><strong>Legado Comunitario:</strong> Restauración ecológica y programas de aprendizaje.</li>
+            </ul>
+        </section>
 
-            <div class="pillar-grid">
-                <div class="pillar-card">
-                    <h3 class="en">Water Resilience</h3>
-                    <h3 class="es" style="display:none;">Resiliencia Hídrica</h3>
-                    <p class="en">Industrial-grade reverse osmosis secures municipal supply against drought and contamination. Paired with subsurface retention vaults and engineered stormwater drainage, we mitigate flood risks while routing clean water into managed recharge zones, ensuring every drop is captured.</p>
-                    <p class="es" style="display:none;">La ósmosis inversa de grado industrial asegura el suministro municipal contra sequías y contaminación. Junto con bóvedas de retención subterráneas y drenaje pluvial diseñado, mitigamos los riesgos de inundación mientras dirigimos agua limpia hacia zonas de recarga gestionadas, asegurando que cada gota sea capturada.</p>
-                </div>
+        <!-- IMPACT TAB -->
+        <section id="impact" class="tab-content" style="display: none;">
+            <h2 class="en">Measurable Impact Metrics</h2>
+            <h2 class="es" style="display: none;">Métricas de Impacto Medibles</h2>
+            <p class="en">Tracking capacity expansion, emission reductions, and local workforce integration.</p>
+            <p class="es" style="display: none;">Seguimiento de la expansión de la capacidad, reducción de emisiones e integración de la fuerza laboral local.</p>
+        </section>
 
-                <div class="pillar-card">
-                    <h3 class="en">Renewable Energy</h3>
-                    <h3 class="es" style="display:none;">Energía Renovable</h3>
-                    <p class="en">Decentralized solar microgrids and critical backup infrastructure ensure hospitals, emergency services, and primary utility nodes remain operational during grid failures. Non-exporting inverters prevent grid interference while driving long-term energy independence.</p>
-                    <p class="es" style="display:none;">Las microrredes solares descentralizadas y la infraestructura de respaldo crítica aseguran que los hospitales, servicios de emergencia y nodos de servicios públicos primarios permanezcan operativos durante fallas en la red. Los inversores sin exportación evitan la interferencia en la red mientras impulsan la independencia energética a largo plazo.</p>
-                </div>
+        <!-- LEGACY TAB -->
+        <section id="legacy" class="tab-content" style="display: none;">
+            <h2 class="en">Community Legacy</h2>
+            <h2 class="es" style="display: none;">Legado Comunitario</h2>
+            <p class="en">Integrating ecological restoration with technical apprenticeship pipelines.</p>
+            <p class="es" style="display: none;">Integración de la restauración ecológica con canales de aprendizaje técnico.</p>
+        </section>
 
-                <div class="pillar-card">
-                    <h3 class="en">Community Legacy</h3>
-                    <h3 class="es" style="display:none;">Legado Comunitario</h3>
-                    <p class="en">Multi-generational ecological restoration, lake revitalization, and active public spaces transform utility infrastructure into permanent, multi-purpose community assets. We replace transient contracting with local technical apprenticeships, ensuring wealth and expertise remain in Eagle Pass.</p>
-                    <p class="es" style="display:none;">La restauración ecológica multigeneracional, la revitalización de lagos y los espacios públicos activos transforman la infraestructura de servicios públicos en activos comunitarios permanentes y multipropósito. Reemplazamos la contratación transitoria con aprendizajes técnicos locales, asegurando que la riqueza y la experiencia permanezcan en Eagle Pass.</p>
-                </div>
+        <!-- NEW STAKEHOLDER REVIEW TAB -->
+        <section id="stakeholder-review" class="tab-content" style="display: none;">
+            <h2 class="en">Stakeholder Review & Compliance</h2>
+            <h2 class="es" style="display: none;">Revisión de Interesados y Cumplimiento</h2>
+            
+            <p class="en">
+                Reviewing master infrastructure data requires adherence to confidentiality protocols regarding municipal financial ledgers and utility engineering specifications. 
+                Please accept the Non-Disclosure Agreement (NDA) to unlock the inquiry and feedback module.
+            </p>
+            <p class="es" style="display: none;">
+                La revisión de los datos maestros de infraestructura requiere el cumplimiento de protocolos de confidencialidad con respecto a los libros financieros municipales y las especificaciones de ingeniería de servicios públicos. 
+                Por favor, acepte el Acuerdo de Confidencialidad (NDA) para desbloquear el módulo de consultas y comentarios.
+            </p>
+
+            <!-- NDA Text Box -->
+            <div class="nda-box">
+                <h3 class="en">Non-Disclosure & Confidentiality Agreement</h3>
+                <h3 class="es" style="display: none;">Acuerdo de Confidencialidad y No Divulgación</h3>
+                
+                <p class="en">
+                    <strong>1. Scope of Confidentiality:</strong> The recipient acknowledges that the financial frameworks, grant matrices, and engineering specifications contained herein are proprietary to the Eagle Pass Public Utility Trust. 
+                    <br><br>
+                    <strong>2. Authorized Use:</strong> Information accessed through this portal is strictly for municipal governance, regulatory oversight, and authorized stakeholder review. Any external distribution requires explicit written consent from the Board of Trustees.
+                    <br><br>
+                    <strong>3. Compliance:</strong> All reviews are logged for audit readiness and municipal compliance purposes.
+                </p>
+                <p class="es" style="display: none;">
+                    <strong>1. Alcance de la Confidencialidad:</strong> El destinatario reconoce que los marcos financieros, las matrices de subvenciones y las especificaciones de ingeniería aquí contenidas son propiedad del Fideicomiso de Servicios Públicos de Eagle Pass. 
+                    <br><br>
+                    <strong>2. Uso Autorizado:</strong> La información a la que se accede a través de este portal es estrictamente para la gobernanza municipal, la supervisión regulatoria y la revisión autorizada de las partes interesadas. Cualquier distribución externa requiere el consentimiento expreso por escrito de la Junta Directiva.
+                    <br><br>
+                    <strong>3. Cumplimiento:</strong> Todas las revisiones se registran para fines de preparación para auditorías y cumplimiento municipal.
+                </p>
             </div>
-        </section>
 
-        <!-- Impact Section -->
-        <section id="impact" class="tab-content">
-            <h2 class="en">Measurable Impact</h2>
-            <h2 class="es" style="display:none;">Impacto Medible</h2>
-            
-            <p class="en">Every deployment is tracked through an immutable, audit-ready data architecture. This ensures full transparency for grant providers, municipal partners, and the public.</p>
-            <p class="es" style="display:none;">Cada despliegue se rastrea a través de una arquitectura de datos inmutable y lista para auditorías. Esto garantiza una total transparencia para los proveedores de subvenciones, socios municipales y el público.</p>
+            <!-- NDA Checkbox -->
+            <label class="checkbox-group">
+                <input type="checkbox" id="ndaConsent" onchange="toggleFormAccess()">
+                <span class="en">I accept the Non-Disclosure Agreement terms and confirm my role as an authorized stakeholder.</span>
+                <span class="es" style="display: none;">Acepto los términos del Acuerdo de Confidencialidad y confirmo mi rol como parte interesada autorizada.</span>
+            </label>
 
-            <table>
-                <thead>
-                    <tr>
-                        <th class="en">Metric</th><th class="es" style="display:none;">Métrica</th>
-                        <th class="en">Target</th><th class="es" style="display:none;">Objetivo</th>
-                        <th class="en">System Outcome</th><th class="es" style="display:none;">Resultado del Sistema</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td class="en">Water Independence</td><td class="es" style="display:none;">Independencia Hídrica</td>
-                        <td class="en">100% Drought Resilience</td><td class="es" style="display:none;">100% Resiliencia a Sequías</td>
-                        <td class="en">Protected Municipal Supply</td><td class="es" style="display:none;">Suministro Municipal Protegido</td>
-                    </tr>
-                    <tr>
-                        <td class="en">Grid Reliability</td><td class="es" style="display:none;">Confiabilidad de la Red</td>
-                        <td class="en">Zero Downtime</td><td class="es" style="display:none;">Cero Tiempo de Inactividad</td>
-                        <td class="en">Critical Infrastructure Redundancy</td><td class="es" style="display:none;">Redundancia de Infraestructura Crítica</td>
-                    </tr>
-                    <tr>
-                        <td class="en">Tax Burden</td><td class="es" style="display:none;">Carga Fiscal</td>
-                        <td class="en">0% Increase via Special Purpose Entity</td><td class="es" style="display:none;">0% Aumento mediante Entidad de Propósito Especial</td>
-                        <td class="en">Self-Sustaining Utility Trust</td><td class="es" style="display:none;">Fideicomiso de Servicios Públicos Autosuficiente</td>
-                    </tr>
-                    <tr>
-                        <td class="en">Workforce Sustainability</td><td class="es" style="display:none;">Sostenibilidad Laboral</td>
-                        <td class="en">100% Local Apprenticeship Transition</td><td class="es" style="display:none;">100% Transición de Aprendizaje Local</td>
-                        <td class="en">Permanent O&M Salaries</td><td class="es" style="display:none;">Salarios Permanentes de Operación y Mantenimiento</td>
-                    </tr>
-                </tbody>
-            </table>
-        </section>
+            <!-- Feedback & Inquiry Form -->
+            <form class="feedback-form" id="reviewForm" style="margin-top: 2rem;">
+                <h3 class="en">Submit Questions, Comments, or Concerns</h3>
+                <h3 class="es" style="display: none;">Enviar Preguntas, Comentarios o Inquietudes</h3>
 
-        <!-- Community Section -->
-        <section id="community" class="tab-content">
-            <h2 class="en">Community & Intergenerational Legacy</h2>
-            <h2 class="es" style="display:none;">Comunidad y Legado Intergeneracional</h2>
-            
-            <p class="en">Our commitment extends beyond engineering metrics. By integrating subsurface retention with surface-level ecological spaces, we create environments that serve public health, recreation, and local wildlife.</p>
-            <p class="es" style="display:none;">Nuestro compromiso se extiende más allá de las métricas de ingeniería. Al integrar la retención subterránea con espacios ecológicos a nivel de superficie, creamos entornos que sirven a la salud pública, la recreación y la vida silvestre local.</p>
+                <div class="form-group">
+                    <label for="fullName">
+                        <span class="en">Full Name</span>
+                        <span class="es" style="display: none;">Nombre Completo</span>
+                    </label>
+                    <input type="text" id="fullName" required disabled>
+                </div>
 
-            <p class="en">The operational savings generated by lowering municipal utility costs are directly ring-fenced to fund local technical apprenticeships. This loop ensures that the children and future generations of Eagle Pass inherit both an indestructible infrastructure and a high-skilled, localized economy.</p>
-            <p class="es" style="display:none;">Los ahorros operativos generados al reducir los costos de servicios públicos municipales se destinan directamente a financiar aprendizajes técnicos locales. Este ciclo asegura que los niños y las generaciones futuras de Eagle Pass hereden tanto una infraestructura indestructible como una economía localizada de alta especialización.</p>
+                <div class="form-group">
+                    <label for="organization">
+                        <span class="en">Organization</span>
+                        <span class="es" style="display: none;">Agencia / Organización</span>
+                    </label>
+                    <input type="text" id="organization" required disabled>
+                </div>
+
+                <div class="form-group">
+                    <label for="category">
+                        <span class="en">Inquiry Type</span>
+                        <span class="es" style="display: none;">Tipo de Consulta</span>
+                    </label>
+                    <select id="category" required disabled>
+                        <option value="" disabled selected>-- Select / Seleccionar --</option>
+                        <option value="question">
+                            <span class="en">Question</span>
+                            <span class="es">Pregunta</span>
+                        </option>
+                        <option value="comment">
+                            <span class="en">Comment</span>
+                            <span class="es">Comentario</span>
+                        </option>
+                        <option value="concern">
+                            <span class="en">Concern</span>
+                            <span class="es">Inquietud</span>
+                        </option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="comments">
+                        <span class="en">Details</span>
+                        <span class="es" style="display: none;">Detalles</span>
+                    </label>
+                    <textarea id="comments" rows="5" required disabled></textarea>
+                </div>
+
+                <button type="submit" class="submit-btn" id="submitBtn" disabled>
+                    <span class="en">Submit Review</span>
+                    <span class="es" style="display: none;">Enviar Revisión</span>
+                </button>
+            </form>
+
+            <div id="feedbackStatus" role="alert">
+                <span class="en">Submission recorded for municipal compliance audit.</span>
+                <span class="es" style="display: none;">Envío registrado para auditoría de cumplimiento municipal.</span>
+            </div>
         </section>
     </main>
 
-    <footer>
-        <p class="en">&copy; 2026 Eagle Pass Public Utility Trust. All rights reserved. Engineering a permanent, self-sustaining future.</p>
-        <p class="es" style="display:none;">&copy; 2026 Fideicomiso de Servicios Públicos de Eagle Pass. Todos los derechos reservados. Diseñando un futuro permanente y autosuficiente.</p>
-    </footer>
-
     <script>
-        function showTab(tabId) {
-            // Remove active class from all tabs and buttons
-            document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
-            document.querySelectorAll('nav a').forEach(link => link.style.color = 'white');
-
-            // Add active class to target tab
-            const targetTab = document.getElementById(tabId);
-            if (targetTab) {
-                targetTab.classList.add('active');
-            }
-        }
-
+        // Language Toggle
         function toggleLanguage() {
             const enElements = document.querySelectorAll('.en');
             const esElements = document.querySelectorAll('.es');
-            
-            // Determine current state based on first element
-            const isSpanishVisible = esElements[0].style.display !== 'none';
+            const isEn = enElements[0].style.display !== 'none';
 
-            if (isSpanishVisible) {
-                // Switch to English
-                enElements.forEach(el => el.style.display = 'block');
-                esElements.forEach(el => el.style.display = 'none');
-            } else {
-                // Switch to Spanish
+            if (isEn) {
                 enElements.forEach(el => el.style.display = 'none');
-                esElements.forEach(el => el.style.display = 'block');
+                esElements.forEach(el => el.style.display = el.tagName === 'LI' ? 'list-item' : 'block');
+                document.documentElement.lang = 'es';
+            } else {
+                esElements.forEach(el => el.style.display = 'none');
+                enElements.forEach(el => el.style.display = el.tagName === 'LI' ? 'list-item' : 'block');
+                document.documentElement.lang = 'en';
             }
         }
 
-        // Initialize default view
-        document.addEventListener('DOMContentLoaded', () => {
-            showTab('mission');
+        // Tab Switcher
+        function switchTab(evt, tabId) {
+            const tabContents = document.querySelectorAll('.tab-content');
+            tabContents.forEach(content => content.style.display = 'none');
+
+            const tabLinks = document.querySelectorAll('.tab-link');
+            tabLinks.forEach(link => link.classList.remove('active'));
+
+            document.getElementById(tabId).style.display = 'block';
+            evt.currentTarget.classList.add('active');
+        }
+
+        // NDA Form Activation Logic
+        function toggleFormAccess() {
+            const isChecked = document.getElementById('ndaConsent').checked;
+            const formFields = document.querySelectorAll('#reviewForm input, #reviewForm select, #reviewForm textarea, #reviewForm button');
+            
+            formFields.forEach(field => {
+                field.disabled = !isChecked;
+            });
+        }
+
+        // Form Submit Handler
+        document.getElementById('reviewForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Show dynamic bilingual confirmation
+            const statusBanner = document.getElementById('feedbackStatus');
+            statusBanner.className = 'success';
+            
+            // Re-sync language display for the status banner
+            const currentLang = document.documentElement.lang;
+            if (currentLang === 'es') {
+                statusBanner.querySelector('.en').style.display = 'none';
+                statusBanner.querySelector('.es').style.display = 'inline';
+            } else {
+                statusBanner.querySelector('.es').style.display = 'none';
+                statusBanner.querySelector('.en').style.display = 'inline';
+            }
+
+            this.reset();
+            toggleFormAccess();
         });
     </script>
 </body>
