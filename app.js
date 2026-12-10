@@ -1,10 +1,5 @@
-// Initialization & State Management
-
-document.addEventListener('DOMContentLoaded', () => {
-    initApp();
-    setupEventListeners();
-    renderAll();
-});
+// MASTER APPLICATION LOGIC
+// Includes state management, event listeners, tab routing, escrow simulations, and secondary project containment.
 
 // State Store
 const state = {
@@ -14,6 +9,12 @@ const state = {
 };
 
 // Main Initialization
+document.addEventListener('DOMContentLoaded', () => {
+    initApp();
+    setupEventListeners();
+    renderAll();
+});
+
 function initApp() {
     console.log("The Way Forward, Inc. Portal Initialized.");
     applyTranslations(state.activeLang);
@@ -56,11 +57,12 @@ function applyTranslations(lang) {
     });
 }
 
-// Render Controller
+// Master Render Controller
 function renderAll() {
-    renderSecondaryProjects();
+    // Persistent Secondary Tracks Rendering (Locked Grid)
+    renderSecondaryTracks(SECONDARY_PROJECTS);
     
-    // Clear dynamic views based on tab
+    // Clear dynamic primary views
     const viewContainer = document.getElementById('dynamic-view-container');
     if (!viewContainer) return;
     
@@ -81,47 +83,44 @@ function renderAll() {
     }
 }
 
-// Secondary Projects Rendering (Persistent Section)
-function renderSecondaryProjects() {
-    const grid = document.getElementById('secondary-projects-grid');
-    if (!grid) return;
+// Secondary Projects Rendering with Strict Container Constraints
+function renderSecondaryTracks(secondaryTracks) {
+    const container = document.getElementById('secondary-projects-grid');
+    if (!container) return;
 
-    grid.innerHTML = state.activeLang === 'en' ? '' : ''; // Clear existing
+    // Enforce strict container boundaries to prevent horizontal overflow
+    container.innerHTML = '';
+    container.style.width = '100%';
+    container.style.maxWidth = '1200px';
+    container.style.margin = '0 auto';
+    container.style.display = 'grid';
+    container.style.gridTemplateColumns = 'repeat(auto-fit, minmax(300px, 1fr))';
+    container.style.gap = '20px';
+    container.style.overflow = 'hidden';
 
-    SECONDARY_PROJECTS.forEach(project => {
-        const card = document.createElement('article');
-        card.className = 'project-card';
-        card.setAttribute('data-id', project.id);
-        card.setAttribute('data-category', project.category);
+    secondaryTracks.forEach(track => {
+        const card = document.createElement('div');
+        card.className = 'track-card';
+        card.style.background = 'var(--bg-card)';
+        card.style.border = '1px solid var(--border-charcoal)';
+        card.style.padding = '1.5rem';
+        card.style.borderRadius = '4px';
+        card.style.display = 'flex';
+        card.style.flexDirection = 'column';
+        card.style.justifyContent = 'space-between';
 
-        const specBullets = project.specs.map(s => `<li>${s}</li>`).join('');
-        
         card.innerHTML = `
-            <div class="project-header">
-                <span class="project-tag">${project.tag}</span>
-                <span class="project-budget">${project.budget}</span>
+            <div>
+                <span class="track-tag" style="color: var(--accent-orange); font-size: 0.8rem; text-transform: uppercase;">${track.category || 'INFRASTRUCTURE'}</span>
+                <h3 style="margin-top: 0.5rem; color: var(--text-primary);">${track.title}</h3>
+                <p style="margin: 1rem 0; color: var(--text-secondary); font-size: 0.9rem;">${track.description}</p>
             </div>
-            <div class="project-body">
-                <h3>${project.title}</h3>
-                <p class="project-desc">${project.description}</p>
-                <div class="project-metrics">
-                    <div class="metric">
-                        <span class="metric-value">${project.metrics.primary.value}</span>
-                        <span class="metric-label">${project.metrics.primary.label}</span>
-                    </div>
-                    <div class="metric">
-                        <span class="metric-value">${project.metrics.secondary.value}</span>
-                        <span class="metric-label">${project.metrics.secondary.label}</span>
-                    </div>
-                </div>
-                <ul class="project-specs">${specBullets}</ul>
-            </div>
-            <div class="project-footer">
-                <div class="status-badge">${project.status}</div>
-                <div class="compliance-tag">${project.compliance}</div>
+            <div style="border-top: 1px solid var(--border-charcoal); padding-top: 1rem; margin-top: 1rem; display: flex; justify-content: space-between; align-items: center;">
+                <span style="font-family: monospace; font-size: 0.8rem; color: var(--accent-yellow);">Status: ${track.status}</span>
+                <span style="font-family: monospace; font-size: 0.8rem; color: var(--text-primary); font-weight: bold;">Allocation: ${track.budget}</span>
             </div>
         `;
-        grid.appendChild(card);
+        container.appendChild(card);
     });
 }
 
