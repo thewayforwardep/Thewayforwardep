@@ -1,4 +1,4 @@
-:root {
+:root{
     --bg-primary: #12161A;
     --bg-secondary: #1F252C;
     --text-primary: #F5F7FA;
@@ -92,7 +92,7 @@ header {
 
 .sliders-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr);
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
     gap: 2rem;
     margin-top: 2rem;
 }
@@ -114,7 +114,6 @@ header {
 
 .slider-container {
     position: relative;
-    
     min-height: 450px;
     overflow: hidden;
     background-color: var(--bg-primary);
@@ -133,7 +132,6 @@ header {
 
 .slider-image.after {
     clip-path: inset(0 0 0 50%);
-
 }
 
 .slider-handle {
@@ -142,7 +140,6 @@ header {
     bottom: 0;
     left: 50%;
     width: 4px;
-    
     background-color: var(--accent-primary);
     cursor: ew-resize;
     z-index: 5;
@@ -179,7 +176,10 @@ header {
 }
 
 .slider-label.before {
-    left:.slider-label.after {
+    left: 15px;
+}
+
+.slider-label.after {
     right: 15px;
 }
 
