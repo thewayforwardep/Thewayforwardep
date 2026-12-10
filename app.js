@@ -1,50 +1,39 @@
-// Complete Application Logic — The Way Forward
-// Handles state, tabs, slider mechanics, and compliance intake.
+
+// 1. Inject Dynamic CSS Keyframesfor Animations
+const styleSheet = document.createElement('style');
+styleSheet.type = 'text/css';
+styleSheet.innerText = `
+    @keyframes flow {
+        0% { transform: translateX(-100%); opacity: 0; }
+        20% { opacity: 1; }
+        80% { opacity: 1; }
+        100% { transform: translateX(333%); opacity: 0; }
+    }
+    @keyframes pulse {
+        0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.4); }
+        70% { transform: scale(1.05); box-shadow: 0 0 0 10px rgba(16, 185, 129, 0); }
+        100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+    }
+    @keyframes fillRise {
+        0% { height: 0%; }
+        100% { height: 100%; }
+    }
+    .flow-active {
+        animation: flow 2.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    }
+    .status-pulsing {
+        animation: pulse 2s infinite;
+    }
+`;
+document.head.appendChild(styleSheet);
 
 // Data Store
-const HUBS = [
-    {
-        id: "HUB-01",
-        name: "Fort Duncan Medical",
-        before: "assets/hospital before.jpg",
-        after: "assets/hospital after.jpg"
-    },
-    {
-        id: "HUB-02",
-        name: "Police HQ / 911",
-        before: "assets/policehq before.jpg",
-        after: "assets/police hq after.jpg"
-    },
-    {
-        id: "HUB-03",
-        name: "EPHS Shelter",
-        before: "assets/ephs before.jpg",
-        after: "assets/ephs after.jpg"
-    },
-    {
-        id: "HUB-04",
-        name: "North Eagle Pass",
-        before: "assets/north ep before.jpg",
-        after: "assets/north ep after.jpg"
-    },
-    {
-        id: "HUB-05",
-        name: "South Eagle Pass",
-        before: "assets/south before.jpg",
-        after: "assets/south after.jpg"
-    },
-    {
-        id: "HUB-06",
-        name: "El Indio",
-        before: "assets/el indio before.jpg",
-        after: "assets/el indio after.jpg"
-    },
-    {
-        id: "HUB-07",
-        name: "Quemado",
-        before: "assets/quemado before.jpg",
-        after: "assets/quemado after.jpg"
-    }
+const BUCKETS = [
+    { id: "acc-1", name: "Account #1", split: "8%", title: "Admin, Tech & Director Pay", desc: "Virtual card locked to Gusto & CPA.", color: "green", fill: "8%" },
+    { id: "acc-2", name: "Account #2", split: "$0", title: "Direct Family Aid", desc: "Grocery/gas cards. STRICTLY $0 Executive Salary.", color: "blue", fill: "0%" },
+    { id: "acc-3", name: "Account #3", split: "64%", title: "Materials & Subs", desc: "BuyBoard/Sourcewell hardware. Requires 3-way match.", color: "orange", fill: "64%" },
+    { id: "acc-4", name: "Account #4", split: "28%", title: "Local W-2 Payroll", desc: "Friday direct deposit via Gusto & Connecteam GPS.", color: "orange", fill: "28%" },
+    { id: "acc-5", name: "Account #5", split: "100%", title: "20-Yr Endowment", desc: "Captures IRS § 6417 Direct Pay refunds into reserve.", color: "purple", fill: "100%" }
 ];
 
 const GRANTS = [
@@ -56,85 +45,70 @@ const GRANTS = [
 
 const TRANSLATIONS = {
     EN: {
-        tabInfra: "Infrastructure", tabLedger: "Grant Ledger", tabForm: "Stakeholder Review",
-        titleInfra: "Mission Pillars: Infrastructure Sliders",
-        titleLedger: "Master Grant Ledger",
-        titleForm: "Stakeholder Review Portal"
+        tabOps: "Operations", tabLedger: "Grant Ledger", tabForm: "Stakeholder Review",
+        titleOps: "Institutional Mechanics & Escrow Routing"
     },
     ES: {
-        tabInfra: "Infraestructura", tabLedger: "Registro de Subvenciones", tabForm: "Revisión de Partes Interesadas",
-        titleInfra: "Pilares de la Misión: Deslizadores de Infraestructura",
-        titleLedger: "Registro Maestro de Subvenciones",
-        titleForm: "Portal de Revisión de Partes Interesadas"
+        tabOps: "Operaciones", tabLedger: "Registro de Subvenciones", tabForm: "Revisión de Partes Interesadas",
+        titleOps: "Mecánica Institucional y Enrutamiento de Depósitos"
     }
 };
 
 let currentLang = 'EN';
 
-// Initialize App
+// Initialize Application
 document.addEventListener('DOMContentLoaded', () => {
-    renderSliders();
+    renderOperations();
     renderLedger();
     bindEvents();
 });
 
-function renderSliders() {
-    const grid = document.getElementById('slidersGrid');
-    if (!grid) return;
-    
-    grid.innerHTML = HUBS.map(hub => `
-        <div class="hub-card">
-            <h3>${hub.id}: ${hub.name}</h3>
-            <div class="slider-container" data-slider>
-                <div class="slider-label before">Before</div>
-                <img src="${hub.before}" class="slider-image before" alt="Before">
-                <img src="${hub.after}" class="slider-image after" alt="After">
-                <div class="slider-label after">After</div>
-                <div class="slider-handle"></div>
+// Part 2: Render Animated Operations Layout
+function renderOperations() {
+    const container = document.getElementById('operations');
+    if (!container) return;
+
+    container.innerHTML = `
+        <h2>Institutional Mechanics & Escrow Routing</h2>
+        <div class="ops-grid">
+            <div class="flow-pipeline">
+                <div class="pipeline-title">
+                    <span>Three-Key Relay Escrow Architecture</span>
+                    <span class="live-status status-pulsing" id="liveStatus">Auto-Sync Active (Wave/QB)</span>
+                </div>
+
+                <div class="stream-track-container">
+                    <div class="stream-track" id="streamTrack"></div>
+                </div>
+
+                <div class="buckets-container">
+                    ${BUCKETS.map(b => `
+                        <div class="bucket ${b.color}">
+                            <div class="bucket-header">
+                                <h4>${b.name}</h4>
+                                <div class="split">${b.split}</div>
+                            </div>
+                            <div class="bucket-body">
+                                <p><strong>${b.title}</strong></p>
+                                <p>${b.desc}</p>
+                            </div>
+                            <div class="bucket-fill-meter">
+                                <div class="fill-level" style="height: ${b.fill};"></div>
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+
+                <div class="controls-bar">
+                    <button class="action-btn" id="simulateBtn">Simulate Wire Distribution</button>
+                    <button class="action-btn" id="auditBtn">Audit Trail: Verified</button>
+                </div>
             </div>
         </div>
-    `).join('');
-
-    attachSliderListeners();
+    `;
 }
 
-function attachSliderListeners() {
-    const containers = document.querySelectorAll('[data-slider]');
-    containers.forEach(container => {
-        const handle = container.querySelector('.slider-handle');
-        const afterImg = container.querySelector('.slider-image.after');
-
-        let isDragging = false;
-
-        const move = (e) => {
-            if (!isDragging) return;
-            const rect = container.getBoundingClientRect();
-            const clientX = e.touches ? e.touches[0].clientX : e.clientX;
-            const x = clientX - rect.left;
-            const pos = Math.max(0, Math.min(x, rect.width));
-            const percentage = (pos / rect.width) * 100;
-            handle.style.left = `${percentage}%`;
-            afterImg.style.clipPath = `inset(0 0 0 ${percentage}%)`;
-        };
-
-        container.addEventListener('mousedown', (e) => {
-            isDragging = true;
-            move(e);
-        });
-
-        window.addEventListener('mousemove', move);
-        window.addEventListener('mouseup', () => isDragging = false);
-
-        // Touch support
-        container.addEventListener('touchstart', (e) => {
-            isDragging = true;
-            move(e);
-        });
-        window.addEventListener('touchmove', move);
-        window.addEventListener('touchend', () => isDragging = false);
-    });
-}
-
+// Part 3: Render and Filter Grant Ledger
 function renderLedger(filter = 'ALL', search = '') {
     const tbody = document.getElementById('ledgerBody');
     if (!tbody) return;
@@ -159,6 +133,7 @@ function renderLedger(filter = 'ALL', search = '') {
     `).join('');
 }
 
+// Part 4: Event Bindings & Animation Triggers
 function bindEvents() {
     // Tab switching
     document.querySelectorAll('.tab-btn').forEach(btn => {
@@ -171,16 +146,57 @@ function bindEvents() {
         });
     });
 
-    // NDA Consent Logic
+    // Wire simulation handler
+    const simBtn = document.getElementById('simulateBtn');
+    const track = document.getElementById('streamTrack');
+    if (simBtn && track) {
+        simBtn.addEventListener('click', () => {
+            track.classList.remove('flow-active');
+            void track.offsetWidth; // Trigger reflow
+            track.classList.add('flow-active');
+        });
+    }
+
+    // Audit trail handler
+    const auditBtn = document.getElementById('auditBtn');
+    const status = document.getElementById('liveStatus');
+    if (auditBtn && status) {
+        auditBtn.addEventListener('click', () => {
+            status.style.color = '#F59E0B';
+            status.textContent = 'Syncing Dext GPS Receipts...';
+            
+            setTimeout(() => {
+                status.style.color = '#10B981';
+                status.textContent = 'Auto-Sync Active (Wave/QB)';
+            }, 2000);
+        });
+    }
+
+    // NDA & Intake Form Logic
     const nda = document.getElementById('ndaConsent');
     const inputs = ['revName', 'revOrg', 'revDomain', 'revNotes', 'submitBtn'];
-    
     if (nda) {
         nda.addEventListener('change', (e) => {
             inputs.forEach(id => {
                 const el = document.getElementById(id);
                 if (el) el.disabled = !e.target.checked;
             });
+        });
+    }
+
+    const reviewForm = document.getElementById('reviewForm');
+    if (reviewForm) {
+        reviewForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('Stakeholder review submitted and registered in audit trail.');
+            reviewForm.reset();
+            if (nda) {
+                nda.checked = false;
+                inputs.forEach(id => {
+                    const el = document.getElementById(id);
+                    if (el) el.disabled = true;
+                });
+            }
         });
     }
 
@@ -200,23 +216,6 @@ function bindEvents() {
         });
     }
 
-    // Form Submit
-    const reviewForm = document.getElementById('reviewForm');
-    if (reviewForm) {
-        reviewForm.addEventListener('submit', (e) => {
-            e.preventDefault();
-            alert('Stakeholder review submitted and registered in audit trail.');
-            reviewForm.reset();
-            if (nda) {
-                nda.checked = false;
-                inputs.forEach(id => {
-                    const el = document.getElementById(id);
-                    if (el) el.disabled = true;
-                });
-            }
-        });
-    }
-
     // Language Toggle
     const langToggle = document.getElementById('langToggle');
     if (langToggle) {
@@ -227,15 +226,15 @@ function bindEvents() {
             const t = TRANSLATIONS[currentLang];
             document.querySelectorAll('.tab-btn').forEach(btn => {
                 const key = btn.dataset.tab;
-                if(key === 'infrastructure') btn.textContent = t.tabInfra;
+                if(key === 'operations') btn.textContent = t.tabOps;
                 if(key === 'ledger') btn.textContent = t.tabLedger;
                 if(key === 'form') btn.textContent = t.tabForm;
             });
             
-            const infraSection = document.getElementById('infrastructure');
-            if (infraSection) {
-                const h2 = infraSection.querySelector('h2');
-                if (h2) h2.textContent = t.titleInfra;
+            const opsSection = document.getElementById('operations');
+            if (opsSection) {
+                const h2 = opsSection.querySelector('h2');
+                if (h2) h2.textContent = t.titleOps;
             }
         });
     }
