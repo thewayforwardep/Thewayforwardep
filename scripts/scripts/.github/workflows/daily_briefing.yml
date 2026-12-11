@@ -1,0 +1,27 @@
+name: Daily 6AM Eagle Pass & 9-County News Briefing Sync
+
+on:
+  schedule:
+    - cron: '0 12 * * *' # Runs every morning at 6:00 AM CST (12:00 UTC)
+  workflow_dispatch:      # Allows 1-click manual run anytime in GitHub Actions tab
+
+permissions:
+  contents: write
+
+jobs:
+  update-daily-briefing:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Fetch daily Eagle Pass & 9-County headlines
+        run: python3 scripts/build_daily_briefing.py
+
+      - name: Commit updated daily_briefing.json if changed
+        run: |
+          git config user.name "The Way Forward EP Auto-Briefing"
+          git config user.email "director@thewayforwardep.org"
+          git add daily_briefing.json
+          git diff --staged --quiet || git commit -m "Auto-update daily regional news briefing"
+          git push
