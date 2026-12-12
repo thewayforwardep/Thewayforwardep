@@ -297,7 +297,7 @@
       <div class="flex flex-col gap-2.5">
         <div>
           <div class="text-[11px] font-black uppercase tracking-wider twf-accent-label" id="county-bar-kicker">
-            EAGLE PASS ANCHOR EDITION • PITCHING ACROSS ALL 9 NEIGHBORING COUNTIES
+            EAGLE PASS ANCHOR EDITION • MAVERICK + 8 NEIGHBORING COUNTIES (9-COUNTY REGION)
           </div>
           <div class="text-sm sm:text-base font-black" id="county-bar-question">
             What County Are You From? Pick Your County Below — or Scroll to the Bottom to Submit Any Local Concern:
@@ -433,7 +433,7 @@
         <div>
           <div class="font-black text-base mb-1.5">The Way Forward EP — El Camino Hacia Adelante</div>
           <p class="twf-sub leading-relaxed text-xs" id="footer-mission-text">
-            Plainspoken, zero-tax power, clean water, County Lake rescue, and street safety built for Eagle Pass, Maverick County, and all 9 neighboring border counties.
+            Plainspoken, zero-tax power, clean water, County Lake rescue, and street safety built for Eagle Pass (Maverick County) and our 8 neighboring counties across the 9-county region.
           </p>
           <div class="mt-3 flex flex-wrap gap-2">
             <button type="button" id="footer-msg-btn" class="px-3 py-1.5 rounded text-xs twf-btn">
@@ -860,7 +860,7 @@
         bessKwh: 800,
         directPayPct: '75% High-Need Rural Water Tier + 50% Direct Pay',
         plainEn: 'Brings ~10,000 gallons per day of solar-powered clean drinking water and solar street lighting to one of Texas’s highest-need neighborhoods (83.07% poverty rate), anchoring our 9-county border infrastructure coalition.',
-        plainEs: 'Entrega ~10,000 galones diarios de agua potable solar e iluminación vial segura en Seco Mines, sirviendo como ancla para los 9 condados vecinos.',
+        plainEs: 'Entrega ~10,000 galones diarios de agua potable solar e iluminación vial segura en Seco Mines, sirviendo como ancla para Eagle Pass y nuestros 8 condados vecinos (toda la región de 9 condados).',
         techEn: '176 kW solar + 800 kWh LFP • ~10,000 GPD antiscalant RO/UF skid • Zero-resale MV-105 aluminum feeders & 185 ft-lb tamper-resistant hardware.'
       },
       {
@@ -2076,8 +2076,8 @@
       const kicker = document.getElementById('county-bar-kicker');
       if (kicker) {
         kicker.textContent = isEs
-          ? 'EDICIÓN ANCLA EAGLE PASS • UNIENDO A LOS 9 CONDADOS VECINOS'
-          : 'EAGLE PASS ANCHOR EDITION • SERVING ALL 9 NEIGHBORING COUNTIES';
+          ? 'EDICIÓN ANCLA EAGLE PASS • MAVERICK + 8 CONDADOS VECINOS (REGIÓN DE 9 CONDADOS)'
+          : 'EAGLE PASS ANCHOR EDITION • MAVERICK + 8 NEIGHBORING COUNTIES (9-COUNTY REGION)';
       }
       const qEl = document.getElementById('county-bar-question');
       if (qEl) {
