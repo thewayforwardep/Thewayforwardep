@@ -210,7 +210,7 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-2">
       <div class="flex items-center gap-2 font-bold tracking-wide">
         <span class="inline-block w-2.5 h-2.5 rounded-full" style="background-color: var(--accent);"></span>
-        <span id="top-banner-text">THE WAY FORWARD EP • EAGLE PASS &amp; 9-COUNTY INFRASTRUCTURE PORTAL</span>
+        <span id="top-banner-text">THE WAY FORWARD EP • EAGLE PASS (MAVERICK CO.) + 8 NEIGHBORING COUNTIES</span>
       </div>
       <div class="flex flex-wrap items-center gap-2">
         <button type="button" id="theme-toggle-btn" class="px-2.5 py-1 rounded text-xs twf-btn" aria-label="Switch Dark Blaze Orange Vest or Light Hi-Vis Safety Yellow Vest theme">
@@ -241,7 +241,7 @@
           </div>
           <div class="min-w-0">
             <div class="font-black text-sm sm:text-lg leading-tight tracking-tight truncate" id="brand-title-el">The Way Forward EP</div>
-            <div class="text-[10px] sm:text-[11px] twf-muted uppercase font-bold tracking-wider truncate" id="brand-sub-el">Eagle Pass • Hubs 01–11 &amp; 9 Counties</div>
+            <div class="text-[10px] sm:text-[11px] twf-muted uppercase font-bold tracking-wider truncate" id="brand-sub-el">Eagle Pass + 8 Neighboring Co.</div>
           </div>
         </button>
 
@@ -923,7 +923,7 @@
         pct: '681 Regional W-2 Jobs',
         titleEn: 'Friday Local W-2 Paychecks ($15–$45/Hr) + $420/Mo Health',
         titleEs: 'Nómina Local W-2 Cada Viernes ($15–$45/Hr) + $420/Mes Salud',
-        plainEn: 'Dedicated payroll vault paying local Eagle Pass & 9-county apprentices, operators, electricians, pipefitters, and safety leads every Friday ($15–$45/hr, automatically matching prevailing wage floors when higher), plus Day-1 Workers’ Comp and $420/month tax-free surgical/health coverage.',
+        plainEn: 'Dedicated payroll vault paying local Eagle Pass & 8 neighboring-county apprentices, operators, electricians, pipefitters, and safety leads every Friday ($15–$45/hr, automatically matching prevailing wage floors when higher), plus Day-1 Workers’ Comp and $420/month tax-free surgical/health coverage.',
         plainEs: 'Bóveda exclusiva para pagar cada viernes a aprendices, operadores, electricistas y técnicos locales ($15–$45/hr), más seguro contra accidentes desde el Día 1 y $420/mes libres de impuestos para gastos médicos y cirugía.'
       },
       {
@@ -1509,7 +1509,7 @@
       },
       hubs: {
         navEn: '11 Hubs, Homes & Rivers', navEs: '11 Centros, Casas y Ríos',
-        titleEn: '11 Local Maverick County Hubs + 9-County Skeletal Housing & River Spine',
+        titleEn: '11 Local Maverick County Hubs + 8 Neighboring Counties (9-County Spine)',
         titleEs: '11 Centros en Maverick County + Espina Regional de Vivienda, Veteranos y Ríos',
         descEn: 'Click any sub-topic below—including our new Veterans Village & Skeletal Land-Development Spine (HUB-11)—to see how laying water, sewer, drainage, streets, and 50%–70% Direct-Pay solar microgrids unlocks 614 homes and cuts monthly rent & bills by 28.3%.',
         descEs: 'Selecciona cualquier subtema—incluyendo la Villa de Veteranos y Espina Urbana (HUB-11)—para ver cómo abrir 614 viviendas nuevas y bajar renta y recibos mensuales en 28.3%.',
@@ -2230,8 +2230,14 @@
       const topBanner = document.getElementById('top-banner-text');
       if (topBanner) {
         topBanner.textContent = isEs
-          ? 'THE WAY FORWARD EP • PORTAL DE INFRAESTRUCTURA DE EAGLE PASS Y 9 CONDADOS'
-          : 'THE WAY FORWARD EP • EAGLE PASS & 9-COUNTY INFRASTRUCTURE PORTAL';
+          ? 'THE WAY FORWARD EP • EAGLE PASS (MAVERICK) + 8 CONDADOS VECINOS'
+          : 'THE WAY FORWARD EP • EAGLE PASS (MAVERICK CO.) + 8 NEIGHBORING COUNTIES';
+      }
+      const brandSub = document.getElementById('brand-sub-el');
+      if (brandSub) {
+        brandSub.textContent = isEs
+          ? 'Eagle Pass + 8 Condados Vecinos'
+          : 'Eagle Pass + 8 Neighboring Co.';
       }
 
       const hdrContact = document.getElementById('header-contact-label');
@@ -3377,7 +3383,7 @@
               </h2>
               <p class="text-sm sm:text-base twf-sub leading-relaxed">
                 ${isEs
-                  ? 'Un cuerpo no puede crecer sin huesos ni venas. En Eagle Pass y nuestros 9 condados sobra tierra, pero faltan las líneas troncales de agua, drenaje, pluvial y pavimento. Cuando un constructor privado paga esos $38,000–$45,000 por lote de su bolsillo, se los cobra completos a las familias en rentas infladas. Nuestro plan mete PRIMERO esa espina dorsal con 70%–80% de fondos externos sin deuda y suma microredes solares vecinales con 50%–70% de Pago Directo federal activo (§ 48E(h) + § 6417, excluyendo créditos vencidos como § 45L).'
+                  ? 'Un cuerpo no puede crecer sin huesos ni venas. En Eagle Pass y nuestros 8 condados vecinos (toda la región de 9 condados) sobra tierra, pero faltan las líneas troncales de agua, drenaje, pluvial y pavimento. Cuando un constructor privado paga esos $38,000–$45,000 por lote de su bolsillo, se los cobra completos a las familias en rentas infladas. Nuestro plan mete PRIMERO esa espina dorsal con 70%–80% de fondos externos sin deuda y suma microredes solares vecinales con 50%–70% de Pago Directo federal activo (§ 48E(h) + § 6417, excluyendo créditos vencidos como § 45L).'
                   : 'Think of Eagle Pass like a living body: you cannot add muscle (new houses and shops) until you lay the bones and veins (trunk water mains, sewer lines, storm drains, sidewalks, streets, and power). Right now, private builders have to spend $38,000–$45,000 per raw lot on underground pipes and paving—and they pass 100% of that cost onto you in high rent. We lay that 75,200-ft skeletal spine FIRST using 70%–80% non-debt infrastructure cost-shares, and pair every block with a <5 MW AC solar+battery microgrid capturing the maximum active 50%–70% IRS Direct-Pay refund (§ 48E(h) Category 3/4 + § 6417—zero reliance on § 45L, which expired June 30, 2026).'}
               </p>
 
