@@ -35,14 +35,16 @@
       --text: #111827;
       --text-sub: #334155;
       --text-muted: #475569;
-      --accent: #FACC15;
-      --accent-hover: #EAB308;
-      --accent-ink: #111827;
-      --accent-label: #854D0E;
-      --accent-soft: #FEF9C3;
-      --accent-ring: #EAB308;
+      --accent: #15803D;
+      --accent-hover: #16A34A;
+      --accent-ink: #FFFFFF;
+      --accent-label: #15803D;
+      --accent-soft: #DCFCE7;
+      --accent-ring: #16A34A;
       --ok: #15803D;
     }
+    input[type="range"], input[type="checkbox"] { accent-color: var(--accent); }
+    .twf-hover-accent:hover { border-color: var(--accent) !important; }
 
     * { box-sizing: border-box; }
     body {
@@ -187,8 +189,8 @@
         <span id="top-banner-text">THE WAY FORWARD EP • EAGLE PASS &amp; 9-COUNTY INFRASTRUCTURE PORTAL</span>
       </div>
       <div class="flex flex-wrap items-center gap-2">
-        <button type="button" id="theme-toggle-btn" class="px-2.5 py-1 rounded text-xs twf-btn" aria-label="Switch Dark Charcoal Orange or Light White Yellow theme">
-          ☀ Light: White + Yellow
+        <button type="button" id="theme-toggle-btn" class="px-2.5 py-1 rounded text-xs twf-btn" aria-label="Switch Dark Charcoal Orange or Light White Construction Green theme">
+          ☀ Light: White + Green
         </button>
         <button type="button" id="viewport-mode-btn" class="px-2.5 py-1 rounded text-xs twf-btn-ghost" aria-label="Toggle Widescreen Desktop Layout">
           🖥 Desktop View: Auto
@@ -1139,22 +1141,22 @@
         textEs: '“Como un joven de 27 años con grandes sueños y amor por mi ciudad, sabía que tenía que salir para hacer mis sueños realidad. Lo que no sabía era que mientras trabajaba en todos estos proyectos gigantes—desde una planta de agua de $1.9B+ y carreteras estatales hasta CyrusOne SAT8–9, TX11, TX21 y el centro de datos de Abilene (#4 más grande de la nación y #1 en Texas)—iría subiendo de rango y escuchando a los contratistas generales y superintendentes generales: la infraestructura usa recursos externos, y las grandes ciudades usan esos recursos para desarrollarse más. Gracias a aprender ese juego, regreso con soluciones para mi ciudad—y esperando que los 9 condados de MRGDC también se desarrollen junto con nosotros. Esto puede parecer imposible, pero si los datos y las reglas están ahí y sé cómo jugarlas… ¿por qué no? ¡No tenemos nada que perder en esta dirección! No, no hay alza de impuestos. No, no estoy pidiendo dinero. Sí, vamos con energía solar. Sí, vamos a salvar el río—¡y sí, todo está asegurado! Permítanme hacer las gestiones y redacciones de fondos, siéntense tranquilos y ¡pongamos este proyecto en marcha!”'
       },
       'officials': {
-        labelEn: 'For Mayor, Judge & Boards ($0 Ask)',
-        labelEs: 'Para Alcalde, Juez y Juntas ($0 Costo)',
-        textEn: '“Mayor, Council Members, Judge, Commissioners, and Water Board Directors: let’s be 100% real—I am not asking the City, County, or Water District for a single dollar, and this is not a hobby or a game. Look at the field resume behind this blueprint: 10+ years executing on Houston’s $1.9B+ NEWPP water plant expansion (Balfour Beatty Crew Leader & Owner-Direct Structural Waterproofing Foreman), running statewide highway asphalt paving crews, high-volume water transfer, university commercial glazing, and serving as Lead Critical Environmental Technician inside CyrusOne SAT8–9, TX11, TX21, and Abilene’s flagship AI Data Center Campus—the #4 largest in the nation and #1 in Texas—backed by FEMA IS-800.d/IS-1000, U.S. EPA Federal Grant Compliance (Modules 1–6), and UT Arlington Roadway Safety. Right now you’re facing Certificate-of-Obligation debt limits, forensic-audit scrutiny, a 177-GW ERCOT data-center grid crunch, nighttime freight crashes on US 277 North, 33% dirt-canal water loss, and a housing squeeze. Our $27.95M Eagle Pass plan ($124.45M across 9 counties) solves those exact headaches at $0.00 municipal debt—using 5 CPA-audited, dual-signature bank accounts, 72-hour GPS photo receipts, and a 35% cap per local contractor. Sign the 2-page non-binding exploratory MOU, keep 100% control, and let an Eagle Pass native bring this funding home.”',
-        textEs: '“Señor Alcalde, Cabildo, Juez del Condado, Comisionados y Junta del Distrito de Agua: hablemos claro—no les estoy pidiendo ni un solo dólar de su presupuesto, y esto no es un juego ni una ocurrencia. Miren el currículum de campo detrás de este plan: más de 10 años ejecutando en la expansión de la planta potabilizadora NEWPP de Houston de $1.9B+ (Líder de Cuadrilla en Balfour Beatty y Sobrestante de Impermeabilización Estructural), pavimentación estatal de carreteras, transferencia de agua de alto volumen, cristalería comercial universitaria y Líder Técnico de Ambientes Críticos (Lead CET) en CyrusOne SAT8–9, TX11, TX21 y el Campus de Datos de Abilene (#4 más grande de EE.UU. y #1 en Texas), respaldado por FEMA IS-800.d/IS-1000, Control Interno de Subvenciones de la EPA (Módulos 1–6) y Seguridad Vial de UT Arlington. Hoy ustedes enfrentan límites de deuda municipal, exigencias de auditoría forense, la alerta de 177 GW en la red ERCOT, accidentes nocturnos en US 277 Norte, fugas de agua y falta de vivienda. Nuestro plan de $27.95M para Eagle Pass ($124.45M en 9 condados) resuelve exactamente esos problemas con $0.00 de deuda—usando 5 cuentas bancarias auditadas por CPA con doble firma, recibos con foto GPS en 72 horas y tope de 35% por contratista local. Solo pedimos el MOU exploratorio no vinculante de 2 páginas para traer estos recursos a casa.”'
+        labelEn: 'For Judge, Mayor & Boards ($0 Ask)',
+        labelEs: 'Para Juez, Alcalde y Juntas ($0 Costo)',
+        textEn: '“Look Judge, Mayor, Commissioners, Council, and Board Members—nobody knows how hard it is to keep a city running until they’re in office or some kind of leadership role, and let me be 100% with you guys right up front: I’m not here asking the County, the City, or the Water District for a single dollar. I’m a 27-year-old Eagle Pass native, C.C. Winn Class graduate who left home to go work from the ground up on a $1.9 billion water plant in Houston, ran statewide highway asphalt paving crews, moved high-volume water lines, and worked as a Lead Critical Environment Tech inside CyrusOne SAT8–9, TX11, TX21, and Abilene’s massive data center—the #4 largest in the nation and #1 in Texas. Out there, listening to the general contractors and general superintendents, I learned how big cities actually build: they don’t put it on local taxpayers’ backs—they go pull outside infrastructure money, tie it with this and that, and bam—there we go building, not fully understanding how that was even possible; some probably think they just got money like that! Right now you guys got tight debt limits, audit pressure, Maverick County Lake sitting low, water lines breaking, night crashes out on 277 North, and ERCOT warning data centers are about to triple strain on the Texas power grid. I came home because I can help solve those exact headaches for $0.00 out of your budget. Every penny runs through five CPA-audited bank accounts with two signatures, a 35% cap so one contractor can’t hog all the work, and GPS photo receipts posted online in 72 hours—so nobody at the Courthouse, City Hall, or on Facebook ever has to guess where a dime went. Dime como perdemos?! Sign the 2-page non-binding permission slip y’all can cancel by email anytime, and still get a second vote before a single shovel hits the dirt. Let me do the grant work and bring this home for Eagle Pass—you have any doubts, uncertainties? You got my email.”',
+        textEs: '“Miren Juez, Alcalde, Comisionados, Regidores y Miembros de la Junta—nadie sabe lo difícil que es mantener una ciudad caminando hasta que está en el cargo o en un puesto de liderazgo, y déjenme ser 100% sincero con ustedes desde el principio: no vengo a pedirle ni un solo dólar al Condado, ni a la Ciudad, ni al Distrito de Agua. Soy un joven de 27 años nacido en Eagle Pass, graduado de C.C. Winn, que salió de casa para trabajar desde abajo en una planta de agua de $1.9 mil millones en Houston, dirigí cuadrillas estatales de pavimentación en carretera, moví líneas de agua de alto volumen y trabajé como Líder Técnico de Ambientes Críticos en CyrusOne SAT8–9, TX11, TX21 y en el enorme centro de datos de Abilene—el #4 más grande de la nación y #1 en Texas. Allá afuera, escuchando a los contratistas generales y superintendentes generales, aprendí cómo construyen de verdad las grandes ciudades: no se lo cargan en la espalda a los contribuyentes locales, van y jalan dinero externo de infraestructura, lo amarran con esto y aquello ¡y pum!—se ponen a construir, cuando muchos piensan que simplemente les sobra el dinero. Ahorita ustedes traen límites de deuda apretados, presión de auditorías, el Lago del Condado bajo, tuberías reventándose, choques de noche en la 277 Norte y la alerta de ERCOT de que los centros de datos van a triplicar la carga en la red eléctrica de Texas. Regresé a casa porque puedo ayudarles a resolver exactamente esos dolores de cabeza con $0.00 de su presupuesto. Cada centavo pasa por cinco cuentas bancarias auditadas por CPA con dos firmas, un tope de 35% para que un solo contratista no acapare todo el trabajo, y recibos con foto GPS publicados en línea en 72 horas—para que nadie en la Corte, en Presidencia ni en Facebook tenga que adivinar adónde se fue un solo centavo. ¡¿Dime cómo perdemos?! Firmen el permiso no vinculante de 2 páginas que pueden cancelar por correo cuando quieran, y además conservan un segundo voto antes de que una sola pala toque la tierra. Déjenme hacer el trabajo de las becas y traer esto a casa para Eagle Pass—¿tienen alguna duda o incertidumbre? Ahí tienen mi correo.”'
       },
       '30s': {
-        labelEn: '30-Sec Consent-Agenda Pitch',
-        labelEs: 'Discurso Rápido 30 Seg',
-        textEn: '“Mayor, Judge, and Board Members: Document 01 is a 100% non-binding, zero-tax, zero-CO-debt exploratory MOU under Texas § 791.026. It rescues Maverick County Lake for a $7,000 refill, shields City facilities and 1100 Eidson Road against the 177-GW ERCOT grid crunch, passes any state or private forensic audit via 5 CPA-locked bank accounts, caps any contractor at 35%, and requires a second formal board vote before any work starts.”',
-        textEs: '“Alcalde, Juez y Miembros de la Junta: El Documento 01 es un MOU exploratorio 100% no vinculante, sin impuestos ni deuda de bonos bajo § 791.026. Rescata el Lago del Condado con $7,000, blinda instalaciones municipales ante la crisis eléctrica de 177 GW en ERCOT, supera cualquier auditoría forense con 5 cuentas auditadas por CPA y requiere un segundo voto formal antes de iniciar obra.”'
+        labelEn: '30-Sec Judge & Mayor Quick Pitch',
+        labelEs: 'Pitch Rápido Juez y Alcalde (30s)',
+        textEn: '“Judge, Mayor, and Board Members—I’m not asking y’all for a single dime, no tax hikes, and zero bond debt. Give me a shot with a 2-page non-binding permission slip so an Eagle Pass native with 10+ years on $1.9B water plants, state highways, and Texas’s #1 data center can go pull outside funding to refill Maverick County Lake for $7,000, back up our hospital, police, and fire for 3 full days, fix broken pipes underground without tearing up streets, and lock every dollar inside five CPA-audited bank accounts with 72-hour photo receipts. Y’all keep 100% control, can exit anytime by email, and nothing gets built without your second vote. We got nothing to lose—let’s get Eagle Pass thriving.”',
+        textEs: '“Juez, Alcalde y Miembros de la Junta—no vengo a pedirles ni un centavo, ni impuestos, ni deuda de bonos. Denme luz verde con un permiso exploratorio no vinculante de 2 páginas para que alguien de aquí de Eagle Pass, con 10+ años en plantas de agua de $1.9B, carreteras estatales y el centro de datos #1 de Texas, gestione fondos externos para rellenar el Lago del Condado con $7,000, respaldar por 3 días al hospital, policía y bomberos, reparar tuberías sin romper calles y blindar cada dólar en cinco cuentas auditadas por CPA con fotos GPS en 72 horas. Ustedes tienen el 100% del control y nada se construye sin un segundo voto suyo. No tenemos nada que perder.”'
       },
       'grower': {
         labelEn: 'For Our Farmers Pitch',
         labelEs: 'Para Nuestros Agricultores',
-        textEn: '“To every farmer and rancher in Quemado, El Indio, Eagle Pass, and across all 9 of our counties: our Rio Grande and regional rivers are in critical trouble—Lake Amistad is 46 feet low, Falcon is near 22.7%, and 1 out of every 3 gallons entering our 540 miles of dirt gravity canals disappears into cracked soil and 110°F heat before it ever reaches your crops. Outside interests want to squeeze farmers or buy up agricultural land. Our plan does the exact opposite—we save our rivers AND protect our farmers. You lose 0% of your cropland and keep 100% of your water rights and land deeds. Galvanized helical piles sit strictly on canal banks and equipment sheds, 60-mil HDPE canal lining boosts gravity delivery by +81.8% with zero pump bills, 45-ft clear-span solar shade cuts evaporation while leaving a full 16-ft lane open for cleaning excavators, and solar brackish-water skids supply rural neighborhoods without taking a single drop of your river water—at $0.00 cost or debt to your farm.”',
-        textEs: '“Para cada agricultor y ranchero de Quemado, El Indio, Eagle Pass y nuestros 9 condados: el Río Bravo y nuestros ríos regionales están en nivel crítico—Amistad está 46 pies abajo, Falcón al 22.7% y 1 de cada 3 galones en nuestras 540 millas de canales se pierde antes de llegar a su cosecha. Nuestro plan salva el río Y defiende al agricultor: usted pierde 0% de tierras de cultivo y conserva 100% de sus derechos de agua y escrituras. Los pilotes helicoidales van solo en bordos y bodegas, el sellado HDPE aumenta +81.8% el flujo por gravedad sin gasto de bombeo, la sombra solar de 45 pies reduce la evaporación dejando 16 pies libres para excavadoras y las plantas solares de agua salobre abastecen colonias sin tocar ni una gota de su agua de riego—con $0.00 de deuda para su rancho.”'
+        textEn: '“To all our farmers and ranchers out in Quemado, El Indio, Eagle Pass, and across all 9 counties—imma give it to y’all straight. We all see what’s happening to our water right now. Amistad is 46 feet low, Falcon is barely hanging on, and 1 out of every 3 gallons going down our old dirt canals soaks into cracked mud or bakes off in 110-degree heat before it ever reaches your rows. Now, usually when outsiders show up talking about solar or water, they’re trying to buy up your farmland or mess with your water rights. That AIN’T what we doing! I grew up right here, and we’re doing the exact opposite. We don’t touch one single inch of your crop rows, and you keep 100% of your land deeds and 100% of your water rights in writing. All we do is use outside infrastructure money to lay thick waterproof liner inside the leaky canal stretches so your water glides 82% faster pure gravity—zero electric pump bills—and put solar shade right along one canal bank so the sun stops drinking your water, while leaving a full 16-foot lane wide open on the other side so the Water District’s machines can still clean out mud and weeds like normal. On top of that, we put solar water filters on deep salty wells for the colonias so neighborhoods aren’t pulling water off our river. It costs your farm $0.00, puts zero debt or liens on your land, and keeps farming alive at home. Sign on with us—we got nothing to lose and our river to save!”',
+        textEs: '“Para todos nuestros agricultores y rancheros de Quemado, El Indio, Eagle Pass y los 9 condados—se los voy a decir bien derecho. Todos vemos lo que está pasando con nuestra agua ahorita. Amistad está 46 pies abajo, Falcón apenas se sostiene, y 1 de cada 3 galones que baja por nuestros viejos canales de tierra se chupa en el lodo agrietado o se evapora con el calorón de 110 grados antes de llegar a sus surcos. Normalmente cuando llega gente de afuera hablando de energía solar o de agua, vienen a querer comprar sus tierras de cultivo o meterse con sus derechos de agua. ¡ESO NO ES lo que estamos haciendo! Yo crecí aquí mismo, y vamos a hacer todo lo contrario. No tocamos ni una sola pulgada de su siembra, y ustedes conservan por escrito el 100% de sus escrituras y el 100% de sus derechos de agua. Lo único que hacemos es usar dinero externo de infraestructura para meter membrana gruesa impermeable dentro de los tramos de canal con fugas para que su agua corra 82% más rápido por pura gravedad—cero recibos de bombas eléctricas—y poner sombra solar sobre un solo bordo del canal para que el sol deje de chuparse el agua, dejando un carril completo de 16 pies libre del otro lado para que las máquinas del Distrito sigan limpiando lodo y maleza normal. Encima de eso, ponemos filtros solares en pozos profundos salobres para las colonias y así los barrios no le quitan agua a nuestro río. A su rancho le cuesta $0.00, cero deuda ni gravámenes sobre su tierra, y mantiene viva la agricultura en casa. ¡Súmense con nosotros—no tenemos nada que perder y sí nuestro río que salvar!”'
       },
       'veterans': {
         labelEn: 'For Veterans & Young Families',
@@ -1369,11 +1371,47 @@
       const gmailLink = document.getElementById('email-gmail-btn');
 
       if (preview) preview.textContent = formattedText;
+      const encTo = 'director@thewayforwardep.org';
+      const encSub = encodeURIComponent(subject);
+      const encBody = encodeURIComponent(formattedText);
+      const mailtoHref = `mailto:${encTo}?subject=${encSub}&body=${encBody}`;
+      const desktopGmailWebHref = `https://mail.google.com/mail/?view=cm&fs=1&to=${encTo}&su=${encSub}&body=${encBody}`;
+      // Native iOS Gmail App compose URI (`googlegmail:///co`) pre-fills To + Subject + Body directly on iPhone/iPad!
+      // (Mobile web mail.google.com/?view=cm redirects to mobile inbox and strips body, which is why we NEVER use web ?view=cm on phones!)
+      const iosGmailAppHref = `googlegmail:///co?to=${encTo}&subject=${encSub}&body=${encBody}`;
+      const ua = navigator.userAgent || '';
+      const isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      const isAndroid = /Android/i.test(ua);
+
       if (mailtoLink) {
-        mailtoLink.href = `mailto:director@thewayforwardep.org?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(formattedText)}`;
+        mailtoLink.href = mailtoHref;
       }
       if (gmailLink) {
-        gmailLink.href = `https://mail.google.com/mail/?view=cm&fs=1&to=director@thewayforwardep.org&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(formattedText)}`;
+        if (isIOS) {
+          gmailLink.href = iosGmailAppHref;
+          gmailLink.removeAttribute('target');
+          gmailLink.onclick = function(ev) {
+            ev.preventDefault();
+            const start = Date.now();
+            window.location.href = iosGmailAppHref;
+            // Smooth fallback to standard mailto chooser if visitor doesn't have the Gmail iOS app installed
+            setTimeout(function() {
+              if (!document.hidden && (Date.now() - start) < 1500) {
+                window.location.href = mailtoHref;
+              }
+            }, 650);
+          };
+        } else if (isAndroid) {
+          // On Android, mailto natively launches the pre-installed Gmail App compose window 100% pre-filled
+          gmailLink.href = mailtoHref;
+          gmailLink.removeAttribute('target');
+          gmailLink.onclick = null;
+        } else {
+          // On Desktop (Windows / Mac / Chromebook), Gmail web compose works cleanly in a new tab
+          gmailLink.href = desktopGmailWebHref;
+          gmailLink.setAttribute('target', '_blank');
+          gmailLink.onclick = null;
+        }
       }
       if (badge) {
         badge.className = 'p-3 rounded text-xs font-bold twf-badge';
@@ -1749,13 +1787,13 @@
         cat: 'city_audit',
         countyId: 'eagle_pass',
         source: 'Eagle Pass City Hall & Public Works Briefing',
-        date: 'Dec 2026 Active Agenda',
+        date: 'Dec 16–17 Special Meetings',
         link: '',
-        titleEn: 'City Council Reviews Debt Capacity & Certificate-of-Obligation Limits Alongside New $4.8M Public Works Complex at 1100 Eidson Rd',
+        titleEn: 'City Council (Dec 16) & Maverick County Commissioners Court (Dec 17 @ 500 Quarry St) Convene Special Meetings Amid Tight Debt Ceilings',
         titleEs: 'Cabildo Revisa Capacidad de Deuda y Límites de Bonos (CO) Junto al Nuevo Complejo de Obras Públicas de $4.8M en 1100 Eidson Rd',
         badgeEn: 'LOCK 01 + HUB-04 • $0.00 CO DEBT',
         badgeEs: 'CANDADO 01 + HUB-04 • $0.00 DEUDA CO',
-        fixEn: 'How Our Plan Fixes It: Instead of issuing new Certificate-of-Obligation debt, our $27.95M Maverick package asks for $0.00 in City bonds—stacking 30%–70% Federal Direct-Pay cash refunds and 55%–80% non-debt cost-shares, including an optional zero-debt solar + 72-hr battery canopy for 1100 Eidson Road that cuts City utility bills 30%–40%.',
+        fixEn: 'How Our Plan Fixes It: Instead of issuing new Certificate-of-Obligation debt, our $27.95M Maverick package asks for $0.00 in City bonds—stacking 30%–70% Federal Direct-Pay cash refunds and 55%–80% non-debt cost-shares, including optional zero-debt solar + 72-hr battery canopies along Eidson Road (both the City’s new 1100 Eidson Rd Public Works Complex and the County’s new 2219 Eidson Rd Precinct 4 Sheriff Substation) cutting utility bills 30%–40%.',
         fixEs: 'Cómo Lo Resolvemos: En lugar de emitir nueva deuda de bonos CO, nuestro paquete de $27.95M pide $0.00 al fondo municipal—apilando 30%–70% de Pago Directo federal en efectivo e integrando un domo solar sin deuda con respaldo de 72 hrs en 1100 Eidson Road.',
         jumpTab: 'overview',
         jumpSub: 'officials_brief'
@@ -1767,7 +1805,7 @@
         source: 'ERCOT & Regional Energy Briefing',
         date: 'Dec 2026 Grid Audit',
         link: '',
-        titleEn: 'ERCOT Audit Finds Texas Data Centers Want 177 Gigawatts by 2032 — Nearly Tripling Peak State Power Demand',
+        titleEn: 'ERCOT Audit Finds 433 Proposed Texas Data Centers Could Triple Grid Demand (177 GW) & Use 4.4 Billion Gallons of Water/Yr',
         titleEs: 'Auditoría de ERCOT Revela que Centros de Datos Piden 177 GW para 2032 — Casi Triplicando la Demanda Eléctrica de Texas',
         badgeEn: 'HUB-01 TO HUB-05 • 0.0-kW ZERO-EXPORT',
         badgeEs: 'HUB-01 AL HUB-05 • 0.0-kW CERO FILAS',
@@ -2151,7 +2189,7 @@
       const themeBtn = document.getElementById('theme-toggle-btn');
       if (themeBtn) {
         themeBtn.textContent = state.theme === 'dark'
-          ? (isEs ? '☀ Modo Claro: Blanco + Amarillo' : '☀ Light Mode: White + Yellow')
+          ? (isEs ? '☀ Modo Claro: Blanco + Verde' : '☀ Light Mode: White + Green')
           : (isEs ? '🌙 Modo Oscuro: Carbón + Naranja' : '🌙 Dark Mode: Charcoal + Orange');
       }
 
@@ -2220,7 +2258,7 @@
               </button>
               <div class="flex flex-wrap gap-1 pt-1">
                 ${tm.subs.map(sb => `
-                  <button type="button" data-drawer-tab="${tKey}" data-drawer-sub="${sb.id}" class="drawer-sub-jump px-2 py-1 rounded text-[11px] font-bold ${isCurTab && state.subTab[tKey] === sb.id ? 'twf-subtab-active' : 'twf-card hover:border-amber-500'}">
+                  <button type="button" data-drawer-tab="${tKey}" data-drawer-sub="${sb.id}" class="drawer-sub-jump px-2 py-1 rounded text-[11px] font-bold ${isCurTab && state.subTab[tKey] === sb.id ? 'twf-subtab-active' : 'twf-card twf-hover-accent'}">
                     ${isEs ? sb.es : sb.en}
                   </button>
                 `).join('')}
@@ -2252,7 +2290,7 @@
         locksBar.innerHTML = FOUR_LOCKS.map(l => {
           const active = state.lockDrawerOpen && state.activeLockId === l.id;
           return `
-            <button type="button" data-lock-id="${l.id}" class="lock-pill-btn text-left p-2.5 rounded twf-inset transition-all flex items-start justify-between gap-2 ${active ? 'twf-lock-active' : 'hover:border-amber-500'}">
+            <button type="button" data-lock-id="${l.id}" class="lock-pill-btn text-left p-2.5 rounded twf-inset transition-all flex items-start justify-between gap-2 ${active ? 'twf-lock-active' : 'twf-hover-accent'}">
               <div class="flex items-start gap-2">
                 <span class="px-1.5 py-0.5 rounded text-[10px] font-black shrink-0 mt-0.5" style="background-color: var(--accent); color: var(--accent-ink);">${l.code}</span>
                 <div>
@@ -2678,7 +2716,7 @@
           <div class="space-y-2">
             <div class="flex items-center gap-3">
               <span class="text-xs font-bold twf-muted shrink-0">${isEs ? 'Deslizar:' : 'Slide:'}</span>
-              <input id="ba-range-slider" type="range" min="0" max="100" value="${pct}" class="w-full accent-amber-500" />
+              <input id="ba-range-slider" type="range" min="0" max="100" value="${pct}" class="w-full " />
             </div>
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
               <button type="button" data-ba-preset="0" class="ba-preset-btn py-1.5 px-2 rounded text-xs twf-btn">
@@ -2996,7 +3034,7 @@
 
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
               ${DID_YOU_KNOW.map((f, i) => `
-                <button type="button" data-dyk-card="${i}" class="dyk-pick-btn text-left p-4 rounded-md transition-all ${i === state.dykIdx ? 'twf-subtab-active' : 'twf-inset hover:border-amber-500'}">
+                <button type="button" data-dyk-card="${i}" class="dyk-pick-btn text-left p-4 rounded-md transition-all ${i === state.dykIdx ? 'twf-subtab-active' : 'twf-inset twf-hover-accent'}">
                   <div class="flex items-center justify-between text-[11px] font-black uppercase opacity-90 mb-1">
                     <span>${isEs ? f.badgeEs : f.badgeEn}</span>
                     <span class="tabular-nums">${f.stat}</span>
@@ -3233,7 +3271,7 @@
             <!-- Clickable Hub List -->
             <div class="lg:col-span-5 space-y-2">
               ${list.map(h => `
-                <button type="button" data-pick-hub="${h.id}" class="hub-pick-btn w-full text-left p-3.5 rounded-md transition-all flex items-start justify-between gap-2 ${sel.id === h.id ? 'twf-subtab-active' : 'twf-card hover:border-amber-500'}">
+                <button type="button" data-pick-hub="${h.id}" class="hub-pick-btn w-full text-left p-3.5 rounded-md transition-all flex items-start justify-between gap-2 ${sel.id === h.id ? 'twf-subtab-active' : 'twf-card twf-hover-accent'}">
                   <div>
                     <div class="text-[11px] font-black uppercase opacity-90">${h.id} • ${h.track} • $${h.capExM.toFixed(2)}M</div>
                     <div class="text-sm font-extrabold leading-snug mt-0.5">${isEs ? h.nameEs : h.nameEn}</div>
@@ -3329,8 +3367,8 @@
                   <div class="twf-sub mt-1">${isEs ? '30% base + 20% bono residencial/recibo bajo (§ 48E(h) Cat. 3/4) + 10% acero EE.UU. + 10% comunidad energética.' : '30% base + 20% Low-Income Residential/Bill-Cut Bonus (§ 48E(h) Cat. 3/4) + 10% U.S. content + 10% energy-community bonus.'}</div>
                 </div>
                 <div class="p-3.5 rounded twf-inset">
-                  <div class="font-black twf-accent-label">3. Veterans First (1,079 in Maverick)</div>
-                  <div class="twf-sub mt-1">${isEs ? 'Préstamos estatales para tierra (5% enganche) y casa (hasta $832K, -0.50% tasa a veteranos con discapacidad ≥30%) + rampas/baños ADA sin gravamen.' : 'State veteran land & fixed home loans (up to $832,750; 0.50% rate cut for 30%+ disabled vets; $0 taxpayer cost) + zero-lien ADA home upgrades.'}</div>
+                  <div class="font-black twf-accent-label">3. Veterans Build → Permanent Tech Jobs</div>
+                  <div class="twf-sub mt-1">${isEs ? 'Doble ingreso durante aprendizaje (nómina W-2 + beca de vivienda VA), préstamos estatales preferenciales y transición directa a empleos permanentes de operación y mantenimiento en los 9 condados.' : 'GI Bill apprentices earn Friday W-2 pay + tax-free housing allowance without displacing local shops (35% cap), buy homes with discounted state veteran loans, and step straight into permanent 20-yr microgrid & water O&M tech careers across all 9 counties.'}</div>
                 </div>
                 <div class="p-3.5 rounded twf-inset">
                   <div class="font-black twf-accent-label">4. +$39.21M Organic City Tax Base</div>
@@ -3358,11 +3396,11 @@
                     <span>${isEs ? 'Tu Gasto Mensual Actual (Renta/Hipoteca + Luz/Agua):' : 'Current Monthly Housing + Electric/Water Bill:'}</span>
                     <span id="vet-calc-base-lbl" class="text-base font-black twf-accent-label tabular-nums">$${userBase.toLocaleString()}/mo</span>
                   </div>
-                  <input id="vet-rent-slider" type="range" min="900" max="2600" step="10" value="${userBase}" class="w-full accent-amber-500" />
+                  <input id="vet-rent-slider" type="range" min="900" max="2600" step="10" value="${userBase}" class="w-full " />
                 </div>
 
                 <label class="flex items-center gap-2.5 p-3 rounded twf-inset cursor-pointer text-xs sm:text-sm font-bold">
-                  <input id="vet-disabled-chk" type="checkbox" ${state.rentCalcIsVetDisabled ? 'checked' : ''} class="w-4 h-4 accent-amber-500" />
+                  <input id="vet-disabled-chk" type="checkbox" ${state.rentCalcIsVetDisabled ? 'checked' : ''} class="w-4 h-4 " />
                   <span>${isEs ? 'Soy Veterano de Texas con ≥30% discapacidad de servicio (aplica -0.50% descuento adicional en tasa estatal)' : 'Texas Veteran with 30%+ service-connected disability (adds -0.50% state veteran loan rate discount)'}</span>
                 </label>
 
@@ -3852,7 +3890,7 @@
                 <span class="text-xs font-black uppercase twf-accent-label">${isEs ? 'Excedente Anual Verificado:' : 'Sample Verified Annual Surplus:'}</span>
                 <span class="text-xl font-black tabular-nums">$${gross.toLocaleString()}</span>
               </div>
-              <input id="waterfall-range" type="range" min="50000" max="600000" step="25000" value="${gross}" class="w-full accent-amber-500" />
+              <input id="waterfall-range" type="range" min="50000" max="600000" step="25000" value="${gross}" class="w-full " />
               <div class="grid grid-cols-2 gap-3 text-xs">
                 <div class="p-3 rounded twf-inset"><div class="twf-muted font-bold">${isEs ? 'Reserva Emergencia (10%)' : '10% Equipment Reserve'}</div><div class="text-base font-black mt-0.5 tabular-nums">$${reserve10.toLocaleString()}</div></div>
                 <div class="p-3 rounded twf-inset"><div class="twf-muted font-bold">${isEs ? 'Créditos en Recibo (45%)' : '45% Utility Bill Credits'}</div><div class="text-base font-black twf-accent-label mt-0.5 tabular-nums">$${billCredits.toLocaleString()}</div></div>
@@ -4046,8 +4084,8 @@
     function initChartsIfNeeded() {
       const isDark = state.theme === 'dark';
       const labelColor = isDark ? '#F8FAFC' : '#111827';
-      const accent = isDark ? '#FF6B00' : '#FACC15';
-      const accent2 = isDark ? '#FB923C' : '#EAB308';
+      const accent = isDark ? '#FF6B00' : '#15803D';
+      const accent2 = isDark ? '#FB923C' : '#22C55E';
       const neutral = isDark ? '#64748B' : '#1F2937';
 
       const dpCtx = document.getElementById('direct-pay-chart');
