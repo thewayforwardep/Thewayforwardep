@@ -17,12 +17,12 @@
       --text: #F8FAFC;
       --text-sub: #CBD5E1;
       --text-muted: #94A3B8;
-      --accent: #FF6B00;
-      --accent-hover: #FF8533;
-      --accent-ink: #111317;
-      --accent-label: #FF8C38;
-      --accent-soft: rgba(255, 107, 0, 0.14);
-      --accent-ring: rgba(255, 107, 0, 0.48);
+      --accent: #FF5E14;
+      --accent-hover: #FF7733;
+      --accent-ink: #0F1115;
+      --accent-label: #FF7D3B;
+      --accent-soft: rgba(255, 94, 20, 0.15);
+      --accent-ring: rgba(255, 94, 20, 0.55);
       --ok: #22C55E;
     }
 
@@ -32,18 +32,29 @@
       --surface-2: #F1F5F9;
       --surface-3: #FFFFFF;
       --border: #CBD5E1;
-      --text: #111827;
+      --text: #0F172A;
       --text-sub: #334155;
       --text-muted: #475569;
-      --accent: #15803D;
-      --accent-hover: #16A34A;
-      --accent-ink: #FFFFFF;
-      --accent-label: #15803D;
-      --accent-soft: #DCFCE7;
-      --accent-ring: #16A34A;
+      --accent: #D4F700;
+      --accent-hover: #C2E600;
+      --accent-ink: #0F172A;
+      --accent-label: #D9480F;
+      --accent-soft: #F2FFBD;
+      --accent-ring: #FF5E14;
       --ok: #15803D;
     }
-    input[type="range"], input[type="checkbox"] { accent-color: var(--accent); }
+    input[type="range"], input[type="checkbox"] { accent-color: #FF5E14; }
+    html[data-theme="light"] .twf-badge {
+      background-color: #F2FFBD;
+      color: #1A2400;
+      border: 1.5px solid #FF5E14;
+    }
+    html[data-theme="light"] .twf-btn,
+    html[data-theme="light"] .twf-tab-active,
+    html[data-theme="light"] .twf-subtab-active {
+      border: 1.5px solid #FF5E14;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+    }
     .twf-hover-accent:hover { border-color: var(--accent) !important; }
 
     * { box-sizing: border-box; }
@@ -60,14 +71,27 @@
     }
     .tabular-nums { font-variant-numeric: tabular-nums; }
     .hazard-bar {
-      height: 5px;
+      height: 6px;
       width: 100%;
       background: repeating-linear-gradient(
         -45deg,
-        var(--accent) 0px,
-        var(--accent) 16px,
-        #15181E 16px,
-        #15181E 28px
+        #FF5E14 0px,
+        #FF5E14 14px,
+        #D4F700 14px,
+        #D4F700 17px,
+        #334155 17px,
+        #334155 26px
+      );
+    }
+    html[data-theme="light"] .hazard-bar {
+      background: repeating-linear-gradient(
+        -45deg,
+        #D4F700 0px,
+        #D4F700 14px,
+        #FF5E14 14px,
+        #FF5E14 18px,
+        #94A3B8 18px,
+        #94A3B8 28px
       );
     }
     .twf-chrome { background-color: var(--surface-3); border-color: var(--border); color: var(--text); }
@@ -189,8 +213,8 @@
         <span id="top-banner-text">THE WAY FORWARD EP • EAGLE PASS &amp; 9-COUNTY INFRASTRUCTURE PORTAL</span>
       </div>
       <div class="flex flex-wrap items-center gap-2">
-        <button type="button" id="theme-toggle-btn" class="px-2.5 py-1 rounded text-xs twf-btn" aria-label="Switch Dark Charcoal Orange or Light White Construction Green theme">
-          ☀ Light: White + Green
+        <button type="button" id="theme-toggle-btn" class="px-2.5 py-1 rounded text-xs twf-btn" aria-label="Switch Dark Blaze Orange Vest or Light Hi-Vis Safety Yellow Vest theme">
+          ☀ Light: Hi-Vis Yellow
         </button>
         <button type="button" id="viewport-mode-btn" class="px-2.5 py-1 rounded text-xs twf-btn-ghost" aria-label="Toggle Widescreen Desktop Layout">
           🖥 Desktop View: Auto
@@ -445,7 +469,7 @@
 
       <div class="twf-inset rounded-md p-3.5 text-xs leading-relaxed">
         <strong class="twf-accent-label">Project Director &amp; Blueprint Lead — Eagle Pass Native (C.C. Winn ’17 • Eagle Pass, TX):</strong>
-        10+ Years Heavy Water, Highway &amp; Critical-Facility Execution (Balfour Beatty Crew Leader &amp; Owner-Direct Structural Waterproofing Foreman on Houston’s $1.9B+ NEWPP Water Plant Expansion • Statewide Asphalt Paving Foreman • Waterworks Way • Institutional Glazier • Hyperscale Data Center Lead CET across CyrusOne SAT8–9, TX11, TX21 &amp; Abilene AI Campus [#4 Largest in the Nation &amp; #1 in Texas]) • FEMA IS-800.d / IS-1000 • U.S. EPA Compliance (Modules 1–6) • UT Arlington Road Safety.
+        10+ Years Heavy Water, Highway &amp; Critical-Facility Execution (Balfour Beatty Crew Leader &amp; Owner-Direct Structural Waterproofing Foreman on Houston’s $1.9B+ NEWPP Water Plant Expansion • Statewide Asphalt Paving Foreman • High-Volume Water Transfer • Institutional Glazier • Hyperscale Data Center Lead CET across CyrusOne SAT8–9, TX11, TX21 &amp; Abilene AI Campus [#4 Largest in the Nation &amp; #1 in Texas]) • FEMA IS-800.d / IS-1000 • U.S. EPA Compliance (Modules 1–6) • UT Arlington Road Safety.
       </div>
     </div>
   </footer>
@@ -2189,8 +2213,8 @@
       const themeBtn = document.getElementById('theme-toggle-btn');
       if (themeBtn) {
         themeBtn.textContent = state.theme === 'dark'
-          ? (isEs ? '☀ Modo Claro: Blanco + Verde' : '☀ Light Mode: White + Green')
-          : (isEs ? '🌙 Modo Oscuro: Carbón + Naranja' : '🌙 Dark Mode: Charcoal + Orange');
+          ? (isEs ? '☀ Modo Claro: Amarillo Hi-Vis' : '☀ Light Mode: Hi-Vis Yellow')
+          : (isEs ? '🌙 Modo Oscuro: Naranja Hi-Vis' : '🌙 Dark Mode: Blaze Orange');
       }
 
       const vpBtn = document.getElementById('viewport-mode-btn');
@@ -2807,8 +2831,8 @@
             kicker: 'TEXAS HIGHWAYS, WATER TRANSFER & INSTITUTIONAL CONSTRUCTION',
             roleEn: 'Statewide Asphalt Paving Foreman • High-Volume Water Transfer • Institutional Glazier',
             roleEs: 'Sobrestante Estatal de Pavimentación • Transferencia de Agua • Cristalería Institucional',
-            detailEn: 'Directed live-traffic statewide roadway asphalt paving operations, staged high-volume water-transfer pump and pipeline systems (Waterworks Way), installed commercial structural glazing across university campuses (TAMIU & YWLA), led senior-living framing/finishes, and started hands-on in Eagle Pass construction (C.C. Winn ’17).',
-            detailEs: 'Dirigió pavimentación asfáltica estatal en tráfico vivo, bombeo y transferencia de agua de alto caudal (Waterworks Way), cristalería estructural universitaria (TAMIU y YWLA) y obra residencial—orgullosamente graduado de C.C. Winn ’17 en Eagle Pass.'
+            detailEn: 'Directed live-traffic statewide roadway asphalt paving operations, staged high-volume water-transfer pump and pipeline systems, installed commercial structural glazing across university campuses (TAMIU & YWLA), performed hands-on senior-living carpentry, framing, and finishes, and started in Eagle Pass construction (C.C. Winn ’17).',
+            detailEs: 'Dirigió pavimentación asfáltica estatal en tráfico vivo, bombeo y transferencia de agua de alto caudal, cristalería estructural universitaria (TAMIU y YWLA) y carpintería y acabados en residencias para adultos mayores—orgullosamente graduado de C.C. Winn ’17 en Eagle Pass.'
           },
           {
             kicker: 'FEDERAL INCIDENT COMMAND, EPA GRANT CONTROLS & ROADWAY SAFETY',
@@ -2969,7 +2993,7 @@
                 </div>
                 <div class="p-3 rounded twf-inset">
                   <div class="font-black twf-accent-label">Highways, Water &amp; Campuses</div>
-                  <div class="twf-sub mt-0.5">${isEs ? 'Sobrestante Estatal de Pavimentación de Asfalto • Waterworks Way • TAMIU Glazier' : 'Statewide Asphalt Paving Foreman • Waterworks Way • TAMIU Glazier'}</div>
+                  <div class="twf-sub mt-0.5">${isEs ? 'Sobrestante Estatal de Pavimentación • Transferencia de Agua • Cristalería TAMIU' : 'Statewide Asphalt Paving Foreman • High-Volume Water Transfer • TAMIU Glazier'}</div>
                 </div>
                 <div class="p-3 rounded twf-inset">
                   <div class="font-black twf-accent-label">Verified Safety Credentials</div>
@@ -4084,8 +4108,8 @@
     function initChartsIfNeeded() {
       const isDark = state.theme === 'dark';
       const labelColor = isDark ? '#F8FAFC' : '#111827';
-      const accent = isDark ? '#FF6B00' : '#15803D';
-      const accent2 = isDark ? '#FB923C' : '#22C55E';
+      const accent = isDark ? '#FF5E14' : '#C4E800';
+      const accent2 = isDark ? '#D4F700' : '#FF5E14';
       const neutral = isDark ? '#64748B' : '#1F2937';
 
       const dpCtx = document.getElementById('direct-pay-chart');
