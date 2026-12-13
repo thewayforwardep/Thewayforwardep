@@ -2,7 +2,7 @@
 """
 Automated 6:00 AM Daily Regional News & Briefing Builder for https://thewayforwardep.org
 Runs automatically via GitHub Actions (zero cost, zero external packages required).
-Pulls fresh Google News RSS across Eagle Pass, all 9 MRGDC counties, ERCOT grid, and Rio Grande water,
+Pulls fresh Google News RSS across Eagle Pass (Maverick Co.) and 8 neighboring MRGDC counties, ERCOT grid, and Rio Grande water,
 and writes daily_briefing.json so index.html always has fresh server-fetched headlines + live browser sync.
 """
 import datetime

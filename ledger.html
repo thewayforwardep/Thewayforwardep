@@ -662,26 +662,70 @@
     @media (prefers-reduced-motion: reduce) {
       .twf-cad-ticker-track { animation: none; }
     }
-    /* === v17.0 UNBOXED FLOATING 3D EARTH ⟷ LIVE EAGLE PASS SATELLITE & PUBLIC ROW MAP === */
-    #ep-real-map-stage {
+    /* === v18.2 CONTINUOUS 3D ORBITAL-TO-STREET EARTH DESCENT ENGINE (HOROLOGICAL TELEMETRY) === */
+    #twf-orbital-viewport {
       height: 430px;
       width: 100%;
       border-radius: 28px;
       overflow: hidden;
       position: relative;
-      z-index: 5;
-      transition: opacity 0.32s ease, transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+      isolation: isolate;
+      transition: box-shadow 0.4s ease, background-color 0.4s ease;
     }
-    html[data-theme="light"] #ep-real-map-stage {
-      box-shadow: 0 26px 58px -22px rgba(15, 23, 42, 0.24), 0 0 0 1px rgba(200, 155, 39, 0.42);
+    #twf-orbital-viewport.is-surface-engaged {
+      box-shadow: 0 28px 64px -20px rgba(15, 23, 42, 0.48), 0 0 0 1.5px rgba(212, 175, 55, 0.55);
     }
-    html[data-theme="dark"] #ep-real-map-stage {
-      box-shadow: 0 28px 64px -20px rgba(0, 0, 0, 0.78), 0 0 0 1px rgba(229, 184, 66, 0.45);
+    #earth-3d-stage {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 14;
+      transform-origin: 50% 50%;
+      will-change: opacity, transform;
+    }
+    #ep-real-map-stage {
+      position: absolute;
+      inset: 0;
+      height: 430px;
+      width: 100%;
+      border-radius: 28px;
+      overflow: hidden;
+      z-index: 6;
+      will-change: opacity, transform;
     }
     #ep-leaflet-map {
       height: 430px;
       width: 100%;
-      background: radial-gradient(circle at 48% 52%, #183932 0%, #112925 60%, #0c1d1b 100%);
+      background: radial-gradient(circle at 50% 50%, #0e2439 0%, #091829 62%, #050d17 100%);
+    }
+    #orbital-atmo-veil {
+      position: absolute;
+      inset: 0;
+      z-index: 16;
+      pointer-events: none;
+      opacity: 0;
+      background:
+        radial-gradient(circle at 50% 50%, rgba(255, 251, 235, 0.55) 0%, rgba(186, 230, 253, 0.34) 36%, rgba(14, 165, 233, 0.08) 68%, transparent 100%);
+      mix-blend-mode: screen;
+      will-change: opacity;
+    }
+    #orbital-reticle-hud {
+      position: absolute;
+      inset: 0;
+      z-index: 17;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+    .twf-reticle-ring {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      border-radius: 9999px;
+      border: 1px dashed rgba(245, 208, 97, 0.52);
+      box-shadow: 0 0 24px rgba(56, 189, 248, 0.18);
     }
     .twf-map-place-lbl {
       font-family: "Plus Jakarta Sans", sans-serif;
@@ -927,57 +971,74 @@
         <!-- Right Unboxed Floating 3D Earth ⟷ Live Eagle Pass Public ROW & Satellite Map (Every Hub Directly Clickable!) -->
         <div class="lg:col-span-7 flex flex-col items-center">
 
-          <!-- Floating Mode & Area Filter Bar -->
-          <div class="w-full flex flex-wrap items-center justify-between gap-2 mb-2 z-10">
+          <!-- Floating Orbital Telemetry & Continuous Descent Slider Bar -->
+          <div class="w-full flex flex-wrap items-center justify-between gap-2 mb-2 z-20">
             <div class="inline-flex items-center p-1 twf-float-pill gap-1">
-              <button type="button" id="webgl-mode-globe" class="px-3 py-1 text-[11px] font-mono-tech uppercase tracking-wider twf-hud-btn twf-hud-btn-active">
+              <button type="button" id="webgl-mode-globe" class="px-2.5 py-1 text-[11px] font-mono-tech uppercase tracking-wider twf-hud-btn twf-hud-btn-active">
                 🌍 3D Earth Globe
               </button>
-              <button type="button" id="webgl-mode-terrain" class="px-3 py-1 text-[11px] font-mono-tech uppercase tracking-wider twf-hud-btn">
+              <button type="button" id="webgl-mode-terrain" class="px-2.5 py-1 text-[11px] font-mono-tech uppercase tracking-wider twf-hud-btn">
                 ⛰ 3D Civil Terrain
               </button>
             </div>
 
-            <div class="inline-flex items-center gap-1.5 px-2.5 py-1 twf-float-pill">
-              <span class="hidden sm:inline text-[10px] font-mono-tech font-bold uppercase twf-muted" id="zoom-slider-lbl">Earth → EP Map</span>
-              <input id="webgl-zoom-slider" type="range" min="0" max="100" value="0" class="w-16 sm:w-24 h-1.5 cursor-pointer" aria-label="Zoom from Floating 3D Earth into Live Eagle Pass Public Map" />
-              <button type="button" id="webgl-focus-ep-btn" class="px-2.5 py-0.5 text-[10px] font-mono-tech font-extrabold twf-btn">
+            <div class="inline-flex items-center gap-1.5 px-2.5 py-1 twf-float-pill flex-1 sm:flex-initial justify-end">
+              <span class="hidden xl:inline text-[10px] font-mono-tech font-bold uppercase twf-muted" id="zoom-slider-lbl">Orbit → Street</span>
+              <button type="button" id="orbital-zoom-out-btn" class="w-5 h-5 rounded-full flex items-center justify-center text-xs font-mono-tech font-black twf-btn-ghost" aria-label="Zoom Out Toward Space">−</button>
+              <input id="webgl-zoom-slider" type="range" min="0" max="100" step="0.5" value="0" class="w-24 sm:w-32 h-1.5 cursor-pointer accent-amber-500" aria-label="Continuous 3D Orbital Descent Slider from Space to Eagle Pass Street Level" />
+              <button type="button" id="orbital-zoom-in-btn" class="w-5 h-5 rounded-full flex items-center justify-center text-xs font-mono-tech font-black twf-btn-ghost" aria-label="Zoom In Toward Street">+</button>
+              <button type="button" id="webgl-focus-ep-btn" class="px-2.5 py-0.5 text-[10px] font-mono-tech font-extrabold twf-btn whitespace-nowrap">
                 🎯 Lock Eagle Pass
               </button>
             </div>
           </div>
 
-          <!-- STAGE A: Unboxed Open-Air Floating 3D Earth (Visible when in Earth view; tapping Eagle Pass dives straight into the real Eagle Pass map!) -->
-          <div id="earth-3d-stage" class="twf-webgl-shell relative w-full h-80 sm:h-96 lg:h-[430px]">
-            <div class="twf-levitation-shadow"></div>
-            <canvas id="twf-horizon-canvas" aria-label="Unboxed Floating 3D Earth — tap Eagle Pass to zoom straight into the live Eagle Pass Public ROW & Satellite Map"></canvas>
-            <button type="button" id="webgl-floating-pin" class=" absolute z-10 px-3 py-1.5 text-[10.5px] font-mono-tech font-extrabold twf-float-pill hover:scale-105 cursor-pointer" style="left: 50%; top: 46%; transform: translate(-50%, -145%);">
-              ★ EAGLE PASS &amp; RIO GRANDE — TAP TO ZOOM INTO PUBLIC MAP →
-            </button>
-          </div>
+          <!-- UNIFIED CONTINUOUS 3D ORBITAL-TO-STREET VIEWPORT (Space -> Stratosphere Cloud Veil -> Fractional Aerial Satellite -> Street ROW) -->
+          <div id="twf-orbital-viewport">
+            <!-- Live Altitude & Telemetry Readout Pill -->
+            <div id="orbital-altitude-hud" class="absolute bottom-2.5 right-2.5 z-[25] px-2.5 py-1 text-[10px] font-mono-tech font-extrabold twf-float-pill pointer-events-none tabular-nums">
+              ALT 18,400 KM • DEEP ORBIT
+            </div>
 
-          <!-- STAGE B: Real Live Eagle Pass & Maverick County Aerial Satellite + Public ROW / Buffer-Land Map (11 Directly Clickable Hubs, Zero Tapping Loop!) -->
-          <div id="ep-real-map-stage" class="hidden w-full">
-            <div id="ep-leaflet-map" aria-label="Live Eagle Pass & Maverick County Public ROW, Buffer Land, and 11 Clickable Hubs Map"></div>
+            <!-- Stratosphere Atmospheric Cloud-Bloom & Horological Targeting Reticle -->
+            <div id="orbital-atmo-veil"></div>
+            <div id="orbital-reticle-hud">
+              <div class="twf-reticle-ring" style="width:126px;height:126px;"></div>
+              <div class="twf-reticle-ring" style="width:54px;height:54px;border-style:solid;border-color:rgba(56,189,248,0.65);"></div>
+            </div>
 
-            <!-- Floating Map Layer & Corridor Quick-Zoom Controls Inside Map Top Bar -->
-            <div class="absolute top-2.5 left-2.5 right-2.5 z-[500] flex flex-wrap items-center justify-between gap-1.5 pointer-events-none">
-              <div class="inline-flex flex-wrap items-center gap-1 p-1 twf-float-pill pointer-events-auto">
-                <button type="button" data-ep-cam="all" class="ep-cam-btn px-2.5 py-0.5 text-[10px] font-mono-tech font-extrabold twf-hud-btn twf-hud-btn-active">All 11 Hubs</button>
-                <button type="button" data-ep-cam="city" class="ep-cam-btn px-2 py-0.5 text-[10px] font-mono-tech twf-hud-btn">City, Lake &amp; Loop 480</button>
-                <button type="button" data-ep-cam="quemado" class="ep-cam-btn px-2 py-0.5 text-[10px] font-mono-tech twf-hud-btn">Quemado North</button>
-                <button type="button" data-ep-cam="south" class="ep-cam-btn px-2 py-0.5 text-[10px] font-mono-tech twf-hud-btn">Rosita &amp; El Indio</button>
-              </div>
-              <button type="button" id="ep-basemap-toggle-btn" class="px-2.5 py-1 text-[10px] font-mono-tech font-extrabold twf-float-pill pointer-events-auto">
-                🗺 Switch to Street/Topo
+            <!-- LAYER A (Top): Unboxed Open-Air Floating 3D Earth (Continuously dives along surface normal to Eagle Pass!) -->
+            <div id="earth-3d-stage" class="twf-webgl-shell">
+              <div class="twf-levitation-shadow" id="earth-levitation-shadow"></div>
+              <canvas id="twf-horizon-canvas" aria-label="Continuous 3D Orbital Earth — slide or tap Eagle Pass to dive smoothly from space down to Eagle Pass street level"></canvas>
+              <button type="button" id="webgl-floating-pin" class="absolute z-20 px-3 py-1.5 text-[10.5px] font-mono-tech font-extrabold twf-float-pill hover:scale-105 cursor-pointer" style="left: 50%; top: 46%; transform: translate(-50%, -145%);">
+                ★ EAGLE PASS &amp; RIO GRANDE — TAP TO DIVE FROM ORBIT →
               </button>
             </div>
 
-            <!-- Color-Coded Public ROW / Buffer Corridor Legend Along Bottom of Map -->
-            <div class="absolute bottom-2.5 left-2.5 z-[500] px-2.5 py-1 text-[10px] font-mono-tech twf-float-pill pointer-events-none flex flex-wrap items-center gap-2.5">
-              <span><span class="inline-block w-2.5 h-1 rounded bg-sky-400 mr-1 align-middle"></span>MCWCID Canal ROW</span>
-              <span><span class="inline-block w-2.5 h-1 rounded bg-emerald-400 mr-1 align-middle"></span>3.5-Mi Safe Trail ROW</span>
-              <span><span class="inline-block w-2.5 h-1 rounded bg-amber-400 mr-1 align-middle"></span>Loop 480 / FM 1021 Spine</span>
+            <!-- LAYER B (Underneath, Always Pre-Loaded): Fractional-Zoom Live Eagle Pass Aerial Satellite + Public ROW Map -->
+            <div id="ep-real-map-stage" style="opacity: 0; pointer-events: none;">
+              <div id="ep-leaflet-map" aria-label="Live Eagle Pass & Maverick County Public ROW, Buffer Land, and 11 Clickable Hubs Map"></div>
+
+              <!-- Floating Map Layer & Corridor Quick-Zoom Controls Inside Map Top Bar -->
+              <div id="ep-map-top-hud" class="absolute top-2.5 left-2.5 right-2.5 z-[500] flex flex-wrap items-center justify-between gap-1.5 pointer-events-none transition-opacity duration-300" style="opacity:0;">
+                <div class="inline-flex flex-wrap items-center gap-1 p-1 twf-float-pill pointer-events-auto">
+                  <button type="button" data-ep-cam="all" class="ep-cam-btn px-2.5 py-0.5 text-[10px] font-mono-tech font-extrabold twf-hud-btn twf-hud-btn-active">All 11 Hubs</button>
+                  <button type="button" data-ep-cam="city" class="ep-cam-btn px-2 py-0.5 text-[10px] font-mono-tech twf-hud-btn">City, Lake &amp; Loop 480</button>
+                  <button type="button" data-ep-cam="quemado" class="ep-cam-btn px-2 py-0.5 text-[10px] font-mono-tech twf-hud-btn">Quemado North</button>
+                  <button type="button" data-ep-cam="south" class="ep-cam-btn px-2 py-0.5 text-[10px] font-mono-tech twf-hud-btn">Rosita &amp; El Indio</button>
+                </div>
+                <button type="button" id="ep-basemap-toggle-btn" class="px-2.5 py-1 text-[10px] font-mono-tech font-extrabold twf-float-pill pointer-events-auto">
+                  🗺 Switch to Street/Topo
+                </button>
+              </div>
+
+              <!-- Color-Coded Public ROW / Buffer Corridor Legend Along Bottom-Left of Map -->
+              <div id="ep-map-legend-hud" class="absolute bottom-2.5 left-2.5 z-[500] px-2.5 py-1 text-[10px] font-mono-tech twf-float-pill pointer-events-none flex flex-wrap items-center gap-2.5 transition-opacity duration-300" style="opacity:0;">
+                <span><span class="inline-block w-2.5 h-1 rounded bg-sky-400 mr-1 align-middle"></span>MCWCID Canal ROW</span>
+                <span><span class="inline-block w-2.5 h-1 rounded bg-emerald-400 mr-1 align-middle"></span>3.5-Mi Safe Trail ROW</span>
+                <span><span class="inline-block w-2.5 h-1 rounded bg-amber-400 mr-1 align-middle"></span>Loop 480 / FM 1021 Spine</span>
+              </div>
             </div>
           </div>
 
@@ -1226,7 +1287,7 @@
         <div>
           <div class="font-extrabold text-sm mb-2 twf-accent-label" id="footer-shield-hdr">Proprietary &amp; Zero-Tax Locks</div>
           <ul class="space-y-1 text-xs twf-sub">
-            <li>• $0 Pre-App Fee on DOC-01; Post-Award Debt Capped at 15.7% Core / 15.3% Full (Art. XI §§ 5–7 Bond-Counsel Gate)</li>
+            <li>• $0 Pre-App Fee on DOC-01; Post-Award Debt Capped at 15.7%–35.4% Core / 15.3%–27.7% Full (Art. XI §§ 5–7 Bond-Counsel Gate)</li>
             <li>• 30%–70% Federal Direct-Pay Cash Refunds (§ 48E(h) + § 6417)</li>
             <li>• 70%–75% Disadvantaged Rural Water Forgiveness Tiers</li>
             <li>• 35% Max Annual Cap Per Local Subcontractor</li>
@@ -1502,7 +1563,7 @@
     solarAcKw: 200,
     solarKw: 200,
     bessKwh: 600,
-    directPayPct: "Tier-1 Actionable: PUCT Backup Power (TBPP) + SECO LoanSTAR + 30% Non-Grant LFP",
+    directPayPct: "Tier-1 Unsettled: PUCT TBPP ($500/kW Design/Install Grant + 1-5 Yr Loan; 48-Hr Genset Unpriced)",
     plainEn: "Right-sized exclusively to publicly owned and metered facilities at 3406 Bob Rogers Dr (MCHD Outpatient Specialty Clinic, pharmacy cold-chain & community triage) and 3295 Bob Rogers Dr (City ICT / EMS) for 72+ hour islanded backup. Any optional resilience tie-in to UHS-operated Fort Duncan Regional Medical Center (3333 N. Foster Maldonado) requires separate MCHD/City legal counsel review under Tex. Const. Art. III, § 52(a), 16 TAC § 25.211, and IRC § 6417.",
     plainEs: "Dimensionado exclusivamente para instalaciones públicas en 3406 Bob Rogers Dr (Clínica Pública MCHD y cadena de frío) y 3295 Bob Rogers Dr (Centro ICT / EMS Municipal) con respaldo de 72+ horas. Cualquier conexión opcional con Fort Duncan (operado por UHS) requiere dictamen jurídico formal de MCHD/Ciudad bajo Art. III § 52(a), 16 TAC § 25.211 e IRC § 6417.",
     techEn: "AACE Class-5 Pre-PE Estimate ($1.60M): 250 kW DC / 200 kW AC (<1 MW AC) elevated structural parking canopy ($0.58M) + 600 kWh UL 9540A flood-elevated LFP ($0.27M) + 208/480V clinic/cold-chain & EMS UL 1008 ATS, feeders & bollards ($0.54M) + PE & 13% contingency ($0.21M)."
@@ -1603,16 +1664,16 @@
     group: "Canal & Ag",
     nameEn: "Quemado Canal Liner, County PWS 7,600-LF Main & Pump Hub",
     nameEs: "Canal de Quemado, Tubería Condado PWS 7,600 Pies y Bombeo",
-    zoneEn: "Maverick Co. Quemado PWS TX1620003 (PIF #16789/#16990) & US 277 N",
+    zoneEn: "Maverick Co. Quemado PWS TX1620003 (TWDB PIF #16789) & US 277 N",
     zoneEs: "Sistema Público Condado Maverick PWS TX1620003 y US 277 Norte",
     capExM: 2.38,
     solarDcKw: 250,
     solarAcKw: 200,
     solarKw: 200,
     bessKwh: 500,
-    directPayPct: "Tier-1 TWDB Ag Canal + DWSRF County PWS Main • Tier-2 50/50 USBR WEEG",
-    plainEn: "Un-plugged pre-PE Class-5 estimate ($2.38M): installs 7,000 LF of 60-mil HDPE MCWCID #1 Quemado lateral canal liner ($0.46M) and 7,600 LF of Maverick County Quemado Public Water System (PWS TX1620003, TWDB PIF #16789/#16990) potable water main ($0.90M) in Tier 1, paired with a 250 kW DC / 200 kW AC + 500 kWh LFP zero-export pump microgrid in Tier 2 under USBR WaterSMART's 50% non-federal match rule.",
-    plainEs: "Estimado Clase-5 pre-PE sin ajuste artificial ($2.38M): instala 7,000 pies de geomembrana HDPE en canales de Quemado ($0.46M) y 7,600 pies de tubería potable del Sistema Público de Quemado del Condado de Maverick (PWS TX1620003) ($0.90M) en Nivel 1, más microred de 250 kW DC / 500 kWh LFP en Nivel 2 con coinversión 50/50 USBR WaterSMART.",
+    directPayPct: "Unsecured Tier-1 TWDB Ag Canal + DWSRF County PWS Main • Tier-2 50/50 USBR WEEG",
+    plainEn: "Unvalidated pre-PE Class-5 placeholder ($2.38M; $0 awarded / 0 LOIs today): targets 7,000 LF of 60-mil HDPE MCWCID #1 Quemado canal liner ($0.46M) and 7,600 LF of Maverick County Quemado Public Water System (PWS TX1620003, inside County's $1.44M TWDB PIF #16789 filing) potable water main ($0.90M) in Tier 1, plus a Tier-2 250 kW DC / 500 kWh zero-export pump microgrid under USBR WaterSMART's 50% non-federal match rule.",
+    plainEs: "Estimado conceptual Clase-5 pre-PE ($2.38M; $0 otorgados / 0 cartas de intención hoy): proyecta 7,000 pies de geomembrana HDPE en canales de Quemado ($0.46M) y 7,600 pies de tubería potable del Sistema Público de Quemado del Condado de Maverick (PWS TX1620003, PIF #16789) ($0.90M) en Nivel 1, más microred de 250 kW DC / 500 kWh LFP en Nivel 2 con coinversión 50/50 USBR WaterSMART.",
     techEn: "AACE Class-5 Pre-PE Placeholder ($2.38M): 250 kW DC / 200 kW AC zero-export pump array ($0.40M) + 500 kWh UL 9540A LFP ($0.22M) + 7,600 LF Maverick Co. PWS TX1620003 PE4710 water main ($0.90M @ $118/LF) + 7,000 LF 60-mil HDPE liner ($0.46M) + US 277 beacons ($0.09M) + 15% PE/contingency ($0.31M)."
   },
   {
@@ -2099,8 +2160,8 @@
         pct: '$163K Core / $298K Full-Retained O&M Reserve',
         titleEn: '20-Year Maintenance, RO Membrane & Year-12 Battery Reserve',
         titleEs: 'Reserva a 20 Años para Mantenimiento, Membranas RO y Baterías',
-        plainEn: 'Retained 100% inside Official Public Host accounts ($0 transferred to nonprofit): $163K/yr in the $15.91M Tier-1 Core (out of ~$427K/yr modeled water/pump savings; w/ $161K/yr DWSRF + LoanSTAR debt = 75.9% coverage, +24.1% buffer) or $298K/yr (38.5% of $774K/yr bill-based savings) in the $25.38M Full Plan (w/ $272K/yr total debt service = 73.6% coverage, +26.4% / +$204K/yr modeled cushion). Funds 1–2 direct public-entity W-2 O&M technicians ($70K/$140K w/ Ch. 791 interlocal reimbursement), inverter reserve ($12K/$26K), TMLIRP/TAC insurance ($14K/$29K), RO membranes & Lake/canal upkeep ($33K/$62K), and Year-12 LFP augmentation ($18K/$65K).',
-        plainEs: 'Retenido 100% en cuentas oficiales de los entes públicos ($0 transferido a la ONG): $163K/año en el Núcleo Nivel-1 de $15.91M (con deuda DWSRF + LoanSTAR de $161K/año = 75.9% de cobertura, margen +24.1%) o $298K/año (38.5% de $774K/año de ahorro en recibos) en el Plan Completo de $25.38M (con $272K/año de deuda total = 73.6% de cobertura, margen +26.4% / +$204K/año). Cubre 1–2 técnicos públicos W-2 ($70K/$140K vía convenio Cap. 791), inversores ($12K/$26K), seguro TMLIRP/TAC ($14K/$29K), membranas RO/Lago ($33K/$62K) y celdas LFP al Año 12 ($18K/$65K).'
+        plainEn: 'Retained 100% inside Official Public Host accounts ($0 transferred to nonprofit): $163K/yr in the $15.91M Tier-1 Core (out of ~$427K/yr modeled water/pump savings; w/ $161K/yr base DWSRF+LoanSTAR debt = 75.9% of $427K/yr modeled savings [+24.1% buffer; $314.5K/yr solar+pipe floor under emergency-only TBPP; Core debt rises from 15.7% to 35.4% if TBPP`s $3.14M 1-5 yr procurement loan on 800 kW AC is unforgiven, and 48-hr NG/propane gensets are unpriced]) or $298K/yr in the $25.38M Full Plan (w/ $272K/yr base debt = 73.6% of $774K/yr modeled savings, +26.4% / +$204K/yr modeled cushion). Funds 1–2 direct public-entity W-2 O&M technicians ($70K/$140K w/ Ch. 791 interlocal reimbursement), inverter reserve ($12K/$26K), TMLIRP/TAC insurance ($14K/$29K), RO membranes & Lake/canal upkeep ($33K/$62K), and Year-12 LFP augmentation ($18K/$65K).',
+        plainEs: 'Retenido 100% en cuentas oficiales de los entes públicos ($0 transferido a la ONG): $163K/año en el Núcleo Nivel-1 de $15.91M (con deuda base DWSRF+LoanSTAR de $161K/año = 75.9% de $427K/año de ahorro modelado [+24.1% margen; piso solar+agua de $314.5K/año si TBPP opera solo en emergencias; deuda Nivel-1 sube a 35.4% si el préstamo TBPP de $3.14M a 1-5 años no se condona]) o $298K/año en el Plan Completo de $25.38M (con $272K/año de deuda base = 73.6% de $774K/año modelado, margen +26.4% / +$204K/año). Cubre 1–2 técnicos públicos W-2 ($70K/$140K vía convenio Cap. 791), inversores ($12K/$26K), seguro TMLIRP/TAC ($14K/$29K), membranas RO/Lago ($33K/$62K) y celdas LFP al Año 12 ($18K/$65K).'
       }
     ];
 
@@ -2138,7 +2199,7 @@
         triggerEs: 'Se activa SOLO si el cheque federal tarda >12 meses',
         titleEn: '4-Week Friday Payroll Floor & 8% → 5% Admin Throttle',
         titleEs: 'Piso Intocable de 4 Semanas de Nómina y Freno Admin 8%→5%',
-        descEn: 'Bonded Ch. 252/262 trade contractors carry their own weekly payroll; on direct 501(c)(3) workforce grants (DOL HVRP), locks $148,800 post-award ($93,760 4-wk 21-crew base + $8,438 Davis-Bacon + $23,914 taxes/WC + $9,555 ICHRA/life + $13,133 float) before hiring, caps bridge financing at ≤6.5% paid solely from verified energy savings, and cuts #1 Green admin overhead from 8% down to 5% until the check clears.',
+        descEn: 'Bonded Ch. 252/262 trade contractors carry their own weekly payroll; on direct 501(c)(3) workforce grants (DOL HVRP), locks $148,800 post-award ($93,760 4-wk 21-crew base + $8,438 Davis-Bacon + $23,914 taxes/WC + $9,555 ICHRA/life + $13,133 float) before hiring, caps bridge financing at ≤6.5% paid solely from bonded Ch. 302 energy savings, and cuts #1 Green admin overhead from 8% down to 5% until the check clears.',
         descEs: 'Reserva ~$149K (4 semanas completas de nómina local W-2) antes de iniciar obra y recorta gastos administrativos del 8% al 5% hasta que llegue el reembolso.'
       },
       {
@@ -2212,7 +2273,7 @@
       },
       {
         code: 'DOC 09',
-        titleEn: 'Merit Workforce Hiring, Competency Testing, Anti-Patronage & 5% Statutory Retainage Charter',
+        titleEn: 'Merit Workforce Hiring, Competency Testing, Anti-Patronage & 5% contractual retainage target (10% cap <$5M, 5% >=$5M per § 2252.032(b)) Charter',
         titleEs: 'Estatuto de Contratación por Mérito, Prueba Técnica, Cero Compadrismo y 10% de Retención',
         plainEn: 'Organizes hiring into a 100% transparent 4-Lane Role & Phase Matrix with zero political patronage: (Lane 1) Existing Eagle Pass Water Works System (EPWWS), City Public Works & MCWCID #1 crews keep 100% live-main tie-in jurisdiction, earn TxCDBG Force Account credit/reimbursement, and receive free paid TCEQ, McElroy 412i & Sol-Ark certifications; (Lane 2) HUD Section 3 low-income resident priority (24 CFR Part 75, ≤80% AMI on HUD/CDBG projects) paired with open EEO recruitment at Southwest Texas College (3101 Bob Rogers Dr), Sul Ross RGC & local CTE centers prepares graduates via blind skills testing and paid 4–8 wk specialty training for GIS, SCADA, ledger & clinic roles; (Lane 3) Veterans & apprentices earn Friday W-2 + GI Bill OJT; and (Lane 4) Full-and-open competitive $45K–$250K modular trade bids (2 CFR §§ 200.319–.321 & Ch. 252/262/2269 + 10% Ch. 2252 retainage) let local shops bond without unlawful geographic preference. Eagle Pass serves as the voluntary opt-in regional workforce hub (modeling 75%–85% regional participation alongside host-county locals, with outside Texas specialists welcomed for 15%–25% overflow/PE/geotech co-builds), every W-2 worker chooses their own doctors via a $420/mo tax-free ICHRA health plan (26 CFR § 54.9802-4), and Bucket #1 (≤8%) stays strictly wall-separated from Buckets #2–#4 field construction funds.',
         plainEs: 'Mantiene el control de calidad laboral 100% por mérito técnico: (1) Cero compadrismo político, la Dirección controla la contratación directa y pruebas prácticas de las cuadrillas W-2; (2) Divide las obras en paquetes modulares por oficio ($45K–$250K) evaluados por capacidad técnica y seguridad (Cap. 2269 y 2 CFR § 200.318(h)); y (3) Retiene el 10% de garantía (Cap. 2252) hasta aprobar la inspección final de ingeniería PE.'
@@ -2240,7 +2301,7 @@
     stat: "Amistad -46 Ft • 33% Loss",
     titleEn: "Our Rio Grande & Regional Rivers Are in Critical Need of a Real Engineering Solution",
     titleEs: "Nuestro Río Bravo y Ríos Regionales Están en Emergencia Crítica y Urgen Solución",
-    bodyEn: "Lake Amistad sits 46.0 feet below full pool, Falcon Reservoir sits at 24.2% full (verified Dec 12, 2026), headwater wells along the Frio and Nueces rivers have dropped to 34–42 feet, and 1 out of every 3 gallons entering our 540 miles of dirt gravity canals vanishes before reaching a single farm. Sealing porous canals with 60-mil HDPE (+82% flow), shading canals against 110°F evaporation, fixing 77,700 ft of leaking city water pipes underground, and purifying brackish groundwater takes massive pressure off the Rio Grande while protecting 100% of farmer water rights.",
+    bodyEn: "Lake Amistad sits 46.0 feet below full pool, Falcon Reservoir sits at 24.2% full (checked Dec 12, 2026), headwater wells along the Frio and Nueces rivers have dropped to 34–42 feet, and 1 out of every 3 gallons entering our 540 miles of dirt gravity canals vanishes before reaching a single farm. Sealing porous canals with 60-mil HDPE (+82% flow), shading canals against 110°F evaporation, fixing 77,700 ft of leaking city water pipes underground, and purifying brackish groundwater takes massive pressure off the Rio Grande while protecting 100% of farmer water rights.",
     bodyEs: "La presa Amistad está 46 pies por debajo de su nivel normal, Falcón está al 24.2% de su capacidad y 1 de cada 3 galones en nuestras 540 millas de canales de tierra se pierde antes de llegar a la siembra. Sellar canales con HDPE (+82% flujo), poner sombra solar, reparar 77,700 pies de tuberías urbanas sin zanja y purificar agua subterránea salobre alivia al Río Bravo protegiendo el 100% del agua de nuestros agricultores."
   },
   {
@@ -2326,7 +2387,7 @@
       { id: 'fc6', cat: 'jobs', catEn: 'Jobs & Health', catEs: 'Empleo y Salud', qEn: 'Why won’t South Texas black clay, 112°F heat, or floods break this hardware?', qEs: '¿Por qué la arcilla expansiva, el calor de 112°F o las inundaciones no dañarán el equipo?', aEn: 'We twist in 2.875-in. galvanized helical steel piles (3.34x 120-mph wind safety factor + 6-in. clay expansion gap + +3.0 ft above the 19.44-ft flood crest), 12° self-cleaning TOPCon panels, glycol liquid-cooled LFP batteries, and theft-proof aluminum feeders.', aEs: 'Usamos pilotes helicoidales galvanizados de 2.875 pulg. (factor 3.34x contra vientos de 120 mph y +3 pies sobre crecidas), paneles TOPCon a 12°, baterías LFP enfriadas por líquido y cableado de aluminio sin valor de robo.' },
       { id: 'fc7', cat: 'proof', catEn: 'Worst-Case Proof', catEs: 'Prueba de Crisis', qEn: 'How does the budget hold up if inflation spikes, supplies run late, or drought drags on?', qEs: '¿Cómo aguanta el presupuesto si sube la inflación, tardan materiales o sigue la sequía?', aEn: 'Even under worst-case construction inflation, 6-month material delays, and multi-year drought, every single county still returns more than $2 in local value for every $1 invested (over double the 1.0x federal pass mark) while keeping 20 years of upkeep funded.', aEs: 'Incluso bajo inflación alta, retrasos de materiales de 6 meses y sequía prolongada, los 9 condados entregan más de $2 en beneficio local por cada $1 invertido (el doble del mínimo federal) con mantenimiento pagado por 20 años.' },
       { id: 'fc8', cat: 'proof', catEn: 'Worst-Case Proof', catEs: 'Prueba de Crisis', qEn: 'Are the 4 Emergency Standby Shields active right now?', qEs: '¿Están encendidos ahora mismo los 4 Escudos de Emergencia?', aEn: 'No, all 4 stay strictly 0/4 OFF during normal construction and engage automatically ONLY if a crisis threshold hits (land match cut >12%, grid queue >12 mo, tariffs >+20%, or direct-pay check lag >12 mo).', aEs: 'No, permanecen 0/4 APAGADOS en operación normal y solo entran automáticamente si ocurre una crisis (avalúo >12%, fila eléctrica >12 meses, aranceles >+20% o demora >12 meses).' },
-      { id: 'fc9', cat: 'money', catEn: 'Veterans & Rent', catEs: 'Veteranos y Renta', qEn: 'How do HUB-11 and the 9-county Main Utility Corridor bring down rent and light bills while following IRS rules?', qEs: '¿Cómo logran el HUB-11 y la Espina Urbana bajar la renta y la luz cumpliendo al 100% con el IRS?', aEn: 'We never touch expired credits (like § 45L, which ended June 30, 2026). Instead, we build trunk water, sewer, drainage, and streets with 70%–80% non-debt infrastructure cost-shares (cutting $38K–$45K per lot) and pair <5 MW AC neighborhood solar+battery microgrids under active IRS § 48E(h) Category 3/4 (+20% bonus = 50%–70% § 6417 cash refund), which legally requires passing ≥50% of the power savings (≥20% bill cuts) directly to households, lowering monthly homeownership PITI + utilities to $1,413/mo ($0 DPA) or $1,149/mo (w/ $35K DPA: -$171/mo vs. $1,320 existing rent; -$491/mo vs. $1,640 new lease).', aEs: 'Excluimos créditos vencidos (§ 45L terminó el 30 jun 2026). Construimos agua, drenaje y calles troncales con 70%–80% de apoyo sin deuda (-$38K–$45K por lote) y sumamos microredes solares <5 MW AC bajo § 48E(h) Categoría 3/4 (+20% bono = 50%–70% en efectivo vía § 6417), que exige entregar ≥50% del ahorro eléctrico directo a las familias, bajando renta y recibos entre $388 y $464/mes (~28%).' }
+      { id: 'fc9', cat: 'money', catEn: 'Veterans & Rent', catEs: 'Veteranos y Renta', qEn: 'How do HUB-11 and the 9-county Main Utility Corridor bring down rent and light bills while following IRS rules?', qEs: '¿Cómo logran el HUB-11 y la Espina Urbana bajar la renta y la luz cumpliendo al 100% con el IRS?', aEn: 'We never touch expired credits (like § 45L, which ended June 30, 2026). Instead, we build trunk water, sewer, drainage, and streets with 70%–80% non-debt infrastructure cost-shares (cutting $38K–$45K per lot) and pair <5 MW AC neighborhood solar+battery microgrids under active IRS § 48E(h) Category 3/4 (+20% bonus = 50%–70% § 6417 cash refund), which legally requires passing ≥50% of the power savings (≥20% bill cuts) directly to households, lowering monthly homeownership PITI + utilities to $1,480/mo Tier-1 Grid ($0 DPA) or $1,261/mo w/ $35K DPA ($1,413/$1,149 only if uncommitted Tier-2 HUB-11 microgrid is funded: -$171/mo vs. $1,320 existing rent; -$491/mo vs. $1,640 new lease).', aEs: 'Excluimos créditos vencidos (§ 45L terminó el 30 jun 2026). Construimos agua, drenaje y calles troncales con 70%–80% de apoyo sin deuda (-$38K–$45K por lote) y sumamos microredes solares <5 MW AC bajo § 48E(h) Categoría 3/4 (+20% bono = 50%–70% en efectivo vía § 6417), que exige entregar ≥50% del ahorro eléctrico directo a las familias, bajando renta y recibos entre $388 y $464/mes (~28%).' }
     ];
 
     const OBJECTIONS_6 = [
@@ -2390,7 +2451,7 @@
     claimEn: "“Will politicians put unqualified friends on the crew, and what do ‘modular trade packages’ and ‘Licensed PE stamps’ actually mean?”",
     claimEs: "“¿Meterán políticos a amigos sin experiencia, y qué significan ‘paquetes modulares’ y ‘sello de Ingeniero PE’?”",
     tag: "100% MERIT HIRING • MODULAR TRADES • TX PE STAMP",
-    proofEn: "Zero political patronage and zero friction with existing city crews (DOC 09 4-Lane Matrix): (1) Existing Eagle Pass Water Works (EPWWS), City Public Works & MCWCID #1 crews never get displaced, they keep live-valve tie-in control, generate TxCDBG Force Account reimbursement/match, and receive free upgraded TCEQ/McElroy/Sol-Ark certifications; (2) HUD Section 3 priority (24 CFR Part 75) targets verified low-income residents (≤80% AMI) on CDBG builds, while open EEO recruitment with Southwest Texas College & Sul Ross RGC trains technical candidates via blind skills tests; (3) “Modular trade packages” unbundles work into $45K–$250K single-trade open bids (2 CFR §§ 200.319–.321 & Ch. 252/262/2269 + 10% Ch. 2252 retainage) so local shops qualify for bonds legally without geographic bid preferences; and (4) “Licensed PE” means one multi-discipline Texas Professional Engineer firm paid from Bucket #1 (≤8%) stamps all final construction blueprints.",
+    proofEn: "Zero political patronage and zero friction with existing city crews (DOC 09 4-Lane Matrix): (1) Existing Eagle Pass Water Works (EPWWS), City Public Works & MCWCID #1 crews never get displaced, they keep live-valve tie-in control, generate TxCDBG Force Account reimbursement/match, and receive free upgraded TCEQ/McElroy/Sol-Ark certifications; (2) HUD Section 3 priority (24 CFR Part 75) targets income-eligible low-income residents (≤80% AMI) on CDBG builds, while open EEO recruitment with Southwest Texas College & Sul Ross RGC trains technical candidates via blind skills tests; (3) “Modular trade packages” unbundles work into $45K–$250K single-trade open bids (2 CFR §§ 200.319–.321 & Ch. 252/262/2269 + 10% Ch. 2252 retainage) so local shops qualify for bonds legally without geographic bid preferences; and (4) “Licensed PE” means one multi-discipline Texas Professional Engineer firm paid from Bucket #1 (≤8%) stamps all final construction blueprints.",
     proofEs: "Cero compadrismo político (DOC 09): contratamos cuadrillas W-2 únicamente tras prueba práctica de oficio y evaluamos subcontratos por mérito técnico y seguridad (Cap. 2269 y 2 CFR § 200.318(h)). “Paquetes modulares” significa dividir una obra grande en contratos por oficio separado ($45K–$250K: concreto, tubería, carpintería, electricidad) para que talleres locales califiquen sin depender de megacontratistas foráneos. “Ingeniero PE” es un Ingeniero Profesional con licencia estatal de Texas pagado del Cubo #1 que sella los planos finales, reteniendo 10% (Cap. 2252) hasta pasar la revisión final."
   },
   {
@@ -2436,7 +2497,7 @@
       'veterans': {
         labelEn: 'For Veterans & Young Families',
         labelEs: 'Para Veteranos y Familias',
-        textEn: '“To our 1,079 Maverick County veterans, including over 500 post-2001 veterans, and every hard-working family tired of rent and electric bills eating your whole paycheck: housing costs are high here because builders have to spend $40,000 a lot just running water mains, sewer lines, drainage, and streets before laying a single brick. HUB-11 and our 9-County Main Utility Corridor flip the script. We use 70%–80% outside infrastructure cost-shares to lay the underground water, sewer, storm-drainage, and street ‘bones’ FIRST, and we pair every neighborhood with a 50%–70% Direct-Pay solar microgrid (§ 48E(h) + § 6417) that legally passes over half the energy savings straight onto your monthly bill. That unlocks 140 pad-ready homes right here in Maverick County (614 across all 9 counties), connects veterans with 0%-down and disabled-veteran discounted state land/home financing plus zero-lien ADA modifications, locks in a Ch. 373B primary-homestead & shared-equity resale price cap, lowers monthly homeownership PITI + utilities to $1,413/mo ($0 DPA) or $1,149/mo (w/ $35K DPA: -$171/mo below $1,320 existing rent; -$491/mo below $1,640 new-build lease), and adds +$0.62M in Phase-1 10-yr net local tax receipts (+$4.30M w/ commercial) without raising existing homeowners’ tax rates one cent!”',
+        textEn: '“To our 1,079 Maverick County veterans, including over 500 post-2001 veterans, and every hard-working family tired of rent and electric bills eating your whole paycheck: housing costs are high here because builders have to spend $40,000 a lot just running water mains, sewer lines, drainage, and streets before laying a single brick. HUB-11 and our 9-County Main Utility Corridor flip the script. We use 70%–80% outside infrastructure cost-shares to lay the underground water, sewer, storm-drainage, and street ‘bones’ FIRST, and we pair every neighborhood with a 50%–70% Direct-Pay solar microgrid (§ 48E(h) + § 6417) that legally passes over half the energy savings straight onto your monthly bill. That unlocks 140 pad-ready homes right here in Maverick County (614 across all 9 counties), connects veterans with 0%-down and disabled-veteran discounted state land/home financing plus zero-lien ADA modifications, locks in a Ch. 373B primary-homestead & shared-equity resale price cap, lowers monthly homeownership PITI + utilities to $1,480/mo Tier-1 Grid ($0 DPA) or $1,261/mo w/ $35K DPA ($1,413/$1,149 only if uncommitted Tier-2 HUB-11 microgrid is funded: -$171/mo below $1,320 existing rent; -$491/mo below $1,640 new-build lease), and adds +$0.62M in Phase-1 10-yr net local tax receipts (+$4.30M w/ commercial) without raising existing homeowners’ tax rates one cent!”',
         textEs: '“Para nuestros 1,079 veteranos del Condado de Maverick y cada familia trabajadora cansada de que la renta y el recibo de luz se coman la quincena: las casas y rentas son caras porque meter agua, drenaje y pavimento cuesta más de $40,000 por lote antes de poner un solo ladrillo. El HUB-11 y nuestra Espina Dorsal Urbana cambian las reglas: usamos 70%–80% de fondos externos sin deuda para instalar PRIMERO los ‘huesos’ subterráneos de agua, drenaje y calles, y conectamos cada colonia a una microred solar con 50%–70% de Pago Directo federal (§ 48E(h) + § 6417) que por ley entrega el ahorro directo a tu recibo. Así abrimos 140 hogares en Maverick County (614 en los 9 condados), damos acceso a préstamos estatales preferenciales y mejoras ADA sin gravamen para veteranos, aseguramos vivienda propia con escritura de plusvalía compartida Cap. 373B (hipoteca fija a 30 años a $1,413/mes sin DPA o $1,149/mes con $35K DPA: -$171/mes vs. $1,320 renta actual y -$491/mes vs. $1,640 renta nueva) y generamos +$0.62M en recaudación neta Fase-1 (+$4.30M c/ comercio) sin subirle impuestos a nadie.”'
       }
     };
@@ -2480,7 +2541,7 @@
               <text x="467" y="208" text-anchor="middle" fill="#38BDF8" font-family="sans-serif" font-size="14" font-weight="bold">WORKFORCE LOTS (140 5-YR PLAN)</text>
               <text x="467" y="234" text-anchor="middle" fill="#F8FAFC" font-family="sans-serif" font-size="12.5">Ch. 373B Resale Price Cap</text>
               <text x="467" y="258" text-anchor="middle" fill="#E2E8F0" font-family="sans-serif" font-size="12.5">50%–70% § 48E(h) Solar Microgrid</text>
-              <text x="467" y="288" text-anchor="middle" fill="#22C55E" font-family="sans-serif" font-size="12.5" font-weight="bold">$1,413 ($0 DPA) • $1,149 (w/ $35K DPA)</text>
+              <text x="467" y="288" text-anchor="middle" fill="#22C55E" font-family="sans-serif" font-size="12.5" font-weight="bold">T1 Grid: $1,480 ($0 DPA) • $1,261 ($35K DPA)</text>
               <rect x="36" y="336" width="568" height="108" rx="10" fill="#14261C" stroke="#22C55E" stroke-width="2.5"/>
               <text x="320" y="368" text-anchor="middle" fill="#22C55E" font-family="sans-serif" font-size="15" font-weight="bold">PH-1 TAX BASE: +$5.78M HOMES (~$62K/YR NET; +$25.6M / ~$430K/YR W/ COMM.)</text>
               <text x="320" y="395" text-anchor="middle" fill="#F8FAFC" font-family="sans-serif" font-size="13">New Finished Lots Pay Into City Services &amp; City, County & ISD Tax Roll</text>
@@ -2751,8 +2812,8 @@
         subs: [
           { id: 'mission_bio', en: 'Proposal, Status & Bio', es: 'Propuesta, Estatus y Bio', ovEn: 'What The Way Forward EP — The Promise Land proposes across 6 connected foundations, plain-truth financial status ($25.38M target vs. $0 awarded today), and field-proven Eagle Pass leadership.', ovEs: 'Qué propone The Way Forward EP — The Promise Land en 6 pilares conectados, estatus financiero transparente (meta de $25.38M vs. $0 otorgados hoy) y liderazgo nacido en Eagle Pass.' },
           { id: 'founding_story', en: 'Why It Exists (Founding Story)', es: 'Por Qué Existe (Historia)', ovEn: 'The human heart behind The Way Forward: walking to work as a teen in Eagle Pass, realizing what my parents—Mom and Dad—quietly carried, finding faith in “the Way,” and building so where someone starts doesn’t limit how far they go.', ovEs: 'El corazón detrás de The Way Forward: caminar al trabajo de adolescente en Eagle Pass, comprender lo que mis padres—mi mamá y mi papá—cargaron en silencio, la fe en “el Camino” y abrir puertas para la siguiente generación.' },
-          { id: 'officials_brief', en: 'For Mayor, Judge & Boards (Exploratory LOI)', es: 'Para Alcalde, Juez y Juntas ($0)', ovEn: 'Direct executive briefing for Eagle Pass City Council, Maverick County Commissioners Court, and the Water Board: 6 live headaches we solve for $0 municipal debt + verified heavy-infrastructure resume proof.', ovEs: 'Resumen ejecutivo para Alcalde, Cabildo, Juez del Condado y Junta de Agua: 6 problemas urgentes que resolvemos con $0 de deuda + currículum comprobado en mega-obras.' },
-          { id: 'dyk', en: 'Did You Know? (9 Facts)', es: '¿Sabías Que? (9 Datos)', ovEn: 'Nine verified facts, including ERCOT’s 177-GW data-center grid crunch, our rivers, Maverick County Lake, canal seepage, underground pipe surgery, and ~28% lower rent & bills.', ovEs: 'Nueve datos verificados, incluyendo la alerta de 177 GW en ERCOT, nuestros ríos, el Lago, canales, tuberías y ~28% en renta y luz.' },
+          { id: 'officials_brief', en: 'For Mayor, Judge & Boards (Exploratory LOI)', es: 'Para Alcalde, Juez y Juntas ($0)', ovEn: 'Direct executive briefing for Eagle Pass City Council, Maverick County Commissioners Court, and the Water Board: 6 live headaches we solve for $0 municipal debt + documented heavy-infrastructure work history.', ovEs: 'Resumen ejecutivo para Alcalde, Cabildo, Juez del Condado y Junta de Agua: 6 problemas urgentes que resolvemos con $0 de deuda + currículum comprobado en mega-obras.' },
+          { id: 'dyk', en: 'Did You Know? (9 Facts)', es: '¿Sabías Que? (9 Datos)', ovEn: 'Nine cross-checked public facts, including ERCOT’s 177-GW data-center grid crunch, our rivers, Maverick County Lake, canal seepage, underground pipe surgery, and ~28% lower rent & bills.', ovEs: 'Nueve datos verificados, incluyendo la alerta de 177 GW en ERCOT, nuestros ríos, el Lago, canales, tuberías y ~28% en renta y luz.' },
           { id: 'flashcards', en: 'Flip Flash Cards (9)', es: 'Tarjetas Rápidas (9)', ovEn: 'Tap the big card to flip between everyday Eagle Pass questions and the exact legal & financial proof on the back.', ovEs: 'Toca la tarjeta para voltear entre las preguntas más comunes en Eagle Pass y la respuesta exacta con respaldo legal.' },
           { id: 'objections', en: '“Not Possible” Proofs (6)', es: '“Dirán Que No Se Puede” (6)', ovEn: 'Press each doubt people usually raise in Eagle Pass to see the hard law, bank lock, and field engineering that solves it.', ovEs: 'Presiona cada crítica común para ver la ley exacta, el candado bancario y la ingeniería que demuestra cómo sí funciona.' },
           { id: 'photos', en: 'Before & After Sites (7)', es: 'Fotos Antes y Después (7)', ovEn: 'Drag the construction slider left and right across real Eagle Pass, El Indio, and Quemado facilities.', ovEs: 'Arrastra la barra naranja/amarilla sobre los sitios reales de Eagle Pass, El Indio y Quemado.' },
@@ -2767,7 +2828,7 @@
         descEs: 'Selecciona cualquier subtema, incluyendo la Villa de Veteranos y Espina Urbana (HUB-11), para ver cómo abrir 614 viviendas nuevas y bajar renta y recibos mensuales en 28%.',
         subs: [
           { id: 'all_hubs', en: 'All 11 Local Hubs', es: 'Los 11 Centros Locales', ovEn: 'Tap any of the 11 Maverick County hubs ($25.38M total) to see its plain-English neighborhood role, backup power, water/land spine, and direct-pay share.', ovEs: 'Toca cualquiera de los 11 centros del Condado de Maverick ($25.38M) para ver su beneficio vecinal, respaldo eléctrico y porcentaje de pago directo.' },
-          { id: 'vets_homes', en: 'Veterans, New Homes & Lower Rent', es: 'Veteranos, Casas y Renta Baja', ovEn: 'How laying 75,200 ft of underground water/sewer/street “bones” + 50%–70% Direct-Pay solar microgrids unlocks 614 Veteran & starter homes (140 in Maverick Co.) and lowers homeownership PITI + utilities to $1,413/mo ($0 DPA) or $1,149/mo (w/ $35K DPA: -$171/mo vs. $1,320 existing rent; -$491/mo vs. $1,640 new lease).', ovEs: 'Cómo 75,200 pies de espina urbana + 50%–70% de Pago Directo solar abren 614 viviendas por sorteo abierto (<=80% AMI; elegibles para crédito VA/VLB) (140 en Maverick Co.) bajando renta y luz entre $388 y $464/mes (~28%).' },
+          { id: 'vets_homes', en: 'Veterans, New Homes & Lower Rent', es: 'Veteranos, Casas y Renta Baja', ovEn: 'How laying 75,200 ft of underground water/sewer/street “bones” + 50%–70% Direct-Pay solar microgrids unlocks 614 Veteran & starter homes (140 in Maverick Co.) and lowers homeownership PITI + utilities to $1,480/mo Tier-1 Grid ($0 DPA) or $1,261/mo w/ $35K DPA ($1,413/$1,149 only if uncommitted Tier-2 HUB-11 microgrid is funded: -$171/mo vs. $1,320 existing rent; -$491/mo vs. $1,640 new lease).', ovEs: 'Cómo 75,200 pies de espina urbana + 50%–70% de Pago Directo solar abren 614 viviendas por sorteo abierto (<=80% AMI; elegibles para crédito VA/VLB) (140 en Maverick Co.) bajando renta y luz entre $388 y $464/mes (~28%).' },
           { id: 'lake_rescue', en: 'County Lake Rescue (HUB-10)', es: 'Rescate del Lago (HUB-10)', ovEn: 'How we keep Maverick County Lake 100% public forever, refill 4.56 million gallons for $7,000, stop feeder leaks, and fund 20 years of upkeep.', ovEs: 'Cómo mantenemos el Lago del Condado 100% público para siempre, rellenando 4.56M de galones por $7,000 y pagando 20 años de mantenimiento.' },
           { id: 'canals_ro', en: 'Saving Our Rivers & Farmers', es: 'Salvando Ríos y Agricultores', ovEn: 'How we rescue the critically low Rio Grande, Amistad (-46 ft), and Frio/Nueces rivers while delivering +82% canal flow and 0% cropland loss for our farmers.', ovEs: 'Cómo rescatamos al Río Bravo, Amistad (-46 pies) y ríos regionales entregando +82% flujo en canales y 0% pérdida de cultivo para nuestros agricultores.' },
           { id: 'nine_counties', en: '9-County Opt-In Coalition (Local PE)', es: 'Coalición 9 Condados (PE Local)', ovEn: 'Press any of the 9 counties to inspect its main street and utility corridor, new Veteran/workforce homes, monthly rent+bill cut, helicopter pad, and Census-anchored benefit-cost ratio.', ovEs: 'Presiona cualquiera de los 9 condados para ver su espina urbana, nuevas casas, baja mensual en renta+luz, helipuerto médico y relación beneficio-costo verificada.' }
@@ -2806,7 +2867,7 @@
         descEs: 'Cada presupuesto por centro, regla de recibos con foto GPS en 72 horas, calculadora de ahorros para familias y tabulador salarial W-2 con descarga CSV.',
         subs: [
           { id: 'ledger_hubs', en: '11-Hub Money & Receipt Ledger', es: 'Libro de los 11 Centros', ovEn: 'Filter or search all 11 Maverick County hubs ($25.38M total), verify the Two-Tier ($15.91M Core / $25.38M Full) budget, and export the full audit CSV.', ovEs: 'Filtra los 11 centros de Maverick County ($25.38M), verifica $0 de impuesto local y descarga el archivo CSV.' },
-          { id: 'waterfall', en: 'Family Savings Calculator', es: 'Calculadora de Ahorro Familiar', ovEn: 'Slide the annual surplus bar to see how verified savings split automatically into resident utility bill credits, home cooling fixes, and street upgrades.', ovEs: 'Mueve la barra para calcular cómo se reparten los ahorros anuales en créditos de luz, mejoras de vivienda e iluminación.' },
+          { id: 'waterfall', en: 'Family Savings Calculator', es: 'Calculadora de Ahorro Familiar', ovEn: 'Slide the annual surplus bar to see how modeled savings split automatically into resident utility bill credits, home cooling fixes, and street upgrades.', ovEs: 'Mueve la barra para calcular cómo se reparten los ahorros anuales en créditos de luz, mejoras de vivienda e iluminación.' },
           { id: 'wages', en: 'Local W-2 Pay & 35% Sub Rule', es: 'Salarios W-2 y Regla 35%', ovEn: 'Adjust crew headcount across all 4 local trade tiers ($18–$45/hr) to test weekly Friday payroll and the 4-week emergency payroll reserve.', ovEs: 'Ajusta el número de trabajadores locales ($18–$45/hr) para calcular la nómina semanal de cada viernes y el fondo de reserva de 4 semanas.' }
         ]
       },
@@ -3056,14 +3117,14 @@
       }
     }
 
-    // Baseline Verified Local Briefings + Real-Time Headline-to-Solution Matcher
+    // Baseline Cross-Checked Local Briefings + Real-Time Headline-to-Solution Matcher
     const BASELINE_CIVIC_BRIEFINGS = [
       {
         id: 'cb-debt-eidson',
         cat: 'city_audit',
         countyId: 'eagle_pass',
         source: 'Eagle Pass City Hall & Public Works Briefing',
-        date: 'Dec 15–17 Verified Calendar',
+        date: 'Dec 15–17 Cross-Checked Calendar',
         link: 'https://www.eaglepasstx.gov/calendar.aspx',
         titleEn: 'City Council Special Meeting (Tue Dec 15 @ 6 PM), Eagle Pass MPO Policy Board (Wed Dec 16 @ 2 PM) & Commissioners Court (Thu Dec 17 @ 2 PM, 500 Quarry St)',
         titleEs: 'Cabildo Revisa Capacidad de Deuda y Límites de Bonos (CO) Junto al Nuevo Complejo de Obras Públicas de $4.8M en 1100 Eidson Rd',
@@ -3133,7 +3194,7 @@
         titleEs: 'Bomberos y Departamento de Fondos de Eagle Pass Destacan Modelo de Equipamiento con “Cero Costo al Contribuyente Local”',
         badgeEn: 'HUB-01 & HUB-02 • 72-HR LIFELINE POWER',
         badgeEs: 'HUB-01 Y HUB-02 • RESPALDO VITAL 72-HRS',
-        fixEn: 'How Our Plan Fixes It: Applies grant-first public microgrid resilience (15.7% Core / 15.3% Full utility-savings debt; Art. XI §§ 5–7 review) across Police HQ, 911 Dispatch, Fire Station 1, MCHD Public Specialty Clinic (3406 Bob Rogers Dr) & City ICT/EMS, and night-vision air-evac pads in our 5 zero-hospital neighboring counties, pre-funding 20 full years of maintenance inside Account #5 Purple.',
+        fixEn: 'How Our Plan Fixes It: Applies grant-first public microgrid resilience (15.7%–35.4% Core / 15.3%–27.7% Full utility-savings debt; Art. XI §§ 5–7 review) across Police HQ, 911 Dispatch, Fire Station 1, MCHD Public Specialty Clinic (3406 Bob Rogers Dr) & City ICT/EMS, and night-vision air-evac pads in our 5 zero-hospital neighboring counties, pre-funding 20 full years of maintenance inside Account #5 Purple.',
         fixEs: 'Cómo Lo Resolvemos: Escala exactamente ese modelo de microredes públicas (sujeto a revisión legal Art. XI §§ 5–7) hacia la Clínica Pública MCHD (3406 Bob Rogers Dr), EMS Municipal, Policía, 911, Bomberos 1 y helipuertos nocturnos en los 5 condados vecinos sin hospital, con 20 años de mantenimiento pagado.',
         jumpTab: 'hubs',
         jumpSub: 'all_hubs'
@@ -3265,7 +3326,7 @@
         });
       });
 
-      // 2) Merge verified local civic briefings (filtered to county or regional 'all') so the board never opens empty
+      // 2) Merge cross-checked local civic briefings (filtered to county or regional 'all') so the board never opens empty
       BASELINE_CIVIC_BRIEFINGS.forEach(b => {
         if (b.countyId === 'all' || b.countyId === cnty.id || cnty.id === 'eagle_pass') {
           const key = b.titleEn.toLowerCase().slice(0, 65);
@@ -3893,7 +3954,7 @@
           out1: [isEs ? '3. VETERANOS: 0% Enganche + ADA' : '3. VETERANS: 0%-Down & ADA Homes', state.theme === 'dark' ? '#F3D06B' : '#B68919'],
           out2: [isEs ? '3. FAMILIAS: -$171 a -$491/Mes (EP)' : '3. FAMILIES: -$171 to -$491/Mo Cut', '#22C55E'],
           out3: [isEs ? '3. CIUDAD: +$39.2M Base Sin Alza' : '3. CITY: +$39.2M Tax Base ($0 Hike)', '#38BDF8'],
-          capEn: 'In Simple Words: Just like a body needs bones and veins first, we use 70%–80% infrastructure funds to lay underground water, sewer, drainage, and streets FIRST, plus 50%–70% Direct-Pay solar microgrids, unlocking 614 Veteran & starter homes (140 in Maverick Co.) and lowering homeownership PITI + utilities to $1,413/mo ($0 DPA) or $1,149/mo (w/ $35K DPA: -$171/mo vs. $1,320 existing rent; -$491/mo vs. $1,640 new lease).',
+          capEn: 'In Simple Words: Just like a body needs bones and veins first, we use 70%–80% infrastructure funds to lay underground water, sewer, drainage, and streets FIRST, plus 50%–70% Direct-Pay solar microgrids, unlocking 614 Veteran & starter homes (140 in Maverick Co.) and lowering homeownership PITI + utilities to $1,480/mo Tier-1 Grid ($0 DPA) or $1,261/mo w/ $35K DPA ($1,413/$1,149 only if uncommitted Tier-2 HUB-11 microgrid is funded: -$171/mo vs. $1,320 existing rent; -$491/mo vs. $1,640 new lease).',
           capEs: 'En Palabras Simples: Igual que un cuerpo necesita huesos y venas primero, usamos 70%–80% de fondos externos para meter agua, drenaje y calles PRIMERO, más 50%–70% de Pago Directo solar, abriendo 614 viviendas por sorteo abierto (<=80% AMI; elegibles para crédito VA/VLB) (140 en Maverick Co.) y bajando renta + recibos entre $388 y $464/mes (~28%).'
         }
       };
@@ -4118,7 +4179,7 @@
             tag: 'PROBLEM 05 • COUNTY LAKE & 33%-LOSS IRRIGATION CANALS',
             headEn: 'Rescues Maverick County Lake ($7K Refill) & Boosts Gravity Canals +82%',
             headEs: 'Rescata el Lago del Condado ($7K Recarga) y Aumenta +82% el Flujo en Canales',
-            fixEn: 'Protects public lakeside parkland (and avoids any TPWD/LWCF grant-conversion risk verified in County title records) by sealing the cracked feeder ditch with 60-mil HDPE, refilling 4.56M gallons ($7,000), and pre-funding 20 years of park upkeep inside #5 Purple, while sealing 33%-loss dirt irrigation laterals (+82% gravity delivery, 16-ft excavator lane kept open, 0% farmland or water rights touched).',
+            fixEn: 'Protects public lakeside parkland (and avoids any TPWD/LWCF grant-conversion risk checked against County title records) by sealing the cracked feeder ditch with 60-mil HDPE, refilling 4.56M gallons ($7,000), and pre-funding 20 years of park upkeep inside #5 Purple, while sealing 33%-loss dirt irrigation laterals (+82% gravity delivery, 16-ft excavator lane kept open, 0% farmland or water rights touched).',
             fixEs: 'Evita sanciones federales sobre parques perpetuos sellando con HDPE el canal alimentador, rellenando 4.56M de galones ($7,000) y pagando 20 años de mantenimiento en #5 Púrpura, mientras sella canales agrícolas (+82% flujo por gravedad y 0% pérdida de tierras o derechos de agua).'
           },
           {
@@ -4169,7 +4230,7 @@
                 <span class="px-2.5 py-1 rounded text-xs font-black uppercase twf-badge">
                   ${isEs ? 'MENSAJE A ALCALDE, CABILDO, JUEZ Y JUNTAS • $0 CUOTA PREVIA LOI • NÚCLEO $15.91M (1.36x BCR)' : 'EXECUTIVE BRIEFING FOR MAYOR, COUNCIL, COUNTY JUDGE & WATER BOARD • $0 PRE-APP FEE • $15.91M CORE (1.36x BCR)'}
                 </span>
-                <span class="text-xs sm:text-sm font-black twf-accent-label tabular-nums">$0 LOI Pre-App Fee • 15.7% Core / 15.3% Full Debt • Vote #2 & Art. XI §§ 5–7 Gate</span>
+                <span class="text-xs sm:text-sm font-black twf-accent-label tabular-nums">$0 LOI Pre-App Fee • 15.7%–35.4% Core / 15.3%–27.7% Full Debt • Vote #2 & Art. XI §§ 5–7 Gate</span>
               </div>
               <h2 class="text-xl sm:text-3xl font-black leading-tight">
                 ${isEs
@@ -4178,8 +4239,8 @@
               </h2>
               <p class="text-sm sm:text-base twf-sub leading-relaxed">
                 ${isEs
-                  ? 'Sabemos que cada junta pública en Eagle Pass y Maverick County cuida su techo de deuda, exige transparencia de nivel auditoría forense y necesita resultados reales sin subir impuestos. Nuestro Documento 01 es un MOU exploratorio 100% no vinculante (salida inmediata por correo y segundo voto obligatorio antes de cualquier obra) que permite a sus departamentos de Desarrollo Económico, Subvenciones, Obras Públicas y Agua evaluar $15.91M en el Núcleo Nivel-1 (62.7% accionable hoy incl. clínicas/911/refugio vía PUCT TBPP; 1.36x BCR) y $25.38M en el Plan Completo (1.05x BCR; margen de ahorro modelado +24.1% a +26.4%), sujeto a Segundo Voto y revisión legal bajo Art. XI §§ 5–7.'
-                  : 'Every governing board in Eagle Pass and Maverick County is watching debt ceilings, prioritizing strict public-treasury accountability, and looking for real infrastructure relief without raising taxes. Document 01 is a 100% non-binding exploratory MOU (instant email exit + mandatory second formal board vote before any build) that empowers your Economic Development, Grants, Public Works, First-Responder, and Water teams to evaluate the $15.91M Tier-1 Non-Disaster Core (62.7% actionable non-disaster core incl. HUB-01/02/03 lifelines via PUCT TBPP; 1.36x BCR) and $25.38M Full Plan (1.05x BCR; +24.1% to +26.4% modeled-savings buffer), subject to Vote #2 and Tex. Const. Art. XI §§ 5–7 bond-counsel review.'}
+                  ? 'Sabemos que cada junta pública en Eagle Pass y Maverick County cuida su techo de deuda, exige transparencia de nivel auditoría forense y necesita resultados reales sin subir impuestos. Nuestro Documento 01 es un MOU exploratorio 100% no vinculante (salida inmediata por correo y segundo voto obligatorio antes de cualquier obra) que permite a sus departamentos de Desarrollo Económico, Subvenciones, Obras Públicas y Agua evaluar $15.91M en el Núcleo Nivel-1 ($0 otorgados / 0 LOIs hoy • 62.7% Nivel-1 no-desastre (sujeto a PE, Art. XI y reglas PUCT TBPP); 1.36x BCR) y $25.38M en el Plan Completo (1.05x BCR; margen de ahorro modelado +24.1% a +26.4% (modelado)), sujeto a Segundo Voto y revisión legal bajo Art. XI §§ 5–7.'
+                  : 'Every governing board in Eagle Pass and Maverick County is watching debt ceilings, prioritizing strict public-treasury accountability, and looking for real infrastructure relief without raising taxes. Document 01 is a 100% non-binding exploratory MOU (instant email exit + mandatory second formal board vote before any build) that empowers your Economic Development, Grants, Public Works, First-Responder, and Water teams to evaluate the $15.91M Tier-1 Non-Disaster Core ($0 awarded / 0 LOIs today • 62.7% Tier-1 non-disaster target (subject to PE, Art. XI & unsettled PUCT TBPP rules); 1.36x BCR) and $25.38M Full Plan (1.05x BCR; +24.1% to +26.4% (modeled) modeled-savings buffer), subject to Vote #2 and Tex. Const. Art. XI §§ 5–7 bond-counsel review.'}
               </p>
               <div class="flex flex-wrap gap-2.5 pt-1">
                 <button type="button" id="off-req-mou-btn" class="px-4 py-2.5 rounded text-xs sm:text-sm twf-btn">
@@ -4217,7 +4278,7 @@
               <div class="flex flex-wrap items-center justify-between gap-2 border-b pb-3.5 twf-border">
                 <div>
                   <span class="px-2.5 py-0.5 rounded text-xs font-black uppercase twf-badge">
-                    ${isEs ? 'CURRÍCULUM DE CAMPO VERIFICADO • C.C. WINN ’17 NATIVO DE EAGLE PASS' : 'VERIFIED HEAVY-INFRASTRUCTURE CREDENTIALS • EAGLE PASS NATIVE (C.C. WINN ’17)'}
+                    ${isEs ? 'CURRÍCULUM DE CAMPO DOCUMENTADO • C.C. WINN ’17 NATIVO DE EAGLE PASS' : 'DOCUMENTED HEAVY-INFRASTRUCTURE CREDENTIALS • EAGLE PASS NATIVE (C.C. WINN ’17)'}
                   </span>
                   <h3 class="text-lg sm:text-2xl font-black mt-1.5">
                     ${isEs
@@ -4390,7 +4451,7 @@
           <div class="twf-card rounded-md p-4 mb-5 border-l-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3" style="border-left-color: var(--accent);">
             <div class="space-y-0.5">
               <div class="text-[11px] font-black uppercase twf-accent-label">${isEs ? '¿ERES ALCALDE, REGIDOR, JUEZ DEL CONDADO, COMISIONADO O DIRECTOR DE JUNTA?' : 'CITY MAYOR, COUNCIL MEMBER, COUNTY JUDGE, COMMISSIONER OR WATER BOARD DIRECTOR?'}</div>
-              <div class="text-xs sm:text-sm font-extrabold">${isEs ? 'No pedimos $0 de deuda ni efectivo municipal. Revisa cómo resolvemos tus 6 problemas urgentes y el currículum de mega-obras detrás del plan.' : 'We ask you for $0 in cash or CO debt. See how we solve 6 live City/County/Water headaches, and inspect the verified mega-project resume behind it.'}</div>
+              <div class="text-xs sm:text-sm font-extrabold">${isEs ? 'No pedimos $0 de deuda ni efectivo municipal. Revisa cómo resolvemos tus 6 problemas urgentes y el currículum de mega-obras detrás del plan.' : 'We ask you for $0 in cash or CO debt. See how we solve 6 live City/County/Water headaches, and inspect the documented mega-project work history behind it.'}</div>
             </div>
             <div class="flex flex-wrap gap-2 shrink-0">
               <button type="button" id="jump-founding-story-top-btn" class="px-3.5 py-2 rounded text-xs twf-btn-ghost whitespace-nowrap">
@@ -4471,7 +4532,7 @@
             <div class="twf-card rounded-md p-4 border-t-4" style="border-top-color: var(--accent);">
               <div class="text-xs font-extrabold uppercase twf-muted">${isEs ? 'Alivio Mensual • $0 Alza Fiscal' : 'Monthly Bill Relief • $0 Tax Hike'}</div>
               <div class="text-2xl sm:text-3xl font-black mt-1 tabular-nums">-$200 to -$464</div>
-              <div class="text-xs twf-sub mt-1">${isEs ? '$1,440/mes base CLT ($165K) vs. $1,640 renta+luz; $1,149/mes con $35K DPA o exención Vet' : '$1,413/mo base $165K CLT vs. $1,640 market; $1,149/mo w/ $35K DPA or Vet § 11.131'}</div>
+              <div class="text-xs twf-sub mt-1">${isEs ? '$1,480/mes Red Nivel-1 ($165K) vs. $1,640 renta nueva; $1,261/mes c/ $35K DPA ($1,149 si Microred T2)' : '$1,480/mo T1 Grid ($165K) vs. $1,640 new lease; $1,261/mo w/ $35K DPA ($1,149 if Opt. T2 Grid)'}</div>
             </div>
             <div class="twf-card rounded-md p-4 border-t-4" style="border-top-color: var(--accent);">
               <div class="text-xs font-extrabold uppercase twf-muted">${isEs ? 'Meta Propuesta (Fase 1 → Regional)' : 'Proposed Target (Phase 1 → Regional)'}</div>
@@ -4519,7 +4580,7 @@
                   <div class="twf-sub mt-0.5">${isEs ? 'Sobrestante Estatal de Pavimentación • Concreto, Framing y Cristalería Comercial • Cristalería TAMIU' : 'Statewide Asphalt Paving Foreman • Concrete, Framing & Commercial Glazing • TAMIU Glazier'}</div>
                 </div>
                 <div class="p-3 rounded twf-inset">
-                  <div class="font-black twf-accent-label">Verified Safety Credentials</div>
+                  <div class="font-black twf-accent-label">Documented Safety Credentials</div>
                   <div class="twf-sub mt-0.5">FEMA IS-800.d &amp; IS-1000 • U.S. EPA Mods 1–6 • UTA Roadway Safety</div>
                 </div>
               </div>
@@ -4690,7 +4751,7 @@
                   </button>
                   ${open ? `
                     <div class="px-4 pb-5 pt-3 sm:px-5 border-t twf-border twf-inset text-xs sm:text-sm twf-sub leading-relaxed">
-                      <strong class="block text-xs font-black uppercase twf-accent-label mb-1">${isEs ? 'Por Qué Sí Es Posible (Hechos Reales):' : 'Why They Are Wrong (Verified Law & Math):'}</strong>
+                      <strong class="block text-xs font-black uppercase twf-accent-label mb-1">${isEs ? 'Por Qué Sí Es Posible (Hechos Reales):' : 'Why They Are Wrong (Cross-Checked Law & Math):'}</strong>
                       ${isEs ? o.proofEs : o.proofEn}
                     </div>
                   ` : ''}
@@ -4784,7 +4845,7 @@
                     </div>
                     ${it.link
                       ? `<a href="${escapeHtml(it.link)}" target="_blank" rel="noopener noreferrer" class="self-start text-xs font-extrabold twf-accent-label hover:underline">${isEs ? 'Abrir Nota Original ↗' : 'Read Original News Post ↗'}</a>`
-                      : `<span class="text-[11px] font-bold twf-muted">${isEs ? 'Monitoreo cívico verificado • ' + cd.todayLabel : 'Verified civic briefing • ' + cd.todayLabel}</span>`
+                      : `<span class="text-[11px] font-bold twf-muted">${isEs ? 'Monitoreo cívico cotejado • ' + cd.todayLabel : 'Cross-checked civic briefing • ' + cd.todayLabel}</span>`
                     }
                   </div>
 
@@ -5035,14 +5096,14 @@
                 </div>
               </div>
 
-              <!-- Selected County Verified Skeletal & Housing Rollout Card -->
+              <!-- Selected County Conceptual Skeletal & Housing Rollout Card -->
               <div class="lg:col-span-5 twf-card rounded-md p-5 sm:p-6 flex flex-col justify-between space-y-4">
                 <div class="space-y-3">
                   <span class="px-2.5 py-1 rounded text-xs font-black uppercase twf-badge">${vetCity.countyClean} • 5,000 STRESS TESTS PASSED</span>
                   <h3 class="text-lg sm:text-xl font-black">${vetCity.city}: ${vetCity.units} ${isEs ? 'Casas Nuevas' : 'Pad-Ready Homes'}</h3>
                   <div class="grid grid-cols-2 gap-2.5 text-xs">
                     <div class="p-3 rounded twf-inset"><div class="twf-muted font-bold">${isEs ? 'Espina Nueva' : 'Main Utility Corridor'}</div><div class="font-black text-sm mt-0.5 tabular-nums">${vetCity.skeletalLf.toLocaleString()} ft (+$${vetCity.skeletalAddM.toFixed(2)}M)</div></div>
-                    <div class="p-3 rounded twf-inset"><div class="twf-muted font-bold">${isEs ? 'Baja Verificada' : 'Verified Bill Drop'}</div><div class="font-black text-sm text-emerald-400 mt-0.5 tabular-nums">-$${vetCity.monthlyCutUsd}/mo (-${vetCity.pctDrop}%)</div></div>
+                    <div class="p-3 rounded twf-inset"><div class="twf-muted font-bold">${isEs ? 'Baja Modelada' : 'Modeled Bill Drop'}</div><div class="font-black text-sm text-emerald-400 mt-0.5 tabular-nums">-$${vetCity.monthlyCutUsd}/mo (-${vetCity.pctDrop}%)</div></div>
                     <div class="p-3 rounded twf-inset"><div class="twf-muted font-bold">${isEs ? 'Nueva Base Fiscal' : '10-Yr New Tax Base'}</div><div class="font-black text-sm twf-accent-label mt-0.5 tabular-nums">+$${vetCity.taxBase10YrM.toFixed(2)}M ($0 Hike)</div></div>
                     <div class="p-3 rounded twf-inset"><div class="twf-muted font-bold">${isEs ? 'Piso / Media BCA' : 'Floor / Med BCR'}</div><div class="font-black text-sm mt-0.5 tabular-nums">${vetCity.bcrFloor} / ${vetCity.bcrMed}</div></div>
                   </div>
@@ -5513,7 +5574,7 @@
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
             <div class="lg:col-span-6 twf-card rounded-md p-5 sm:p-6 space-y-4">
               <div class="flex items-center justify-between">
-                <span class="text-xs font-black uppercase twf-accent-label">${isEs ? 'Excedente Anual Verificado:' : 'Sample Verified Annual Surplus:'}</span>
+                <span class="text-xs font-black uppercase twf-accent-label">${isEs ? 'Excedente Anual Modelado:' : 'Sample Modeled Annual Surplus:'}</span>
                 <span class="text-xl font-black tabular-nums">$${gross.toLocaleString()}</span>
               </div>
               <input id="waterfall-range" type="range" min="50000" max="600000" step="25000" value="${gross}" class="w-full " />
@@ -6498,7 +6559,7 @@ ${message}`
     renderApp();
     startAutoRefreshLoop();
 
-    // === v17.0 UNBOXED FLOATING 3D EARTH ⟷ REAL LIVE EAGLE PASS SATELLITE & PUBLIC ROW / BUFFER-LAND MAP ===
+    // === v18.2 UNBOXED FLOATING 3D EARTH ⟷ REAL LIVE EAGLE PASS SATELLITE & PUBLIC ROW / BUFFER-LAND MAP ===
     let activeMapHubId = 'HUB-10';
     let isRealMapOpen = false;
     let epLeafletMap = null;
@@ -6509,7 +6570,7 @@ ${message}`
     let epUsingSatellite = true;
     const epMarkersById = {};
 
-    // Verified Real-World Eagle Pass & Maverick County Coordinates + Exact Public ROW / Buffer Land / Easement & "What Goes Here" for ALL 11 HUBS!
+    // Cross-Checked Real-World Eagle Pass & Maverick County Coordinates + Exact Public ROW / Buffer Land / Easement & "What Goes Here" for ALL 11 HUBS!
     const EP_REAL_HUBS = [
       {
         id: 'HUB-10',
@@ -6646,8 +6707,8 @@ ${message}`
         lon: -100.6240,
         zoom: 14,
         capexM: 2.38,
-        specEn: '$2.38M Class-5 • 7,000-LF Liner + 7,600-LF County PWS Main + 250 kW DC Solar',
-        specEs: '$2.38M Clase-5 • Geomembrana 7,000 Pies + Red PWS 7,600 Pies + 250 kW DC Solar',
+        specEn: '$2.38M Pre-PE • 7,000-LF Liner + 7,600-LF County PWS Main + 250 kW DC Solar',
+        specEs: '$2.38M Pre-PE • Geomembrana 7,000 Pies + Red PWS 7,600 Pies + 250 kW DC Solar',
         spotEn: 'Quemado Valley (US 277 N • FM 1590 & FM 1665 East of Rio Grande)',
         spotEs: 'Valle de Quemado (US 277 N • FM 1590 y FM 1665 junto al Río Bravo)',
         rowEn: 'Elevated Single-Bank MCWCID #1 Canal Berm Canopy Easement & Precinct 4 Public ROW (opposite 16-ft bank stays wide open for excavators)',
@@ -6706,7 +6767,7 @@ ${message}`
         spotEs: 'Un Solo Predio Contiguo de 9–12 Gross-Acres Junto a Red de Agua/Drenaje (Corredor Loop 480 / FM 1021 / Excedente Municipal)',
         rowEn: '9–12 Gross-Acre Residential-Zoned Tract Near EPWWS Trunk Main (RFQ #2027-005 is an independent City process, not pre-claimed; 17-ac Mini Ind. Park excluded as industrial; Tax-Trust infill subject to § 34.21 redemption)',
         rowEs: 'Predio habitacional de 9–12 acres brutos junto a red troncal (RFQ #2027-005 es proceso independiente municipal; parque industrial de 17 ac excluido de vivienda; lotes fiscales sujetos a redención § 34.21)',
-        whatEn: 'One unified 4,500-LF street, water, sewer, storm-drainage & solar carport trench built in a single crew mobilization—unlocking all 35 Phase-1 Ch. 373B CLT homes ($1,413/mo unassisted; $1,149/mo with $35K DPA vs. $1,640 market).',
+        whatEn: 'One unified 4,500-LF street, water, sewer, storm-drainage & solar carport trench built in a single crew mobilization—unlocking all 35 Phase-1 Ch. 373B CLT homes ($1,480/mo Tier-1 Grid unassisted; $1,261/mo w/ $35K DPA vs. $1,640 new lease; $1,413/$1,149 if Opt. Tier-2 Grid).',
         whatEs: 'Una sola espina continua de 4,500 pies de calle, agua, drenaje y domos solares para entregar las primeras 35 casas Cap. 373B CLT ($1,149–$1,413/mes vs. $1,640 mercado).'
       }
     ];
@@ -6748,7 +6809,13 @@ ${message}`
 
       epLeafletMap = L.map(el, {
         center: [28.7105, -100.4820],
-        zoom: 12,
+        zoom: 6.0,
+        minZoom: 5,
+        maxZoom: 18,
+        zoomSnap: 0,
+        zoomDelta: 0.65,
+        wheelPxPerZoomLevel: 90,
+        scrollWheelZoom: false,
         zoomControl: false,
         attributionControl: true
       });
@@ -6926,37 +6993,110 @@ ${message}`
       });
     }
 
-    function setMapStageOpen(openMap, targetHubId, flyToPin) {
-      isRealMapOpen = Boolean(openMap);
-      if (targetHubId) activeMapHubId = targetHubId;
+    // Continuous Orbital Descent State (0.00 = 18,400 km Deep Orbit -> 1.00 = 0.35 km Street/Rooftop)
+    let targetZoomU = 0;
+    let currentZoomU = 0;
+    let flyAnimFrame = null;
+    let isSyncingFromSlider = false;
+    let pendingPopupHubId = null;
 
-      const earthDiv = document.getElementById('earth-3d-stage');
-      const mapDiv = document.getElementById('ep-real-map-stage');
+    function leafletZoomForU(u) {
+      // Maps u in [0.42 .. 1.00] continuously to fractional Leaflet zoom [5.6 .. 16.0]
+      const t = Math.max(0, Math.min(1, (u - 0.42) / 0.58));
+      return 5.6 + t * 10.4;
+    }
+
+    function uForLeafletZoom(z) {
+      const t = Math.max(0, Math.min(1, (z - 5.6) / 10.4));
+      return 0.42 + t * 0.58;
+    }
+
+    function uForHubZoom(z) {
+      return Math.max(0.76, Math.min(0.98, uForLeafletZoom(z)));
+    }
+
+    function formatAltitudeHud(u, isEs) {
+      // Exponential realistic altitude from 18,400 km orbit down to 0.35 km street level
+      const altKm = 18400 * Math.pow(0.35 / 18400, Math.pow(Math.max(0, Math.min(1, u)), 0.92));
+      let stageEn = 'DEEP ORBIT';
+      let stageEs = 'ÓRBITA PROFUNDA';
+      if (u >= 0.88) { stageEn = 'STREET & ROW LEVEL'; stageEs = 'NIVEL CALLE Y ROW'; }
+      else if (u >= 0.72) { stageEn = 'EAGLE PASS AERIAL'; stageEs = 'AÉREO EAGLE PASS'; }
+      else if (u >= 0.52) { stageEn = 'RIO GRANDE STRATOSPHERE'; stageEs = 'ESTRATOSFERA RÍO BRAVO'; }
+      else if (u >= 0.25) { stageEn = 'TEXAS / COAHUILA APPROACH'; stageEs = 'APROXIMACIÓN TEXAS / COAHUILA'; }
+      const numStr = altKm >= 100
+        ? Math.round(altKm).toLocaleString('en-US') + ' KM'
+        : altKm >= 10
+          ? altKm.toFixed(1) + ' KM'
+          : altKm >= 1
+            ? altKm.toFixed(2) + ' KM'
+            : Math.round(altKm * 1000) + ' M';
+      return (isEs ? 'ALT ' : 'ALT ') + numStr + ' • ' + (isEs ? stageEs : stageEn);
+    }
+
+    function cancelOrbitalFly() {
+      if (flyAnimFrame) {
+        cancelAnimationFrame(flyAnimFrame);
+        flyAnimFrame = null;
+      }
+    }
+
+    function flyToOrbitalZoom(destU, durationMs, onComplete) {
+      cancelOrbitalFly();
+      const startU = currentZoomU;
+      const deltaU = Math.max(0, Math.min(1, destU)) - startU;
+      if (Math.abs(deltaU) < 0.005) {
+        targetZoomU = Math.max(0, Math.min(1, destU));
+        if (onComplete) onComplete();
+        return;
+      }
+      const dur = durationMs || 1250;
+      const t0 = performance.now();
       const zSlider = document.getElementById('webgl-zoom-slider');
 
-      if (isRealMapOpen) {
-        if (earthDiv) earthDiv.classList.add('hidden');
-        if (mapDiv) mapDiv.classList.remove('hidden');
-        if (zSlider) zSlider.value = '100';
-        ensureEaglePassLeafletMap();
-        setTimeout(() => {
-          if (!epLeafletMap) return;
-          epLeafletMap.invalidateSize();
-          updateLeafletPinHighlights();
-          const h = getActiveRealHub();
-          const mk = epMarkersById[h.id];
-          if (flyToPin) {
-            epLeafletMap.flyTo([h.lat, h.lon], h.zoom, { duration: 0.7 });
+      function stepFly(now) {
+        const p = Math.min(1, (now - t0) / dur);
+        // Silky cubic-bezier easeInOut
+        const eased = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+        targetZoomU = startU + deltaU * eased;
+        if (zSlider) zSlider.value = (targetZoomU * 100).toFixed(1);
+        if (p < 1) {
+          flyAnimFrame = requestAnimationFrame(stepFly);
+        } else {
+          flyAnimFrame = null;
+          targetZoomU = Math.max(0, Math.min(1, destU));
+          if (zSlider) zSlider.value = (targetZoomU * 100).toFixed(1);
+          if (onComplete) onComplete();
+        }
+      }
+      flyAnimFrame = requestAnimationFrame(stepFly);
+    }
+
+    function setMapStageOpen(openMap, targetHubId, flyToPin) {
+      if (targetHubId) {
+        activeMapHubId = targetHubId;
+        state.selectedHubId = targetHubId;
+      }
+      ensureEaglePassLeafletMap();
+      const h = getActiveRealHub();
+      if (openMap) {
+        const destU = flyToPin ? uForHubZoom(h.zoom || 13.5) : 0.82;
+        pendingPopupHubId = h.id;
+        flyToOrbitalZoom(destU, 1300, () => {
+          if (epLeafletMap) {
+            epLeafletMap.invalidateSize();
+            updateLeafletPinHighlights();
+            const mk = epMarkersById[h.id];
+            if (mk) {
+              mk.setPopupContent(buildPopupHtml(h, state.lang === 'es'));
+              mk.openPopup();
+            }
           }
-          if (mk) {
-            mk.setPopupContent(buildPopupHtml(h, state.lang === 'es'));
-            mk.openPopup();
-          }
-        }, 60);
+        });
       } else {
-        if (mapDiv) mapDiv.classList.add('hidden');
-        if (earthDiv) earthDiv.classList.remove('hidden');
-        if (zSlider) zSlider.value = '0';
+        pendingPopupHubId = null;
+        if (epLeafletMap) epLeafletMap.closePopup();
+        flyToOrbitalZoom(0, 1150);
       }
       syncHeroEditorialAndLens();
     }
@@ -6964,17 +7104,26 @@ ${message}`
     function selectRealHubDirectly(hubId, shouldFly) {
       activeMapHubId = hubId;
       state.selectedHubId = hubId;
-      if (!isRealMapOpen) {
+      ensureEaglePassLeafletMap();
+      const h = getActiveRealHub();
+      updateLeafletPinHighlights();
+      syncHeroEditorialAndLens();
+
+      if (currentZoomU < 0.66) {
         setMapStageOpen(true, hubId, true);
         return;
       }
-      syncHeroEditorialAndLens();
-      updateLeafletPinHighlights();
       if (epLeafletMap) {
-        const h = getActiveRealHub();
         const mk = epMarkersById[h.id];
         if (shouldFly) {
+          isSyncingFromSlider = true;
           epLeafletMap.flyTo([h.lat, h.lon], h.zoom, { duration: 0.65 });
+          const newU = uForHubZoom(h.zoom);
+          targetZoomU = newU;
+          currentZoomU = newU;
+          const zSlider = document.getElementById('webgl-zoom-slider');
+          if (zSlider) zSlider.value = (newU * 100).toFixed(1);
+          setTimeout(() => { isSyncingFromSlider = false; }, 720);
         }
         if (mk) {
           mk.setPopupContent(buildPopupHtml(h, state.lang === 'es'));
@@ -7025,22 +7174,23 @@ ${message}`
       const pillEl = document.getElementById('horizon-stage-pill');
       const bmBtn = document.getElementById('ep-basemap-toggle-btn');
       const floatPin = document.getElementById('webgl-floating-pin');
+      const surfaceActive = isRealMapOpen || targetZoomU >= 0.64;
 
       if (bGlobe) {
-        bGlobe.textContent = isEs ? '🌍 Tierra 3D Flotante' : '🌍 Floating 3D Earth';
-        bGlobe.classList.toggle('twf-hud-btn-active', !isRealMapOpen);
+        bGlobe.textContent = isEs ? '🌍 Órbita 3D' : '🌍 3D Orbit';
+        bGlobe.classList.toggle('twf-hud-btn-active', !surfaceActive);
       }
       if (bTerr) {
-        bTerr.textContent = isEs ? '🗺 Mapa Real Eagle Pass (11 Hubs)' : '🗺 Eagle Pass Public ROW Map (11 Hubs)';
-        bTerr.classList.toggle('twf-hud-btn-active', isRealMapOpen);
+        bTerr.textContent = isEs ? '🛰 Satélite Eagle Pass' : '🛰 Aerial ROW';
+        bTerr.classList.toggle('twf-hud-btn-active', surfaceActive);
       }
       if (bFocus) {
-        bFocus.textContent = isRealMapOpen
-          ? (isEs ? '🌍 Volver a Tierra 3D' : '🌍 Out to 3D Earth')
-          : (isEs ? '📍 Abrir Mapa Eagle Pass' : '📍 Zoom to EP Map');
+        bFocus.textContent = surfaceActive
+          ? (isEs ? '🌍 Subir a Órbita' : '🌍 Up to Orbit')
+          : (isEs ? '🎯 Bajar a Eagle Pass' : '🎯 Dive to EP');
       }
       if (zLbl) {
-        zLbl.textContent = isEs ? 'Tierra → Mapa EP' : 'Earth → EP Map';
+        zLbl.textContent = isEs ? 'Órbita → Calle' : 'Orbit → Street';
       }
       if (bmBtn) {
         bmBtn.textContent = epUsingSatellite
@@ -7049,13 +7199,13 @@ ${message}`
       }
       if (floatPin) {
         floatPin.textContent = isEs
-          ? '★ EAGLE PASS Y RÍO BRAVO — TOCA PARA ABRIR MAPA REAL →'
-          : '★ EAGLE PASS & RIO GRANDE — TAP TO OPEN PUBLIC ROW MAP →';
+          ? '★ EAGLE PASS Y RÍO BRAVO — DESLIZA O TOCA PARA DESCENDER →'
+          : '★ EAGLE PASS & RIO GRANDE — SLIDE OR TAP FOR ORBITAL DIVE →';
       }
       if (pillEl) {
         pillEl.textContent = isEs
-          ? '📍 TOCA CUALQUIER PIN O BOTÓN ABAJO PARA VER “QUÉ VA AQUÍ” EN DERECHO DE VÍA / TERRENO PÚBLICO:'
-          : '📍 CLICK ANY HUB PIN OR BUTTON BELOW TO SEE “WHAT GOES HERE” ON PUBLIC ROW / BUFFER LAND:';
+          ? '📍 DESLIZA DE ÓRBITA A CALLE O TOCA CUALQUIER HUB ABAJO PARA VER “QUÉ VA AQUÍ”:'
+          : '📍 SLIDE FROM SPACE TO STREET OR CLICK ANY HUB BELOW TO SEE “WHAT GOES HERE”:';
       }
 
       const h = getActiveRealHub();
@@ -7127,6 +7277,12 @@ ${message}`
       };
     }
 
+    function shortestAngleDelta(fromRad, toRad) {
+      let d = ((toRad - fromRad + Math.PI) % (Math.PI * 2));
+      if (d < 0) d += Math.PI * 2;
+      return d - Math.PI;
+    }
+
     (function initUnboxedFloatingEarthAndRealEaglePassMap() {
       // 1. Scroll Filament
       const prog = document.getElementById('twf-scroll-progress');
@@ -7148,6 +7304,24 @@ ${message}`
         card.style.setProperty('--my', (e.clientY - r.top) + 'px');
       }, { passive: true });
 
+      // Pre-initialize Leaflet satellite map immediately so tiles stream in before descent!
+      ensureEaglePassLeafletMap();
+      if (epLeafletMap) {
+        epLeafletMap.on('zoomend', () => {
+          if (isSyncingFromSlider || currentZoomU < 0.64) return;
+          const z = epLeafletMap.getZoom();
+          if (z < 6.0) {
+            setMapStageOpen(false);
+            return;
+          }
+          const mappedU = uForLeafletZoom(z);
+          targetZoomU = mappedU;
+          currentZoomU = mappedU;
+          const zSlider = document.getElementById('webgl-zoom-slider');
+          if (zSlider) zSlider.value = (mappedU * 100).toFixed(1);
+        });
+      }
+
       // 3. Controls
       const prevBtn = document.getElementById('hero-hub-prev');
       const nextBtn = document.getElementById('hero-hub-next');
@@ -7156,19 +7330,63 @@ ${message}`
       const bTerr = document.getElementById('webgl-mode-terrain');
       const bFocus = document.getElementById('webgl-focus-ep-btn');
       const zSlider = document.getElementById('webgl-zoom-slider');
+      const zOutBtn = document.getElementById('orbital-zoom-out-btn');
+      const zInBtn = document.getElementById('orbital-zoom-in-btn');
       const pinBtn = document.getElementById('webgl-floating-pin');
+      const viewportEl = document.getElementById('twf-orbital-viewport');
+      const earthDiv = document.getElementById('earth-3d-stage');
+      const mapDiv = document.getElementById('ep-real-map-stage');
+      const mapTopHud = document.getElementById('ep-map-top-hud');
+      const mapLegendHud = document.getElementById('ep-map-legend-hud');
+      const atmoVeil = document.getElementById('orbital-atmo-veil');
+      const reticleHud = document.getElementById('orbital-reticle-hud');
+      const altHud = document.getElementById('orbital-altitude-hud');
+      const levShadow = document.getElementById('earth-levitation-shadow');
 
       if (bGlobe) bGlobe.addEventListener('click', () => setMapStageOpen(false));
-      if (bTerr) bTerr.addEventListener('click', () => setMapStageOpen(true, activeMapHubId, false));
-      if (bFocus) bFocus.addEventListener('click', () => setMapStageOpen(!isRealMapOpen, activeMapHubId, false));
-      if (pinBtn) pinBtn.addEventListener('click', () => setMapStageOpen(true, activeMapHubId, false));
+      if (bTerr) bTerr.addEventListener('click', () => setMapStageOpen(true, activeMapHubId, true));
+      if (bFocus) bFocus.addEventListener('click', () => {
+        const surfaceActive = currentZoomU >= 0.64;
+        setMapStageOpen(!surfaceActive, activeMapHubId, true);
+      });
+      if (pinBtn) pinBtn.addEventListener('click', () => setMapStageOpen(true, activeMapHubId, true));
+
       if (zSlider) {
         zSlider.addEventListener('input', (e) => {
-          const v = Number(e.target.value);
-          if (v >= 55 && !isRealMapOpen) setMapStageOpen(true, activeMapHubId, false);
-          else if (v < 45 && isRealMapOpen) setMapStageOpen(false);
+          cancelOrbitalFly();
+          const v = Math.max(0, Math.min(100, Number(e.target.value)));
+          targetZoomU = v / 100;
+          syncHeroEditorialAndLens();
         });
       }
+      if (zInBtn) {
+        zInBtn.addEventListener('click', () => {
+          const nextU = Math.min(1, targetZoomU + 0.14);
+          flyToOrbitalZoom(nextU, 360);
+          setTimeout(syncHeroEditorialAndLens, 370);
+        });
+      }
+      if (zOutBtn) {
+        zOutBtn.addEventListener('click', () => {
+          const nextU = Math.max(0, targetZoomU - 0.14);
+          flyToOrbitalZoom(nextU, 360);
+          setTimeout(syncHeroEditorialAndLens, 370);
+        });
+      }
+      // Trackpad pinch-zoom support on orbital viewport without hijacking normal page scroll
+      if (viewportEl) {
+        viewportEl.addEventListener('wheel', (e) => {
+          if (e.ctrlKey || Math.abs(e.deltaY) > 0 && currentZoomU > 0.04 && currentZoomU < 0.66) {
+            e.preventDefault();
+            cancelOrbitalFly();
+            const step = -e.deltaY * 0.0016;
+            targetZoomU = Math.max(0, Math.min(1, targetZoomU + step));
+            if (zSlider) zSlider.value = (targetZoomU * 100).toFixed(1);
+            syncHeroEditorialAndLens();
+          }
+        }, { passive: false });
+      }
+
       if (prevBtn) {
         prevBtn.addEventListener('click', () => {
           const curIdx = EP_REAL_HUBS.findIndex(x => x.id === activeMapHubId);
@@ -7197,7 +7415,7 @@ ${message}`
         const el = document.getElementById(id);
         if (el) el.addEventListener('click', () => setTimeout(() => {
           syncHeroEditorialAndLens();
-          if (isRealMapOpen && epLeafletMap) {
+          if (epLeafletMap && currentZoomU >= 0.64) {
             const h = getActiveRealHub();
             const mk = epMarkersById[h.id];
             if (mk && mk.isPopupOpen()) mk.setPopupContent(buildPopupHtml(h, state.lang === 'es'));
@@ -7205,19 +7423,21 @@ ${message}`
         }, 0));
       });
 
-      // 4. Unboxed Floating 3D Earth (Three.js r128) — Drag to spin freely; tap Eagle Pass to zoom straight into the real Eagle Pass Public ROW Map!
+      // 4. Continuous 3D Orbital Planet Engine (Three.js r128)
       const canvas = document.getElementById('twf-horizon-canvas');
       if (!canvas) return;
 
-      const EP_TARGET_Y = 0.185;
-      const EP_TARGET_X = 0.34;
-      let rotY = EP_TARGET_Y;
-      let rotX = EP_TARGET_X;
+      const initEpV = latLonToVec3(28.7090, -100.4950, 1.0);
+      const BASE_EP_Y = Math.atan2(-initEpV.x, initEpV.z);
+      const BASE_EP_X = 28.7090 * (Math.PI / 180);
+      let rotY = BASE_EP_Y;
+      let rotX = 0.36;
       let velY = 0.0014;
       let autoSpin = true;
       let dragging = false, lastPX = 0, lastPY = 0, dragMoved = 0;
 
       canvas.addEventListener('pointerdown', (e) => {
+        if (currentZoomU >= 0.64) return;
         dragging = true;
         dragMoved = 0;
         lastPX = e.clientX;
@@ -7232,20 +7452,21 @@ ${message}`
         dragMoved += Math.hypot(dx, dy);
         lastPX = e.clientX;
         lastPY = e.clientY;
-        rotY += dx * 0.006;
-        rotX = Math.max(-0.65, Math.min(0.85, rotX + dy * 0.005));
+        const damp = Math.max(0.15, 1 - currentZoomU * 1.1);
+        rotY += dx * 0.006 * damp;
+        rotX = Math.max(-0.65, Math.min(0.85, rotX + dy * 0.005 * damp));
         velY = dx * 0.0004;
       });
       const endDrag = () => {
         if (!dragging) return;
         dragging = false;
-        setTimeout(() => { if (!dragging) autoSpin = true; }, 2600);
+        setTimeout(() => { if (!dragging && currentZoomU < 0.04) autoSpin = true; }, 2600);
       };
       canvas.addEventListener('pointerup', endDrag);
       canvas.addEventListener('pointercancel', endDrag);
       canvas.addEventListener('click', () => {
-        if (dragMoved < 6) {
-          setMapStageOpen(true, activeMapHubId, false);
+        if (dragMoved < 6 && currentZoomU < 0.64) {
+          setMapStageOpen(true, activeMapHubId, true);
         }
       });
 
@@ -7256,55 +7477,77 @@ ${message}`
           renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
 
           const scene = new THREE.Scene();
-          const camera = new THREE.PerspectiveCamera(38, 1.45, 0.1, 100);
+          const camera = new THREE.PerspectiveCamera(38, 1.45, 0.02, 120);
           camera.position.set(0, 0.12, 3.45);
 
-          scene.add(new THREE.AmbientLight(0xffffff, 0.92));
-          const keyLight = new THREE.DirectionalLight(0xfff3c4, 1.25);
+          scene.add(new THREE.AmbientLight(0xffffff, 0.94));
+          const keyLight = new THREE.DirectionalLight(0xfff3c4, 1.32);
           keyLight.position.set(4, 5, 5);
           scene.add(keyLight);
-          const fillLight = new THREE.DirectionalLight(0x93c5fd, 0.65);
+          const fillLight = new THREE.DirectionalLight(0x38bdf8, 0.72);
           fillLight.position.set(-4, -2, 3);
           scene.add(fillLight);
+
+          // Subtle 3D Deep-Space Horological Starfield (fades out naturally during atmospheric entry)
+          const starPos = [];
+          const starCols = [];
+          for (let i = 0; i < 240; i++) {
+            const sr = 6.5 + (i % 11) * 0.65;
+            const sa = i * 2.39996;
+            const sb = Math.acos(1 - 2 * ((i + 0.5) / 240));
+            starPos.push(sr * Math.sin(sb) * Math.cos(sa), sr * Math.cos(sb), -Math.abs(sr * Math.sin(sb) * Math.sin(sa)) - 1.2);
+            if (i % 4 === 0) starCols.push(0.96, 0.83, 0.42);
+            else starCols.push(0.82, 0.90, 0.99);
+          }
+          const starGeo = new THREE.BufferGeometry();
+          starGeo.setAttribute('position', new THREE.Float32BufferAttribute(starPos, 3));
+          starGeo.setAttribute('color', new THREE.Float32BufferAttribute(starCols, 3));
+          const starMat = new THREE.PointsMaterial({ size: 0.045, vertexColors: true, transparent: true, opacity: 0.55 });
+          const starField = new THREE.Points(starGeo, starMat);
+          scene.add(starField);
 
           const globeGroup = new THREE.Group();
           scene.add(globeGroup);
 
           const R = 0.96;
           const sphereMat = new THREE.MeshPhongMaterial({
-            color: 0x1b2b44,
-            emissive: 0x0a1322,
-            specular: 0x1e293b,
-            shininess: 7,
+            color: 0x132338,
+            emissive: 0x07111e,
+            specular: 0x264060,
+            shininess: 14,
             transparent: true,
-            opacity: 0.98
+            opacity: 0.99
           });
-          globeGroup.add(new THREE.Mesh(new THREE.SphereGeometry(R, 56, 56), sphereMat));
+          globeGroup.add(new THREE.Mesh(new THREE.SphereGeometry(R, 72, 72), sphereMat));
 
-          globeGroup.add(new THREE.Mesh(
-            new THREE.SphereGeometry(R * 1.002, 24, 16),
-            new THREE.MeshBasicMaterial({ color: 0xcbd5e1, wireframe: true, transparent: true, opacity: 0.13 })
-          ));
+          // Rayleigh Atmospheric Limb Halo Sphere
+          const atmoHaloMat = new THREE.MeshBasicMaterial({
+            color: 0x38bdf8,
+            side: THREE.BackSide,
+            transparent: true,
+            opacity: 0.22
+          });
+          globeGroup.add(new THREE.Mesh(new THREE.SphereGeometry(R * 1.055, 64, 64), atmoHaloMat));
 
-          const bezelRing = new THREE.Mesh(
-            new THREE.RingGeometry(R * 1.19, R * 1.206, 96),
-            new THREE.MeshBasicMaterial({ color: 0xd4af37, side: THREE.DoubleSide, transparent: true, opacity: 0.55 })
-          );
+          const gridWireMat = new THREE.MeshBasicMaterial({ color: 0xcbd5e1, wireframe: true, transparent: true, opacity: 0.12 });
+          globeGroup.add(new THREE.Mesh(new THREE.SphereGeometry(R * 1.0015, 36, 24), gridWireMat));
+
+          const bezelRingMat = new THREE.MeshBasicMaterial({ color: 0xd4af37, side: THREE.DoubleSide, transparent: true, opacity: 0.58 });
+          const bezelRing = new THREE.Mesh(new THREE.RingGeometry(R * 1.19, R * 1.206, 96), bezelRingMat);
           bezelRing.rotation.x = Math.PI * 0.42;
           bezelRing.rotation.y = 0.22;
           globeGroup.add(bezelRing);
 
-          const bezelRing2 = new THREE.Mesh(
-            new THREE.RingGeometry(R * 1.26, R * 1.268, 96),
-            new THREE.MeshBasicMaterial({ color: 0x94a3b8, side: THREE.DoubleSide, transparent: true, opacity: 0.32 })
-          );
+          const bezelRing2Mat = new THREE.MeshBasicMaterial({ color: 0x94a3b8, side: THREE.DoubleSide, transparent: true, opacity: 0.34 });
+          const bezelRing2 = new THREE.Mesh(new THREE.RingGeometry(R * 1.26, R * 1.268, 96), bezelRing2Mat);
           bezelRing2.rotation.x = -Math.PI * 0.36;
           bezelRing2.rotation.z = 0.4;
           globeGroup.add(bezelRing2);
 
+          // Global Continents Point Cloud
           const landPositions = [];
           const landColors = [];
-          const SAMPLES = 4800;
+          const SAMPLES = 5400;
           const goldenAngle = Math.PI * (3 - Math.sqrt(5));
           for (let i = 0; i < SAMPLES; i++) {
             const y = 1 - (i / (SAMPLES - 1)) * 2;
@@ -7313,60 +7556,119 @@ ${message}`
             const latDeg = Math.asin(y) * (180 / Math.PI);
             const lonDeg = ((Math.atan2(Math.sin(theta) * rad, -Math.cos(theta) * rad) * 180 / Math.PI) + 540) % 360 - 180;
             if (isEarthLand(latDeg, lonDeg)) {
-              const v = latLonToVec3(latDeg, lonDeg, R * 1.008);
+              const v = latLonToVec3(latDeg, lonDeg, R * 1.005);
               landPositions.push(v.x, v.y, v.z);
-              const nearRio = Math.hypot(latDeg - 28.71, lonDeg - (-100.51)) < 7.2;
-              if (nearRio) landColors.push(0.96, 0.80, 0.30);
-              else landColors.push(0.88, 0.91, 0.96);
+              const distEp = Math.hypot(latDeg - 28.71, lonDeg - (-100.50));
+              if (distEp < 3.2) landColors.push(0.98, 0.84, 0.36);
+              else if (distEp < 8.0) landColors.push(0.72, 0.85, 0.78);
+              else landColors.push(0.86, 0.90, 0.96);
             }
           }
           const landGeo = new THREE.BufferGeometry();
           landGeo.setAttribute('position', new THREE.Float32BufferAttribute(landPositions, 3));
           landGeo.setAttribute('color', new THREE.Float32BufferAttribute(landColors, 3));
-          globeGroup.add(new THREE.Points(landGeo, new THREE.PointsMaterial({ size: 0.028, vertexColors: true, transparent: true, opacity: 0.95 })));
+          const globalLandMat = new THREE.PointsMaterial({ size: 0.026, vertexColors: true, transparent: true, opacity: 0.95 });
+          globeGroup.add(new THREE.Points(landGeo, globalLandMat));
 
-          // Full Rio Grande River Course Etched Across the 3D Earth
+          // High-Resolution Regional Texas / Coahuila / Middle Rio Grande Micro-Topography Cloud (sharpens as you zoom in!)
+          const regPos = [];
+          const regCol = [];
+          for (let la = 25.0; la <= 32.5; la += 0.16) {
+            for (let lo = -105.0; lo <= -96.2; lo += 0.16) {
+              // Exclude Gulf of Mexico southeast of Corpus Christi / Brownsville coastline
+              const gulfCoastLon = -97.4 + Math.max(0, la - 26.0) * 0.42;
+              if (lo > gulfCoastLon && la < 29.6) continue;
+              const v = latLonToVec3(la, lo, R * 1.0035);
+              regPos.push(v.x, v.y, v.z);
+              const dEp = Math.hypot(la - 28.71, lo - (-100.50));
+              if (dEp < 0.85) regCol.push(0.99, 0.86, 0.42);
+              else if (dEp < 2.2) regCol.push(0.35, 0.76, 0.68);
+              else regCol.push(0.55, 0.68, 0.82);
+            }
+          }
+          const regGeo = new THREE.BufferGeometry();
+          regGeo.setAttribute('position', new THREE.Float32BufferAttribute(regPos, 3));
+          regGeo.setAttribute('color', new THREE.Float32BufferAttribute(regCol, 3));
+          const regMat = new THREE.PointsMaterial({ size: 0.009, vertexColors: true, transparent: true, opacity: 0.0 });
+          globeGroup.add(new THREE.Points(regGeo, regMat));
+
+          // Full Rio Grande River Course + High-Precision Maverick County Bend on the 3D Sphere
           const rioGlobePts = RIO_GRANDE_GLOBE_LATLON.map(([la, lo]) => {
-            const v = latLonToVec3(la, lo, R * 1.016);
+            const v = latLonToVec3(la, lo, R * 1.008);
             return new THREE.Vector3(v.x, v.y, v.z);
           });
+          const rioTubeMat = new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.96 });
           globeGroup.add(new THREE.Mesh(
-            new THREE.TubeGeometry(new THREE.CatmullRomCurve3(rioGlobePts), 64, 0.014, 8, false),
-            new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.96 })
+            new THREE.TubeGeometry(new THREE.CatmullRomCurve3(rioGlobePts), 96, 0.008, 8, false),
+            rioTubeMat
           ));
 
-          const epVec = latLonToVec3(28.7141, -100.5073, R * 1.022);
+          // Regional 3D Highway Filaments (US 277, US 57, FM 1021, Loop 480) visible during mid-altitude approach!
+          const hwy3DPaths = [
+            [[29.36, -100.90], [29.02, -100.63], [28.85, -100.53], [28.71, -100.495], [28.705, -100.34]],
+            [[28.7055, -100.5113], [28.726, -100.446], [28.92, -99.85], [29.42, -98.49]],
+            [[28.705, -100.492], [28.657, -100.425], [28.512, -100.311], [27.51, -99.50]]
+          ];
+          const hwy3DMat = new THREE.LineBasicMaterial({ color: 0xfde68a, transparent: true, opacity: 0.0 });
+          hwy3DPaths.forEach(coords => {
+            const pts = coords.map(([la, lo]) => {
+              const v = latLonToVec3(la, lo, R * 1.007);
+              return new THREE.Vector3(v.x, v.y, v.z);
+            });
+            globeGroup.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), hwy3DMat));
+          });
+
+          // Plot all 11 Eagle Pass Hubs as 3D micro-beacons right on the planet surface!
+          const hubBeacons3D = [];
+          EP_REAL_HUBS.forEach(h => {
+            const hv = latLonToVec3(h.lat, h.lon, R * 1.009);
+            const bm = new THREE.Mesh(
+              new THREE.SphereGeometry(0.0075, 10, 10),
+              new THREE.MeshBasicMaterial({ color: h.id === activeMapHubId ? 0xfef08a : 0x34d399, transparent: true, opacity: 0.95 })
+            );
+            bm.position.set(hv.x, hv.y, hv.z);
+            globeGroup.add(bm);
+            hubBeacons3D.push({ id: h.id, mesh: bm });
+          });
+
+          const epVec = latLonToVec3(28.7105, -100.4950, R * 1.012);
           const epAnchor3D = new THREE.Vector3(epVec.x, epVec.y, epVec.z);
           const epBeacon = new THREE.Mesh(
-            new THREE.SphereGeometry(0.036, 16, 16),
-            new THREE.MeshBasicMaterial({ color: 0xfde047 })
+            new THREE.SphereGeometry(0.026, 16, 16),
+            new THREE.MeshBasicMaterial({ color: 0xfde047, transparent: true, opacity: 0.95 })
           );
           epBeacon.position.copy(epAnchor3D);
           globeGroup.add(epBeacon);
 
-          const epHalo = new THREE.Mesh(
-            new THREE.RingGeometry(0.05, 0.082, 32),
-            new THREE.MeshBasicMaterial({ color: 0xfacc15, side: THREE.DoubleSide, transparent: true, opacity: 0.85 })
-          );
+          const epHaloMat = new THREE.MeshBasicMaterial({ color: 0xfacc15, side: THREE.DoubleSide, transparent: true, opacity: 0.85 });
+          const epHalo = new THREE.Mesh(new THREE.RingGeometry(0.042, 0.068, 40), epHaloMat);
           epHalo.position.copy(epAnchor3D);
           epHalo.lookAt(epAnchor3D.clone().multiplyScalar(2));
           globeGroup.add(epHalo);
 
+          // Outer Horological Telemetry Ring on Texas Surface
+          const epOuterRingMat = new THREE.MeshBasicMaterial({ color: 0x38bdf8, side: THREE.DoubleSide, transparent: true, opacity: 0.45 });
+          const epOuterRing = new THREE.Mesh(new THREE.RingGeometry(0.095, 0.104, 48), epOuterRingMat);
+          epOuterRing.position.copy(epAnchor3D);
+          epOuterRing.lookAt(epAnchor3D.clone().multiplyScalar(2));
+          globeGroup.add(epOuterRing);
+
+          // Orbital Capital Arcs (fade out cleanly as you descend into Texas)
+          const arcMats = [];
           [[30.27, -97.74], [38.91, -77.04], [29.42, -98.49], [29.76, -95.37], [25.69, -100.32]].forEach(([la, lo]) => {
-            const sv = latLonToVec3(la, lo, R * 1.015);
+            const sv = latLonToVec3(la, lo, R * 1.011);
             const start = new THREE.Vector3(sv.x, sv.y, sv.z);
             const mid = start.clone().add(epAnchor3D).multiplyScalar(0.5);
             mid.normalize().multiplyScalar(R + 0.08 + start.distanceTo(epAnchor3D) * 0.25);
             const curve = new THREE.QuadraticBezierCurve3(start, mid, epAnchor3D);
-            globeGroup.add(new THREE.Line(
-              new THREE.BufferGeometry().setFromPoints(curve.getPoints(32)),
-              new THREE.LineBasicMaterial({ color: 0xf5d061, transparent: true, opacity: 0.78 })
-            ));
+            const lMat = new THREE.LineBasicMaterial({ color: 0xf5d061, transparent: true, opacity: 0.78 });
+            arcMats.push(lMat);
+            globeGroup.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(curve.getPoints(32)), lMat));
           });
 
           function resizeThree() {
             const parent = canvas.parentElement;
-            if (!parent || parent.classList.contains('hidden')) return;
+            if (!parent) return;
             const rect = parent.getBoundingClientRect();
             const w = Math.max(280, rect.width);
             const h = Math.max(260, rect.height);
@@ -7377,27 +7679,143 @@ ${message}`
           resizeThree();
           window.addEventListener('resize', () => {
             resizeThree();
-            if (epLeafletMap && isRealMapOpen) epLeafletMap.invalidateSize();
+            if (epLeafletMap) epLeafletMap.invalidateSize();
           });
 
           let clockT = 0;
+          let lastLeafletSyncU = -1;
+          let lastSurfaceState = false;
           const projVec = new THREE.Vector3();
 
           function animateThree() {
             clockT += 0.016;
-            if (!isRealMapOpen) {
+
+            // Smoothly damp currentZoomU toward targetZoomU for 60-FPS glass-smooth gliding
+            const diffU = targetZoomU - currentZoomU;
+            if (Math.abs(diffU) > 0.0004) {
+              currentZoomU += diffU * 0.16;
+            } else {
+              currentZoomU = targetZoomU;
+            }
+            const u = currentZoomU;
+
+            // Update Altitude Telemetry Pill continuously
+            if (altHud) {
+              altHud.textContent = formatAltitudeHud(u, state.lang === 'es');
+            }
+
+            // Compute exact surface-normal alignment for the currently active Eagle Pass Hub!
+            const activeHub = getActiveRealHub();
+            const hv = latLonToVec3(activeHub.lat, activeHub.lon, 1.0);
+            const lockRotY = Math.atan2(-hv.x, hv.z);
+            const lockRotX = activeHub.lat * (Math.PI / 180);
+
+            if (u < 0.025) {
               if (autoSpin && !dragging) rotY += 0.0018;
               else if (!dragging) { rotY += velY; velY *= 0.94; }
+            } else if (!dragging) {
+              // Smoothly rotate Earth so the target Eagle Pass Hub locks dead-center with North up!
+              const lockStrength = Math.min(1, u * 3.2) * 0.14;
+              rotY += shortestAngleDelta(rotY, lockRotY) * lockStrength;
+              rotX += (lockRotX - rotX) * lockStrength;
+            }
 
-              globeGroup.position.y = Math.sin(clockT * 1.45) * 0.035;
-              globeGroup.rotation.y = rotY;
-              globeGroup.rotation.x = rotX;
-              bezelRing.rotation.z = clockT * 0.22;
-              bezelRing2.rotation.y = -clockT * 0.16;
-              const sPulse = 1 + Math.sin(clockT * 3.5) * 0.24;
-              epHalo.scale.set(sPulse, sPulse, 1);
+            // Continuous 3D Camera Orbital Plunge + Optical Telephoto FOV Narrowing
+            const diveT = Math.min(1, u / 0.74);
+            const camZ = (R + 0.095) + (3.45 - (R + 0.095)) * Math.pow(1 - diveT, 2.05);
+            const camY = 0.12 * Math.pow(1 - diveT, 2.2);
+            const newFov = 38 - 17 * Math.pow(diveT, 1.25);
+            camera.position.set(0, camY, camZ);
+            if (Math.abs(camera.fov - newFov) > 0.02) {
+              camera.fov = newFov;
+              camera.updateProjectionMatrix();
+            }
 
-              if (pinBtn) {
+            // Levitation dampens to 0 as we lock onto Texas
+            const floatAmp = 0.032 * Math.max(0, 1 - u * 3.0);
+            globeGroup.position.y = Math.sin(clockT * 1.45) * floatAmp;
+            globeGroup.rotation.y = rotY;
+            globeGroup.rotation.x = rotX;
+            bezelRing.rotation.z = clockT * 0.22;
+            bezelRing2.rotation.y = -clockT * 0.16;
+
+            // Scale down beacons & fade orbital rings/arcs smoothly as camera approaches surface
+            const ringFade = Math.max(0, 1 - u * 2.1);
+            bezelRingMat.opacity = 0.58 * ringFade;
+            bezelRing2Mat.opacity = 0.34 * ringFade;
+            starMat.opacity = 0.55 * Math.max(0, 1 - u * 1.8);
+            arcMats.forEach(m => { m.opacity = 0.78 * Math.max(0, 1 - u * 2.4); });
+            if (levShadow) levShadow.style.opacity = String(Math.max(0, 1 - u * 2.4));
+
+            // Bring in high-density Texas/Coahuila topography & 3D highways during mid-altitude approach!
+            const midApproach = Math.max(0, Math.min(1, (u - 0.10) / 0.35));
+            regMat.opacity = 0.90 * midApproach;
+            hwy3DMat.opacity = 0.72 * midApproach;
+            globalLandMat.size = 0.026 * (1 - 0.55 * diveT);
+
+            const beaconScale = Math.max(0.18, 1 - 0.82 * diveT);
+            epBeacon.scale.setScalar(beaconScale);
+            const sPulse = (1 + Math.sin(clockT * 3.5) * 0.18) * beaconScale;
+            epHalo.scale.set(sPulse, sPulse, 1);
+            epOuterRing.scale.setScalar(beaconScale * (1 + diveT * 0.5));
+            hubBeacons3D.forEach(hb => {
+              const isAct = hb.id === activeMapHubId;
+              hb.mesh.scale.setScalar((isAct ? 1.35 : 0.85) * Math.max(0.28, 1 - 0.65 * diveT));
+            });
+
+            // Cross-dissolve 3D Planet -> Stratosphere Cloud Veil -> Live Fractional Aerial Satellite Map
+            const globeAlpha = u <= 0.48 ? 1 : Math.max(0, 1 - (u - 0.48) / 0.24);
+            const mapAlpha = u <= 0.42 ? 0 : Math.min(1, (u - 0.42) / 0.24);
+            // Bell-curve atmospheric cloud-bloom peaking right at u = 0.59
+            const veilPeak = Math.exp(-Math.pow((u - 0.59) / 0.10, 2)) * 0.88;
+
+            if (earthDiv) {
+              earthDiv.style.opacity = globeAlpha.toFixed(3);
+              const opticalPush = 1 + Math.max(0, u - 0.46) * 0.75;
+              earthDiv.style.transform = `scale(${opticalPush.toFixed(3)})`;
+              earthDiv.style.pointerEvents = u < 0.64 ? 'auto' : 'none';
+            }
+            if (mapDiv) {
+              mapDiv.style.opacity = mapAlpha.toFixed(3);
+              mapDiv.style.pointerEvents = u >= 0.64 ? 'auto' : 'none';
+            }
+            if (atmoVeil) {
+              atmoVeil.style.opacity = veilPeak.toFixed(3);
+            }
+            if (reticleHud) {
+              const retAlpha = (u > 0.08 && u < 0.74) ? Math.sin(Math.min(1, (u - 0.08) / 0.66) * Math.PI) * 0.85 : 0;
+              reticleHud.style.opacity = retAlpha.toFixed(3);
+            }
+            if (mapTopHud) mapTopHud.style.opacity = u >= 0.68 ? '1' : '0';
+            if (mapLegendHud) mapLegendHud.style.opacity = u >= 0.68 ? '1' : '0';
+            if (viewportEl) viewportEl.classList.toggle('is-surface-engaged', u >= 0.44);
+
+            // Continuously drive fractional Leaflet zoom & center during descent/ascent!
+            if (epLeafletMap && u >= 0.40 && Math.abs(u - lastLeafletSyncU) > 0.0012) {
+              // Don't overwrite manual map panning when settled at high zoom unless slider/fly is actively moving
+              if (Math.abs(diffU) > 0.0005 || flyAnimFrame || u < 0.72) {
+                isSyncingFromSlider = true;
+                const lz = leafletZoomForU(u);
+                epLeafletMap.setView([activeHub.lat, activeHub.lon], lz, { animate: false });
+                isSyncingFromSlider = false;
+              }
+              lastLeafletSyncU = u;
+            }
+
+            const surfaceNow = u >= 0.64;
+            if (surfaceNow !== lastSurfaceState) {
+              lastSurfaceState = surfaceNow;
+              isRealMapOpen = surfaceNow;
+              if (surfaceNow && epLeafletMap) {
+                epLeafletMap.invalidateSize();
+                updateLeafletPinHighlights();
+              }
+              syncHeroEditorialAndLens();
+            }
+
+            // Floating Pin Tracking on 3D Globe (fades away neatly once descent passes u = 0.28)
+            if (pinBtn) {
+              if (u < 0.30) {
                 projVec.copy(epAnchor3D).applyMatrix4(globeGroup.matrixWorld);
                 const front = projVec.z > 0.12;
                 projVec.project(camera);
@@ -7405,14 +7823,20 @@ ${message}`
                 if (front && rect.width > 0) {
                   const sx = (projVec.x * 0.5 + 0.5) * rect.width;
                   const sy = (-projVec.y * 0.5 + 0.5) * rect.height;
-                  pinBtn.style.opacity = '1';
-                  pinBtn.style.pointerEvents = 'auto';
-                  pinBtn.style.left = Math.min(rect.width - 135, Math.max(135, sx)) + 'px';
-                  pinBtn.style.top = Math.min(rect.height - 34, Math.max(44, sy)) + 'px';
+                  pinBtn.style.opacity = String((1 - u / 0.30).toFixed(2));
+                  pinBtn.style.pointerEvents = u < 0.22 ? 'auto' : 'none';
+                  pinBtn.style.left = Math.min(rect.width - 145, Math.max(145, sx)) + 'px';
+                  pinBtn.style.top = Math.min(rect.height - 36, Math.max(44, sy)) + 'px';
                 } else {
-                  pinBtn.style.opacity = '0.22';
+                  pinBtn.style.opacity = '0.18';
                 }
+              } else {
+                pinBtn.style.opacity = '0';
+                pinBtn.style.pointerEvents = 'none';
               }
+            }
+
+            if (globeAlpha > 0.002) {
               renderer.render(scene, camera);
             }
             requestAnimationFrame(animateThree);
