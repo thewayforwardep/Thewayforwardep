@@ -8,6 +8,8 @@
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.1.0/dist/maplibre-gl.css" />
+  <script src="https://unpkg.com/maplibre-gl@5.1.0/dist/maplibre-gl.js"></script>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -662,107 +664,105 @@
     @media (prefers-reduced-motion: reduce) {
       .twf-cad-ticker-track { animation: none; }
     }
-    /* === v18.3 CONTINUOUS 3D ORBITAL-TO-STREET + 360° FREE-TURN & 56° 3D TILT ENGINE === */
+    /* === v19.0 STATE-OF-THE-ART SINGLE-CANVAS WEBGL 3D GLOBE-TO-STREET ENGINE (MAPLIBRE GL v5.1.0) === */
     #twf-orbital-viewport {
-      height: 435px;
+      height: 455px;
       width: 100%;
       border-radius: 28px;
       overflow: hidden;
       position: relative;
       isolation: isolate;
-      transition: box-shadow 0.4s ease;
+      background:
+        radial-gradient(1.5px 1.5px at 14% 22%, rgba(255,255,255,0.72) 50%, transparent 100%),
+        radial-gradient(1.2px 1.2px at 78% 18%, rgba(253,224,71,0.68) 50%, transparent 100%),
+        radial-gradient(1.4px 1.4px at 84% 74%, rgba(186,230,253,0.66) 50%, transparent 100%),
+        radial-gradient(1.2px 1.2px at 24% 80%, rgba(255,255,255,0.55) 50%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 62% 86%, rgba(255,255,255,0.48) 50%, transparent 100%),
+        radial-gradient(circle at 50% 48%, #0b1d35 0%, #050c18 64%, #02060d 100%);
+      box-shadow: 0 28px 64px -20px rgba(2, 6, 23, 0.62), 0 0 0 1.5px rgba(212, 175, 55, 0.54);
     }
-    #twf-orbital-viewport.is-surface-engaged {
-      box-shadow: 0 28px 64px -20px rgba(15, 23, 42, 0.52), 0 0 0 1.5px rgba(212, 175, 55, 0.58);
-      background: #071320;
-    }
-    #earth-3d-stage {
+    #ep-maplibre-gl {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
-      z-index: 14;
-      transform-origin: 50% 50%;
-      will-change: opacity, transform;
-    }
-    #ep-real-map-stage {
-      position: absolute;
-      inset: 0;
-      height: 435px;
-      width: 100%;
-      border-radius: 28px;
-      overflow: hidden;
       z-index: 6;
-      perspective: 920px;
-      perspective-origin: 50% 44%;
-      touch-action: none;
+    }
+    #ep-maplibre-gl canvas.maplibregl-canvas {
+      outline: none;
+    }
+    .maplibregl-ctrl-attrib {
+      font-size: 9px !important;
+      background: rgba(15, 23, 42, 0.62) !important;
+      color: rgba(226, 232, 240, 0.82) !important;
+      border-radius: 999px !important;
+      padding: 1px 7px !important;
+      margin: 0 8px 6px 0 !important;
+      backdrop-filter: blur(6px);
+    }
+    .maplibregl-ctrl-attrib a {
+      color: #FDE047 !important;
+    }
+    /* Crisp Upright 3D Globe Billboard Pins for All 11 Hubs + 3 EPISD Anchor Campuses (SAC, C.C. Winn, EPHS) */
+    .twf-gl-marker-wrap {
+      cursor: pointer;
       user-select: none;
       -webkit-user-select: none;
-      cursor: grab;
-      background: radial-gradient(circle at 50% 35%, #0f2942 0%, #071320 75%);
-      will-change: opacity;
+      transition: opacity 0.22s ease;
     }
-    #ep-real-map-stage:active {
-      cursor: grabbing;
+    .twf-episd-subpin {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 9.5px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      background: rgba(6, 78, 59, 0.94);
+      color: #ECFDF5;
+      border: 1.5px solid #34D399;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.55), 0 0 12px rgba(52, 211, 153, 0.45);
+      white-space: nowrap;
+      transform: translateY(-16px);
     }
-    /* Oversized 192% 3D Terrain Plane so 360° heading turn + 56° 3D drone tilt NEVER show empty corners! */
-    #ep-leaflet-3d-rig {
-      position: absolute;
-      left: -46%;
-      top: -46%;
-      width: 192%;
-      height: 192%;
-      transform-origin: 50% 50%;
-      transform-style: preserve-3d;
-      will-change: transform;
+    .twf-episd-subpin:hover, .twf-episd-subpin-active {
+      background: #065F46;
+      border-color: #FDE047;
+      color: #FEF08A;
+      transform: translateY(-18px) scale(1.07);
     }
-    #ep-leaflet-map {
-      height: 100%;
-      width: 100%;
-      background: radial-gradient(circle at 50% 50%, #0e2439 0%, #091829 62%, #050d17 100%);
+    .twf-orbital-ep-beacon {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 10px;
+      font-weight: 800;
+      background: rgba(15, 23, 42, 0.88);
+      color: #FEF08A;
+      border: 1.5px solid rgba(250, 204, 21, 0.88);
+      box-shadow: 0 0 22px rgba(250, 204, 21, 0.45), 0 10px 24px rgba(0, 0, 0, 0.65);
+      backdrop-filter: blur(8px);
+      white-space: nowrap;
+      cursor: pointer;
     }
-    /* Atmospheric Horizon Sky Mist when tilted in 3D Flyover */
-    #ep-3d-horizon-sky {
-      position: absolute;
-      inset: 0 0 auto 0;
-      height: 105px;
-      z-index: 20;
-      pointer-events: none;
-      opacity: 0;
-      background: linear-gradient(180deg, rgba(12, 29, 49, 0.86) 0%, rgba(56, 189, 248, 0.22) 48%, rgba(245, 208, 97, 0.06) 76%, transparent 100%);
-      transition: opacity 0.18s ease;
+    .twf-orbital-pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: #FDE047;
+      box-shadow: 0 0 0 4px rgba(250, 204, 21, 0.32);
+      animation: twfPulseBeacon 1.8s infinite ease-in-out;
     }
-    #orbital-atmo-veil {
-      position: absolute;
-      inset: 0;
-      z-index: 16;
-      pointer-events: none;
-      opacity: 0;
-      background: radial-gradient(circle at 50% 50%, rgba(255, 251, 235, 0.58) 0%, rgba(186, 230, 253, 0.36) 38%, rgba(14, 165, 233, 0.08) 68%, transparent 100%);
-      mix-blend-mode: screen;
-      will-change: opacity;
-    }
-    #orbital-reticle-hud {
-      position: absolute;
-      inset: 0;
-      z-index: 17;
-      pointer-events: none;
-      opacity: 0;
-      transition: opacity 0.25s ease;
-    }
-    .twf-reticle-ring {
-      position: absolute;
-      left: 50%;
-      top: 50%;
-      transform: translate(-50%, -50%);
-      border-radius: 9999px;
-      border: 1px dashed rgba(245, 208, 97, 0.52);
-      box-shadow: 0 0 24px rgba(56, 189, 248, 0.18);
+    @keyframes twfPulseBeacon {
+      0%, 100% { transform: scale(0.95); box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.38); }
+      50% { transform: scale(1.22); box-shadow: 0 0 0 8px rgba(250, 204, 21, 0.06); }
     }
     .twf-map-place-lbl {
-      display: inline-block;
-      transform: rotateZ(var(--map-counter-rot, 0deg));
-      transform-origin: center center;
       font-family: "Plus Jakarta Sans", sans-serif;
       font-size: 10.5px;
       font-weight: 800;
@@ -772,9 +772,6 @@
       pointer-events: none;
     }
     .twf-map-hwy-shield {
-      display: inline-block;
-      transform: rotateZ(var(--map-counter-rot, 0deg));
-      transform-origin: center center;
       font-family: "JetBrains Mono", monospace;
       font-size: 9px;
       font-weight: 800;
@@ -803,18 +800,15 @@
       border: 2px solid #E5B842;
       box-shadow: 0 4px 14px rgba(0, 0, 0, 0.55);
     }
-    .twf-hub-pin {
-      transform: rotateZ(var(--map-counter-rot, 0deg));
-    }
     .twf-hub-pin:hover {
-      transform: rotateZ(var(--map-counter-rot, 0deg)) scale(1.16);
+      transform: scale(1.16);
     }
     .twf-hub-pin-active {
       background: linear-gradient(135deg, #FFFBEB 0%, #F5D061 48%, #D4A72C 100%) !important;
       color: #0F172A !important;
       border: 2.5px solid #FFFFFF !important;
-      box-shadow: 0 0 0 6px rgba(232, 199, 102, 0.42), 0 8px 20px rgba(0, 0, 0, 0.65) !important;
-      transform: rotateZ(var(--map-counter-rot, 0deg)) scale(1.24) !important;
+      box-shadow: 0 0 0 6px rgba(232, 199, 102, 0.38), 0 8px 20px rgba(0, 0, 0, 0.6) !important;
+      transform: scale(1.22);
       z-index: 900 !important;
     }
     .leaflet-popup-content-wrapper {
@@ -1012,7 +1006,7 @@
         <!-- Right Unboxed Floating 3D Earth ⟷ Live Eagle Pass Public ROW & Satellite Map (Every Hub Directly Clickable!) -->
         <div class="lg:col-span-7 flex flex-col items-center">
 
-          <!-- Floating Orbital Telemetry & Continuous Descent Slider Bar -->
+          <!-- Floating 60-120 FPS WebGL 3D Globe-to-Street Telemetry & Continuous Descent Bar -->
           <div class="w-full flex flex-wrap items-center justify-between gap-2 mb-2 z-20">
             <div class="inline-flex items-center p-1 twf-float-pill gap-1">
               <button type="button" id="webgl-mode-globe" class="px-2.5 py-1 text-[11px] font-mono-tech uppercase tracking-wider twf-hud-btn twf-hud-btn-active">
@@ -1026,7 +1020,7 @@
             <div class="inline-flex items-center gap-1.5 px-2.5 py-1 twf-float-pill flex-1 sm:flex-initial justify-end">
               <span class="hidden xl:inline text-[10px] font-mono-tech font-bold uppercase twf-muted" id="zoom-slider-lbl">Orbit → Street</span>
               <button type="button" id="orbital-zoom-out-btn" class="w-5 h-5 rounded-full flex items-center justify-center text-xs font-mono-tech font-black twf-btn-ghost" aria-label="Zoom Out Toward Space">−</button>
-              <input id="webgl-zoom-slider" type="range" min="0" max="100" step="0.5" value="0" class="w-24 sm:w-32 h-1.5 cursor-pointer accent-amber-500" aria-label="Continuous 3D Orbital Descent Slider from Space to Eagle Pass Street Level" />
+              <input id="webgl-zoom-slider" type="range" min="0" max="100" step="0.2" value="0" class="w-24 sm:w-32 h-1.5 cursor-pointer accent-amber-500" aria-label="Continuous WebGL 3D Globe Zoom from Space to Eagle Pass Rooftops" />
               <button type="button" id="orbital-zoom-in-btn" class="w-5 h-5 rounded-full flex items-center justify-center text-xs font-mono-tech font-black twf-btn-ghost" aria-label="Zoom In Toward Street">+</button>
               <button type="button" id="webgl-focus-ep-btn" class="px-2.5 py-0.5 text-[10px] font-mono-tech font-extrabold twf-btn whitespace-nowrap">
                 🎯 Lock Eagle Pass
@@ -1034,86 +1028,77 @@
             </div>
           </div>
 
-          <!-- UNIFIED CONTINUOUS 3D ORBITAL-TO-STREET + 360° ROTATABLE / TILTABLE VIEWPORT -->
+          <!-- SINGLE-CANVAS 60-120 FPS WEBGL 3D SATELLITE GLOBE-TO-STREET VIEWPORT (ZERO DARK BOTTOM GAPS, ZERO DOM LAG!) -->
           <div id="twf-orbital-viewport">
-            <!-- Live Altitude, Heading & 3D Pitch Readout Pill -->
-            <div id="orbital-altitude-hud" class="absolute bottom-2.5 right-2.5 z-[32] px-2.5 py-1 text-[10px] font-mono-tech font-extrabold twf-float-pill pointer-events-none tabular-nums">
-              ALT 18,400 KM • DEEP ORBIT
+            <!-- Native WebGL 2.0 3D Globe & Street Frustum -->
+            <div id="ep-maplibre-gl" aria-label="Interactive 3D Satellite Earth to Eagle Pass Street-Level Public ROW & EPISD School Map"></div>
+
+            <!-- Frame-0 Instant 3D Globe Underlay (Hands off seamlessly to MapLibre WebGL Satellite Globe on tile load!) -->
+            <div id="earth-3d-stage" class="absolute inset-0 w-full h-full z-[12] transition-opacity duration-300">
+              <canvas id="twf-horizon-canvas" class="w-full h-full"></canvas>
+              <button type="button" id="webgl-floating-pin" class="absolute z-20 px-3 py-1.5 text-[10px] font-mono-tech font-extrabold twf-orbital-ep-beacon cursor-pointer" style="left: 50%; top: 47%; transform: translate(-50%, -135%);">
+                <span class="twf-orbital-pulse-dot"></span><span>EAGLE PASS &amp; RIO GRANDE • TAP TO DIVE →</span>
+              </button>
+            </div>
+            <div id="ep-real-map-stage" class="hidden absolute inset-0 w-full h-full">
+              <div id="ep-leaflet-map" class="w-full h-full"></div>
             </div>
 
-            <!-- Stratosphere Atmospheric Cloud-Bloom & Horological Targeting Reticle -->
-            <div id="orbital-atmo-veil"></div>
-            <div id="orbital-reticle-hud">
-              <div class="twf-reticle-ring" style="width:126px;height:126px;"></div>
-              <div class="twf-reticle-ring" style="width:54px;height:54px;border-style:solid;border-color:rgba(56,189,248,0.65);"></div>
-            </div>
-
-            <!-- LAYER A (Top): Unboxed Open-Air Floating 3D Earth -->
-            <div id="earth-3d-stage" class="twf-webgl-shell">
-              <div class="twf-levitation-shadow" id="earth-levitation-shadow"></div>
-              <canvas id="twf-horizon-canvas" aria-label="Continuous 3D Orbital Earth — slide or tap Eagle Pass to dive smoothly from space down to Eagle Pass street level"></canvas>
-              <button type="button" id="webgl-floating-pin" class="absolute z-20 px-3 py-1.5 text-[10.5px] font-mono-tech font-extrabold twf-float-pill hover:scale-105 cursor-pointer" style="left: 50%; top: 46%; transform: translate(-50%, -145%);">
-                ★ EAGLE PASS &amp; RIO GRANDE — TAP TO ZOOM INTO PUBLIC MAP →
+            <!-- Top HUD: Regional & EPISD School Quick-Camera Presets + Satellite/Topo Switcher -->
+            <div id="ep-map-top-hud" class="absolute top-2.5 left-2.5 right-2.5 z-[25] flex flex-wrap items-center justify-between gap-1.5 pointer-events-none">
+              <div class="inline-flex flex-wrap items-center gap-1 p-1 twf-float-pill pointer-events-auto">
+                <button type="button" data-ep-cam="all" class="ep-cam-btn px-2 py-0.5 text-[10px] font-mono-tech font-extrabold twf-hud-btn twf-hud-btn-active">All 11 Hubs</button>
+                <button type="button" data-ep-cam="schools" class="ep-cam-btn px-2 py-0.5 text-[10px] font-mono-tech font-extrabold twf-hud-btn">🏫 EPISD Schools</button>
+                <button type="button" data-ep-cam="city" class="ep-cam-btn px-2 py-0.5 text-[10px] font-mono-tech twf-hud-btn">City, Lake &amp; Loop 480</button>
+                <button type="button" data-ep-cam="quemado" class="ep-cam-btn px-2 py-0.5 text-[10px] font-mono-tech twf-hud-btn">Quemado North</button>
+                <button type="button" data-ep-cam="south" class="ep-cam-btn px-2 py-0.5 text-[10px] font-mono-tech twf-hud-btn">Rosita &amp; El Indio</button>
+              </div>
+              <button type="button" id="ep-basemap-toggle-btn" class="px-2.5 py-1 text-[10px] font-mono-tech font-extrabold twf-float-pill pointer-events-auto">
+                🗺 Switch to Street/Topo
               </button>
             </div>
 
-            <!-- LAYER B (Underneath): 360° Rotatable & 56° 3D-Tiltable Live Eagle Pass Aerial Satellite + Public ROW Stage -->
-            <div id="ep-real-map-stage" style="opacity: 0; pointer-events: none;">
-              <div id="ep-3d-horizon-sky"></div>
-              <div id="ep-leaflet-3d-rig">
-                <div id="ep-leaflet-map" aria-label="3D Rotatable Live Eagle Pass & Maverick County Public ROW, Buffer Land, and 11 Clickable Hubs Map"></div>
-              </div>
-
-              <!-- Top HUD: Area Presets + Basemap Switcher -->
-              <div id="ep-map-top-hud" class="absolute top-2.5 left-2.5 right-2.5 z-[500] flex flex-wrap items-center justify-between gap-1.5 pointer-events-none transition-opacity duration-300" style="opacity:0;">
-                <div class="inline-flex flex-wrap items-center gap-1 p-1 twf-float-pill pointer-events-auto">
-                  <button type="button" data-ep-cam="all" class="ep-cam-btn px-2 py-0.5 text-[10px] font-mono-tech font-extrabold twf-hud-btn twf-hud-btn-active">All 11 Hubs</button>
-                  <button type="button" data-ep-cam="city" class="ep-cam-btn px-2 py-0.5 text-[10px] font-mono-tech twf-hud-btn">City, Lake &amp; Loop 480</button>
-                  <button type="button" data-ep-cam="quemado" class="ep-cam-btn px-2 py-0.5 text-[10px] font-mono-tech twf-hud-btn">Quemado North</button>
-                  <button type="button" data-ep-cam="south" class="ep-cam-btn px-2 py-0.5 text-[10px] font-mono-tech twf-hud-btn">Rosita &amp; El Indio</button>
-                </div>
-                <button type="button" id="ep-basemap-toggle-btn" class="px-2.5 py-1 text-[10px] font-mono-tech font-extrabold twf-float-pill pointer-events-auto">
-                  🗺 Switch to Street/Topo
+            <!-- Right-Side 3D Camera Controls: 1-Thumb Pan vs 3D Turn + 360° Compass + 3D Pitch -->
+            <div id="ep-3d-orbit-controls" class="absolute right-2.5 top-14 z-[25] flex flex-col items-end gap-1.5 pointer-events-none">
+              <div class="inline-flex items-center p-1 twf-float-pill gap-1 pointer-events-auto">
+                <button type="button" id="ep-drag-pan-btn" class="px-2 py-0.5 text-[10px] font-mono-tech twf-hud-btn twf-hud-btn-active" title="1-finger drag pans globe/map; 2-finger twist turns 360°">
+                  🖐 Pan
+                </button>
+                <button type="button" id="ep-drag-orbit-btn" class="px-2 py-0.5 text-[10px] font-mono-tech twf-hud-btn" title="1-finger thumb drag turns 360° & tilts 3D pitch!">
+                  🔄 3D Turn
                 </button>
               </div>
-
-              <!-- Right-Side 3D Camera Orbit, 360° Turn & 3D Pitch Controls (Works with 1 Thumb on iPhone OR 2-Finger Twist!) -->
-              <div id="ep-3d-orbit-controls" class="absolute right-2.5 top-14 z-[500] flex flex-col items-end gap-1.5 pointer-events-none transition-opacity duration-300" style="opacity:0;">
-                <div class="inline-flex items-center p-1 twf-float-pill gap-1 pointer-events-auto">
-                  <button type="button" id="ep-drag-pan-btn" class="px-2 py-0.5 text-[10px] font-mono-tech twf-hud-btn twf-hud-btn-active" title="1-finger drag pans map; 2-finger twist turns 360°">
-                    🖐 Pan
-                  </button>
-                  <button type="button" id="ep-drag-orbit-btn" class="px-2 py-0.5 text-[10px] font-mono-tech twf-hud-btn" title="1-finger drag spins 360° & tilts 3D camera!">
-                    🔄 3D Turn
-                  </button>
-                </div>
-                <div class="inline-flex items-center p-1 twf-float-pill gap-1 pointer-events-auto">
-                  <button type="button" id="ep-rot-left-btn" class="w-6 h-6 rounded-full flex items-center justify-center text-xs font-mono-tech font-black twf-hud-btn" aria-label="Turn Map Counter-Clockwise 35 Degrees">⟲</button>
-                  <button type="button" id="ep-compass-reset-btn" class="px-1.5 h-6 rounded-full flex items-center gap-1 text-[10px] font-mono-tech font-extrabold twf-hud-btn" title="Tap to reset North-up">
-                    <span id="ep-compass-needle" class="inline-block transition-transform duration-150" style="color:#EF4444;">▲</span><span id="ep-bearing-readout">N</span>
-                  </button>
-                  <button type="button" id="ep-rot-right-btn" class="w-6 h-6 rounded-full flex items-center justify-center text-xs font-mono-tech font-black twf-hud-btn" aria-label="Turn Map Clockwise 35 Degrees">⟳</button>
-                  <button type="button" id="ep-tilt-toggle-btn" class="px-2 h-6 rounded-full text-[10px] font-mono-tech font-extrabold twf-hud-btn twf-hud-btn-active">3D 42°</button>
-                </div>
+              <div class="inline-flex items-center p-1 twf-float-pill gap-1 pointer-events-auto">
+                <button type="button" id="ep-rot-left-btn" class="w-6 h-6 rounded-full flex items-center justify-center text-xs font-mono-tech font-black twf-hud-btn" aria-label="Turn Camera Counter-Clockwise 40 Degrees">⟲</button>
+                <button type="button" id="ep-compass-reset-btn" class="px-1.5 h-6 rounded-full flex items-center gap-1 text-[10px] font-mono-tech font-extrabold twf-hud-btn" title="Tap to reset North-up">
+                  <span id="ep-compass-needle" class="inline-block transition-transform duration-100" style="color:#EF4444;">▲</span><span id="ep-bearing-readout">N</span>
+                </button>
+                <button type="button" id="ep-rot-right-btn" class="w-6 h-6 rounded-full flex items-center justify-center text-xs font-mono-tech font-black twf-hud-btn" aria-label="Turn Camera Clockwise 40 Degrees">⟳</button>
+                <button type="button" id="ep-tilt-toggle-btn" class="px-2 h-6 rounded-full text-[10px] font-mono-tech font-extrabold twf-hud-btn twf-hud-btn-active">3D 48°</button>
               </div>
+            </div>
 
-              <!-- Un-Tilted Frosted-Glass Floating Hub Card (Never skewed when map is rotated 360° or tilted 56°!) -->
-              <div id="ep-3d-hub-card" class="hidden absolute left-2.5 bottom-11 z-[510] max-w-[285px] p-3 rounded-2xl pointer-events-auto" style="background:rgba(15,23,42,0.92);border:1px solid rgba(229,184,66,0.7);backdrop-filter:blur(14px);color:#F8FAFC;box-shadow:0 18px 40px -10px rgba(0,0,0,0.7);">
-                <div class="flex items-start justify-between gap-2">
-                  <div id="ep-card-kicker" class="font-mono-tech text-[10px] font-extrabold text-amber-300">HUB-10 • $1.85M</div>
-                  <button type="button" id="ep-card-close-btn" class="text-amber-300 font-black text-xs leading-none px-1" aria-label="Close Hub Card">✕</button>
-                </div>
-                <div id="ep-card-title" class="text-xs font-extrabold mt-0.5 text-white">Maverick County Lake Park</div>
-                <div id="ep-card-row" class="text-[10.5px] text-sky-300 font-semibold mt-1 leading-snug"></div>
-                <div id="ep-card-what" class="text-[10.5px] text-slate-200 mt-1 leading-snug"></div>
+            <!-- Un-Skewed Frosted-Glass Floating Hub & School Inspection Card -->
+            <div id="ep-3d-hub-card" class="hidden absolute left-2.5 bottom-11 z-[28] max-w-[300px] p-3 rounded-2xl pointer-events-auto" style="background:rgba(15,23,42,0.92);border:1px solid rgba(229,184,66,0.75);backdrop-filter:blur(14px);color:#F8FAFC;box-shadow:0 18px 40px -10px rgba(0,0,0,0.75);">
+              <div class="flex items-start justify-between gap-2">
+                <div id="ep-card-kicker" class="font-mono-tech text-[10px] font-extrabold text-amber-300">HUB-03 • $2.65M</div>
+                <button type="button" id="ep-card-close-btn" class="text-amber-300 font-black text-xs leading-none px-1 cursor-pointer" aria-label="Close Hub Card">✕</button>
               </div>
+              <div id="ep-card-title" class="text-xs font-extrabold mt-0.5 text-white">EPISD Solar Trio (SAC, C.C. Winn &amp; EPHS)</div>
+              <div id="ep-card-row" class="text-[10.5px] text-sky-300 font-semibold mt-1 leading-snug"></div>
+              <div id="ep-card-what" class="text-[10.5px] text-slate-200 mt-1 leading-snug"></div>
+            </div>
 
-              <!-- Color-Coded Public ROW / Buffer Corridor Legend Along Bottom-Left of Map -->
-              <div id="ep-map-legend-hud" class="absolute bottom-2.5 left-2.5 z-[500] px-2.5 py-1 text-[10px] font-mono-tech twf-float-pill pointer-events-none hidden sm:flex flex-wrap items-center gap-2.5 transition-opacity duration-300" style="opacity:0;">
-                <span><span class="inline-block w-2.5 h-1 rounded bg-sky-400 mr-1 align-middle"></span>Canal ROW</span>
-                <span><span class="inline-block w-2.5 h-1 rounded bg-emerald-400 mr-1 align-middle"></span>Safe Trail</span>
-                <span><span class="inline-block w-2.5 h-1 rounded bg-amber-400 mr-1 align-middle"></span>Loop 480</span>
-              </div>
+            <!-- Live Altitude, Heading & 3D Pitch Telemetry Pill -->
+            <div id="orbital-altitude-hud" class="absolute bottom-7 right-2.5 z-[25] px-2.5 py-1 text-[10px] font-mono-tech font-extrabold twf-float-pill pointer-events-none tabular-nums">
+              ALT 16,800 KM • 3D GLOBE
+            </div>
+
+            <!-- Color-Coded Public ROW & EPISD Corridor Legend -->
+            <div id="ep-map-legend-hud" class="absolute bottom-2.5 left-2.5 z-[25] px-2.5 py-1 text-[10px] font-mono-tech twf-float-pill pointer-events-none hidden sm:flex flex-wrap items-center gap-2.5">
+              <span><span class="inline-block w-2.5 h-1 rounded bg-sky-400 mr-1 align-middle"></span>MCWCID Canal ROW</span>
+              <span><span class="inline-block w-2.5 h-1 rounded bg-emerald-400 mr-1 align-middle"></span>Safe Trail &amp; EPISD</span>
+              <span><span class="inline-block w-2.5 h-1 rounded bg-amber-400 mr-1 align-middle"></span>Loop 480 / FM 1021</span>
             </div>
           </div>
 
@@ -1362,7 +1347,7 @@
         <div>
           <div class="font-extrabold text-sm mb-2 twf-accent-label" id="footer-shield-hdr">Proprietary &amp; Zero-Tax Locks</div>
           <ul class="space-y-1 text-xs twf-sub">
-            <li>• $0 Pre-App Fee on DOC-01; Post-Award Debt Capped at 15.7%–35.4% Core / 15.3%–27.7% Full (Art. XI §§ 5–7 Bond-Counsel Gate)</li>
+            <li>• $0 Pre-App Fee on DOC-01; Post-Award Debt Capped at 23.5%–36.7% Core / 20.2%–28.4% Full (Art. XI §§ 5–7 Bond-Counsel Gate)</li>
             <li>• 30%–70% Federal Direct-Pay Cash Refunds (§ 48E(h) + § 6417)</li>
             <li>• 70%–75% Disadvantaged Rural Water Forgiveness Tiers</li>
             <li>• 35% Max Annual Cap Per Local Subcontractor</li>
@@ -1628,7 +1613,7 @@
   {
     id: "HUB-01",
     track: "Track 01",
-    group: "Emergency & Shelter",
+    group: "Lifelines & EPISD",
     nameEn: "MCHD Outpatient Specialty Clinic & City ICT / EMS Microgrid",
     nameEs: "Microred Clínica Pública MCHD y Centro ICT / EMS Municipal",
     zoneEn: "3406 & 3295 Bob Rogers Dr Public Medical/EMS Campus",
@@ -1646,7 +1631,7 @@
   {
     id: "HUB-02",
     track: "Track 02",
-    group: "Emergency & Shelter",
+    group: "Lifelines & EPISD",
     nameEn: "Police HQ, 911 Dispatch & Fire Station 1 Microgrid",
     nameEs: "Microred Policía, Despacho 911 y Estación de Bomberos 1",
     zoneEn: "Downtown First-Responder Core",
@@ -1664,20 +1649,20 @@
   {
     id: "HUB-03",
     track: "Track 03",
-    group: "Emergency & Shelter",
-    nameEn: "Eagle Pass High School Cooling Shelter & Career Trades Hub",
-    nameEs: "Refugio Climatizado EPHS y Laboratorio de Oficios",
-    zoneEn: "EPISD Campus & CTE Trades Corridor",
-    zoneEs: "Campus EPISD y Corredor de Oficios CTE",
+    group: "Lifelines & EPISD",
+    nameEn: "EPISD Daytime Electric-Bill Relief & CTE Solar Trio (SAC, C.C. Winn & EPHS + 24-School Track)",
+    nameEs: "Ahorro Eléctrico Diario EPISD y Oficios CTE (SAC, C.C. Winn y EPHS + Ruta a las 24 Escuelas)",
+    zoneEn: "SAC (5021 US-277) • C.C. Winn HS • Eagle Pass HS → All 24 EPISD Campuses",
+    zoneEs: "SAC (5021 US-277) • C.C. Winn HS • Eagle Pass HS → Las 24 Escuelas EPISD",
     capExM: 2.65,
     solarDcKw: 500,
     solarAcKw: 400,
     solarKw: 400,
     bessKwh: 1100,
-    directPayPct: "30% Statutory § 6417 Base + School Resilience / Optional § 44.901 ESPC",
-    plainEn: "Shades campus parking under Class-4 hail-rated solar canopies that trim district demand bills, power an emergency family cooling shelter during 110°F+ heatwaves, and host hands-on electrical, pipe-fusion, and carpentry training.",
-    plainEs: "Protege estacionamientos escolares contra granizo, reduce demanda eléctrica del distrito, respalda un refugio climatizado familiar y equipa prácticas de oficios técnicos.",
-    techEn: "AACE Class-5 Pre-PE Estimate: 500 kW DC / 400 kW AC Class-4 hail canopy ($1.15M @ $2.30/W dc) + 1,100 kWh LFP shelter reserve ($0.52M) + HVAC shelter tie-in, CTE pre-apprenticeship lab & 15% PE contingency ($0.98M)."
+    directPayPct: "Off-TBPP Daily Bill-Saver: 30% § 6417 LFP ($0.29M) + CTE ($0.21M) + SECO LoanSTAR (1.5%-2.5%) / § 44.901 Surety-Bonded ESPC ($2.15M)",
+    plainEn: "Brings down daytime & afternoon AEP electric bills every school day across EPISD's Student Activity Center (SAC), C.C. Winn High School, and Eagle Pass High School (with 0 high schools designated as disaster shelters), hosts hands-on CTE solar/electrical apprenticeships, and opens an immediate Tex. Educ. Code § 44.901 + 1.5% SECO LoanSTAR expansion track to all 24 EPISD campuses (13,450 students) ASAP at $0 bond-tax hike.",
+    plainEs: "Baja el recibo de luz diario de AEP en el Student Activity Center (SAC), C.C. Winn HS y Eagle Pass HS (sin usar preparatorias como refugios de desastre), equipa prácticas CTE y abre expansión inmediata § 44.901 + SECO LoanSTAR 1.5% a las 24 escuelas de EPISD (13,450 alumnos) sin subir impuestos.",
+    techEn: "AACE Class-5 Pre-PE Estimate ($2.65M, 100% Off Emergency-Only TBPP): 3-site Class-4 hail canopies ($1.15M: SAC 150 kW DC/120 kW AC, C.C. Winn 175 kW DC/140 kW AC, EPHS 175 kW DC/140 kW AC) + 1,100 kWh daily peak-shaving LFP ($0.52M: 350/375/375 kWh) + 3-campus 480V demand-shaving tie-ins ($0.42M; 0 unpriced genset gap) + CTE solar/electrical lab ($0.21M) + PE & 13% contingency ($0.35M)."
   },
   {
     id: "HUB-04",
@@ -2235,8 +2220,8 @@
         pct: '$163K Core / $298K Full-Retained O&M Reserve',
         titleEn: '20-Year Maintenance, RO Membrane & Year-12 Battery Reserve',
         titleEs: 'Reserva a 20 Años para Mantenimiento, Membranas RO y Baterías',
-        plainEn: 'Retained 100% inside Official Public Host accounts ($0 transferred to nonprofit): $163K/yr in the $15.91M Tier-1 Core (out of ~$427K/yr modeled water/pump savings; w/ $161K/yr base DWSRF+LoanSTAR debt = 75.9% of $427K/yr modeled savings [+24.1% buffer; $314.5K/yr solar+pipe floor under emergency-only TBPP; Core debt rises from 15.7% to 35.4% if TBPP`s $3.14M 1-5 yr procurement loan on 800 kW AC is unforgiven, and 48-hr NG/propane gensets are unpriced]) or $298K/yr in the $25.38M Full Plan (w/ $272K/yr base debt = 73.6% of $774K/yr modeled savings, +26.4% / +$204K/yr modeled cushion). Funds 1–2 direct public-entity W-2 O&M technicians ($70K/$140K w/ Ch. 791 interlocal reimbursement), inverter reserve ($12K/$26K), TMLIRP/TAC insurance ($14K/$29K), RO membranes & Lake/canal upkeep ($33K/$62K), and Year-12 LFP augmentation ($18K/$65K).',
-        plainEs: 'Retenido 100% en cuentas oficiales de los entes públicos ($0 transferido a la ONG): $163K/año en el Núcleo Nivel-1 de $15.91M (con deuda base DWSRF+LoanSTAR de $161K/año = 75.9% de $427K/año de ahorro modelado [+24.1% margen; piso solar+agua de $314.5K/año si TBPP opera solo en emergencias; deuda Nivel-1 sube a 35.4% si el préstamo TBPP de $3.14M a 1-5 años no se condona]) o $298K/año en el Plan Completo de $25.38M (con $272K/año de deuda base = 73.6% de $774K/año modelado, margen +26.4% / +$204K/año). Cubre 1–2 técnicos públicos W-2 ($70K/$140K vía convenio Cap. 791), inversores ($12K/$26K), seguro TMLIRP/TAC ($14K/$29K), membranas RO/Lago ($33K/$62K) y celdas LFP al Año 12 ($18K/$65K).'
+        plainEn: 'Retained 100% inside Official Public Host accounts ($0 transferred to nonprofit): $163K/yr in the $15.91M Tier-1 Core (out of ~$427K/yr modeled water/pump savings; w/ $242K-$261K/yr base DWSRF+LoanSTAR debt [1.5%-2.5%] = $405K-$424K/yr vs. $427K/yr modeled savings [moving HUB-03 SAC + C.C. Winn + EPHS off emergency-only TBPP raises the TBPP Core floor to $364.5K/yr, cuts TBPP`s 1-5 yr loan by -$1.04M to $2.10M on 400 kW AC HUB-01/02 (23.5% base -> 36.7% unforgiven Core debt; 2-site 48-hr gensets unpriced), and guarantees EPISD payments via a 100% Tex. Educ. Code § 44.901 surety bond across up to all 24 campuses]) or $298K/yr in the $25.38M Full Plan (w/ $353K-$372K/yr base debt vs. $774K/yr modeled savings, +13.4%-15.9% / +$104K-$123K/yr modeled cushion). Funds 1–2 direct public-entity W-2 O&M technicians ($70K/$140K w/ Ch. 791 interlocal reimbursement), inverter reserve ($12K/$26K), TMLIRP/TAC insurance ($14K/$29K), RO membranes & Lake/canal upkeep ($33K/$62K), and Year-12 LFP augmentation ($18K/$65K).',
+        plainEs: 'Retenido 100% en cuentas oficiales de los entes públicos ($0 transferido a la ONG): $163K/año en el Núcleo Nivel-1 de $15.91M (con deuda base DWSRF+LoanSTAR de $242K-$261K/año [1.5%-2.5%] = $405K-$424K/año vs. $427K/año modelado [mover HUB-03 SAC + C.C. Winn + EPHS fuera de TBPP eleva el piso a $364.5K/año, baja el préstamo TBPP a $2.10M en HUB-01/02 (23.5% base -> 36.7% deuda Nivel-1) y garantiza ahorros con fianza 100% § 44.901 rumbo a las 24 escuelas de EPISD]) o $298K/año en el Plan Completo de $25.38M (con $353K-$372K/año de deuda base vs. $774K/año modelado, margen +13.4%-15.9% / +$104K-$123K/año). Cubre 1–2 técnicos públicos W-2 ($70K/$140K vía convenio Cap. 791), inversores ($12K/$26K), seguro TMLIRP/TAC ($14K/$29K), membranas RO/Lago ($33K/$62K) y celdas LFP al Año 12 ($18K/$65K).'
       }
     ];
 
@@ -2581,7 +2566,7 @@
       { hubId: 'HUB-10', labelEn: 'Maverick County Lake Rescue & 100×100 Yard', labelEs: 'Rescate del Lago del Condado y Corral 100×100', beforeFile: '', afterFile: '' },
       { hubId: 'HUB-01', labelEn: 'MCHD Specialty Clinic & City EMS (3406/3295 Bob Rogers)', labelEs: 'Clínica Pública MCHD y EMS Municipal (Bob Rogers Dr)', beforeFile: 'Hospital before.PNG', afterFile: 'Hospital after.JPG' },
       { hubId: 'HUB-02', labelEn: 'Police HQ, 911 & Fire Station 1', labelEs: 'Policía, 911 y Bomberos 1', beforeFile: 'Policehq before.PNG', afterFile: 'Police HQ after.jpg' },
-      { hubId: 'HUB-03', labelEn: 'Eagle Pass High School Shelter Canopy', labelEs: 'Refugio Escolar Eagle Pass High', beforeFile: 'EPHS before.jpg', afterFile: 'EPHS after.JPG' },
+      { hubId: 'HUB-03', labelEn: 'EPISD Solar Carports (SAC, C.C. Winn & EPHS)', labelEs: 'Domos Solares EPISD (SAC, C.C. Winn y EPHS)', beforeFile: 'EPHS before.jpg', afterFile: 'EPHS after.JPG' },
       { hubId: 'HUB-04', labelEn: 'North Eagle Pass Buffer & Training Lab', labelEs: 'Amortiguador Norte y Laboratorio', beforeFile: 'North ep before.jpg', afterFile: 'North ep after.jpg' },
       { hubId: 'HUB-05', labelEn: 'South Eagle Pass Water & Safe Spine', labelEs: 'Planta Sur y Corredor Seguro', beforeFile: 'South before.jpg', afterFile: 'South after.jpg' },
       { hubId: 'HUB-06', labelEn: 'El Indio Gravity Canal Shade', labelEs: 'Canal por Gravedad El Indio', beforeFile: 'El Indio before.jpg', afterFile: 'El Indio after.jpg' },
@@ -3269,7 +3254,7 @@
         titleEs: 'Bomberos y Departamento de Fondos de Eagle Pass Destacan Modelo de Equipamiento con “Cero Costo al Contribuyente Local”',
         badgeEn: 'HUB-01 & HUB-02 • 72-HR LIFELINE POWER',
         badgeEs: 'HUB-01 Y HUB-02 • RESPALDO VITAL 72-HRS',
-        fixEn: 'How Our Plan Fixes It: Applies grant-first public microgrid resilience (15.7%–35.4% Core / 15.3%–27.7% Full utility-savings debt; Art. XI §§ 5–7 review) across Police HQ, 911 Dispatch, Fire Station 1, MCHD Public Specialty Clinic (3406 Bob Rogers Dr) & City ICT/EMS, and night-vision air-evac pads in our 5 zero-hospital neighboring counties, pre-funding 20 full years of maintenance inside Account #5 Purple.',
+        fixEn: 'How Our Plan Fixes It: Applies grant-first public microgrid resilience (23.5%–36.7% Core / 20.2%–28.4% Full utility-savings debt; Art. XI §§ 5–7 review) across Police HQ, 911 Dispatch, Fire Station 1, MCHD Public Specialty Clinic (3406 Bob Rogers Dr) & City ICT/EMS, and night-vision air-evac pads in our 5 zero-hospital neighboring counties, pre-funding 20 full years of maintenance inside Account #5 Purple.',
         fixEs: 'Cómo Lo Resolvemos: Escala exactamente ese modelo de microredes públicas (sujeto a revisión legal Art. XI §§ 5–7) hacia la Clínica Pública MCHD (3406 Bob Rogers Dr), EMS Municipal, Policía, 911, Bomberos 1 y helipuertos nocturnos en los 5 condados vecinos sin hospital, con 20 años de mantenimiento pagado.',
         jumpTab: 'hubs',
         jumpSub: 'all_hubs'
@@ -3997,7 +3982,7 @@
           src2: [isEs ? '1. CERO FILA ELÉCTRICA' : '1. NO UTILITY DELAY', isEs ? 'La luz se usa ahí mismo' : 'Power stays right on site'],
           mid: [isEs ? '2. BATERÍAS FRÍAS Y SEGURAS' : '2. SAFE COOL BATTERIES', isEs ? 'Guardan energía gratis del sol' : 'Stores free sun power all day', isEs ? 'Sin químicos peligrosos' : 'Fire-safe & elevated above floods'],
           out1: [isEs ? '3. HOSPITAL Y ESCUELAS: -35% Luz' : '3. HOSPITALS & SCHOOLS: -35% Bills', '#22C55E'],
-          out2: [isEs ? '3. ESTACIONAMIENTOS CON SOMBRA' : '3. COOL SHADED PARKING & SHELTERS', state.theme === 'dark' ? '#F3D06B' : '#B68919'],
+          out2: [isEs ? '3. SOMBRA Y MENOS LUZ EN EPISD' : '3. SHADED PARKING & LOWER SCHOOL BILLS', state.theme === 'dark' ? '#F3D06B' : '#B68919'],
           out3: [isEs ? '3. BOMBAS DE AGUA: Sin Apagones' : '3. WATER PUMPS: Steady Pressure', '#38BDF8'],
           capEn: 'In Simple Words: Solar shade roofs over parking lots and canals make free power from the sun all day, charging safe batteries and cutting monthly school, hospital, and water-pump light bills by 30% to 40%.',
           capEs: 'En Palabras Simples: Los techos solares sobre estacionamientos y canales producen electricidad gratis todo el día, cargando baterías seguras y bajando entre 30% y 40% los recibos de luz de escuelas y hospitales.'
@@ -4305,7 +4290,7 @@
                 <span class="px-2.5 py-1 rounded text-xs font-black uppercase twf-badge">
                   ${isEs ? 'MENSAJE A ALCALDE, CABILDO, JUEZ Y JUNTAS • $0 CUOTA PREVIA LOI • NÚCLEO $15.91M (1.36x BCR)' : 'EXECUTIVE BRIEFING FOR MAYOR, COUNCIL, COUNTY JUDGE & WATER BOARD • $0 PRE-APP FEE • $15.91M CORE (1.36x BCR)'}
                 </span>
-                <span class="text-xs sm:text-sm font-black twf-accent-label tabular-nums">$0 LOI Pre-App Fee • 15.7%–35.4% Core / 15.3%–27.7% Full Debt • Vote #2 & Art. XI §§ 5–7 Gate</span>
+                <span class="text-xs sm:text-sm font-black twf-accent-label tabular-nums">$0 LOI Pre-App Fee • 23.5%–36.7% Core / 20.2%–28.4% Full Debt • Vote #2 & Art. XI §§ 5–7 Gate</span>
               </div>
               <h2 class="text-xl sm:text-3xl font-black leading-tight">
                 ${isEs
@@ -4963,7 +4948,7 @@
       const sub = state.subTab.hubs;
 
       if (sub === 'all_hubs') {
-        const groups = ['All', 'Veterans & Homes', 'Lake & Corral', 'Emergency & Shelter', 'Municipal Buffer', 'Canal & Ag', 'Clean Water (RO)'];
+        const groups = ['All', 'Veterans & Homes', 'Lake & Corral', 'Lifelines & EPISD', 'Municipal Buffer', 'Canal & Ag', 'Clean Water (RO)'];
         const list = state.hubFilter === 'All' ? HUBS_10 : HUBS_10.filter(h => h.group === state.hubFilter);
         const sel = HUBS_10.find(h => h.id === state.selectedHubId) || list[0] || HUBS_10[0];
 
@@ -6634,18 +6619,20 @@ ${message}`
     renderApp();
     startAutoRefreshLoop();
 
-    // === v18.3 UNBOXED FLOATING 3D EARTH ⟷ REAL LIVE EAGLE PASS SATELLITE & PUBLIC ROW / BUFFER-LAND MAP ===
+    // === v19.0 STATE-OF-THE-ART SINGLE-CANVAS WEBGL 3D GLOBE-TO-STREET ENGINE (MAPLIBRE GL JS v5.1.0) ===
     let activeMapHubId = 'HUB-10';
-    let isRealMapOpen = false;
-    let epLeafletMap = null;
-    let epImageryLayer = null;
-    let epTransLayer = null;
-    let epLabelsLayer = null;
-    let epTopoLayer = null;
+    let activeSchoolSubId = null;
     let epUsingSatellite = true;
-    const epMarkersById = {};
+    let glMap = null;
+    let dragOrbitMode = false;   // false = 1-finger Pan (2-finger Twist/Tilt); true = 1-finger 360° Turn & 3D Tilt!
+    let preferredStreetPitch = 48; // Smooth 48° 3D drone angle at Eagle Pass street level
+    let orbitalAutoSpin = true;
+    let isProgrammaticSliderSync = false;
 
-    // Cross-Checked Real-World Eagle Pass & Maverick County Coordinates + Exact Public ROW / Buffer Land / Easement & "What Goes Here" for ALL 11 HUBS!
+    const ORBIT_MIN_ZOOM = 1.68;
+    const STREET_MAX_ZOOM = 16.80;
+    const EP_CENTER_LNG_LAT = [-100.4680, 28.7095];
+
     const EP_REAL_HUBS = [
       {
         id: 'HUB-10',
@@ -6704,20 +6691,20 @@ ${message}`
       {
         id: 'HUB-03',
         shortNum: '03',
-        pillEn: '03 • High School Shelter',
-        pillEs: '03 • Refugio Preparatoria',
-        lat: 28.7203,
-        lon: -100.4858,
-        zoom: 16,
+        pillEn: '03 • SAC, C.C. Winn & EPHS Light',
+        pillEs: '03 • Luz EPISD (SAC, Winn y EPHS)',
+        lat: 28.7080,
+        lon: -100.4360,
+        zoom: 13.6,
         capexM: 2.65,
-        specEn: '$2.65M Target • Parking Carport Shelter & Youth Trades',
-        specEs: '$2.65M Meta • Domos Escolares, Refugio y Oficios',
-        spotEn: '2020 2nd St (Eagle Pass High School) & 265 N. Foster Maldonado Blvd (C.C. Winn HS)',
-        spotEs: '2020 2nd St (Eagle Pass High School) y 265 N. Foster Maldonado Blvd (C.C. Winn HS)',
-        rowEn: 'Elevated Solar Carports Over Existing EPISD Student & Bus Asphalt Parking Lots (0 athletic fields or classrooms touched)',
-        rowEs: 'Domos solares elevados sobre estacionamientos pavimentados existentes de EPISD (0 canchas ni aulas afectadas)',
-        whatEn: 'Elevated solar parking shade canopies + 72-hr community extreme-heat/freeze gym shelter battery backup + hands-on CTE electrical & solar apprenticeship station.',
-        whatEs: 'Domos solares elevados + respaldo LFP de 72 horas para refugio climático escolar + estación práctica de oficios eléctricos para jóvenes.'
+        specEn: '$2.65M Off-TBPP • 500 kW DC / 1,100 kWh Daily School Bill-Saver + 24-School Track',
+        specEs: '$2.65M Fuera-TBPP • Domos Solares 500 kW DC / 1,100 kWh + Ruta 24 Escuelas',
+        spotEn: '5021 E. US Hwy 277 (SAC) • 265 N. Foster Maldonado (C.C. Winn HS) • 2020 2nd St (Eagle Pass HS)',
+        spotEs: '5021 E. US Hwy 277 (SAC) • 265 N. Foster Maldonado (C.C. Winn HS) • 2020 2nd St (Eagle Pass HS)',
+        rowEn: 'Elevated Solar Carports Over Existing SAC, C.C. Winn & EPHS Parking Lots (0 high schools used as disaster shelters; 0 classrooms or fields touched)',
+        rowEs: 'Domos solares elevados sobre estacionamientos existentes de SAC, C.C. Winn y EPHS (0 preparatorias usadas como refugio de desastre)',
+        whatEn: 'Cuts daytime AEP electric bills daily across SAC (150 kW DC + 350 kWh LFP), C.C. Winn (175 kW + 375 kWh) & EPHS (175 kW + 375 kWh + $0.21M CTE lab), and unlocks an ASAP Tex. Educ. Code § 44.901 + 1.5% SECO LoanSTAR expansion to all 24 EPISD schools (13,450 students).',
+        whatEs: 'Baja el recibo diario de luz de AEP en SAC, C.C. Winn y EPHS + taller CTE ($0.21M), y abre expansión inmediata § 44.901 + SECO LoanSTAR 1.5% a las 24 escuelas de EPISD.'
       },
       {
         id: 'HUB-04',
@@ -6847,439 +6834,311 @@ ${message}`
       }
     ];
 
-    const RIO_GRANDE_GLOBE_LATLON = [
-      [37.75, -106.80], [35.08, -106.65], [31.76, -106.48], [29.56, -104.41],
-      [29.18, -103.05], [29.46, -101.03], [29.36, -100.90], [28.95, -100.62],
-      [28.71, -100.51], [28.51, -100.31], [27.50, -99.51],  [26.56, -99.17],
-      [26.05, -98.25],  [25.95, -97.15]
+    // 3 Dedicated Clickable EPISD Phase-1A "Bring Down the Light" Anchor Campuses + District-Wide Wave-1B Reference Sites
+    const EPISD_ANCHOR_SCHOOLS = [
+      {
+        subId: '03A-SAC',
+        badge: '⚡ SAC • 150 kW',
+        lat: 28.7080,
+        lon: -100.4360,
+        zoom: 16.0,
+        kickerEn: 'HUB-03A • SAC ANCHOR (OFF-TBPP DAILY BILL SAVER)',
+        kickerEs: 'HUB-03A • ANCLA SAC (AHORRO ELÉCTRICO DIARIO)',
+        titleEn: 'EPISD Student Activity Center (SAC) — 5021 E. US Hwy 277',
+        titleEs: 'Student Activity Center (SAC) EPISD — 5021 E. US Hwy 277',
+        rowEn: 'Existing SAC Arena & Fine Arts Asphalt Parking Lot on US-277 East (standalone non-classroom complex)',
+        rowEs: 'Estacionamiento pavimentado existente del SAC en US-277 Este (complejo independiente fuera de aulas)',
+        whatEn: '150 kW DC / 120 kW AC Class-4 hail solar canopy + 350 kWh daily peak-shaving LFP battery cutting arena, athletic chiller & fine-arts AEP demand spikes every afternoon.'
+      },
+      {
+        subId: '03B-WINN',
+        badge: '⚡ C.C. WINN • 175 kW',
+        lat: 28.7042,
+        lon: -100.4533,
+        zoom: 16.1,
+        kickerEn: 'HUB-03B • C.C. WINN ANCHOR (0 SHELTER DESIGNATION)',
+        kickerEs: 'HUB-03B • ANCLA C.C. WINN (0 USO COMO REFUGIO)',
+        titleEn: 'C.C. Winn High School — 265 N. Foster Maldonado Blvd (1,781 Students)',
+        titleEs: 'Preparatoria C.C. Winn — 265 N. Foster Maldonado Blvd (1,781 Alumnos)',
+        rowEn: 'Elevated Solar Carports Over Existing C.C. Winn Student & Bus Parking (0 classrooms or fields touched; NOT a disaster shelter)',
+        rowEs: 'Domos solares sobre estacionamiento existente de C.C. Winn (0 aulas/canchas afectadas; NO es refugio de desastre)',
+        whatEn: '175 kW DC / 140 kW AC solar shade canopy + 375 kWh LFP battery shaving afternoon AEP electric demand daily via SECO LoanSTAR / Tex. Educ. Code § 44.901 + 30% § 6417 Direct Pay.'
+      },
+      {
+        subId: '03C-EPHS',
+        badge: '⚡ EPHS + CTE • 175 kW',
+        lat: 28.7203,
+        lon: -100.4858,
+        zoom: 16.1,
+        kickerEn: 'HUB-03C • EPHS + CTE LAB (0 SHELTER DESIGNATION)',
+        kickerEs: 'HUB-03C • EPHS + TALLER CTE (0 USO COMO REFUGIO)',
+        titleEn: 'Eagle Pass High School — 2020 2nd St (2,249+ Students)',
+        titleEs: 'Preparatoria Eagle Pass High — 2020 2nd St (2,249+ Alumnos)',
+        rowEn: 'Elevated Solar Carports Over Existing EPHS Parking Lot (0 classrooms or fields touched; NOT a disaster shelter)',
+        rowEs: 'Domos solares sobre estacionamiento existente de EPHS (0 aulas/canchas afectadas; NO es refugio de desastre)',
+        whatEn: '175 kW DC / 140 kW AC solar shade canopy + 375 kWh daily peak-shaving LFP + $0.21M hands-on CTE solar/electrical bay, leading Wave-1B rollout to EPJH (1750 N. Bibb), Memorial JH (1800 Lewis) & all 24 EPISD schools ASAP.'
+      }
     ];
 
     function getActiveRealHub() {
       return EP_REAL_HUBS.find(h => h.id === activeMapHubId) || EP_REAL_HUBS[0];
     }
 
-    function buildPopupHtml(h, isEs) {
-      return `
-        <div style="min-width:235px;max-width:280px;">
-          <div style="font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:800;color:#FDE68A;letter-spacing:0.04em;">
-            ${h.id} • $${h.capexM.toFixed(2)}M ${isEs ? 'META PROPUESTA' : 'PROPOSED TARGET'}
-          </div>
-          <div style="font-size:13px;font-weight:800;margin-top:2px;line-height:1.25;color:#FFFFFF;">
-            ${isEs ? h.spotEs : h.spotEn}
-          </div>
-          <div style="font-size:11px;font-weight:700;color:#93C5FD;margin-top:6px;line-height:1.35;">
-            🛣 ${isEs ? 'Terreno / ROW Público:' : 'Public ROW / Buffer:'} <span style="color:#E2E8F0;font-weight:600;">${isEs ? h.rowEs : h.rowEn}</span>
-          </div>
-          <div style="font-size:11px;font-weight:700;color:#FDE68A;margin-top:6px;line-height:1.35;">
-            🔧 ${isEs ? 'Qué Va Aquí:' : 'What Goes Here:'} <span style="color:#F1F5F9;font-weight:500;">${isEs ? h.whatEs : h.whatEn}</span>
-          </div>
-        </div>
-      `;
+    function sliderPctFromZoom(z) {
+      const clamped = Math.max(ORBIT_MIN_ZOOM, Math.min(STREET_MAX_ZOOM, z));
+      return ((clamped - ORBIT_MIN_ZOOM) / (STREET_MAX_ZOOM - ORBIT_MIN_ZOOM)) * 100;
     }
 
-    function ensureEaglePassLeafletMap() {
-      if (epLeafletMap || !window.L) return;
-      const el = document.getElementById('ep-leaflet-map');
-      if (!el) return;
-
-      epLeafletMap = L.map(el, {
-        center: [28.7105, -100.4820],
-        zoom: 6.0,
-        minZoom: 5.6,
-        maxZoom: 18,
-        zoomSnap: 0,
-        zoomDelta: 0.65,
-        dragging: false,
-        touchZoom: false,
-        scrollWheelZoom: false,
-        doubleClickZoom: false,
-        boxZoom: false,
-        keyboard: false,
-        zoomControl: false,
-        attributionControl: false
-      });
-
-      // Keyless HTTPS Esri / ArcGIS MapServer Tiles (works cleanly inside no-referrer Canvas iframes!)
-      epImageryLayer = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
-        maxZoom: 18,
-        attribution: 'Esri World Imagery'
-      }).addTo(epLeafletMap);
-
-      epTransLayer = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Transportation/MapServer/tile/{z}/{y}/{x}', {
-        maxZoom: 18
-      }).addTo(epLeafletMap);
-
-      epLabelsLayer = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}', {
-        maxZoom: 18
-      }).addTo(epLeafletMap);
-
-      epTopoLayer = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}', {
-        maxZoom: 18,
-        attribution: 'Esri World Topo'
-      });
-
-      // 0. Built-In High-Precision Public Vector Basemap Underlay (Rio Grande, US 277, US 57, FM 1021, FM 2644, FM 1590, Loop 431, Towns & Colonias — guarantees instant crispness even offline or before satellite tiles stream in!)
-      // Rio Grande / Río Bravo International River Channel (Quemado -> Elm Creek -> Eagle Pass Bridges -> Chula Vista Bend -> Rosita Valley -> El Indio)
-      const rioCoords = [
-        [29.020, -100.665], [28.975, -100.648], [28.948, -100.635], [28.905, -100.608],
-        [28.860, -100.575], [28.815, -100.542], [28.776, -100.522], [28.745, -100.514],
-        [28.718, -100.509], [28.7055, -100.5113], [28.6980, -100.5105], [28.6912, -100.5062],
-        [28.675, -100.498], [28.652, -100.460], [28.622, -100.440], [28.575, -100.380],
-        [28.512, -100.332], [28.455, -100.295]
-      ];
-      L.polyline(rioCoords, { color: '#0284C7', weight: 9, opacity: 0.55, interactive: false }).addTo(epLeafletMap);
-      L.polyline(rioCoords, { color: '#38BDF8', weight: 3.5, opacity: 0.92, interactive: false }).addTo(epLeafletMap);
-
-      // Maverick County Lake Water Body
-      L.circle([28.7070, -100.4822], { radius: 290, color: '#38BDF8', weight: 1.5, fillColor: '#0EA5E9', fillOpacity: 0.65, interactive: false }).addTo(epLeafletMap);
-
-      // Major Public Highways (US 277, US 57, FM 1021 El Indio Hwy, FM 2644, FM 1590, SH 131, FM 481, FM 2030)
-      const hwyStyle = { color: 'rgba(226, 232, 240, 0.62)', weight: 2.2, interactive: false };
-      // US 277 North -> Downtown -> US 277 East
-      L.polyline([[29.020, -100.635], [28.948, -100.618], [28.850, -100.535], [28.777, -100.487], [28.750, -100.493], [28.712, -100.495], [28.709, -100.460], [28.705, -100.340]], hwyStyle).addTo(epLeafletMap);
-      // US 57 (Intl Bridge I -> East to Moore/San Antonio)
-      L.polyline([[28.7055, -100.5113], [28.710, -100.492], [28.726, -100.446], [28.768, -100.335]], hwyStyle).addTo(epLeafletMap);
-      // FM 1021 (Eagle Pass -> Eidson Rd -> Las Quintas -> Chula Vista -> Rosita Valley -> El Indio)
-      L.polyline([[28.705, -100.492], [28.685, -100.476], [28.6765, -100.4680], [28.6572, -100.4247], [28.6285, -100.4120], [28.565, -100.345], [28.5119, -100.3112], [28.455, -100.285]], hwyStyle).addTo(epLeafletMap);
-      // FM 2644 (El Indio Northeast), FM 2030 (Chula Vista East), FM 1590/1665 (Quemado), SH 131 & FM 481
-      L.polyline([[28.5119, -100.3112], [28.580, -100.255], [28.660, -100.210]], hwyStyle).addTo(epLeafletMap);
-      L.polyline([[28.6572, -100.4247], [28.672, -100.382]], hwyStyle).addTo(epLeafletMap);
-      L.polyline([[28.948, -100.618], [28.938, -100.592], [28.912, -100.585]], hwyStyle).addTo(epLeafletMap);
-      L.polyline([[28.850, -100.535], [28.935, -100.485]], hwyStyle).addTo(epLeafletMap);
-      L.polyline([[28.726, -100.446], [28.795, -100.365]], hwyStyle).addTo(epLeafletMap);
-
-      // Clean Place & Highway Shield Labels Matching Apple Maps Landmarks
-      const MAP_LABELS = [
-        { lat: 28.704, lon: -100.495, txt: 'Eagle Pass', shield: false },
-        { lat: 28.696, lon: -100.534, txt: 'Piedras Negras', shield: false },
-        { lat: 28.779, lon: -100.482, txt: 'Elm Creek', shield: false },
-        { lat: 28.749, lon: -100.518, txt: 'Seco Mines', shield: false },
-        { lat: 28.683, lon: -100.474, txt: 'Eidson Road', shield: false },
-        { lat: 28.673, lon: -100.484, txt: 'Las Quintas', shield: false },
-        { lat: 28.658, lon: -100.421, txt: 'Chula Vista', shield: false },
-        { lat: 28.627, lon: -100.410, txt: 'Rosita Valley', shield: false },
-        { lat: 28.512, lon: -100.306, txt: 'El Indio', shield: false },
-        { lat: 28.950, lon: -100.618, txt: 'Quemado', shield: false },
-        { lat: 28.815, lon: -100.512, txt: 'US 277', shield: true },
-        { lat: 28.740, lon: -100.410, txt: 'US 57', shield: true },
-        { lat: 28.698, lon: -100.444, txt: 'LOOP 480', shield: true },
-        { lat: 28.590, lon: -100.372, txt: 'FM 1021', shield: true },
-        { lat: 28.545, lon: -100.285, txt: 'FM 2644', shield: true }
-      ];
-      MAP_LABELS.forEach(lb => {
-        L.marker([lb.lat, lb.lon], {
-          interactive: false,
-          icon: L.divIcon({
-            className: '',
-            html: `<span class="${lb.shield ? 'twf-map-hwy-shield' : 'twf-map-place-lbl'}">${lb.txt}</span>`,
-            iconSize: [0, 0],
-            iconAnchor: [0, 0]
-          })
-        }).addTo(epLeafletMap);
-      });
-
-      // 1. Clickable MCWCID #1 Main Irrigation Canal Easement Line (Quemado -> Maverick County Lake -> Chula Vista -> El Indio)
-      const canalLine = L.polyline([
-        [28.9850, -100.6420],
-        [28.9480, -100.6240], // HUB-07 Quemado
-        [28.8420, -100.5480],
-        [28.7580, -100.5010],
-        [28.7070, -100.4822], // HUB-10 County Lake Feeder
-        [28.6572, -100.4247], // Chula Vista
-        [28.5820, -100.3650],
-        [28.5119, -100.3112]  // HUB-06 El Indio
-      ], { color: '#38BDF8', weight: 4, opacity: 0.88, dashArray: '8, 6' }).addTo(epLeafletMap);
-      canalLine.on('click', () => selectRealHubDirectly('HUB-06', true));
-
-      // 2. Clickable 3.5-Mile Bridges-to-Fort Duncan Safe Solar Trail ROW (Intl Bridge I & II -> Downtown -> Fort Duncan)
-      const trailLine = L.polyline([
-        [28.6980, -100.5105], // Camino Real Bridge II
-        [28.7056, -100.5115], // Eagle Pass Bridge I Plaza / Shelby Park
-        [28.7078, -100.5009], // 100-110 S. Monroe St City Hall & Police HQ
-        [28.7092, -100.5015], // 580 Quarry St Central Fire #1 & 589 Main Library
-        [28.7112, -100.4815],
-        [28.7136, -100.4563]  // 3406 & 3295 Bob Rogers Dr Public Clinic & City ICT Lots
-      ], { color: '#34D399', weight: 5, opacity: 0.92 }).addTo(epLeafletMap);
-      trailLine.on('click', () => selectRealHubDirectly('HUB-05', true));
-
-      // 3. Clickable State Loop 480 & FM 1021 Buffer / Utility Spine Corridor (Bridge II Truck Route -> FM 1021 / Eidson -> East Loop 480 -> US 57 -> US 277 N)
-      const loop480Line = L.polyline([
-        [28.6780, -100.4940], // SL 480 South near Bridge II / Eidson Rd
-        [28.6765, -100.4680], // SL 480 x FM 1021 (El Indio Hwy)
-        [28.6890, -100.4540], // HUB-11 Loop 480 Phase-1 Spine
-        [28.7080, -100.4430], // SL 480 x US 277 E
-        [28.7260, -100.4460], // SL 480 x US 57
-        [28.7560, -100.4780]  // HUB-04 SL 480 North x US 277 N
-      ], { color: '#FACC15', weight: 4.5, opacity: 0.90 }).addTo(epLeafletMap);
-      loop480Line.on('click', () => selectRealHubDirectly('HUB-11', true));
-
-      // 4. Plot ALL 11 HUBS as Individually Clickable Numbered Pins!
-      EP_REAL_HUBS.forEach(h => {
-        const icon = L.divIcon({
-          className: '',
-          html: `<div id="pin-dom-${h.id}" class="twf-hub-pin ${h.id === activeMapHubId ? 'twf-hub-pin-active' : ''}" style="width:30px;height:30px;">${h.shortNum}</div>`,
-          iconSize: [30, 30],
-          iconAnchor: [15, 15],
-          popupAnchor: [0, -14]
-        });
-        const marker = L.marker([h.lat, h.lon], { icon }).addTo(epLeafletMap);
-        marker.on('click', () => {
-          selectRealHubDirectly(h.id, false);
-          showUnSkewed3DHubCard(h);
-        });
-        epMarkersById[h.id] = marker;
-      });
-
-      // Wire Regional Quick-Camera Framing Buttons inside the map
-      document.querySelectorAll('.ep-cam-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          document.querySelectorAll('.ep-cam-btn').forEach(b => b.classList.remove('twf-hud-btn-active'));
-          btn.classList.add('twf-hud-btn-active');
-          const mode = btn.getAttribute('data-ep-cam');
-          if (mode === 'all') flyMapAndSyncSlider([28.725, -100.475], 10.4);
-          else if (mode === 'city') flyMapAndSyncSlider([28.709, -100.478], 13.5);
-          else if (mode === 'quemado') selectRealHubDirectly('HUB-07', true);
-          else if (mode === 'south') flyMapAndSyncSlider([28.575, -100.365], 11.3);
-        });
-      });
-
-      // Wire Satellite <-> Public Topo/Street Switcher
-      const bmBtn = document.getElementById('ep-basemap-toggle-btn');
-      if (bmBtn) {
-        bmBtn.addEventListener('click', () => {
-          epUsingSatellite = !epUsingSatellite;
-          if (epUsingSatellite) {
-            if (epLeafletMap.hasLayer(epTopoLayer)) epLeafletMap.removeLayer(epTopoLayer);
-            epImageryLayer.addTo(epLeafletMap);
-            epTransLayer.addTo(epLeafletMap);
-            epLabelsLayer.addTo(epLeafletMap);
-          } else {
-            if (epLeafletMap.hasLayer(epImageryLayer)) epLeafletMap.removeLayer(epImageryLayer);
-            if (epLeafletMap.hasLayer(epTransLayer)) epLeafletMap.removeLayer(epTransLayer);
-            if (epLeafletMap.hasLayer(epLabelsLayer)) epLeafletMap.removeLayer(epLabelsLayer);
-            epTopoLayer.addTo(epLeafletMap);
-          }
-          syncHeroEditorialAndLens();
-        });
-      }
+    function zoomFromSliderPct(pct) {
+      const u = Math.max(0, Math.min(1, Number(pct) / 100));
+      return ORBIT_MIN_ZOOM + u * (STREET_MAX_ZOOM - ORBIT_MIN_ZOOM);
     }
 
-    function updateLeafletPinHighlights() {
-      EP_REAL_HUBS.forEach(h => {
-        const dom = document.getElementById('pin-dom-' + h.id);
-        if (dom) dom.classList.toggle('twf-hub-pin-active', h.id === activeMapHubId);
-      });
+    function autoPitchForZoom(z) {
+      // Smoothly tilts from 0° in deep space (z <= 5.5) into preferredStreetPitch (48°) as you glide down to Eagle Pass (z >= 12.2)!
+      if (z <= 5.5) return 0;
+      const t = Math.max(0, Math.min(1, (z - 5.5) / 6.7));
+      const smooth = t * t * (3 - 2 * t);
+      return preferredStreetPitch * smooth;
     }
 
-    // === v18.3 CONTINUOUS ORBITAL DESCENT + 360° CAMERA TURN & 56° 3D DRONE TILT STATE ===
-    let targetZoomU = 0;
-    let currentZoomU = 0;
-    let mapBearingDeg = 0;       // 0..360 deg free 3D heading turn!
-    let targetBearingDeg = 0;
-    let mapPitchDeg = 0;         // 0..56 deg 3D drone perspective pitch!
-    let preferredSurfacePitch = 42; // Arrives from space in cinematic 42° 3D flyover angle!
-    let dragOrbitMode = false;   // false = 1-finger Pan (2-finger Twist/Pinch); true = 1-finger 3D Turn & Tilt!
-    let userPannedSurface = false;
-    let flyAnimFrame = null;
-    let isSyncingFromSlider = false;
-
-    function leafletZoomForU(u) {
-      // Maps u in [0.42 .. 1.00] continuously to fractional Leaflet zoom [5.8 .. 16.4]
-      const t = Math.max(0, Math.min(1, (u - 0.42) / 0.58));
-      return 5.8 + t * 10.6;
-    }
-
-    function uForLeafletZoom(z) {
-      const t = Math.max(0, Math.min(1, (z - 5.8) / 10.6));
-      return 0.42 + t * 0.58;
-    }
-
-    function uForHubZoom(z) {
-      return Math.max(0.76, Math.min(0.98, uForLeafletZoom(z)));
-    }
-
-    function setSliderUI(uVal) {
-      const zSlider = document.getElementById('webgl-zoom-slider');
-      if (zSlider) zSlider.value = (Math.max(0, Math.min(1, uVal)) * 100).toFixed(1);
-    }
-
-    function showUnSkewed3DHubCard(h) {
+    function showFloating3DCard(payload) {
       const card = document.getElementById('ep-3d-hub-card');
-      if (!card || !h) return;
+      if (!card || !payload) return;
       const isEs = state.lang === 'es';
       const kEl = document.getElementById('ep-card-kicker');
       const tEl = document.getElementById('ep-card-title');
       const rEl = document.getElementById('ep-card-row');
       const wEl = document.getElementById('ep-card-what');
-      if (kEl) kEl.textContent = `${h.id} • $${h.capexM.toFixed(2)}M ${isEs ? 'PRE-PE' : 'PRE-PE TARGET'}`;
-      if (tEl) tEl.textContent = isEs ? h.spotEs : h.spotEn;
-      if (rEl) rEl.textContent = '🛣 ' + (isEs ? h.rowEs : h.rowEn);
-      if (wEl) wEl.textContent = '🔧 ' + (isEs ? h.whatEs : h.whatEn);
+      if (kEl) kEl.textContent = isEs ? payload.kickerEs : payload.kickerEn;
+      if (tEl) tEl.textContent = isEs ? payload.titleEs : payload.titleEn;
+      if (rEl) rEl.textContent = '🛣 ' + (isEs ? payload.rowEs : payload.rowEn);
+      if (wEl) wEl.textContent = '🔧 ' + (isEs ? payload.whatEs : payload.whatEn);
       card.classList.remove('hidden');
     }
 
-    function hideUnSkewed3DHubCard() {
-      const card = document.getElementById('ep-3d-hub-card');
-      if (card) card.classList.add('hidden');
+    function showCardForHub(h) {
+      if (!h) return;
+      showFloating3DCard({
+        kickerEn: `${h.id} • $${h.capexM.toFixed(2)}M PRE-PE TARGET`,
+        kickerEs: `${h.id} • $${h.capexM.toFixed(2)}M META PRE-PE`,
+        titleEn: h.spotEn,
+        titleEs: h.spotEs,
+        rowEn: h.rowEn,
+        rowEs: h.rowEs,
+        whatEn: h.whatEn,
+        whatEs: h.whatEs
+      });
     }
 
-    function apply3DRigTransform(u) {
-      const rig = document.getElementById('ep-leaflet-3d-rig');
-      const mapStage = document.getElementById('ep-real-map-stage');
-      const sky = document.getElementById('ep-3d-horizon-sky');
+    // Build GPU-Native GeoJSON Vector Corridors (Rio Grande from Colorado/NM to Gulf + MCWCID Canal + Safe Trail + Loop 480 + EPISD School Solar Spine)
+    const EP_CORRIDORS_GEOJSON = {
+      type: 'FeatureCollection',
+      features: [
+        {
+          type: 'Feature',
+          properties: { id: 'RIO', color: '#38BDF8', wOrbit: 5.5, wCounty: 10, wStreet: 14, opOrbit: 0.55, coreOrbit: 2.2, opCoreOrbit: 0.92 },
+          geometry: {
+            type: 'LineString',
+            coordinates: [
+              [-106.50, 31.76], [-104.55, 29.56], [-103.10, 29.02], [-101.35, 29.78],
+              [-100.92, 29.36], [-100.665, 29.020], [-100.635, 28.948], [-100.575, 28.860],
+              [-100.522, 28.776], [-100.509, 28.718], [-100.5113, 28.7055], [-100.5105, 28.6980],
+              [-100.498, 28.675], [-100.440, 28.622], [-100.332, 28.512], [-99.51, 27.50],
+              [-98.23, 26.07], [-97.15, 25.95]
+            ]
+          }
+        },
+        {
+          type: 'Feature',
+          properties: { id: 'HUB-06', color: '#0EA5E9', wOrbit: 0, wCounty: 7, wStreet: 10, opOrbit: 0, coreOrbit: 0, opCoreOrbit: 0 },
+          geometry: {
+            type: 'LineString',
+            coordinates: [
+              [-100.6420, 28.9850], [-100.6240, 28.9480], [-100.5480, 28.8420], [-100.5010, 28.7580],
+              [-100.4822, 28.7070], [-100.4247, 28.6572], [-100.3650, 28.5820], [-100.3112, 28.5119]
+            ]
+          }
+        },
+        {
+          type: 'Feature',
+          properties: { id: 'HUB-05', color: '#34D399', wOrbit: 0, wCounty: 8, wStreet: 11, opOrbit: 0, coreOrbit: 0, opCoreOrbit: 0 },
+          geometry: {
+            type: 'LineString',
+            coordinates: [
+              [-100.5105, 28.6980], [-100.5115, 28.7056], [-100.5009, 28.7078],
+              [-100.5015, 28.7092], [-100.4815, 28.7112], [-100.4563, 28.7136]
+            ]
+          }
+        },
+        {
+          type: 'Feature',
+          properties: { id: 'HUB-03', color: '#10B981', wOrbit: 0, wCounty: 7, wStreet: 10, opOrbit: 0, coreOrbit: 0, opCoreOrbit: 0 },
+          geometry: {
+            type: 'LineString',
+            coordinates: [
+              [-100.4858, 28.7203], [-100.4533, 28.7042], [-100.4360, 28.7080]
+            ]
+          }
+        },
+        {
+          type: 'Feature',
+          properties: { id: 'HUB-11', color: '#FACC15', wOrbit: 0, wCounty: 8, wStreet: 11, opOrbit: 0, coreOrbit: 0, opCoreOrbit: 0 },
+          geometry: {
+            type: 'LineString',
+            coordinates: [
+              [-100.4940, 28.6780], [-100.4680, 28.6765], [-100.4540, 28.6890],
+              [-100.4430, 28.7080], [-100.4460, 28.7260], [-100.4780, 28.7560]
+            ]
+          }
+        }
+      ]
+    };
+
+    const glHubMarkers = {};
+    const glSchoolMarkers = {};
+    let glOrbitalBeaconEl = null;
+
+    function updateMarkerVisibilityAndHighlights() {
+      const z = glMap ? glMap.getZoom() : ORBIT_MIN_ZOOM;
+      const showPins = z >= 6.8;
+      const showSchoolSubPins = z >= 11.2 || activeMapHubId === 'HUB-03';
+
+      if (glOrbitalBeaconEl) {
+        glOrbitalBeaconEl.style.display = showPins ? 'none' : 'inline-flex';
+      }
+      EP_REAL_HUBS.forEach(h => {
+        const mkObj = glHubMarkers[h.id];
+        if (!mkObj) return;
+        mkObj.wrap.style.display = showPins ? 'block' : 'none';
+        mkObj.pin.classList.toggle('twf-hub-pin-active', h.id === activeMapHubId);
+      });
+      EPISD_ANCHOR_SCHOOLS.forEach(sc => {
+        const sm = glSchoolMarkers[sc.subId];
+        if (!sm) return;
+        sm.wrap.style.display = (showPins && showSchoolSubPins) ? 'block' : 'none';
+        sm.pill.classList.toggle('twf-episd-subpin-active', activeSchoolSubId === sc.subId);
+      });
+    }
+
+    function updateTelemetryAndControlsFromCamera() {
+      if (!glMap) return;
+      const z = glMap.getZoom();
+      const brg = ((glMap.getBearing() % 360) + 360) % 360;
+      const pitch = glMap.getPitch();
+      const pct = sliderPctFromZoom(z);
+      const isEs = state.lang === 'es';
+
+      if (!isProgrammaticSliderSync) {
+        const zSlider = document.getElementById('webgl-zoom-slider');
+        if (zSlider) zSlider.value = pct.toFixed(1);
+      }
+
+      // Altitude approximation from WebGL zoom (16,800 km at z=1.68 down to 0.28 km at z=16.8)
+      const altKm = 16800 * Math.pow(2, ORBIT_MIN_ZOOM - z);
+      const hud = document.getElementById('orbital-altitude-hud');
+      if (hud) {
+        const hdg = Math.round(brg) % 360;
+        const pRound = Math.round(pitch);
+        let stage = isEs ? 'ÓRBITA 3D' : '3D GLOBE';
+        if (z >= 13.5) stage = isEs ? 'CALLE 3D' : 'STREET 3D';
+        else if (z >= 9.5) stage = isEs ? 'MAVERICK 3D' : 'COUNTY 3D';
+        else if (z >= 5.2) stage = isEs ? 'TEXAS / RÍO BRAVO' : 'TEXAS / BORDER';
+        const altStr = altKm >= 100
+          ? `${Math.round(altKm).toLocaleString()} KM`
+          : (altKm >= 1.5 ? `${altKm.toFixed(1)} KM` : `${Math.max(120, Math.round(altKm * 1000))} M`);
+        hud.textContent = z >= 6.5
+          ? `ALT ${altStr} • ${stage} • HDG ${hdg}° • ${pRound}°`
+          : `ALT ${altStr} • ${stage}`;
+      }
+
       const needle = document.getElementById('ep-compass-needle');
       const brgTxt = document.getElementById('ep-bearing-readout');
       const tiltBtn = document.getElementById('ep-tilt-toggle-btn');
+      const bGlobe = document.getElementById('webgl-mode-globe');
+      const bTerr = document.getElementById('webgl-mode-terrain');
+      const bFocus = document.getElementById('webgl-focus-ep-btn');
 
-      // Smoothly ramp 3D pitch in as we descend from stratosphere (u=0.52) to Eagle Pass (u=0.78)
-      const surfaceRamp = Math.max(0, Math.min(1, (u - 0.50) / 0.26));
-      const effectivePitch = preferredSurfacePitch * surfaceRamp;
-      mapPitchDeg += (effectivePitch - mapPitchDeg) * 0.22;
-
-      // Smoothly damp bearing toward targetBearingDeg ( fades back to 0° North-up if ascending back to space!)
-      if (u < 0.48) {
-        targetBearingDeg = targetBearingDeg * 0.85;
-      }
-      let dBrg = ((targetBearingDeg - mapBearingDeg + 540) % 360) - 180;
-      mapBearingDeg = (mapBearingDeg + dBrg * 0.22 + 360) % 360;
-      if (u < 0.44 && Math.abs(mapBearingDeg) < 0.5) mapBearingDeg = 0;
-
-      if (rig) {
-        rig.style.transform = `rotateX(${mapPitchDeg.toFixed(2)}deg) rotateZ(${mapBearingDeg.toFixed(2)}deg)`;
-      }
-      if (mapStage) {
-        mapStage.style.setProperty('--map-counter-rot', `${(-mapBearingDeg).toFixed(2)}deg`);
-      }
-      if (sky) {
-        const skyAlpha = Math.max(0, Math.min(0.92, (mapPitchDeg - 14) / 42)) * surfaceRamp;
-        sky.style.opacity = skyAlpha.toFixed(3);
-      }
-      if (needle) {
-        needle.style.transform = `rotate(${mapBearingDeg.toFixed(1)}deg)`;
-      }
+      if (needle) needle.style.transform = `rotate(${(-brg).toFixed(1)}deg)`;
       if (brgTxt) {
-        const rounded = Math.round(mapBearingDeg) % 360;
-        brgTxt.textContent = rounded === 0 ? 'N' : `${rounded}°`;
+        const r = Math.round(brg) % 360;
+        brgTxt.textContent = r === 0 ? 'N' : `${r}°`;
       }
       if (tiltBtn) {
-        const pRound = Math.round(preferredSurfacePitch);
-        tiltBtn.textContent = pRound > 8 ? `3D ${pRound}°` : '2D Top';
-        tiltBtn.classList.toggle('twf-hud-btn-active', pRound > 8);
+        const pPref = Math.round(preferredStreetPitch);
+        tiltBtn.textContent = pPref > 8 ? `3D ${pPref}°` : '2D Top';
+        tiltBtn.classList.toggle('twf-hud-btn-active', pPref > 8);
       }
+
+      const inStreet = z >= 7.5;
+      if (bGlobe) bGlobe.classList.toggle('twf-hud-btn-active', !inStreet);
+      if (bTerr) bTerr.classList.toggle('twf-hud-btn-active', inStreet);
+      if (bFocus) {
+        bFocus.textContent = inStreet
+          ? (isEs ? '🌍 Volver a Tierra 3D' : '🌍 Out to 3D Earth')
+          : (isEs ? '📍 Bajar a Eagle Pass 3D' : '📍 Dive to Eagle Pass');
+      }
+
+      updateMarkerVisibilityAndHighlights();
     }
 
-    function formatAltitudeHud(u, isEs) {
-      const altKm = 18400 * Math.pow(0.32 / 18400, Math.pow(Math.max(0, Math.min(1, u)), 0.92));
-      let stageEn = 'DEEP ORBIT';
-      let stageEs = 'ÓRBITA PROFUNDA';
-      if (u >= 0.88) { stageEn = '3D STREET & ROW'; stageEs = '3D CALLE Y ROW'; }
-      else if (u >= 0.70) { stageEn = '3D EAGLE PASS FLYOVER'; stageEs = 'VUELO 3D EAGLE PASS'; }
-      else if (u >= 0.50) { stageEn = 'RIO GRANDE STRATOSPHERE'; stageEs = 'ESTRATOSFERA RÍO BRAVO'; }
-      else if (u >= 0.24) { stageEn = 'TEXAS / COAHUILA APPROACH'; stageEs = 'APROXIMACIÓN TEXAS'; }
-      const numStr = altKm >= 100
-        ? Math.round(altKm).toLocaleString('en-US') + ' KM'
-        : altKm >= 10
-          ? altKm.toFixed(1) + ' KM'
-          : altKm >= 1
-            ? altKm.toFixed(2) + ' KM'
-            : Math.round(altKm * 1000) + ' M';
-      const hdgStr = u >= 0.64 && Math.round(mapBearingDeg) % 360 !== 0
-        ? ` • HDG ${Math.round(mapBearingDeg) % 360}°`
-        : '';
-      return 'ALT ' + numStr + ' • ' + (isEs ? stageEs : stageEn) + hdgStr;
-    }
-
-    function cancelOrbitalFly() {
-      if (flyAnimFrame) {
-        cancelAnimationFrame(flyAnimFrame);
-        flyAnimFrame = null;
-      }
-    }
-
-    function flyToOrbitalZoom(destU, durationMs, onComplete) {
-      cancelOrbitalFly();
-      userPannedSurface = false;
-      const startU = currentZoomU;
-      const clampedDest = Math.max(0, Math.min(1, destU));
-      const deltaU = clampedDest - startU;
-      if (Math.abs(deltaU) < 0.005) {
-        targetZoomU = clampedDest;
-        setSliderUI(targetZoomU);
-        if (onComplete) onComplete();
-        return;
-      }
-      const dur = durationMs || 1250;
-      const t0 = performance.now();
-
-      function stepFly(now) {
-        const p = Math.min(1, (now - t0) / dur);
-        const eased = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
-        targetZoomU = startU + deltaU * eased;
-        setSliderUI(targetZoomU);
-        if (p < 1) {
-          flyAnimFrame = requestAnimationFrame(stepFly);
-        } else {
-          flyAnimFrame = null;
-          targetZoomU = clampedDest;
-          setSliderUI(targetZoomU);
-          if (onComplete) onComplete();
-        }
-      }
-      flyAnimFrame = requestAnimationFrame(stepFly);
-    }
-
-    function flyMapAndSyncSlider(latLon, destLeafletZoom) {
-      ensureEaglePassLeafletMap();
-      if (!epLeafletMap) return;
-      userPannedSurface = true;
-      const newU = uForLeafletZoom(destLeafletZoom);
-      targetZoomU = newU;
-      currentZoomU = newU;
-      setSliderUI(newU);
-      isSyncingFromSlider = true;
-      epLeafletMap.flyTo(latLon, destLeafletZoom, { duration: 0.7 });
-      setTimeout(() => { isSyncingFromSlider = false; }, 750);
-    }
-
-    function setMapStageOpen(openMap, targetHubId, flyToPin) {
-      if (targetHubId) {
-        activeMapHubId = targetHubId;
-        state.selectedHubId = targetHubId;
-      }
-      ensureEaglePassLeafletMap();
-      const h = getActiveRealHub();
-      if (openMap) {
-        const destU = flyToPin ? uForHubZoom(h.zoom || 13.5) : 0.82;
-        flyToOrbitalZoom(destU, 1280, () => {
-          if (epLeafletMap) {
-            epLeafletMap.invalidateSize();
-            updateLeafletPinHighlights();
-            showUnSkewed3DHubCard(h);
-          }
+    function flyToOrbit() {
+      orbitalAutoSpin = false;
+      activeSchoolSubId = null;
+      const card = document.getElementById('ep-3d-hub-card');
+      if (card) card.classList.add('hidden');
+      if (glMap) {
+        glMap.flyTo({
+          center: [-99.4, 27.6],
+          zoom: ORBIT_MIN_ZOOM,
+          pitch: 0,
+          bearing: 0,
+          duration: 1350,
+          essential: true
         });
-      } else {
-        hideUnSkewed3DHubCard();
-        targetBearingDeg = 0;
-        flyToOrbitalZoom(0, 1120);
       }
-      syncHeroEditorialAndLens();
     }
 
     function selectRealHubDirectly(hubId, shouldFly) {
       activeMapHubId = hubId;
+      activeSchoolSubId = null;
       state.selectedHubId = hubId;
-      ensureEaglePassLeafletMap();
-      const h = getActiveRealHub();
-      updateLeafletPinHighlights();
+      orbitalAutoSpin = false;
       syncHeroEditorialAndLens();
-
-      if (currentZoomU < 0.64) {
-        setMapStageOpen(true, hubId, true);
-        return;
+      updateMarkerVisibilityAndHighlights();
+      const h = getActiveRealHub();
+      showCardForHub(h);
+      if (glMap && shouldFly) {
+        const targetZ = h.zoom || 15.6;
+        glMap.flyTo({
+          center: [h.lon, h.lat],
+          zoom: targetZ,
+          pitch: preferredStreetPitch,
+          bearing: h.id === 'HUB-03' ? -14 : glMap.getBearing(),
+          duration: 1250,
+          essential: true
+        });
       }
-      showUnSkewed3DHubCard(h);
-      if (epLeafletMap && shouldFly) {
-        flyMapAndSyncSlider([h.lat, h.lon], h.zoom || 13.8);
+    }
+
+    function selectEpisdSchoolAnchor(subId) {
+      const sc = EPISD_ANCHOR_SCHOOLS.find(x => x.subId === subId);
+      if (!sc) return;
+      activeMapHubId = 'HUB-03';
+      activeSchoolSubId = sc.subId;
+      state.selectedHubId = 'HUB-03';
+      orbitalAutoSpin = false;
+      syncHeroEditorialAndLens();
+      updateMarkerVisibilityAndHighlights();
+      showFloating3DCard(sc);
+      if (glMap) {
+        glMap.flyTo({
+          center: [sc.lon, sc.lat],
+          zoom: sc.zoom,
+          pitch: Math.max(45, preferredStreetPitch),
+          duration: 1100,
+          essential: true
+        });
       }
     }
 
@@ -7320,53 +7179,30 @@ ${message}`
 
       const bGlobe = document.getElementById('webgl-mode-globe');
       const bTerr = document.getElementById('webgl-mode-terrain');
-      const bFocus = document.getElementById('webgl-focus-ep-btn');
       const zLbl = document.getElementById('zoom-slider-lbl');
       const pillEl = document.getElementById('horizon-stage-pill');
       const bmBtn = document.getElementById('ep-basemap-toggle-btn');
-      const floatPin = document.getElementById('webgl-floating-pin');
-      const panBtn = document.getElementById('ep-drag-pan-btn');
-      const orbBtn = document.getElementById('ep-drag-orbit-btn');
-      const surfaceActive = isRealMapOpen || targetZoomU >= 0.64;
 
-      if (bGlobe) {
-        bGlobe.textContent = isEs ? '🌍 Órbita 3D' : '🌍 3D Orbit';
-        bGlobe.classList.toggle('twf-hud-btn-active', !surfaceActive);
-      }
-      if (bTerr) {
-        bTerr.textContent = isEs ? '🛰 Vuelo 3D Eagle Pass' : '🛰 3D Eagle Pass';
-        bTerr.classList.toggle('twf-hud-btn-active', surfaceActive);
-      }
-      if (bFocus) {
-        bFocus.textContent = surfaceActive
-          ? (isEs ? '🌍 Subir a Órbita' : '🌍 Up to Orbit')
-          : (isEs ? '🎯 Bajar a Eagle Pass' : '🎯 Dive to EP');
-      }
-      if (zLbl) {
-        zLbl.textContent = isEs ? 'Órbita → Calle' : 'Orbit → Street';
-      }
-      if (panBtn) {
-        panBtn.textContent = isEs ? '🖐 Mover' : '🖐 Pan';
-        panBtn.classList.toggle('twf-hud-btn-active', !dragOrbitMode);
-      }
-      if (orbBtn) {
-        orbBtn.textContent = isEs ? '🔄 Girar 3D' : '🔄 3D Turn';
-        orbBtn.classList.toggle('twf-hud-btn-active', dragOrbitMode);
-      }
+      if (bGlobe) bGlobe.textContent = isEs ? '🌍 Globo 3D Satelital' : '🌍 3D Satellite Earth';
+      if (bTerr) bTerr.textContent = isEs ? '🛰 Eagle Pass 3D (11 Hubs + EPISD)' : '🛰 Eagle Pass 3D Street (11 Hubs)';
+      if (zLbl) zLbl.textContent = isEs ? 'Órbita → Calle' : 'Orbit → Street';
       if (bmBtn) {
         bmBtn.textContent = epUsingSatellite
-          ? (isEs ? '🗺 Calles / Topo' : '🗺 Street / Topo')
-          : (isEs ? '🛰 Satélite Aéreo' : '🛰 Aerial Satellite');
-      }
-      if (floatPin) {
-        floatPin.textContent = isEs
-          ? '★ EAGLE PASS Y RÍO BRAVO — DESLIZA O TOCA PARA VUELO 3D →'
-          : '★ EAGLE PASS & RIO GRANDE — SLIDE OR TAP FOR 3D DIVE →';
+          ? (isEs ? '🗺 Ver Calles / Topo' : '🗺 Switch to Street/Topo')
+          : (isEs ? '🛰 Ver Satélite 3D' : '🛰 Switch to 3D Satellite');
       }
       if (pillEl) {
         pillEl.textContent = isEs
-          ? '📍 GIRA EL MAPA 360° CON 2 DEDOS (O “🔄 GIRAR 3D”) Y TOCA CUALQUIER HUB ABAJO:'
-          : '📍 TWIST 2 FINGERS (OR TAP “🔄 3D TURN”) TO SPIN 360° & TILT 3D • CLICK ANY HUB BELOW:';
+          ? '📍 DESLIZA DE LA TIERRA 3D HASTA LAS CALLES O TOCA CUALQUIER PIN (INCLUYENDO SAC, C.C. WINN Y EPHS):'
+          : '📍 GLIDE FROM 3D SPACE TO EAGLE PASS ROOFTOPS OR TAP ANY HUB / EPISD SCHOOL PIN BELOW:';
+      }
+      if (glOrbitalBeaconEl) {
+        const span = glOrbitalBeaconEl.querySelector('.twf-beacon-txt');
+        if (span) {
+          span.textContent = isEs
+            ? 'EAGLE PASS Y RÍO BRAVO • TOCA PARA BAJAR →'
+            : 'EAGLE PASS & RIO GRANDE • TAP TO DIVE →';
+        }
       }
 
       const h = getActiveRealHub();
@@ -7392,63 +7228,12 @@ ${message}`
       if (openBtn) openBtn.textContent = isEs ? 'Ver Plano →' : 'Inspect Hub →';
       if (coordsEl) coordsEl.textContent = `${h.lat.toFixed(4)}°N • ${Math.abs(h.lon).toFixed(4)}°W`;
 
-      const card = document.getElementById('ep-3d-hub-card');
-      if (card && !card.classList.contains('hidden')) showUnSkewed3DHubCard(h);
-
       renderDirect11HubButtons();
+      updateTelemetryAndControlsFromCamera();
     }
 
-    function isEarthLand(latDeg, lonDeg) {
-      if (latDeg >= 25 && latDeg <= 70 && lonDeg >= -165 && lonDeg <= -55) {
-        if (latDeg < 30.2 && lonDeg > -97.5 && lonDeg < -82.0) return false;
-        if (latDeg > 52 && lonDeg > -92 && lonDeg < -76 && latDeg < 64) return false;
-        const eastCoast = -75 + (latDeg - 35) * 0.55;
-        const westCoast = -124 - Math.max(0, (latDeg - 48)) * 1.45;
-        if (lonDeg >= westCoast && lonDeg <= eastCoast) return true;
-      }
-      if (latDeg >= 25 && latDeg <= 31 && lonDeg >= -83.5 && lonDeg <= -80.0) return true;
-      if (latDeg >= 15 && latDeg <= 32 && lonDeg >= -116 && lonDeg <= -87) {
-        const wMex = -115 + (32 - latDeg) * 1.15;
-        const eMex = -97 + (26 - latDeg) * 0.45;
-        if (lonDeg >= wMex && lonDeg <= eMex) return true;
-      }
-      if (latDeg >= 7 && latDeg < 16 && lonDeg >= -92 && lonDeg <= -77) return true;
-      if (latDeg >= 60 && latDeg <= 82 && lonDeg >= -55 && lonDeg <= -18) return true;
-      if (latDeg >= 18 && latDeg <= 23 && lonDeg >= -85 && lonDeg <= -66) return true;
-      if (latDeg >= -54 && latDeg <= 12 && lonDeg >= -81 && lonDeg <= -34) {
-        const wSA = -80 + Math.max(0, -18 - latDeg) * 0.25;
-        const eSA = latDeg > -15 ? -35 - (12 - latDeg) * 0.15 : -36 - (-15 - latDeg) * 0.78;
-        if (lonDeg >= wSA && lonDeg <= eSA) return true;
-      }
-      if (latDeg >= 36 && latDeg <= 71 && lonDeg >= -10 && lonDeg <= 45) return true;
-      if (latDeg >= -35 && latDeg <= 36 && lonDeg >= -17 && lonDeg <= 51) {
-        if (latDeg < 5 && lonDeg < 8) return false;
-        return true;
-      }
-      if (latDeg >= 10 && latDeg <= 74 && lonDeg > 45 && lonDeg <= 145) return true;
-      if (latDeg >= -8 && latDeg < 12 && lonDeg >= 95 && lonDeg <= 140) return true;
-      if (latDeg >= -39 && latDeg <= -11 && lonDeg >= 113 && lonDeg <= 154) return true;
-      return false;
-    }
-
-    function latLonToVec3(latDeg, lonDeg, radius) {
-      const phi = (90 - latDeg) * (Math.PI / 180);
-      const theta = (lonDeg + 180) * (Math.PI / 180);
-      return {
-        x: -radius * Math.sin(phi) * Math.cos(theta),
-        y: radius * Math.cos(phi),
-        z: radius * Math.sin(phi) * Math.sin(theta)
-      };
-    }
-
-    function shortestAngleDelta(fromRad, toRad) {
-      let d = ((toRad - fromRad + Math.PI) % (Math.PI * 2));
-      if (d < 0) d += Math.PI * 2;
-      return d - Math.PI;
-    }
-
-    (function initUnboxedFloatingEarthAndRealEaglePassMap() {
-      // 1. Scroll Filament
+    (function initStateOfTheArtMapLibreWebGL3DGlobe() {
+      // 1. Scroll Progress Filament
       const prog = document.getElementById('twf-scroll-progress');
       const onScroll = () => {
         if (!prog) return;
@@ -7459,7 +7244,7 @@ ${message}`
       window.addEventListener('scroll', onScroll, { passive: true });
       onScroll();
 
-      // 2. Subtle Specular Spotlight
+      // 2. Card Specular Highlight
       document.addEventListener('pointermove', (e) => {
         const card = e.target && e.target.closest ? e.target.closest('.twf-card') : null;
         if (!card) return;
@@ -7468,26 +7253,7 @@ ${message}`
         card.style.setProperty('--my', (e.clientY - r.top) + 'px');
       }, { passive: true });
 
-      // Pre-initialize Leaflet satellite map & bind LIVE zoom events so slider NEVER desyncs!
-      ensureEaglePassLeafletMap();
-      if (epLeafletMap) {
-        const syncSliderFromMapZoom = () => {
-          if (isSyncingFromSlider || currentZoomU < 0.62) return;
-          const z = epLeafletMap.getZoom();
-          if (z <= 6.05) {
-            setMapStageOpen(false);
-            return;
-          }
-          const mappedU = uForLeafletZoom(z);
-          targetZoomU = mappedU;
-          currentZoomU = mappedU;
-          setSliderUI(mappedU);
-        };
-        epLeafletMap.on('zoom', syncSliderFromMapZoom);
-        epLeafletMap.on('zoomend', syncSliderFromMapZoom);
-      }
-
-      // 3. Controls & 3D Camera Orbit/Turn/Tilt Gesture Engine
+      // 3. Wire UI Controls
       const prevBtn = document.getElementById('hero-hub-prev');
       const nextBtn = document.getElementById('hero-hub-next');
       const openBtn = document.getElementById('hero-hub-open-btn');
@@ -7495,197 +7261,205 @@ ${message}`
       const bTerr = document.getElementById('webgl-mode-terrain');
       const bFocus = document.getElementById('webgl-focus-ep-btn');
       const zSlider = document.getElementById('webgl-zoom-slider');
-      const zOutBtn = document.getElementById('orbital-zoom-out-btn');
       const zInBtn = document.getElementById('orbital-zoom-in-btn');
-      const pinBtn = document.getElementById('webgl-floating-pin');
-      const viewportEl = document.getElementById('twf-orbital-viewport');
-      const earthDiv = document.getElementById('earth-3d-stage');
-      const mapDiv = document.getElementById('ep-real-map-stage');
-      const mapTopHud = document.getElementById('ep-map-top-hud');
-      const mapOrbitHud = document.getElementById('ep-3d-orbit-controls');
-      const mapLegendHud = document.getElementById('ep-map-legend-hud');
-      const atmoVeil = document.getElementById('orbital-atmo-veil');
-      const reticleHud = document.getElementById('orbital-reticle-hud');
-      const altHud = document.getElementById('orbital-altitude-hud');
-      const levShadow = document.getElementById('earth-levitation-shadow');
+      const zOutBtn = document.getElementById('orbital-zoom-out-btn');
+      const bmBtn = document.getElementById('ep-basemap-toggle-btn');
+      const panBtn = document.getElementById('ep-drag-pan-btn');
+      const orbitBtn = document.getElementById('ep-drag-orbit-btn');
+      const rotLBtn = document.getElementById('ep-rot-left-btn');
+      const rotRBtn = document.getElementById('ep-rot-right-btn');
+      const compassBtn = document.getElementById('ep-compass-reset-btn');
+      const tiltBtn = document.getElementById('ep-tilt-toggle-btn');
+      const closeCardBtn = document.getElementById('ep-card-close-btn');
 
-      const panModeBtn = document.getElementById('ep-drag-pan-btn');
-      const orbitModeBtn = document.getElementById('ep-drag-orbit-btn');
-      const rotLeftBtn = document.getElementById('ep-rot-left-btn');
-      const rotRightBtn = document.getElementById('ep-rot-right-btn');
-      const compassResetBtn = document.getElementById('ep-compass-reset-btn');
-      const tiltToggleBtn = document.getElementById('ep-tilt-toggle-btn');
-      const cardCloseBtn = document.getElementById('ep-card-close-btn');
-
-      if (cardCloseBtn) cardCloseBtn.addEventListener('click', hideUnSkewed3DHubCard);
-      if (panModeBtn) panModeBtn.addEventListener('click', () => { dragOrbitMode = false; syncHeroEditorialAndLens(); });
-      if (orbitModeBtn) orbitModeBtn.addEventListener('click', () => { dragOrbitMode = true; syncHeroEditorialAndLens(); });
-      if (rotLeftBtn) rotLeftBtn.addEventListener('click', () => { targetBearingDeg = (targetBearingDeg - 35 + 360) % 360; });
-      if (rotRightBtn) rotRightBtn.addEventListener('click', () => { targetBearingDeg = (targetBearingDeg + 35) % 360; });
-      if (compassResetBtn) compassResetBtn.addEventListener('click', () => { targetBearingDeg = 0; });
-      if (tiltToggleBtn) {
-        tiltToggleBtn.addEventListener('click', () => {
-          preferredSurfacePitch = preferredSurfacePitch > 8 ? 0 : 45;
+      if (closeCardBtn) {
+        closeCardBtn.addEventListener('click', () => {
+          const card = document.getElementById('ep-3d-hub-card');
+          if (card) card.classList.add('hidden');
         });
       }
 
-      // Unified Multi-Touch & Mouse 3D Gesture Controller on #ep-real-map-stage:
-      // - 1-finger drag in Pan mode: bearing- & pitch-compensated terrain pan!
-      // - 1-finger drag in '🔄 3D Turn' mode (or Right-Click / Shift+Drag on desktop): 360° heading spin + 0°-56° 3D pitch tilt!
-      // - 2-finger touch on iPhone/iPad: simultaneous Pinch-Zoom (with live slider sync & auto-lift to 3D Earth!) + 2-Finger Twist 360° Turn + 2-Finger Tilt!
-      if (mapDiv) {
-        mapDiv.addEventListener('contextmenu', (e) => e.preventDefault());
-        const activePtrs = new Map();
-        let prevPinchDist = 0;
-        let prevTwistRad = 0;
-        let prevMidY = 0;
-        let singleButton = 0;
-        let singleShift = false;
-
-        const isHudOrPin = (t) => t && t.closest && t.closest('button, a, input, .twf-hub-pin, #ep-3d-hub-card');
-
-        mapDiv.addEventListener('pointerdown', (e) => {
-          if (currentZoomU < 0.64 || isHudOrPin(e.target)) return;
-          activePtrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
-          singleButton = e.button || 0;
-          singleShift = Boolean(e.shiftKey);
-          try { mapDiv.setPointerCapture(e.pointerId); } catch (err) {}
-          if (activePtrs.size === 2) {
-            const pts = Array.from(activePtrs.values());
-            prevPinchDist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
-            prevTwistRad = Math.atan2(pts[1].y - pts[0].y, pts[1].x - pts[0].x);
-            prevMidY = (pts[0].y + pts[1].y) * 0.5;
+      if (bGlobe) bGlobe.addEventListener('click', () => flyToOrbit());
+      if (bTerr) {
+        bTerr.addEventListener('click', () => {
+          orbitalAutoSpin = false;
+          if (glMap) {
+            const h = getActiveRealHub();
+            glMap.flyTo({
+              center: [h.lon, h.lat],
+              zoom: Math.max(13.4, h.zoom || 14.5),
+              pitch: preferredStreetPitch,
+              duration: 1350,
+              essential: true
+            });
+            showCardForHub(h);
           }
         });
-
-        mapDiv.addEventListener('pointermove', (e) => {
-          if (!activePtrs.has(e.pointerId) || currentZoomU < 0.64) return;
-          const prev = activePtrs.get(e.pointerId);
-          const cur = { x: e.clientX, y: e.clientY };
-          activePtrs.set(e.pointerId, cur);
-
-          if (activePtrs.size === 1) {
-            const dx = cur.x - prev.x;
-            const dy = cur.y - prev.y;
-            if (Math.hypot(dx, dy) < 0.5) return;
-
-            const shouldOrbit = dragOrbitMode || singleButton === 2 || singleShift || e.shiftKey;
-            if (shouldOrbit) {
-              // 360° Free Turn + 3D Drone Pitch Tilt!
-              targetBearingDeg = (targetBearingDeg + dx * 0.42 + 360) % 360;
-              preferredSurfacePitch = Math.max(0, Math.min(56, preferredSurfacePitch - dy * 0.30));
-            } else if (epLeafletMap) {
-              // Bearing- & 3D-Pitch-Compensated 1:1 Terrain Panning!
-              userPannedSurface = true;
-              const pitchRad = mapPitchDeg * (Math.PI / 180);
-              const unpitchedDy = dy / Math.max(0.48, Math.cos(pitchRad));
-              const rad = -mapBearingDeg * (Math.PI / 180);
-              const mapDx = dx * Math.cos(rad) - unpitchedDy * Math.sin(rad);
-              const mapDy = dx * Math.sin(rad) + unpitchedDy * Math.cos(rad);
-              epLeafletMap.panBy([-mapDx, -mapDy], { animate: false });
-            }
-          } else if (activePtrs.size >= 2) {
-            const pts = Array.from(activePtrs.values());
-            const dist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
-            const ang = Math.atan2(pts[1].y - pts[0].y, pts[1].x - pts[0].x);
-            const midY = (pts[0].y + pts[1].y) * 0.5;
-
-            // 1) 2-Finger Twist -> 360° Turn!
-            let dAng = ang - prevTwistRad;
-            if (dAng > Math.PI) dAng -= Math.PI * 2;
-            if (dAng < -Math.PI) dAng += Math.PI * 2;
-            targetBearingDeg = (targetBearingDeg + (dAng * 180 / Math.PI) + 360) % 360;
-            prevTwistRad = ang;
-
-            // 2) 2-Finger Pinch -> Continuous Fractional Zoom + Live Slider Sync + Auto-Lift to 3D Space!
-            if (prevPinchDist > 12 && dist > 12) {
-              cancelOrbitalFly();
-              const scaleRatio = dist / prevPinchDist;
-              const dZoom = Math.log2(scaleRatio) * 1.15;
-              const nextU = Math.max(0, Math.min(1, targetZoomU + (dZoom / 10.6) * 0.58));
-              targetZoomU = nextU;
-              setSliderUI(nextU);
-              if (epLeafletMap && nextU >= 0.44) {
-                isSyncingFromSlider = true;
-                epLeafletMap.setZoom(leafletZoomForU(nextU), { animate: false });
-                isSyncingFromSlider = false;
-              }
-              if (nextU < 0.46) {
-                // Smoothly ascend all the way back into floating 3D Earth!
-                userPannedSurface = false;
-                flyToOrbitalZoom(0, 750);
-                activePtrs.clear();
-                return;
-              }
-            }
-            prevPinchDist = dist;
-
-            // 3) 2-Finger Parallel Vertical Drag -> 3D Pitch Tilt (0°..56°)!
-            const dMidY = midY - prevMidY;
-            if (Math.abs(dMidY) > 0.5) {
-              preferredSurfacePitch = Math.max(0, Math.min(56, preferredSurfacePitch - dMidY * 0.24));
-            }
-            prevMidY = midY;
+      }
+      if (bFocus) {
+        bFocus.addEventListener('click', () => {
+          if (!glMap) return;
+          if (glMap.getZoom() >= 7.5) {
+            flyToOrbit();
+          } else {
+            orbitalAutoSpin = false;
+            glMap.flyTo({
+              center: EP_CENTER_LNG_LAT,
+              zoom: 13.6,
+              pitch: preferredStreetPitch,
+              bearing: -12,
+              duration: 1450,
+              essential: true
+            });
           }
         });
-
-        const clearPtr = (e) => {
-          activePtrs.delete(e.pointerId);
-          if (activePtrs.size === 2) {
-            const pts = Array.from(activePtrs.values());
-            prevPinchDist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
-            prevTwistRad = Math.atan2(pts[1].y - pts[0].y, pts[1].x - pts[0].x);
-            prevMidY = (pts[0].y + pts[1].y) * 0.5;
-          }
-        };
-        mapDiv.addEventListener('pointerup', clearPtr);
-        mapDiv.addEventListener('pointercancel', clearPtr);
       }
 
-      if (bGlobe) bGlobe.addEventListener('click', () => setMapStageOpen(false));
-      if (bTerr) bTerr.addEventListener('click', () => setMapStageOpen(true, activeMapHubId, true));
-      if (bFocus) bFocus.addEventListener('click', () => {
-        const surfaceActive = currentZoomU >= 0.64;
-        setMapStageOpen(!surfaceActive, activeMapHubId, true);
-      });
-      if (pinBtn) pinBtn.addEventListener('click', () => setMapStageOpen(true, activeMapHubId, true));
-
+      // True Continuous Google-Earth-Style Slider Descent (0% = 3D Space Globe -> 100% = Eagle Pass 3D Rooftops, Zero Snap!)
       if (zSlider) {
         zSlider.addEventListener('input', (e) => {
-          cancelOrbitalFly();
-          userPannedSurface = false;
-          const v = Math.max(0, Math.min(100, Number(e.target.value)));
-          targetZoomU = v / 100;
-          syncHeroEditorialAndLens();
+          if (!glMap) return;
+          orbitalAutoSpin = false;
+          isProgrammaticSliderSync = true;
+          const pct = Number(e.target.value);
+          const targetZ = zoomFromSliderPct(pct);
+          const h = getActiveRealHub();
+          const curCenter = glMap.getCenter();
+          // Smoothly steer toward selected Eagle Pass Hub as slider glides from space toward street
+          const pull = pct < 18 ? 0.08 : (pct < 55 ? 0.24 : 0.38);
+          const nextLng = curCenter.lng + (h.lon - curCenter.lng) * pull;
+          const nextLat = curCenter.lat + (h.lat - curCenter.lat) * pull;
+          glMap.jumpTo({
+            center: [nextLng, nextLat],
+            zoom: targetZ,
+            pitch: autoPitchForZoom(targetZ)
+          });
+          updateTelemetryAndControlsFromCamera();
+          isProgrammaticSliderSync = false;
         });
       }
+
       if (zInBtn) {
         zInBtn.addEventListener('click', () => {
-          const nextU = Math.min(1, targetZoomU + 0.14);
-          flyToOrbitalZoom(nextU, 340);
-          setTimeout(syncHeroEditorialAndLens, 350);
+          if (!glMap) return;
+          orbitalAutoSpin = false;
+          const h = getActiveRealHub();
+          const nextZ = Math.min(STREET_MAX_ZOOM, glMap.getZoom() + 1.8);
+          glMap.easeTo({
+            center: glMap.getZoom() < 7.0 ? [h.lon, h.lat] : glMap.getCenter(),
+            zoom: nextZ,
+            pitch: autoPitchForZoom(nextZ),
+            duration: 420
+          });
         });
       }
       if (zOutBtn) {
         zOutBtn.addEventListener('click', () => {
-          const nextU = Math.max(0, targetZoomU - 0.14);
-          flyToOrbitalZoom(nextU, 340);
-          setTimeout(syncHeroEditorialAndLens, 350);
+          if (!glMap) return;
+          orbitalAutoSpin = false;
+          const nextZ = Math.max(ORBIT_MIN_ZOOM, glMap.getZoom() - 1.8);
+          glMap.easeTo({
+            zoom: nextZ,
+            pitch: nextZ < 6.0 ? 0 : glMap.getPitch(),
+            bearing: nextZ < 4.5 ? 0 : glMap.getBearing(),
+            duration: 420
+          });
         });
       }
 
-      // Trackpad pinch-zoom (ctrlKey) on desktop without trapping regular page scroll
-      if (viewportEl) {
-        viewportEl.addEventListener('wheel', (e) => {
-          if (e.ctrlKey) {
-            e.preventDefault();
-            cancelOrbitalFly();
-            const step = -e.deltaY * 0.0045;
-            targetZoomU = Math.max(0, Math.min(1, targetZoomU + step));
-            setSliderUI(targetZoomU);
+      // Regional & EPISD School Quick-Camera Presets
+      document.querySelectorAll('.ep-cam-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.ep-cam-btn').forEach(b => b.classList.remove('twf-hud-btn-active'));
+          btn.classList.add('twf-hud-btn-active');
+          orbitalAutoSpin = false;
+          const mode = btn.getAttribute('data-ep-cam');
+          if (!glMap) return;
+          if (mode === 'all') {
+            glMap.flyTo({ center: [-100.465, 28.725], zoom: 10.2, pitch: 38, bearing: 0, duration: 1150, essential: true });
+          } else if (mode === 'schools') {
+            activeMapHubId = 'HUB-03';
+            state.selectedHubId = 'HUB-03';
             syncHeroEditorialAndLens();
+            showCardForHub(getActiveRealHub());
+            glMap.flyTo({ center: [-100.4585, 28.7115], zoom: 13.45, pitch: 50, bearing: -14, duration: 1200, essential: true });
+          } else if (mode === 'city') {
+            glMap.flyTo({ center: [-100.474, 28.709], zoom: 13.3, pitch: 48, bearing: -8, duration: 1150, essential: true });
+          } else if (mode === 'quemado') {
+            selectRealHubDirectly('HUB-07', true);
+          } else if (mode === 'south') {
+            glMap.flyTo({ center: [-100.368, 28.582], zoom: 11.2, pitch: 44, bearing: -18, duration: 1150, essential: true });
           }
-        }, { passive: false });
+        });
+      });
+
+      // Satellite <-> Street/Topo Toggle directly inside WebGL Style Layers
+      if (bmBtn) {
+        bmBtn.addEventListener('click', () => {
+          epUsingSatellite = !epUsingSatellite;
+          if (glMap && glMap.getLayer('layer-imagery')) {
+            glMap.setLayoutProperty('layer-topo', 'visibility', epUsingSatellite ? 'none' : 'visible');
+            glMap.setLayoutProperty('layer-imagery', 'visibility', epUsingSatellite ? 'visible' : 'none');
+            glMap.setLayoutProperty('layer-trans', 'visibility', epUsingSatellite ? 'visible' : 'none');
+            glMap.setLayoutProperty('layer-labels', 'visibility', epUsingSatellite ? 'visible' : 'none');
+          }
+          syncHeroEditorialAndLens();
+        });
+      }
+
+      // 1-Thumb Pan vs 1-Thumb 3D Turn & Tilt Mode (for Effortless Single-Hand iPhone 360° Orbiting!)
+      function setDragOrbitMode(enableOrbit) {
+        dragOrbitMode = Boolean(enableOrbit);
+        if (panBtn) panBtn.classList.toggle('twf-hud-btn-active', !dragOrbitMode);
+        if (orbitBtn) orbitBtn.classList.toggle('twf-hud-btn-active', dragOrbitMode);
+        if (glMap) {
+          if (dragOrbitMode) glMap.dragPan.disable();
+          else glMap.dragPan.enable();
+        }
+      }
+      if (panBtn) panBtn.addEventListener('click', () => setDragOrbitMode(false));
+      if (orbitBtn) orbitBtn.addEventListener('click', () => setDragOrbitMode(true));
+
+      if (rotLBtn) {
+        rotLBtn.addEventListener('click', () => {
+          if (!glMap) return;
+          orbitalAutoSpin = false;
+          if (glMap.getZoom() < 7.0) {
+            glMap.flyTo({ center: EP_CENTER_LNG_LAT, zoom: 13.5, pitch: preferredStreetPitch, bearing: -40, duration: 1100 });
+          } else {
+            glMap.easeTo({ bearing: glMap.getBearing() - 40, duration: 340 });
+          }
+        });
+      }
+      if (rotRBtn) {
+        rotRBtn.addEventListener('click', () => {
+          if (!glMap) return;
+          orbitalAutoSpin = false;
+          if (glMap.getZoom() < 7.0) {
+            glMap.flyTo({ center: EP_CENTER_LNG_LAT, zoom: 13.5, pitch: preferredStreetPitch, bearing: 40, duration: 1100 });
+          } else {
+            glMap.easeTo({ bearing: glMap.getBearing() + 40, duration: 340 });
+          }
+        });
+      }
+      if (compassBtn) {
+        compassBtn.addEventListener('click', () => {
+          if (glMap) glMap.easeTo({ bearing: 0, duration: 380 });
+        });
+      }
+      if (tiltBtn) {
+        tiltBtn.addEventListener('click', () => {
+          preferredStreetPitch = preferredStreetPitch > 10 ? 0 : 48;
+          if (glMap) {
+            orbitalAutoSpin = false;
+            if (glMap.getZoom() < 7.0 && preferredStreetPitch > 10) {
+              glMap.flyTo({ center: EP_CENTER_LNG_LAT, zoom: 13.5, pitch: preferredStreetPitch, duration: 1150 });
+            } else {
+              glMap.easeTo({ pitch: glMap.getZoom() < 5.5 ? 0 : preferredStreetPitch, duration: 380 });
+            }
+          }
+          updateTelemetryAndControlsFromCamera();
+        });
       }
 
       if (prevBtn) {
@@ -7716,424 +7490,353 @@ ${message}`
         const el = document.getElementById(id);
         if (el) el.addEventListener('click', () => setTimeout(() => {
           syncHeroEditorialAndLens();
+          const card = document.getElementById('ep-3d-hub-card');
+          if (card && !card.classList.contains('hidden')) {
+            if (activeSchoolSubId) selectEpisdSchoolAnchor(activeSchoolSubId);
+            else showCardForHub(getActiveRealHub());
+          }
         }, 0));
       });
 
-      // 4. Continuous 3D Orbital Planet Engine (Three.js r128)
-      const canvas = document.getElementById('twf-horizon-canvas');
-      if (!canvas) return;
-
-      const initEpV = latLonToVec3(28.7090, -100.4950, 1.0);
-      const BASE_EP_Y = Math.atan2(-initEpV.x, initEpV.z);
-      let rotY = BASE_EP_Y;
-      let rotX = 0.36;
-      let velY = 0.0014;
-      let autoSpin = true;
-      let dragging = false, lastPX = 0, lastPY = 0, dragMoved = 0;
-
-      canvas.addEventListener('pointerdown', (e) => {
-        if (currentZoomU >= 0.64) return;
-        dragging = true;
-        dragMoved = 0;
-        lastPX = e.clientX;
-        lastPY = e.clientY;
-        autoSpin = false;
-        try { canvas.setPointerCapture(e.pointerId); } catch (err) {}
-      });
-      canvas.addEventListener('pointermove', (e) => {
-        if (!dragging) return;
-        const dx = e.clientX - lastPX;
-        const dy = e.clientY - lastPY;
-        dragMoved += Math.hypot(dx, dy);
-        lastPX = e.clientX;
-        lastPY = e.clientY;
-        const damp = Math.max(0.15, 1 - currentZoomU * 1.1);
-        rotY += dx * 0.006 * damp;
-        rotX = Math.max(-0.65, Math.min(0.85, rotX + dy * 0.005 * damp));
-        velY = dx * 0.0004;
-      });
-      const endDrag = () => {
-        if (!dragging) return;
-        dragging = false;
-        setTimeout(() => { if (!dragging && currentZoomU < 0.04) autoSpin = true; }, 2600);
-      };
-      canvas.addEventListener('pointerup', endDrag);
-      canvas.addEventListener('pointercancel', endDrag);
-      canvas.addEventListener('click', () => {
-        if (dragMoved < 6 && currentZoomU < 0.64) {
-          setMapStageOpen(true, activeMapHubId, true);
-        }
-      });
-
-      if (window.THREE) {
+      // 4. Initialize Native Hardware-Accelerated MapLibre GL JS v5.1.0 WebGL 3D Globe
+      const container = document.getElementById('ep-maplibre-gl');
+      if (container && window.maplibregl) {
         try {
-          const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
+          const globeStyle = {
+            version: 8,
+            projection: { type: 'globe' },
+            sky: {
+              'sky-color': '#06101e',
+              'sky-horizon-blend': 0.36,
+              'horizon-color': '#38bdf8',
+              'horizon-fog-blend': 0.52,
+              'fog-color': '#0b1d33',
+              'fog-ground-blend': 0.42,
+              'atmosphere-blend': ['interpolate', ['linear'], ['zoom'], 0, 0.88, 5.5, 0.48, 8.5, 0.0]
+            },
+            sources: {
+              'esri-imagery': {
+                type: 'raster',
+                tiles: ['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'],
+                tileSize: 256,
+                maxzoom: 18,
+                attribution: 'Esri World Imagery'
+              },
+              'esri-trans': {
+                type: 'raster',
+                tiles: ['https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Transportation/MapServer/tile/{z}/{y}/{x}'],
+                tileSize: 256,
+                maxzoom: 18
+              },
+              'esri-labels': {
+                type: 'raster',
+                tiles: ['https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}'],
+                tileSize: 256,
+                maxzoom: 18
+              },
+              'esri-topo': {
+                type: 'raster',
+                tiles: ['https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}'],
+                tileSize: 256,
+                maxzoom: 18,
+                attribution: 'Esri World Topo'
+              },
+              'ep-corridors': {
+                type: 'geojson',
+                data: EP_CORRIDORS_GEOJSON
+              }
+            },
+            layers: [
+              { id: 'space-bg', type: 'background', paint: { 'background-color': 'rgba(4, 11, 22, 0)' } },
+              { id: 'layer-topo', type: 'raster', source: 'esri-topo', layout: { visibility: 'none' } },
+              { id: 'layer-imagery', type: 'raster', source: 'esri-imagery', paint: { 'raster-fade-duration': 150 } },
+              { id: 'layer-trans', type: 'raster', source: 'esri-trans', minzoom: 6, paint: { 'raster-opacity': 0.88, 'raster-fade-duration': 150 } },
+              { id: 'layer-labels', type: 'raster', source: 'esri-labels', minzoom: 2, paint: { 'raster-opacity': 0.94, 'raster-fade-duration': 150 } },
+              {
+                id: 'corridor-glow',
+                type: 'line',
+                source: 'ep-corridors',
+                layout: { 'line-cap': 'round', 'line-join': 'round' },
+                paint: {
+                  'line-color': ['get', 'color'],
+                  'line-width': ['interpolate', ['linear'], ['zoom'], 1.6, ['get', 'wOrbit'], 10, ['get', 'wCounty'], 15, ['get', 'wStreet']],
+                  'line-opacity': ['interpolate', ['linear'], ['zoom'], 1.6, ['get', 'opOrbit'], 8.5, 0.30, 13, 0.42],
+                  'line-blur': 3.5
+                }
+              },
+              {
+                id: 'corridor-core',
+                type: 'line',
+                source: 'ep-corridors',
+                layout: { 'line-cap': 'round', 'line-join': 'round' },
+                paint: {
+                  'line-color': ['get', 'color'],
+                  'line-width': ['interpolate', ['linear'], ['zoom'], 1.6, ['get', 'coreOrbit'], 10, 3.2, 15, 4.6],
+                  'line-opacity': ['interpolate', ['linear'], ['zoom'], 1.6, ['get', 'opCoreOrbit'], 8.5, 0.88, 15, 0.96]
+                }
+              }
+            ]
+          };
+
+          glMap = new maplibregl.Map({
+            container: container,
+            style: globeStyle,
+            center: [-98.8, 26.8],
+            zoom: ORBIT_MIN_ZOOM,
+            minZoom: 1.35,
+            maxZoom: 18,
+            pitch: 0,
+            maxPitch: 66,
+            bearing: 0,
+            attributionControl: { compact: true },
+            dragRotate: true,
+            touchZoomRotate: true,
+            touchPitch: true,
+            cooperativeGestures: false,
+            fadeDuration: 120
+          });
+
+          let glTilesReady = false;
+          const hideFrame0Underlay = () => {
+            if (glTilesReady) return;
+            glTilesReady = true;
+            const uStage = document.getElementById('earth-3d-stage');
+            if (uStage) {
+              uStage.style.opacity = '0';
+              uStage.style.pointerEvents = 'none';
+              setTimeout(() => uStage.classList.add('hidden'), 360);
+            }
+          };
+          glMap.on('load', hideFrame0Underlay);
+          glMap.on('style.load', () => {
+            try { glMap.setProjection({ type: 'globe' }); } catch (err) {}
+          });
+
+          // Stop idle orbital spin immediately on any user touch/mouse/wheel interaction
+          ['mousedown', 'touchstart', 'wheel', 'dragstart'].forEach(ev => {
+            container.addEventListener(ev, () => { orbitalAutoSpin = false; }, { passive: true });
+          });
+
+          // 1-Thumb 3D Turn & Pitch Gesture Handler when `🔄 3D Turn` is active!
+          let orbitPtrId = null;
+          let lastOX = 0;
+          let lastOY = 0;
+          container.addEventListener('pointerdown', (e) => {
+            if (!dragOrbitMode || !glMap) return;
+            if (e.target && e.target.closest && e.target.closest('.twf-gl-marker-wrap')) return;
+            orbitalAutoSpin = false;
+            orbitPtrId = e.pointerId;
+            lastOX = e.clientX;
+            lastOY = e.clientY;
+            try { container.setPointerCapture(e.pointerId); } catch (err) {}
+          });
+          container.addEventListener('pointermove', (e) => {
+            if (!dragOrbitMode || orbitPtrId !== e.pointerId || !glMap) return;
+            const dx = e.clientX - lastOX;
+            const dy = e.clientY - lastOY;
+            lastOX = e.clientX;
+            lastOY = e.clientY;
+            const nextBearing = glMap.getBearing() - dx * 0.45;
+            const nextPitch = Math.max(0, Math.min(65, glMap.getPitch() - dy * 0.35));
+            if (glMap.getZoom() >= 6.0) preferredStreetPitch = nextPitch;
+            glMap.jumpTo({ bearing: nextBearing, pitch: nextPitch });
+          });
+          const endOrbitPtr = (e) => {
+            if (orbitPtrId === e.pointerId) orbitPtrId = null;
+          };
+          container.addEventListener('pointerup', endOrbitPtr);
+          container.addEventListener('pointercancel', endOrbitPtr);
+
+          // Clickable Vector Corridors
+          glMap.on('click', 'corridor-core', (e) => {
+            const feat = e.features && e.features[0];
+            const cid = feat && feat.properties && feat.properties.id;
+            if (cid && cid !== 'RIO') selectRealHubDirectly(cid, true);
+          });
+
+          // 4A. Orbital Eagle Pass Beacon (Shown in Deep Space / Continental View; dives smoothly to Eagle Pass on tap!)
+          glOrbitalBeaconEl = document.createElement('button');
+          glOrbitalBeaconEl.type = 'button';
+          glOrbitalBeaconEl.className = 'twf-orbital-ep-beacon';
+          glOrbitalBeaconEl.innerHTML = '<span class="twf-orbital-pulse-dot"></span><span class="twf-beacon-txt">EAGLE PASS &amp; RIO GRANDE • TAP TO DIVE →</span>';
+          glOrbitalBeaconEl.addEventListener('click', (e) => {
+            e.stopPropagation();
+            orbitalAutoSpin = false;
+            glMap.flyTo({
+              center: EP_CENTER_LNG_LAT,
+              zoom: 13.5,
+              pitch: preferredStreetPitch,
+              bearing: -12,
+              duration: 1550,
+              essential: true
+            });
+          });
+          new maplibregl.Marker({ element: glOrbitalBeaconEl, anchor: 'bottom' })
+            .setLngLat(EP_CENTER_LNG_LAT)
+            .addTo(glMap);
+
+          // 4B. 11 Upright Numbered Hub Pins (Automatically appear as you glide below regional altitude z >= 6.8)
+          EP_REAL_HUBS.forEach(h => {
+            const wrap = document.createElement('div');
+            wrap.className = 'twf-gl-marker-wrap';
+            wrap.style.display = 'none';
+            const pin = document.createElement('div');
+            pin.id = 'pin-dom-' + h.id;
+            pin.className = 'twf-hub-pin' + (h.id === activeMapHubId ? ' twf-hub-pin-active' : '');
+            pin.style.width = '30px';
+            pin.style.height = '30px';
+            pin.textContent = h.shortNum;
+            wrap.appendChild(pin);
+            wrap.addEventListener('click', (e) => {
+              e.stopPropagation();
+              selectRealHubDirectly(h.id, true);
+            });
+            const mk = new maplibregl.Marker({ element: wrap, anchor: 'center' })
+              .setLngLat([h.lon, h.lat])
+              .addTo(glMap);
+            glHubMarkers[h.id] = { marker: mk, wrap, pin };
+          });
+
+          // 4C. 3 EPISD Phase-1A "Bring Down the Light" School Anchor Sub-Pins (SAC, C.C. Winn, EPHS)
+          EPISD_ANCHOR_SCHOOLS.forEach(sc => {
+            const wrap = document.createElement('div');
+            wrap.className = 'twf-gl-marker-wrap';
+            wrap.style.display = 'none';
+            const pill = document.createElement('div');
+            pill.className = 'twf-episd-subpin';
+            pill.textContent = sc.badge;
+            wrap.appendChild(pill);
+            wrap.addEventListener('click', (e) => {
+              e.stopPropagation();
+              selectEpisdSchoolAnchor(sc.subId);
+            });
+            const mk = new maplibregl.Marker({ element: wrap, anchor: 'center' })
+              .setLngLat([sc.lon, sc.lat])
+              .addTo(glMap);
+            glSchoolMarkers[sc.subId] = { marker: mk, wrap, pill };
+          });
+
+          // Live 60-120 FPS Camera Sync (Zoom, Pitch, Bearing -> Slider, Compass & Altitude HUD)
+          glMap.on('move', updateTelemetryAndControlsFromCamera);
+          glMap.on('zoom', updateTelemetryAndControlsFromCamera);
+          glMap.on('rotate', updateTelemetryAndControlsFromCamera);
+          glMap.on('pitch', updateTelemetryAndControlsFromCamera);
+
+          // Gentle Idle 3D Earth Spin in Deep Space (pauses automatically the instant you touch or zoom!)
+          let spinDir = 1;
+          function animateOrbitalSpin() {
+            if (glMap && orbitalAutoSpin && glMap.getZoom() < 3.2) {
+              const c = glMap.getCenter();
+              // Gentle oscillation keeping North America & Eagle Pass prominently facing the viewer!
+              if (c.lng > -74) spinDir = -1;
+              else if (c.lng < -122) spinDir = 1;
+              glMap.setCenter([c.lng + spinDir * 0.035, c.lat]);
+            }
+            requestAnimationFrame(animateOrbitalSpin);
+          }
+          requestAnimationFrame(animateOrbitalSpin);
+          window.addEventListener('resize', () => { if (glMap) glMap.resize(); });
+        } catch (err) {
+          console.warn('MapLibre GL fallback notice:', err);
+        }
+      }
+
+      // 5. Instant Frame-0 Three.js 3D Earth Underlay (Eliminates any dark loading frame & powers offline/headless previews!)
+      (function initFrame0ThreeGlobeUnderlay() {
+        const uStage = document.getElementById('earth-3d-stage');
+        const canvas = document.getElementById('twf-horizon-canvas');
+        const fPin = document.getElementById('webgl-floating-pin');
+        if (!uStage || !canvas || !window.THREE) return;
+        if (fPin) {
+          fPin.addEventListener('click', () => {
+            if (glMap) {
+              uStage.style.opacity = '0';
+              uStage.style.pointerEvents = 'none';
+              glMap.flyTo({ center: EP_CENTER_LNG_LAT, zoom: 13.5, pitch: preferredStreetPitch, bearing: -12, duration: 1350, essential: true });
+            }
+          });
+        }
+        try {
+          const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
           renderer.setClearColor(0x000000, 0);
           renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-
           const scene = new THREE.Scene();
-          const camera = new THREE.PerspectiveCamera(38, 1.45, 0.02, 120);
-          camera.position.set(0, 0.12, 3.45);
+          const rect = uStage.getBoundingClientRect();
+          const w = Math.max(320, rect.width || 640);
+          const h = Math.max(320, rect.height || 455);
+          renderer.setSize(w, h, false);
+          const camera = new THREE.PerspectiveCamera(38, w / h, 0.1, 100);
+          camera.position.set(0, 0.08, 3.25);
 
-          scene.add(new THREE.AmbientLight(0xffffff, 0.94));
-          const keyLight = new THREE.DirectionalLight(0xfff3c4, 1.32);
-          keyLight.position.set(4, 5, 5);
-          scene.add(keyLight);
-          const fillLight = new THREE.DirectionalLight(0x38bdf8, 0.72);
-          fillLight.position.set(-4, -2, 3);
-          scene.add(fillLight);
+          scene.add(new THREE.AmbientLight(0xffffff, 0.95));
+          const sun = new THREE.DirectionalLight(0xfff3c4, 1.35);
+          sun.position.set(4, 5, 5);
+          scene.add(sun);
+          const rim = new THREE.DirectionalLight(0x38bdf8, 0.85);
+          rim.position.set(-4, -2, 3);
+          scene.add(rim);
 
-          const starPos = [];
-          const starCols = [];
-          for (let i = 0; i < 240; i++) {
-            const sr = 6.5 + (i % 11) * 0.65;
-            const sa = i * 2.39996;
-            const sb = Math.acos(1 - 2 * ((i + 0.5) / 240));
-            starPos.push(sr * Math.sin(sb) * Math.cos(sa), sr * Math.cos(sb), -Math.abs(sr * Math.sin(sb) * Math.sin(sa)) - 1.2);
-            if (i % 4 === 0) starCols.push(0.96, 0.83, 0.42);
-            else starCols.push(0.82, 0.90, 0.99);
-          }
-          const starGeo = new THREE.BufferGeometry();
-          starGeo.setAttribute('position', new THREE.Float32BufferAttribute(starPos, 3));
-          starGeo.setAttribute('color', new THREE.Float32BufferAttribute(starCols, 3));
-          const starMat = new THREE.PointsMaterial({ size: 0.045, vertexColors: true, transparent: true, opacity: 0.55 });
-          scene.add(new THREE.Points(starGeo, starMat));
-
-          const globeGroup = new THREE.Group();
-          scene.add(globeGroup);
-
-          const R = 0.96;
-          const sphereMat = new THREE.MeshPhongMaterial({
-            color: 0x132338,
-            emissive: 0x07111e,
-            specular: 0x264060,
-            shininess: 14,
-            transparent: true,
-            opacity: 0.99
-          });
-          globeGroup.add(new THREE.Mesh(new THREE.SphereGeometry(R, 72, 72), sphereMat));
-
-          const atmoHaloMat = new THREE.MeshBasicMaterial({
-            color: 0x38bdf8,
-            side: THREE.BackSide,
-            transparent: true,
-            opacity: 0.22
-          });
-          globeGroup.add(new THREE.Mesh(new THREE.SphereGeometry(R * 1.055, 64, 64), atmoHaloMat));
-
-          const gridWireMat = new THREE.MeshBasicMaterial({ color: 0xcbd5e1, wireframe: true, transparent: true, opacity: 0.12 });
-          globeGroup.add(new THREE.Mesh(new THREE.SphereGeometry(R * 1.0015, 36, 24), gridWireMat));
-
-          const bezelRingMat = new THREE.MeshBasicMaterial({ color: 0xd4af37, side: THREE.DoubleSide, transparent: true, opacity: 0.58 });
-          const bezelRing = new THREE.Mesh(new THREE.RingGeometry(R * 1.19, R * 1.206, 96), bezelRingMat);
-          bezelRing.rotation.x = Math.PI * 0.42;
-          bezelRing.rotation.y = 0.22;
-          globeGroup.add(bezelRing);
-
-          const bezelRing2Mat = new THREE.MeshBasicMaterial({ color: 0x94a3b8, side: THREE.DoubleSide, transparent: true, opacity: 0.34 });
-          const bezelRing2 = new THREE.Mesh(new THREE.RingGeometry(R * 1.26, R * 1.268, 96), bezelRing2Mat);
-          bezelRing2.rotation.x = -Math.PI * 0.36;
-          bezelRing2.rotation.z = 0.4;
-          globeGroup.add(bezelRing2);
-
-          const landPositions = [];
-          const landColors = [];
-          const SAMPLES = 5400;
-          const goldenAngle = Math.PI * (3 - Math.sqrt(5));
-          for (let i = 0; i < SAMPLES; i++) {
-            const y = 1 - (i / (SAMPLES - 1)) * 2;
-            const rad = Math.sqrt(1 - y * y);
-            const theta = goldenAngle * i;
-            const latDeg = Math.asin(y) * (180 / Math.PI);
-            const lonDeg = ((Math.atan2(Math.sin(theta) * rad, -Math.cos(theta) * rad) * 180 / Math.PI) + 540) % 360 - 180;
-            if (isEarthLand(latDeg, lonDeg)) {
-              const v = latLonToVec3(latDeg, lonDeg, R * 1.005);
-              landPositions.push(v.x, v.y, v.z);
-              const distEp = Math.hypot(latDeg - 28.71, lonDeg - (-100.50));
-              if (distEp < 3.2) landColors.push(0.98, 0.84, 0.36);
-              else if (distEp < 8.0) landColors.push(0.72, 0.85, 0.78);
-              else landColors.push(0.86, 0.90, 0.96);
-            }
-          }
-          const landGeo = new THREE.BufferGeometry();
-          landGeo.setAttribute('position', new THREE.Float32BufferAttribute(landPositions, 3));
-          landGeo.setAttribute('color', new THREE.Float32BufferAttribute(landColors, 3));
-          const globalLandMat = new THREE.PointsMaterial({ size: 0.026, vertexColors: true, transparent: true, opacity: 0.95 });
-          globeGroup.add(new THREE.Points(landGeo, globalLandMat));
-
-          const regPos = [];
-          const regCol = [];
-          for (let la = 25.0; la <= 32.5; la += 0.16) {
-            for (let lo = -105.0; lo <= -96.2; lo += 0.16) {
-              const gulfCoastLon = -97.4 + Math.max(0, la - 26.0) * 0.42;
-              if (lo > gulfCoastLon && la < 29.6) continue;
-              const v = latLonToVec3(la, lo, R * 1.0035);
-              regPos.push(v.x, v.y, v.z);
-              const dEp = Math.hypot(la - 28.71, lo - (-100.50));
-              if (dEp < 0.85) regCol.push(0.99, 0.86, 0.42);
-              else if (dEp < 2.2) regCol.push(0.35, 0.76, 0.68);
-              else regCol.push(0.55, 0.68, 0.82);
-            }
-          }
-          const regGeo = new THREE.BufferGeometry();
-          regGeo.setAttribute('position', new THREE.Float32BufferAttribute(regPos, 3));
-          regGeo.setAttribute('color', new THREE.Float32BufferAttribute(regCol, 3));
-          const regMat = new THREE.PointsMaterial({ size: 0.009, vertexColors: true, transparent: true, opacity: 0.0 });
-          globeGroup.add(new THREE.Points(regGeo, regMat));
-
-          const rioGlobePts = RIO_GRANDE_GLOBE_LATLON.map(([la, lo]) => {
-            const v = latLonToVec3(la, lo, R * 1.008);
-            return new THREE.Vector3(v.x, v.y, v.z);
-          });
-          globeGroup.add(new THREE.Mesh(
-            new THREE.TubeGeometry(new THREE.CatmullRomCurve3(rioGlobePts), 96, 0.008, 8, false),
-            new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.96 })
+          const g = new THREE.Group();
+          scene.add(g);
+          const R = 1.02;
+          g.add(new THREE.Mesh(
+            new THREE.SphereGeometry(R, 56, 56),
+            new THREE.MeshPhongMaterial({ color: 0x102a4c, emissive: 0x061326, specular: 0x38bdf8, shininess: 16 })
+          ));
+          // Atmospheric halo ring
+          g.add(new THREE.Mesh(
+            new THREE.RingGeometry(R * 1.01, R * 1.085, 96),
+            new THREE.MeshBasicMaterial({ color: 0x38bdf8, side: THREE.DoubleSide, transparent: true, opacity: 0.28 })
           ));
 
-          const hwy3DPaths = [
-            [[29.36, -100.90], [29.02, -100.63], [28.85, -100.53], [28.71, -100.495], [28.705, -100.34]],
-            [[28.7055, -100.5113], [28.726, -100.446], [28.92, -99.85], [29.42, -98.49]],
-            [[28.705, -100.492], [28.657, -100.425], [28.512, -100.311], [27.51, -99.50]]
-          ];
-          const hwy3DMat = new THREE.LineBasicMaterial({ color: 0xfde68a, transparent: true, opacity: 0.0 });
-          hwy3DPaths.forEach(coords => {
-            const pts = coords.map(([la, lo]) => {
-              const v = latLonToVec3(la, lo, R * 1.007);
-              return new THREE.Vector3(v.x, v.y, v.z);
-            });
-            globeGroup.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), hwy3DMat));
-          });
-
-          const hubBeacons3D = [];
-          EP_REAL_HUBS.forEach(h => {
-            const hv = latLonToVec3(h.lat, h.lon, R * 1.009);
-            const bm = new THREE.Mesh(
-              new THREE.SphereGeometry(0.0075, 10, 10),
-              new THREE.MeshBasicMaterial({ color: h.id === activeMapHubId ? 0xfef08a : 0x34d399, transparent: true, opacity: 0.95 })
-            );
-            bm.position.set(hv.x, hv.y, hv.z);
-            globeGroup.add(bm);
-            hubBeacons3D.push({ id: h.id, mesh: bm });
-          });
-
-          const epVec = latLonToVec3(28.7105, -100.4950, R * 1.012);
-          const epAnchor3D = new THREE.Vector3(epVec.x, epVec.y, epVec.z);
-          const epBeacon = new THREE.Mesh(
-            new THREE.SphereGeometry(0.026, 16, 16),
-            new THREE.MeshBasicMaterial({ color: 0xfde047, transparent: true, opacity: 0.95 })
-          );
-          epBeacon.position.copy(epAnchor3D);
-          globeGroup.add(epBeacon);
-
-          const epHalo = new THREE.Mesh(
-            new THREE.RingGeometry(0.042, 0.068, 40),
-            new THREE.MeshBasicMaterial({ color: 0xfacc15, side: THREE.DoubleSide, transparent: true, opacity: 0.85 })
-          );
-          epHalo.position.copy(epAnchor3D);
-          epHalo.lookAt(epAnchor3D.clone().multiplyScalar(2));
-          globeGroup.add(epHalo);
-
-          const epOuterRing = new THREE.Mesh(
-            new THREE.RingGeometry(0.095, 0.104, 48),
-            new THREE.MeshBasicMaterial({ color: 0x38bdf8, side: THREE.DoubleSide, transparent: true, opacity: 0.45 })
-          );
-          epOuterRing.position.copy(epAnchor3D);
-          epOuterRing.lookAt(epAnchor3D.clone().multiplyScalar(2));
-          globeGroup.add(epOuterRing);
-
-          const arcMats = [];
-          [[30.27, -97.74], [38.91, -77.04], [29.42, -98.49], [29.76, -95.37], [25.69, -100.32]].forEach(([la, lo]) => {
-            const sv = latLonToVec3(la, lo, R * 1.011);
-            const start = new THREE.Vector3(sv.x, sv.y, sv.z);
-            const mid = start.clone().add(epAnchor3D).multiplyScalar(0.5);
-            mid.normalize().multiplyScalar(R + 0.08 + start.distanceTo(epAnchor3D) * 0.25);
-            const curve = new THREE.QuadraticBezierCurve3(start, mid, epAnchor3D);
-            const lMat = new THREE.LineBasicMaterial({ color: 0xf5d061, transparent: true, opacity: 0.78 });
-            arcMats.push(lMat);
-            globeGroup.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(curve.getPoints(32)), lMat));
-          });
-
-          function resizeThree() {
-            const parent = canvas.parentElement;
-            if (!parent) return;
-            const rect = parent.getBoundingClientRect();
-            const w = Math.max(280, rect.width);
-            const h = Math.max(260, rect.height);
-            renderer.setSize(w, h, false);
-            camera.aspect = w / h;
-            camera.updateProjectionMatrix();
+          function isLandFast(lat, lon) {
+            if (lat >= 25 && lat <= 68 && lon >= -162 && lon <= -56) {
+              if (lat < 30.2 && lon > -97.5 && lon < -82.0) return false;
+              return lon >= (-124 - Math.max(0, lat - 48) * 1.3) && lon <= (-75 + (lat - 35) * 0.5);
+            }
+            if (lat >= 14 && lat <= 32 && lon >= (-115 + (32 - lat) * 1.1) && lon <= (-97 + (26 - lat) * 0.45)) return true;
+            if (lat >= -54 && lat <= 12 && lon >= -80 && lon <= -35) return true;
+            if (lat >= 36 && lat <= 70 && lon >= -10 && lon <= 142) return true;
+            if (lat >= -34 && lat <= 36 && lon >= -17 && lon <= 50) return !(lat < 5 && lon < 8);
+            return false;
           }
-          resizeThree();
-          window.addEventListener('resize', () => {
-            resizeThree();
-            if (epLeafletMap) epLeafletMap.invalidateSize();
-          });
-
-          let clockT = 0;
-          let lastLeafletSyncU = -1;
-          let lastSurfaceState = false;
-          const projVec = new THREE.Vector3();
-
-          function animateThree() {
-            clockT += 0.016;
-
-            const diffU = targetZoomU - currentZoomU;
-            if (Math.abs(diffU) > 0.0004) {
-              currentZoomU += diffU * 0.16;
-            } else {
-              currentZoomU = targetZoomU;
-            }
-            const u = currentZoomU;
-
-            // Update 360° Bearing & 3D Pitch Transform every frame
-            apply3DRigTransform(u);
-
-            if (altHud) {
-              altHud.textContent = formatAltitudeHud(u, state.lang === 'es');
-            }
-
-            const activeHub = getActiveRealHub();
-            const hv = latLonToVec3(activeHub.lat, activeHub.lon, 1.0);
-            const lockRotY = Math.atan2(-hv.x, hv.z);
-            const lockRotX = activeHub.lat * (Math.PI / 180);
-
-            if (u < 0.025) {
-              if (autoSpin && !dragging) rotY += 0.0018;
-              else if (!dragging) { rotY += velY; velY *= 0.94; }
-            } else if (!dragging) {
-              const lockStrength = Math.min(1, u * 3.2) * 0.14;
-              rotY += shortestAngleDelta(rotY, lockRotY) * lockStrength;
-              rotX += (lockRotX - rotX) * lockStrength;
-            }
-
-            const diveT = Math.min(1, u / 0.74);
-            const camZ = (R + 0.095) + (3.45 - (R + 0.095)) * Math.pow(1 - diveT, 2.05);
-            const camY = 0.12 * Math.pow(1 - diveT, 2.2);
-            const newFov = 38 - 17 * Math.pow(diveT, 1.25);
-            camera.position.set(0, camY, camZ);
-            if (Math.abs(camera.fov - newFov) > 0.02) {
-              camera.fov = newFov;
-              camera.updateProjectionMatrix();
-            }
-
-            const floatAmp = 0.032 * Math.max(0, 1 - u * 3.0);
-            globeGroup.position.y = Math.sin(clockT * 1.45) * floatAmp;
-            globeGroup.rotation.y = rotY;
-            globeGroup.rotation.x = rotX;
-            bezelRing.rotation.z = clockT * 0.22;
-            bezelRing2.rotation.y = -clockT * 0.16;
-
-            const ringFade = Math.max(0, 1 - u * 2.1);
-            bezelRingMat.opacity = 0.58 * ringFade;
-            bezelRing2Mat.opacity = 0.34 * ringFade;
-            starMat.opacity = 0.55 * Math.max(0, 1 - u * 1.8);
-            arcMats.forEach(m => { m.opacity = 0.78 * Math.max(0, 1 - u * 2.4); });
-            if (levShadow) levShadow.style.opacity = String(Math.max(0, 1 - u * 2.4));
-
-            const midApproach = Math.max(0, Math.min(1, (u - 0.10) / 0.35));
-            regMat.opacity = 0.90 * midApproach;
-            hwy3DMat.opacity = 0.72 * midApproach;
-            globalLandMat.size = 0.026 * (1 - 0.55 * diveT);
-
-            const beaconScale = Math.max(0.18, 1 - 0.82 * diveT);
-            epBeacon.scale.setScalar(beaconScale);
-            const sPulse = (1 + Math.sin(clockT * 3.5) * 0.18) * beaconScale;
-            epHalo.scale.set(sPulse, sPulse, 1);
-            epOuterRing.scale.setScalar(beaconScale * (1 + diveT * 0.5));
-            hubBeacons3D.forEach(hb => {
-              const isAct = hb.id === activeMapHubId;
-              hb.mesh.scale.setScalar((isAct ? 1.35 : 0.85) * Math.max(0.28, 1 - 0.65 * diveT));
-            });
-
-            const globeAlpha = u <= 0.48 ? 1 : Math.max(0, 1 - (u - 0.48) / 0.24);
-            const mapAlpha = u <= 0.42 ? 0 : Math.min(1, (u - 0.42) / 0.24);
-            const veilPeak = Math.exp(-Math.pow((u - 0.59) / 0.10, 2)) * 0.88;
-
-            if (earthDiv) {
-              earthDiv.style.opacity = globeAlpha.toFixed(3);
-              const opticalPush = 1 + Math.max(0, u - 0.46) * 0.75;
-              earthDiv.style.transform = `scale(${opticalPush.toFixed(3)})`;
-              earthDiv.style.pointerEvents = u < 0.64 ? 'auto' : 'none';
-            }
-            if (mapDiv) {
-              mapDiv.style.opacity = mapAlpha.toFixed(3);
-              mapDiv.style.pointerEvents = u >= 0.64 ? 'auto' : 'none';
-            }
-            if (atmoVeil) atmoVeil.style.opacity = veilPeak.toFixed(3);
-            if (reticleHud) {
-              const retAlpha = (u > 0.08 && u < 0.74) ? Math.sin(Math.min(1, (u - 0.08) / 0.66) * Math.PI) * 0.85 : 0;
-              reticleHud.style.opacity = retAlpha.toFixed(3);
-            }
-            const showHuds = u >= 0.66 ? '1' : '0';
-            if (mapTopHud) mapTopHud.style.opacity = showHuds;
-            if (mapOrbitHud) mapOrbitHud.style.opacity = showHuds;
-            if (mapLegendHud) mapLegendHud.style.opacity = showHuds;
-            if (viewportEl) viewportEl.classList.toggle('is-surface-engaged', u >= 0.44);
-
-            // Continuously drive fractional Leaflet zoom (preserving user's panned center if they panned!)
-            if (epLeafletMap && u >= 0.40 && Math.abs(u - lastLeafletSyncU) > 0.001) {
-              if (Math.abs(diffU) > 0.0004 || flyAnimFrame || u < 0.70) {
-                isSyncingFromSlider = true;
-                const lz = leafletZoomForU(u);
-                if (userPannedSurface && u >= 0.66) {
-                  epLeafletMap.setZoom(lz, { animate: false });
-                } else {
-                  epLeafletMap.setView([activeHub.lat, activeHub.lon], lz, { animate: false });
-                }
-                isSyncingFromSlider = false;
-              }
-              lastLeafletSyncU = u;
-            }
-
-            const surfaceNow = u >= 0.64;
-            if (surfaceNow !== lastSurfaceState) {
-              lastSurfaceState = surfaceNow;
-              isRealMapOpen = surfaceNow;
-              if (surfaceNow && epLeafletMap) {
-                epLeafletMap.invalidateSize();
-                updateLeafletPinHighlights();
-              } else {
-                hideUnSkewed3DHubCard();
-              }
-              syncHeroEditorialAndLens();
-            }
-
-            if (pinBtn) {
-              if (u < 0.30) {
-                projVec.copy(epAnchor3D).applyMatrix4(globeGroup.matrixWorld);
-                const front = projVec.z > 0.12;
-                projVec.project(camera);
-                const rect = canvas.getBoundingClientRect();
-                if (front && rect.width > 0) {
-                  const sx = (projVec.x * 0.5 + 0.5) * rect.width;
-                  const sy = (-projVec.y * 0.5 + 0.5) * rect.height;
-                  pinBtn.style.opacity = String((1 - u / 0.30).toFixed(2));
-                  pinBtn.style.pointerEvents = u < 0.22 ? 'auto' : 'none';
-                  pinBtn.style.left = Math.min(rect.width - 145, Math.max(145, sx)) + 'px';
-                  pinBtn.style.top = Math.min(rect.height - 36, Math.max(44, sy)) + 'px';
-                } else {
-                  pinBtn.style.opacity = '0.18';
-                }
-              } else {
-                pinBtn.style.opacity = '0';
-                pinBtn.style.pointerEvents = 'none';
-              }
-            }
-
-            if (globeAlpha > 0.002) {
-              renderer.render(scene, camera);
-            }
-            requestAnimationFrame(animateThree);
+          function llVec(la, lo, rad) {
+            const p = (90 - la) * Math.PI / 180, t = (lo + 180) * Math.PI / 180;
+            return [-rad * Math.sin(p) * Math.cos(t), rad * Math.cos(p), rad * Math.sin(p) * Math.sin(t)];
           }
+          const pts = [], cols = [];
+          const N = 4200, ga = Math.PI * (3 - Math.sqrt(5));
+          for (let i = 0; i < N; i++) {
+            const y = 1 - (i / (N - 1)) * 2, rr = Math.sqrt(1 - y * y), th = ga * i;
+            const la = Math.asin(y) * 180 / Math.PI;
+            const lo = ((Math.atan2(Math.sin(th) * rr, -Math.cos(th) * rr) * 180 / Math.PI) + 540) % 360 - 180;
+            if (isLandFast(la, lo)) {
+              const v = llVec(la, lo, R * 1.008);
+              pts.push(v[0], v[1], v[2]);
+              if (Math.hypot(la - 28.71, lo + 100.48) < 6.8) cols.push(0.98, 0.82, 0.32);
+              else cols.push(0.32, 0.72, 0.56);
+            }
+          }
+          const lg = new THREE.BufferGeometry();
+          lg.setAttribute('position', new THREE.Float32BufferAttribute(pts, 3));
+          lg.setAttribute('color', new THREE.Float32BufferAttribute(cols, 3));
+          g.add(new THREE.Points(lg, new THREE.PointsMaterial({ size: 0.032, vertexColors: true, transparent: true, opacity: 0.96 })));
 
-          syncHeroEditorialAndLens();
-          requestAnimationFrame(animateThree);
-        } catch (err) {
-          syncHeroEditorialAndLens();
-        }
-      } else {
-        syncHeroEditorialAndLens();
-      }
+          g.rotation.y = 0.19;
+          g.rotation.x = 0.34;
+          renderer.render(scene, camera);
+
+          function spinUnderlay() {
+            if (uStage.classList.contains('hidden') || uStage.style.opacity === '0') return;
+            g.rotation.y += 0.0015;
+            renderer.render(scene, camera);
+            requestAnimationFrame(spinUnderlay);
+          }
+          requestAnimationFrame(spinUnderlay);
+        } catch (err) {}
+      })();
+
+      syncHeroEditorialAndLens();
     })();
 
   </script>
