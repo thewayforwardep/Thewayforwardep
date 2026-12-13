@@ -662,18 +662,19 @@
     @media (prefers-reduced-motion: reduce) {
       .twf-cad-ticker-track { animation: none; }
     }
-    /* === v18.2 CONTINUOUS 3D ORBITAL-TO-STREET EARTH DESCENT ENGINE (HOROLOGICAL TELEMETRY) === */
+    /* === v18.3 CONTINUOUS 3D ORBITAL-TO-STREET + 360° FREE-TURN & 56° 3D TILT ENGINE === */
     #twf-orbital-viewport {
-      height: 430px;
+      height: 435px;
       width: 100%;
       border-radius: 28px;
       overflow: hidden;
       position: relative;
       isolation: isolate;
-      transition: box-shadow 0.4s ease, background-color 0.4s ease;
+      transition: box-shadow 0.4s ease;
     }
     #twf-orbital-viewport.is-surface-engaged {
-      box-shadow: 0 28px 64px -20px rgba(15, 23, 42, 0.48), 0 0 0 1.5px rgba(212, 175, 55, 0.55);
+      box-shadow: 0 28px 64px -20px rgba(15, 23, 42, 0.52), 0 0 0 1.5px rgba(212, 175, 55, 0.58);
+      background: #071320;
     }
     #earth-3d-stage {
       position: absolute;
@@ -687,17 +688,49 @@
     #ep-real-map-stage {
       position: absolute;
       inset: 0;
-      height: 430px;
+      height: 435px;
       width: 100%;
       border-radius: 28px;
       overflow: hidden;
       z-index: 6;
-      will-change: opacity, transform;
+      perspective: 920px;
+      perspective-origin: 50% 44%;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+      cursor: grab;
+      background: radial-gradient(circle at 50% 35%, #0f2942 0%, #071320 75%);
+      will-change: opacity;
+    }
+    #ep-real-map-stage:active {
+      cursor: grabbing;
+    }
+    /* Oversized 192% 3D Terrain Plane so 360° heading turn + 56° 3D drone tilt NEVER show empty corners! */
+    #ep-leaflet-3d-rig {
+      position: absolute;
+      left: -46%;
+      top: -46%;
+      width: 192%;
+      height: 192%;
+      transform-origin: 50% 50%;
+      transform-style: preserve-3d;
+      will-change: transform;
     }
     #ep-leaflet-map {
-      height: 430px;
+      height: 100%;
       width: 100%;
       background: radial-gradient(circle at 50% 50%, #0e2439 0%, #091829 62%, #050d17 100%);
+    }
+    /* Atmospheric Horizon Sky Mist when tilted in 3D Flyover */
+    #ep-3d-horizon-sky {
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 105px;
+      z-index: 20;
+      pointer-events: none;
+      opacity: 0;
+      background: linear-gradient(180deg, rgba(12, 29, 49, 0.86) 0%, rgba(56, 189, 248, 0.22) 48%, rgba(245, 208, 97, 0.06) 76%, transparent 100%);
+      transition: opacity 0.18s ease;
     }
     #orbital-atmo-veil {
       position: absolute;
@@ -705,8 +738,7 @@
       z-index: 16;
       pointer-events: none;
       opacity: 0;
-      background:
-        radial-gradient(circle at 50% 50%, rgba(255, 251, 235, 0.55) 0%, rgba(186, 230, 253, 0.34) 36%, rgba(14, 165, 233, 0.08) 68%, transparent 100%);
+      background: radial-gradient(circle at 50% 50%, rgba(255, 251, 235, 0.58) 0%, rgba(186, 230, 253, 0.36) 38%, rgba(14, 165, 233, 0.08) 68%, transparent 100%);
       mix-blend-mode: screen;
       will-change: opacity;
     }
@@ -728,6 +760,9 @@
       box-shadow: 0 0 24px rgba(56, 189, 248, 0.18);
     }
     .twf-map-place-lbl {
+      display: inline-block;
+      transform: rotateZ(var(--map-counter-rot, 0deg));
+      transform-origin: center center;
       font-family: "Plus Jakarta Sans", sans-serif;
       font-size: 10.5px;
       font-weight: 800;
@@ -737,6 +772,9 @@
       pointer-events: none;
     }
     .twf-map-hwy-shield {
+      display: inline-block;
+      transform: rotateZ(var(--map-counter-rot, 0deg));
+      transform-origin: center center;
       font-family: "JetBrains Mono", monospace;
       font-size: 9px;
       font-weight: 800;
@@ -765,15 +803,18 @@
       border: 2px solid #E5B842;
       box-shadow: 0 4px 14px rgba(0, 0, 0, 0.55);
     }
+    .twf-hub-pin {
+      transform: rotateZ(var(--map-counter-rot, 0deg));
+    }
     .twf-hub-pin:hover {
-      transform: scale(1.16);
+      transform: rotateZ(var(--map-counter-rot, 0deg)) scale(1.16);
     }
     .twf-hub-pin-active {
       background: linear-gradient(135deg, #FFFBEB 0%, #F5D061 48%, #D4A72C 100%) !important;
       color: #0F172A !important;
       border: 2.5px solid #FFFFFF !important;
-      box-shadow: 0 0 0 6px rgba(232, 199, 102, 0.38), 0 8px 20px rgba(0, 0, 0, 0.6) !important;
-      transform: scale(1.22);
+      box-shadow: 0 0 0 6px rgba(232, 199, 102, 0.42), 0 8px 20px rgba(0, 0, 0, 0.65) !important;
+      transform: rotateZ(var(--map-counter-rot, 0deg)) scale(1.24) !important;
       z-index: 900 !important;
     }
     .leaflet-popup-content-wrapper {
@@ -993,10 +1034,10 @@
             </div>
           </div>
 
-          <!-- UNIFIED CONTINUOUS 3D ORBITAL-TO-STREET VIEWPORT (Space -> Stratosphere Cloud Veil -> Fractional Aerial Satellite -> Street ROW) -->
+          <!-- UNIFIED CONTINUOUS 3D ORBITAL-TO-STREET + 360° ROTATABLE / TILTABLE VIEWPORT -->
           <div id="twf-orbital-viewport">
-            <!-- Live Altitude & Telemetry Readout Pill -->
-            <div id="orbital-altitude-hud" class="absolute bottom-2.5 right-2.5 z-[25] px-2.5 py-1 text-[10px] font-mono-tech font-extrabold twf-float-pill pointer-events-none tabular-nums">
+            <!-- Live Altitude, Heading & 3D Pitch Readout Pill -->
+            <div id="orbital-altitude-hud" class="absolute bottom-2.5 right-2.5 z-[32] px-2.5 py-1 text-[10px] font-mono-tech font-extrabold twf-float-pill pointer-events-none tabular-nums">
               ALT 18,400 KM • DEEP ORBIT
             </div>
 
@@ -1007,23 +1048,26 @@
               <div class="twf-reticle-ring" style="width:54px;height:54px;border-style:solid;border-color:rgba(56,189,248,0.65);"></div>
             </div>
 
-            <!-- LAYER A (Top): Unboxed Open-Air Floating 3D Earth (Continuously dives along surface normal to Eagle Pass!) -->
+            <!-- LAYER A (Top): Unboxed Open-Air Floating 3D Earth -->
             <div id="earth-3d-stage" class="twf-webgl-shell">
               <div class="twf-levitation-shadow" id="earth-levitation-shadow"></div>
               <canvas id="twf-horizon-canvas" aria-label="Continuous 3D Orbital Earth — slide or tap Eagle Pass to dive smoothly from space down to Eagle Pass street level"></canvas>
               <button type="button" id="webgl-floating-pin" class="absolute z-20 px-3 py-1.5 text-[10.5px] font-mono-tech font-extrabold twf-float-pill hover:scale-105 cursor-pointer" style="left: 50%; top: 46%; transform: translate(-50%, -145%);">
-                ★ EAGLE PASS &amp; RIO GRANDE — TAP TO DIVE FROM ORBIT →
+                ★ EAGLE PASS &amp; RIO GRANDE — TAP TO ZOOM INTO PUBLIC MAP →
               </button>
             </div>
 
-            <!-- LAYER B (Underneath, Always Pre-Loaded): Fractional-Zoom Live Eagle Pass Aerial Satellite + Public ROW Map -->
+            <!-- LAYER B (Underneath): 360° Rotatable & 56° 3D-Tiltable Live Eagle Pass Aerial Satellite + Public ROW Stage -->
             <div id="ep-real-map-stage" style="opacity: 0; pointer-events: none;">
-              <div id="ep-leaflet-map" aria-label="Live Eagle Pass & Maverick County Public ROW, Buffer Land, and 11 Clickable Hubs Map"></div>
+              <div id="ep-3d-horizon-sky"></div>
+              <div id="ep-leaflet-3d-rig">
+                <div id="ep-leaflet-map" aria-label="3D Rotatable Live Eagle Pass & Maverick County Public ROW, Buffer Land, and 11 Clickable Hubs Map"></div>
+              </div>
 
-              <!-- Floating Map Layer & Corridor Quick-Zoom Controls Inside Map Top Bar -->
+              <!-- Top HUD: Area Presets + Basemap Switcher -->
               <div id="ep-map-top-hud" class="absolute top-2.5 left-2.5 right-2.5 z-[500] flex flex-wrap items-center justify-between gap-1.5 pointer-events-none transition-opacity duration-300" style="opacity:0;">
                 <div class="inline-flex flex-wrap items-center gap-1 p-1 twf-float-pill pointer-events-auto">
-                  <button type="button" data-ep-cam="all" class="ep-cam-btn px-2.5 py-0.5 text-[10px] font-mono-tech font-extrabold twf-hud-btn twf-hud-btn-active">All 11 Hubs</button>
+                  <button type="button" data-ep-cam="all" class="ep-cam-btn px-2 py-0.5 text-[10px] font-mono-tech font-extrabold twf-hud-btn twf-hud-btn-active">All 11 Hubs</button>
                   <button type="button" data-ep-cam="city" class="ep-cam-btn px-2 py-0.5 text-[10px] font-mono-tech twf-hud-btn">City, Lake &amp; Loop 480</button>
                   <button type="button" data-ep-cam="quemado" class="ep-cam-btn px-2 py-0.5 text-[10px] font-mono-tech twf-hud-btn">Quemado North</button>
                   <button type="button" data-ep-cam="south" class="ep-cam-btn px-2 py-0.5 text-[10px] font-mono-tech twf-hud-btn">Rosita &amp; El Indio</button>
@@ -1033,11 +1077,42 @@
                 </button>
               </div>
 
+              <!-- Right-Side 3D Camera Orbit, 360° Turn & 3D Pitch Controls (Works with 1 Thumb on iPhone OR 2-Finger Twist!) -->
+              <div id="ep-3d-orbit-controls" class="absolute right-2.5 top-14 z-[500] flex flex-col items-end gap-1.5 pointer-events-none transition-opacity duration-300" style="opacity:0;">
+                <div class="inline-flex items-center p-1 twf-float-pill gap-1 pointer-events-auto">
+                  <button type="button" id="ep-drag-pan-btn" class="px-2 py-0.5 text-[10px] font-mono-tech twf-hud-btn twf-hud-btn-active" title="1-finger drag pans map; 2-finger twist turns 360°">
+                    🖐 Pan
+                  </button>
+                  <button type="button" id="ep-drag-orbit-btn" class="px-2 py-0.5 text-[10px] font-mono-tech twf-hud-btn" title="1-finger drag spins 360° & tilts 3D camera!">
+                    🔄 3D Turn
+                  </button>
+                </div>
+                <div class="inline-flex items-center p-1 twf-float-pill gap-1 pointer-events-auto">
+                  <button type="button" id="ep-rot-left-btn" class="w-6 h-6 rounded-full flex items-center justify-center text-xs font-mono-tech font-black twf-hud-btn" aria-label="Turn Map Counter-Clockwise 35 Degrees">⟲</button>
+                  <button type="button" id="ep-compass-reset-btn" class="px-1.5 h-6 rounded-full flex items-center gap-1 text-[10px] font-mono-tech font-extrabold twf-hud-btn" title="Tap to reset North-up">
+                    <span id="ep-compass-needle" class="inline-block transition-transform duration-150" style="color:#EF4444;">▲</span><span id="ep-bearing-readout">N</span>
+                  </button>
+                  <button type="button" id="ep-rot-right-btn" class="w-6 h-6 rounded-full flex items-center justify-center text-xs font-mono-tech font-black twf-hud-btn" aria-label="Turn Map Clockwise 35 Degrees">⟳</button>
+                  <button type="button" id="ep-tilt-toggle-btn" class="px-2 h-6 rounded-full text-[10px] font-mono-tech font-extrabold twf-hud-btn twf-hud-btn-active">3D 42°</button>
+                </div>
+              </div>
+
+              <!-- Un-Tilted Frosted-Glass Floating Hub Card (Never skewed when map is rotated 360° or tilted 56°!) -->
+              <div id="ep-3d-hub-card" class="hidden absolute left-2.5 bottom-11 z-[510] max-w-[285px] p-3 rounded-2xl pointer-events-auto" style="background:rgba(15,23,42,0.92);border:1px solid rgba(229,184,66,0.7);backdrop-filter:blur(14px);color:#F8FAFC;box-shadow:0 18px 40px -10px rgba(0,0,0,0.7);">
+                <div class="flex items-start justify-between gap-2">
+                  <div id="ep-card-kicker" class="font-mono-tech text-[10px] font-extrabold text-amber-300">HUB-10 • $1.85M</div>
+                  <button type="button" id="ep-card-close-btn" class="text-amber-300 font-black text-xs leading-none px-1" aria-label="Close Hub Card">✕</button>
+                </div>
+                <div id="ep-card-title" class="text-xs font-extrabold mt-0.5 text-white">Maverick County Lake Park</div>
+                <div id="ep-card-row" class="text-[10.5px] text-sky-300 font-semibold mt-1 leading-snug"></div>
+                <div id="ep-card-what" class="text-[10.5px] text-slate-200 mt-1 leading-snug"></div>
+              </div>
+
               <!-- Color-Coded Public ROW / Buffer Corridor Legend Along Bottom-Left of Map -->
-              <div id="ep-map-legend-hud" class="absolute bottom-2.5 left-2.5 z-[500] px-2.5 py-1 text-[10px] font-mono-tech twf-float-pill pointer-events-none flex flex-wrap items-center gap-2.5 transition-opacity duration-300" style="opacity:0;">
-                <span><span class="inline-block w-2.5 h-1 rounded bg-sky-400 mr-1 align-middle"></span>MCWCID Canal ROW</span>
-                <span><span class="inline-block w-2.5 h-1 rounded bg-emerald-400 mr-1 align-middle"></span>3.5-Mi Safe Trail ROW</span>
-                <span><span class="inline-block w-2.5 h-1 rounded bg-amber-400 mr-1 align-middle"></span>Loop 480 / FM 1021 Spine</span>
+              <div id="ep-map-legend-hud" class="absolute bottom-2.5 left-2.5 z-[500] px-2.5 py-1 text-[10px] font-mono-tech twf-float-pill pointer-events-none hidden sm:flex flex-wrap items-center gap-2.5 transition-opacity duration-300" style="opacity:0;">
+                <span><span class="inline-block w-2.5 h-1 rounded bg-sky-400 mr-1 align-middle"></span>Canal ROW</span>
+                <span><span class="inline-block w-2.5 h-1 rounded bg-emerald-400 mr-1 align-middle"></span>Safe Trail</span>
+                <span><span class="inline-block w-2.5 h-1 rounded bg-amber-400 mr-1 align-middle"></span>Loop 480</span>
               </div>
             </div>
           </div>
@@ -6559,7 +6634,7 @@ ${message}`
     renderApp();
     startAutoRefreshLoop();
 
-    // === v18.2 UNBOXED FLOATING 3D EARTH ⟷ REAL LIVE EAGLE PASS SATELLITE & PUBLIC ROW / BUFFER-LAND MAP ===
+    // === v18.3 UNBOXED FLOATING 3D EARTH ⟷ REAL LIVE EAGLE PASS SATELLITE & PUBLIC ROW / BUFFER-LAND MAP ===
     let activeMapHubId = 'HUB-10';
     let isRealMapOpen = false;
     let epLeafletMap = null;
@@ -6810,16 +6885,19 @@ ${message}`
       epLeafletMap = L.map(el, {
         center: [28.7105, -100.4820],
         zoom: 6.0,
-        minZoom: 5,
+        minZoom: 5.6,
         maxZoom: 18,
         zoomSnap: 0,
         zoomDelta: 0.65,
-        wheelPxPerZoomLevel: 90,
+        dragging: false,
+        touchZoom: false,
         scrollWheelZoom: false,
+        doubleClickZoom: false,
+        boxZoom: false,
+        keyboard: false,
         zoomControl: false,
-        attributionControl: true
+        attributionControl: false
       });
-      L.control.zoom({ position: 'bottomright' }).addTo(epLeafletMap);
 
       // Keyless HTTPS Esri / ArcGIS MapServer Tiles (works cleanly inside no-referrer Canvas iframes!)
       epImageryLayer = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
@@ -6945,9 +7023,9 @@ ${message}`
           popupAnchor: [0, -14]
         });
         const marker = L.marker([h.lat, h.lon], { icon }).addTo(epLeafletMap);
-        marker.bindPopup(() => buildPopupHtml(h, state.lang === 'es'), { maxWidth: 285, autoPanPaddingTopLeft: [16, 62], autoPanPaddingBottomRight: [16, 44] });
         marker.on('click', () => {
           selectRealHubDirectly(h.id, false);
+          showUnSkewed3DHubCard(h);
         });
         epMarkersById[h.id] = marker;
       });
@@ -6958,10 +7036,10 @@ ${message}`
           document.querySelectorAll('.ep-cam-btn').forEach(b => b.classList.remove('twf-hud-btn-active'));
           btn.classList.add('twf-hud-btn-active');
           const mode = btn.getAttribute('data-ep-cam');
-          if (mode === 'all') epLeafletMap.flyTo([28.725, -100.475], 10, { duration: 0.75 });
-          else if (mode === 'city') epLeafletMap.flyTo([28.709, -100.478], 13, { duration: 0.75 });
+          if (mode === 'all') flyMapAndSyncSlider([28.725, -100.475], 10.4);
+          else if (mode === 'city') flyMapAndSyncSlider([28.709, -100.478], 13.5);
           else if (mode === 'quemado') selectRealHubDirectly('HUB-07', true);
-          else if (mode === 'south') epLeafletMap.flyTo([28.575, -100.365], 11, { duration: 0.75 });
+          else if (mode === 'south') flyMapAndSyncSlider([28.575, -100.365], 11.3);
         });
       });
 
@@ -6993,21 +7071,26 @@ ${message}`
       });
     }
 
-    // Continuous Orbital Descent State (0.00 = 18,400 km Deep Orbit -> 1.00 = 0.35 km Street/Rooftop)
+    // === v18.3 CONTINUOUS ORBITAL DESCENT + 360° CAMERA TURN & 56° 3D DRONE TILT STATE ===
     let targetZoomU = 0;
     let currentZoomU = 0;
+    let mapBearingDeg = 0;       // 0..360 deg free 3D heading turn!
+    let targetBearingDeg = 0;
+    let mapPitchDeg = 0;         // 0..56 deg 3D drone perspective pitch!
+    let preferredSurfacePitch = 42; // Arrives from space in cinematic 42° 3D flyover angle!
+    let dragOrbitMode = false;   // false = 1-finger Pan (2-finger Twist/Pinch); true = 1-finger 3D Turn & Tilt!
+    let userPannedSurface = false;
     let flyAnimFrame = null;
     let isSyncingFromSlider = false;
-    let pendingPopupHubId = null;
 
     function leafletZoomForU(u) {
-      // Maps u in [0.42 .. 1.00] continuously to fractional Leaflet zoom [5.6 .. 16.0]
+      // Maps u in [0.42 .. 1.00] continuously to fractional Leaflet zoom [5.8 .. 16.4]
       const t = Math.max(0, Math.min(1, (u - 0.42) / 0.58));
-      return 5.6 + t * 10.4;
+      return 5.8 + t * 10.6;
     }
 
     function uForLeafletZoom(z) {
-      const t = Math.max(0, Math.min(1, (z - 5.6) / 10.4));
+      const t = Math.max(0, Math.min(1, (z - 5.8) / 10.6));
       return 0.42 + t * 0.58;
     }
 
@@ -7015,15 +7098,84 @@ ${message}`
       return Math.max(0.76, Math.min(0.98, uForLeafletZoom(z)));
     }
 
+    function setSliderUI(uVal) {
+      const zSlider = document.getElementById('webgl-zoom-slider');
+      if (zSlider) zSlider.value = (Math.max(0, Math.min(1, uVal)) * 100).toFixed(1);
+    }
+
+    function showUnSkewed3DHubCard(h) {
+      const card = document.getElementById('ep-3d-hub-card');
+      if (!card || !h) return;
+      const isEs = state.lang === 'es';
+      const kEl = document.getElementById('ep-card-kicker');
+      const tEl = document.getElementById('ep-card-title');
+      const rEl = document.getElementById('ep-card-row');
+      const wEl = document.getElementById('ep-card-what');
+      if (kEl) kEl.textContent = `${h.id} • $${h.capexM.toFixed(2)}M ${isEs ? 'PRE-PE' : 'PRE-PE TARGET'}`;
+      if (tEl) tEl.textContent = isEs ? h.spotEs : h.spotEn;
+      if (rEl) rEl.textContent = '🛣 ' + (isEs ? h.rowEs : h.rowEn);
+      if (wEl) wEl.textContent = '🔧 ' + (isEs ? h.whatEs : h.whatEn);
+      card.classList.remove('hidden');
+    }
+
+    function hideUnSkewed3DHubCard() {
+      const card = document.getElementById('ep-3d-hub-card');
+      if (card) card.classList.add('hidden');
+    }
+
+    function apply3DRigTransform(u) {
+      const rig = document.getElementById('ep-leaflet-3d-rig');
+      const mapStage = document.getElementById('ep-real-map-stage');
+      const sky = document.getElementById('ep-3d-horizon-sky');
+      const needle = document.getElementById('ep-compass-needle');
+      const brgTxt = document.getElementById('ep-bearing-readout');
+      const tiltBtn = document.getElementById('ep-tilt-toggle-btn');
+
+      // Smoothly ramp 3D pitch in as we descend from stratosphere (u=0.52) to Eagle Pass (u=0.78)
+      const surfaceRamp = Math.max(0, Math.min(1, (u - 0.50) / 0.26));
+      const effectivePitch = preferredSurfacePitch * surfaceRamp;
+      mapPitchDeg += (effectivePitch - mapPitchDeg) * 0.22;
+
+      // Smoothly damp bearing toward targetBearingDeg ( fades back to 0° North-up if ascending back to space!)
+      if (u < 0.48) {
+        targetBearingDeg = targetBearingDeg * 0.85;
+      }
+      let dBrg = ((targetBearingDeg - mapBearingDeg + 540) % 360) - 180;
+      mapBearingDeg = (mapBearingDeg + dBrg * 0.22 + 360) % 360;
+      if (u < 0.44 && Math.abs(mapBearingDeg) < 0.5) mapBearingDeg = 0;
+
+      if (rig) {
+        rig.style.transform = `rotateX(${mapPitchDeg.toFixed(2)}deg) rotateZ(${mapBearingDeg.toFixed(2)}deg)`;
+      }
+      if (mapStage) {
+        mapStage.style.setProperty('--map-counter-rot', `${(-mapBearingDeg).toFixed(2)}deg`);
+      }
+      if (sky) {
+        const skyAlpha = Math.max(0, Math.min(0.92, (mapPitchDeg - 14) / 42)) * surfaceRamp;
+        sky.style.opacity = skyAlpha.toFixed(3);
+      }
+      if (needle) {
+        needle.style.transform = `rotate(${mapBearingDeg.toFixed(1)}deg)`;
+      }
+      if (brgTxt) {
+        const rounded = Math.round(mapBearingDeg) % 360;
+        brgTxt.textContent = rounded === 0 ? 'N' : `${rounded}°`;
+      }
+      if (tiltBtn) {
+        const pRound = Math.round(preferredSurfacePitch);
+        tiltBtn.textContent = pRound > 8 ? `3D ${pRound}°` : '2D Top';
+        tiltBtn.classList.toggle('twf-hud-btn-active', pRound > 8);
+      }
+    }
+
     function formatAltitudeHud(u, isEs) {
-      // Exponential realistic altitude from 18,400 km orbit down to 0.35 km street level
-      const altKm = 18400 * Math.pow(0.35 / 18400, Math.pow(Math.max(0, Math.min(1, u)), 0.92));
+      const altKm = 18400 * Math.pow(0.32 / 18400, Math.pow(Math.max(0, Math.min(1, u)), 0.92));
       let stageEn = 'DEEP ORBIT';
       let stageEs = 'ÓRBITA PROFUNDA';
-      if (u >= 0.88) { stageEn = 'STREET & ROW LEVEL'; stageEs = 'NIVEL CALLE Y ROW'; }
-      else if (u >= 0.72) { stageEn = 'EAGLE PASS AERIAL'; stageEs = 'AÉREO EAGLE PASS'; }
-      else if (u >= 0.52) { stageEn = 'RIO GRANDE STRATOSPHERE'; stageEs = 'ESTRATOSFERA RÍO BRAVO'; }
-      else if (u >= 0.25) { stageEn = 'TEXAS / COAHUILA APPROACH'; stageEs = 'APROXIMACIÓN TEXAS / COAHUILA'; }
+      if (u >= 0.88) { stageEn = '3D STREET & ROW'; stageEs = '3D CALLE Y ROW'; }
+      else if (u >= 0.70) { stageEn = '3D EAGLE PASS FLYOVER'; stageEs = 'VUELO 3D EAGLE PASS'; }
+      else if (u >= 0.50) { stageEn = 'RIO GRANDE STRATOSPHERE'; stageEs = 'ESTRATOSFERA RÍO BRAVO'; }
+      else if (u >= 0.24) { stageEn = 'TEXAS / COAHUILA APPROACH'; stageEs = 'APROXIMACIÓN TEXAS'; }
       const numStr = altKm >= 100
         ? Math.round(altKm).toLocaleString('en-US') + ' KM'
         : altKm >= 10
@@ -7031,7 +7183,10 @@ ${message}`
           : altKm >= 1
             ? altKm.toFixed(2) + ' KM'
             : Math.round(altKm * 1000) + ' M';
-      return (isEs ? 'ALT ' : 'ALT ') + numStr + ' • ' + (isEs ? stageEs : stageEn);
+      const hdgStr = u >= 0.64 && Math.round(mapBearingDeg) % 360 !== 0
+        ? ` • HDG ${Math.round(mapBearingDeg) % 360}°`
+        : '';
+      return 'ALT ' + numStr + ' • ' + (isEs ? stageEs : stageEn) + hdgStr;
     }
 
     function cancelOrbitalFly() {
@@ -7043,33 +7198,47 @@ ${message}`
 
     function flyToOrbitalZoom(destU, durationMs, onComplete) {
       cancelOrbitalFly();
+      userPannedSurface = false;
       const startU = currentZoomU;
-      const deltaU = Math.max(0, Math.min(1, destU)) - startU;
+      const clampedDest = Math.max(0, Math.min(1, destU));
+      const deltaU = clampedDest - startU;
       if (Math.abs(deltaU) < 0.005) {
-        targetZoomU = Math.max(0, Math.min(1, destU));
+        targetZoomU = clampedDest;
+        setSliderUI(targetZoomU);
         if (onComplete) onComplete();
         return;
       }
       const dur = durationMs || 1250;
       const t0 = performance.now();
-      const zSlider = document.getElementById('webgl-zoom-slider');
 
       function stepFly(now) {
         const p = Math.min(1, (now - t0) / dur);
-        // Silky cubic-bezier easeInOut
         const eased = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
         targetZoomU = startU + deltaU * eased;
-        if (zSlider) zSlider.value = (targetZoomU * 100).toFixed(1);
+        setSliderUI(targetZoomU);
         if (p < 1) {
           flyAnimFrame = requestAnimationFrame(stepFly);
         } else {
           flyAnimFrame = null;
-          targetZoomU = Math.max(0, Math.min(1, destU));
-          if (zSlider) zSlider.value = (targetZoomU * 100).toFixed(1);
+          targetZoomU = clampedDest;
+          setSliderUI(targetZoomU);
           if (onComplete) onComplete();
         }
       }
       flyAnimFrame = requestAnimationFrame(stepFly);
+    }
+
+    function flyMapAndSyncSlider(latLon, destLeafletZoom) {
+      ensureEaglePassLeafletMap();
+      if (!epLeafletMap) return;
+      userPannedSurface = true;
+      const newU = uForLeafletZoom(destLeafletZoom);
+      targetZoomU = newU;
+      currentZoomU = newU;
+      setSliderUI(newU);
+      isSyncingFromSlider = true;
+      epLeafletMap.flyTo(latLon, destLeafletZoom, { duration: 0.7 });
+      setTimeout(() => { isSyncingFromSlider = false; }, 750);
     }
 
     function setMapStageOpen(openMap, targetHubId, flyToPin) {
@@ -7081,22 +7250,17 @@ ${message}`
       const h = getActiveRealHub();
       if (openMap) {
         const destU = flyToPin ? uForHubZoom(h.zoom || 13.5) : 0.82;
-        pendingPopupHubId = h.id;
-        flyToOrbitalZoom(destU, 1300, () => {
+        flyToOrbitalZoom(destU, 1280, () => {
           if (epLeafletMap) {
             epLeafletMap.invalidateSize();
             updateLeafletPinHighlights();
-            const mk = epMarkersById[h.id];
-            if (mk) {
-              mk.setPopupContent(buildPopupHtml(h, state.lang === 'es'));
-              mk.openPopup();
-            }
+            showUnSkewed3DHubCard(h);
           }
         });
       } else {
-        pendingPopupHubId = null;
-        if (epLeafletMap) epLeafletMap.closePopup();
-        flyToOrbitalZoom(0, 1150);
+        hideUnSkewed3DHubCard();
+        targetBearingDeg = 0;
+        flyToOrbitalZoom(0, 1120);
       }
       syncHeroEditorialAndLens();
     }
@@ -7109,26 +7273,13 @@ ${message}`
       updateLeafletPinHighlights();
       syncHeroEditorialAndLens();
 
-      if (currentZoomU < 0.66) {
+      if (currentZoomU < 0.64) {
         setMapStageOpen(true, hubId, true);
         return;
       }
-      if (epLeafletMap) {
-        const mk = epMarkersById[h.id];
-        if (shouldFly) {
-          isSyncingFromSlider = true;
-          epLeafletMap.flyTo([h.lat, h.lon], h.zoom, { duration: 0.65 });
-          const newU = uForHubZoom(h.zoom);
-          targetZoomU = newU;
-          currentZoomU = newU;
-          const zSlider = document.getElementById('webgl-zoom-slider');
-          if (zSlider) zSlider.value = (newU * 100).toFixed(1);
-          setTimeout(() => { isSyncingFromSlider = false; }, 720);
-        }
-        if (mk) {
-          mk.setPopupContent(buildPopupHtml(h, state.lang === 'es'));
-          mk.openPopup();
-        }
+      showUnSkewed3DHubCard(h);
+      if (epLeafletMap && shouldFly) {
+        flyMapAndSyncSlider([h.lat, h.lon], h.zoom || 13.8);
       }
     }
 
@@ -7174,6 +7325,8 @@ ${message}`
       const pillEl = document.getElementById('horizon-stage-pill');
       const bmBtn = document.getElementById('ep-basemap-toggle-btn');
       const floatPin = document.getElementById('webgl-floating-pin');
+      const panBtn = document.getElementById('ep-drag-pan-btn');
+      const orbBtn = document.getElementById('ep-drag-orbit-btn');
       const surfaceActive = isRealMapOpen || targetZoomU >= 0.64;
 
       if (bGlobe) {
@@ -7181,7 +7334,7 @@ ${message}`
         bGlobe.classList.toggle('twf-hud-btn-active', !surfaceActive);
       }
       if (bTerr) {
-        bTerr.textContent = isEs ? '🛰 Satélite Eagle Pass' : '🛰 Aerial ROW';
+        bTerr.textContent = isEs ? '🛰 Vuelo 3D Eagle Pass' : '🛰 3D Eagle Pass';
         bTerr.classList.toggle('twf-hud-btn-active', surfaceActive);
       }
       if (bFocus) {
@@ -7192,20 +7345,28 @@ ${message}`
       if (zLbl) {
         zLbl.textContent = isEs ? 'Órbita → Calle' : 'Orbit → Street';
       }
+      if (panBtn) {
+        panBtn.textContent = isEs ? '🖐 Mover' : '🖐 Pan';
+        panBtn.classList.toggle('twf-hud-btn-active', !dragOrbitMode);
+      }
+      if (orbBtn) {
+        orbBtn.textContent = isEs ? '🔄 Girar 3D' : '🔄 3D Turn';
+        orbBtn.classList.toggle('twf-hud-btn-active', dragOrbitMode);
+      }
       if (bmBtn) {
         bmBtn.textContent = epUsingSatellite
-          ? (isEs ? '🗺 Ver Mapa de Calles/Topo' : '🗺 Switch to Street/Topo')
-          : (isEs ? '🛰 Ver Satélite Aéreo + Calles' : '🛰 Switch to Aerial Satellite');
+          ? (isEs ? '🗺 Calles / Topo' : '🗺 Street / Topo')
+          : (isEs ? '🛰 Satélite Aéreo' : '🛰 Aerial Satellite');
       }
       if (floatPin) {
         floatPin.textContent = isEs
-          ? '★ EAGLE PASS Y RÍO BRAVO — DESLIZA O TOCA PARA DESCENDER →'
-          : '★ EAGLE PASS & RIO GRANDE — SLIDE OR TAP FOR ORBITAL DIVE →';
+          ? '★ EAGLE PASS Y RÍO BRAVO — DESLIZA O TOCA PARA VUELO 3D →'
+          : '★ EAGLE PASS & RIO GRANDE — SLIDE OR TAP FOR 3D DIVE →';
       }
       if (pillEl) {
         pillEl.textContent = isEs
-          ? '📍 DESLIZA DE ÓRBITA A CALLE O TOCA CUALQUIER HUB ABAJO PARA VER “QUÉ VA AQUÍ”:'
-          : '📍 SLIDE FROM SPACE TO STREET OR CLICK ANY HUB BELOW TO SEE “WHAT GOES HERE”:';
+          ? '📍 GIRA EL MAPA 360° CON 2 DEDOS (O “🔄 GIRAR 3D”) Y TOCA CUALQUIER HUB ABAJO:'
+          : '📍 TWIST 2 FINGERS (OR TAP “🔄 3D TURN”) TO SPIN 360° & TILT 3D • CLICK ANY HUB BELOW:';
       }
 
       const h = getActiveRealHub();
@@ -7230,6 +7391,9 @@ ${message}`
       }
       if (openBtn) openBtn.textContent = isEs ? 'Ver Plano →' : 'Inspect Hub →';
       if (coordsEl) coordsEl.textContent = `${h.lat.toFixed(4)}°N • ${Math.abs(h.lon).toFixed(4)}°W`;
+
+      const card = document.getElementById('ep-3d-hub-card');
+      if (card && !card.classList.contains('hidden')) showUnSkewed3DHubCard(h);
 
       renderDirect11HubButtons();
     }
@@ -7304,25 +7468,26 @@ ${message}`
         card.style.setProperty('--my', (e.clientY - r.top) + 'px');
       }, { passive: true });
 
-      // Pre-initialize Leaflet satellite map immediately so tiles stream in before descent!
+      // Pre-initialize Leaflet satellite map & bind LIVE zoom events so slider NEVER desyncs!
       ensureEaglePassLeafletMap();
       if (epLeafletMap) {
-        epLeafletMap.on('zoomend', () => {
-          if (isSyncingFromSlider || currentZoomU < 0.64) return;
+        const syncSliderFromMapZoom = () => {
+          if (isSyncingFromSlider || currentZoomU < 0.62) return;
           const z = epLeafletMap.getZoom();
-          if (z < 6.0) {
+          if (z <= 6.05) {
             setMapStageOpen(false);
             return;
           }
           const mappedU = uForLeafletZoom(z);
           targetZoomU = mappedU;
           currentZoomU = mappedU;
-          const zSlider = document.getElementById('webgl-zoom-slider');
-          if (zSlider) zSlider.value = (mappedU * 100).toFixed(1);
-        });
+          setSliderUI(mappedU);
+        };
+        epLeafletMap.on('zoom', syncSliderFromMapZoom);
+        epLeafletMap.on('zoomend', syncSliderFromMapZoom);
       }
 
-      // 3. Controls
+      // 3. Controls & 3D Camera Orbit/Turn/Tilt Gesture Engine
       const prevBtn = document.getElementById('hero-hub-prev');
       const nextBtn = document.getElementById('hero-hub-next');
       const openBtn = document.getElementById('hero-hub-open-btn');
@@ -7337,11 +7502,145 @@ ${message}`
       const earthDiv = document.getElementById('earth-3d-stage');
       const mapDiv = document.getElementById('ep-real-map-stage');
       const mapTopHud = document.getElementById('ep-map-top-hud');
+      const mapOrbitHud = document.getElementById('ep-3d-orbit-controls');
       const mapLegendHud = document.getElementById('ep-map-legend-hud');
       const atmoVeil = document.getElementById('orbital-atmo-veil');
       const reticleHud = document.getElementById('orbital-reticle-hud');
       const altHud = document.getElementById('orbital-altitude-hud');
       const levShadow = document.getElementById('earth-levitation-shadow');
+
+      const panModeBtn = document.getElementById('ep-drag-pan-btn');
+      const orbitModeBtn = document.getElementById('ep-drag-orbit-btn');
+      const rotLeftBtn = document.getElementById('ep-rot-left-btn');
+      const rotRightBtn = document.getElementById('ep-rot-right-btn');
+      const compassResetBtn = document.getElementById('ep-compass-reset-btn');
+      const tiltToggleBtn = document.getElementById('ep-tilt-toggle-btn');
+      const cardCloseBtn = document.getElementById('ep-card-close-btn');
+
+      if (cardCloseBtn) cardCloseBtn.addEventListener('click', hideUnSkewed3DHubCard);
+      if (panModeBtn) panModeBtn.addEventListener('click', () => { dragOrbitMode = false; syncHeroEditorialAndLens(); });
+      if (orbitModeBtn) orbitModeBtn.addEventListener('click', () => { dragOrbitMode = true; syncHeroEditorialAndLens(); });
+      if (rotLeftBtn) rotLeftBtn.addEventListener('click', () => { targetBearingDeg = (targetBearingDeg - 35 + 360) % 360; });
+      if (rotRightBtn) rotRightBtn.addEventListener('click', () => { targetBearingDeg = (targetBearingDeg + 35) % 360; });
+      if (compassResetBtn) compassResetBtn.addEventListener('click', () => { targetBearingDeg = 0; });
+      if (tiltToggleBtn) {
+        tiltToggleBtn.addEventListener('click', () => {
+          preferredSurfacePitch = preferredSurfacePitch > 8 ? 0 : 45;
+        });
+      }
+
+      // Unified Multi-Touch & Mouse 3D Gesture Controller on #ep-real-map-stage:
+      // - 1-finger drag in Pan mode: bearing- & pitch-compensated terrain pan!
+      // - 1-finger drag in '🔄 3D Turn' mode (or Right-Click / Shift+Drag on desktop): 360° heading spin + 0°-56° 3D pitch tilt!
+      // - 2-finger touch on iPhone/iPad: simultaneous Pinch-Zoom (with live slider sync & auto-lift to 3D Earth!) + 2-Finger Twist 360° Turn + 2-Finger Tilt!
+      if (mapDiv) {
+        mapDiv.addEventListener('contextmenu', (e) => e.preventDefault());
+        const activePtrs = new Map();
+        let prevPinchDist = 0;
+        let prevTwistRad = 0;
+        let prevMidY = 0;
+        let singleButton = 0;
+        let singleShift = false;
+
+        const isHudOrPin = (t) => t && t.closest && t.closest('button, a, input, .twf-hub-pin, #ep-3d-hub-card');
+
+        mapDiv.addEventListener('pointerdown', (e) => {
+          if (currentZoomU < 0.64 || isHudOrPin(e.target)) return;
+          activePtrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+          singleButton = e.button || 0;
+          singleShift = Boolean(e.shiftKey);
+          try { mapDiv.setPointerCapture(e.pointerId); } catch (err) {}
+          if (activePtrs.size === 2) {
+            const pts = Array.from(activePtrs.values());
+            prevPinchDist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
+            prevTwistRad = Math.atan2(pts[1].y - pts[0].y, pts[1].x - pts[0].x);
+            prevMidY = (pts[0].y + pts[1].y) * 0.5;
+          }
+        });
+
+        mapDiv.addEventListener('pointermove', (e) => {
+          if (!activePtrs.has(e.pointerId) || currentZoomU < 0.64) return;
+          const prev = activePtrs.get(e.pointerId);
+          const cur = { x: e.clientX, y: e.clientY };
+          activePtrs.set(e.pointerId, cur);
+
+          if (activePtrs.size === 1) {
+            const dx = cur.x - prev.x;
+            const dy = cur.y - prev.y;
+            if (Math.hypot(dx, dy) < 0.5) return;
+
+            const shouldOrbit = dragOrbitMode || singleButton === 2 || singleShift || e.shiftKey;
+            if (shouldOrbit) {
+              // 360° Free Turn + 3D Drone Pitch Tilt!
+              targetBearingDeg = (targetBearingDeg + dx * 0.42 + 360) % 360;
+              preferredSurfacePitch = Math.max(0, Math.min(56, preferredSurfacePitch - dy * 0.30));
+            } else if (epLeafletMap) {
+              // Bearing- & 3D-Pitch-Compensated 1:1 Terrain Panning!
+              userPannedSurface = true;
+              const pitchRad = mapPitchDeg * (Math.PI / 180);
+              const unpitchedDy = dy / Math.max(0.48, Math.cos(pitchRad));
+              const rad = -mapBearingDeg * (Math.PI / 180);
+              const mapDx = dx * Math.cos(rad) - unpitchedDy * Math.sin(rad);
+              const mapDy = dx * Math.sin(rad) + unpitchedDy * Math.cos(rad);
+              epLeafletMap.panBy([-mapDx, -mapDy], { animate: false });
+            }
+          } else if (activePtrs.size >= 2) {
+            const pts = Array.from(activePtrs.values());
+            const dist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
+            const ang = Math.atan2(pts[1].y - pts[0].y, pts[1].x - pts[0].x);
+            const midY = (pts[0].y + pts[1].y) * 0.5;
+
+            // 1) 2-Finger Twist -> 360° Turn!
+            let dAng = ang - prevTwistRad;
+            if (dAng > Math.PI) dAng -= Math.PI * 2;
+            if (dAng < -Math.PI) dAng += Math.PI * 2;
+            targetBearingDeg = (targetBearingDeg + (dAng * 180 / Math.PI) + 360) % 360;
+            prevTwistRad = ang;
+
+            // 2) 2-Finger Pinch -> Continuous Fractional Zoom + Live Slider Sync + Auto-Lift to 3D Space!
+            if (prevPinchDist > 12 && dist > 12) {
+              cancelOrbitalFly();
+              const scaleRatio = dist / prevPinchDist;
+              const dZoom = Math.log2(scaleRatio) * 1.15;
+              const nextU = Math.max(0, Math.min(1, targetZoomU + (dZoom / 10.6) * 0.58));
+              targetZoomU = nextU;
+              setSliderUI(nextU);
+              if (epLeafletMap && nextU >= 0.44) {
+                isSyncingFromSlider = true;
+                epLeafletMap.setZoom(leafletZoomForU(nextU), { animate: false });
+                isSyncingFromSlider = false;
+              }
+              if (nextU < 0.46) {
+                // Smoothly ascend all the way back into floating 3D Earth!
+                userPannedSurface = false;
+                flyToOrbitalZoom(0, 750);
+                activePtrs.clear();
+                return;
+              }
+            }
+            prevPinchDist = dist;
+
+            // 3) 2-Finger Parallel Vertical Drag -> 3D Pitch Tilt (0°..56°)!
+            const dMidY = midY - prevMidY;
+            if (Math.abs(dMidY) > 0.5) {
+              preferredSurfacePitch = Math.max(0, Math.min(56, preferredSurfacePitch - dMidY * 0.24));
+            }
+            prevMidY = midY;
+          }
+        });
+
+        const clearPtr = (e) => {
+          activePtrs.delete(e.pointerId);
+          if (activePtrs.size === 2) {
+            const pts = Array.from(activePtrs.values());
+            prevPinchDist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
+            prevTwistRad = Math.atan2(pts[1].y - pts[0].y, pts[1].x - pts[0].x);
+            prevMidY = (pts[0].y + pts[1].y) * 0.5;
+          }
+        };
+        mapDiv.addEventListener('pointerup', clearPtr);
+        mapDiv.addEventListener('pointercancel', clearPtr);
+      }
 
       if (bGlobe) bGlobe.addEventListener('click', () => setMapStageOpen(false));
       if (bTerr) bTerr.addEventListener('click', () => setMapStageOpen(true, activeMapHubId, true));
@@ -7354,6 +7653,7 @@ ${message}`
       if (zSlider) {
         zSlider.addEventListener('input', (e) => {
           cancelOrbitalFly();
+          userPannedSurface = false;
           const v = Math.max(0, Math.min(100, Number(e.target.value)));
           targetZoomU = v / 100;
           syncHeroEditorialAndLens();
@@ -7362,26 +7662,27 @@ ${message}`
       if (zInBtn) {
         zInBtn.addEventListener('click', () => {
           const nextU = Math.min(1, targetZoomU + 0.14);
-          flyToOrbitalZoom(nextU, 360);
-          setTimeout(syncHeroEditorialAndLens, 370);
+          flyToOrbitalZoom(nextU, 340);
+          setTimeout(syncHeroEditorialAndLens, 350);
         });
       }
       if (zOutBtn) {
         zOutBtn.addEventListener('click', () => {
           const nextU = Math.max(0, targetZoomU - 0.14);
-          flyToOrbitalZoom(nextU, 360);
-          setTimeout(syncHeroEditorialAndLens, 370);
+          flyToOrbitalZoom(nextU, 340);
+          setTimeout(syncHeroEditorialAndLens, 350);
         });
       }
-      // Trackpad pinch-zoom support on orbital viewport without hijacking normal page scroll
+
+      // Trackpad pinch-zoom (ctrlKey) on desktop without trapping regular page scroll
       if (viewportEl) {
         viewportEl.addEventListener('wheel', (e) => {
-          if (e.ctrlKey || Math.abs(e.deltaY) > 0 && currentZoomU > 0.04 && currentZoomU < 0.66) {
+          if (e.ctrlKey) {
             e.preventDefault();
             cancelOrbitalFly();
-            const step = -e.deltaY * 0.0016;
+            const step = -e.deltaY * 0.0045;
             targetZoomU = Math.max(0, Math.min(1, targetZoomU + step));
-            if (zSlider) zSlider.value = (targetZoomU * 100).toFixed(1);
+            setSliderUI(targetZoomU);
             syncHeroEditorialAndLens();
           }
         }, { passive: false });
@@ -7415,11 +7716,6 @@ ${message}`
         const el = document.getElementById(id);
         if (el) el.addEventListener('click', () => setTimeout(() => {
           syncHeroEditorialAndLens();
-          if (epLeafletMap && currentZoomU >= 0.64) {
-            const h = getActiveRealHub();
-            const mk = epMarkersById[h.id];
-            if (mk && mk.isPopupOpen()) mk.setPopupContent(buildPopupHtml(h, state.lang === 'es'));
-          }
         }, 0));
       });
 
@@ -7429,7 +7725,6 @@ ${message}`
 
       const initEpV = latLonToVec3(28.7090, -100.4950, 1.0);
       const BASE_EP_Y = Math.atan2(-initEpV.x, initEpV.z);
-      const BASE_EP_X = 28.7090 * (Math.PI / 180);
       let rotY = BASE_EP_Y;
       let rotX = 0.36;
       let velY = 0.0014;
@@ -7488,7 +7783,6 @@ ${message}`
           fillLight.position.set(-4, -2, 3);
           scene.add(fillLight);
 
-          // Subtle 3D Deep-Space Horological Starfield (fades out naturally during atmospheric entry)
           const starPos = [];
           const starCols = [];
           for (let i = 0; i < 240; i++) {
@@ -7503,8 +7797,7 @@ ${message}`
           starGeo.setAttribute('position', new THREE.Float32BufferAttribute(starPos, 3));
           starGeo.setAttribute('color', new THREE.Float32BufferAttribute(starCols, 3));
           const starMat = new THREE.PointsMaterial({ size: 0.045, vertexColors: true, transparent: true, opacity: 0.55 });
-          const starField = new THREE.Points(starGeo, starMat);
-          scene.add(starField);
+          scene.add(new THREE.Points(starGeo, starMat));
 
           const globeGroup = new THREE.Group();
           scene.add(globeGroup);
@@ -7520,7 +7813,6 @@ ${message}`
           });
           globeGroup.add(new THREE.Mesh(new THREE.SphereGeometry(R, 72, 72), sphereMat));
 
-          // Rayleigh Atmospheric Limb Halo Sphere
           const atmoHaloMat = new THREE.MeshBasicMaterial({
             color: 0x38bdf8,
             side: THREE.BackSide,
@@ -7544,7 +7836,6 @@ ${message}`
           bezelRing2.rotation.z = 0.4;
           globeGroup.add(bezelRing2);
 
-          // Global Continents Point Cloud
           const landPositions = [];
           const landColors = [];
           const SAMPLES = 5400;
@@ -7570,12 +7861,10 @@ ${message}`
           const globalLandMat = new THREE.PointsMaterial({ size: 0.026, vertexColors: true, transparent: true, opacity: 0.95 });
           globeGroup.add(new THREE.Points(landGeo, globalLandMat));
 
-          // High-Resolution Regional Texas / Coahuila / Middle Rio Grande Micro-Topography Cloud (sharpens as you zoom in!)
           const regPos = [];
           const regCol = [];
           for (let la = 25.0; la <= 32.5; la += 0.16) {
             for (let lo = -105.0; lo <= -96.2; lo += 0.16) {
-              // Exclude Gulf of Mexico southeast of Corpus Christi / Brownsville coastline
               const gulfCoastLon = -97.4 + Math.max(0, la - 26.0) * 0.42;
               if (lo > gulfCoastLon && la < 29.6) continue;
               const v = latLonToVec3(la, lo, R * 1.0035);
@@ -7592,18 +7881,15 @@ ${message}`
           const regMat = new THREE.PointsMaterial({ size: 0.009, vertexColors: true, transparent: true, opacity: 0.0 });
           globeGroup.add(new THREE.Points(regGeo, regMat));
 
-          // Full Rio Grande River Course + High-Precision Maverick County Bend on the 3D Sphere
           const rioGlobePts = RIO_GRANDE_GLOBE_LATLON.map(([la, lo]) => {
             const v = latLonToVec3(la, lo, R * 1.008);
             return new THREE.Vector3(v.x, v.y, v.z);
           });
-          const rioTubeMat = new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.96 });
           globeGroup.add(new THREE.Mesh(
             new THREE.TubeGeometry(new THREE.CatmullRomCurve3(rioGlobePts), 96, 0.008, 8, false),
-            rioTubeMat
+            new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.96 })
           ));
 
-          // Regional 3D Highway Filaments (US 277, US 57, FM 1021, Loop 480) visible during mid-altitude approach!
           const hwy3DPaths = [
             [[29.36, -100.90], [29.02, -100.63], [28.85, -100.53], [28.71, -100.495], [28.705, -100.34]],
             [[28.7055, -100.5113], [28.726, -100.446], [28.92, -99.85], [29.42, -98.49]],
@@ -7618,7 +7904,6 @@ ${message}`
             globeGroup.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), hwy3DMat));
           });
 
-          // Plot all 11 Eagle Pass Hubs as 3D micro-beacons right on the planet surface!
           const hubBeacons3D = [];
           EP_REAL_HUBS.forEach(h => {
             const hv = latLonToVec3(h.lat, h.lon, R * 1.009);
@@ -7640,20 +7925,22 @@ ${message}`
           epBeacon.position.copy(epAnchor3D);
           globeGroup.add(epBeacon);
 
-          const epHaloMat = new THREE.MeshBasicMaterial({ color: 0xfacc15, side: THREE.DoubleSide, transparent: true, opacity: 0.85 });
-          const epHalo = new THREE.Mesh(new THREE.RingGeometry(0.042, 0.068, 40), epHaloMat);
+          const epHalo = new THREE.Mesh(
+            new THREE.RingGeometry(0.042, 0.068, 40),
+            new THREE.MeshBasicMaterial({ color: 0xfacc15, side: THREE.DoubleSide, transparent: true, opacity: 0.85 })
+          );
           epHalo.position.copy(epAnchor3D);
           epHalo.lookAt(epAnchor3D.clone().multiplyScalar(2));
           globeGroup.add(epHalo);
 
-          // Outer Horological Telemetry Ring on Texas Surface
-          const epOuterRingMat = new THREE.MeshBasicMaterial({ color: 0x38bdf8, side: THREE.DoubleSide, transparent: true, opacity: 0.45 });
-          const epOuterRing = new THREE.Mesh(new THREE.RingGeometry(0.095, 0.104, 48), epOuterRingMat);
+          const epOuterRing = new THREE.Mesh(
+            new THREE.RingGeometry(0.095, 0.104, 48),
+            new THREE.MeshBasicMaterial({ color: 0x38bdf8, side: THREE.DoubleSide, transparent: true, opacity: 0.45 })
+          );
           epOuterRing.position.copy(epAnchor3D);
           epOuterRing.lookAt(epAnchor3D.clone().multiplyScalar(2));
           globeGroup.add(epOuterRing);
 
-          // Orbital Capital Arcs (fade out cleanly as you descend into Texas)
           const arcMats = [];
           [[30.27, -97.74], [38.91, -77.04], [29.42, -98.49], [29.76, -95.37], [25.69, -100.32]].forEach(([la, lo]) => {
             const sv = latLonToVec3(la, lo, R * 1.011);
@@ -7690,7 +7977,6 @@ ${message}`
           function animateThree() {
             clockT += 0.016;
 
-            // Smoothly damp currentZoomU toward targetZoomU for 60-FPS glass-smooth gliding
             const diffU = targetZoomU - currentZoomU;
             if (Math.abs(diffU) > 0.0004) {
               currentZoomU += diffU * 0.16;
@@ -7699,12 +7985,13 @@ ${message}`
             }
             const u = currentZoomU;
 
-            // Update Altitude Telemetry Pill continuously
+            // Update 360° Bearing & 3D Pitch Transform every frame
+            apply3DRigTransform(u);
+
             if (altHud) {
               altHud.textContent = formatAltitudeHud(u, state.lang === 'es');
             }
 
-            // Compute exact surface-normal alignment for the currently active Eagle Pass Hub!
             const activeHub = getActiveRealHub();
             const hv = latLonToVec3(activeHub.lat, activeHub.lon, 1.0);
             const lockRotY = Math.atan2(-hv.x, hv.z);
@@ -7714,13 +8001,11 @@ ${message}`
               if (autoSpin && !dragging) rotY += 0.0018;
               else if (!dragging) { rotY += velY; velY *= 0.94; }
             } else if (!dragging) {
-              // Smoothly rotate Earth so the target Eagle Pass Hub locks dead-center with North up!
               const lockStrength = Math.min(1, u * 3.2) * 0.14;
               rotY += shortestAngleDelta(rotY, lockRotY) * lockStrength;
               rotX += (lockRotX - rotX) * lockStrength;
             }
 
-            // Continuous 3D Camera Orbital Plunge + Optical Telephoto FOV Narrowing
             const diveT = Math.min(1, u / 0.74);
             const camZ = (R + 0.095) + (3.45 - (R + 0.095)) * Math.pow(1 - diveT, 2.05);
             const camY = 0.12 * Math.pow(1 - diveT, 2.2);
@@ -7731,7 +8016,6 @@ ${message}`
               camera.updateProjectionMatrix();
             }
 
-            // Levitation dampens to 0 as we lock onto Texas
             const floatAmp = 0.032 * Math.max(0, 1 - u * 3.0);
             globeGroup.position.y = Math.sin(clockT * 1.45) * floatAmp;
             globeGroup.rotation.y = rotY;
@@ -7739,7 +8023,6 @@ ${message}`
             bezelRing.rotation.z = clockT * 0.22;
             bezelRing2.rotation.y = -clockT * 0.16;
 
-            // Scale down beacons & fade orbital rings/arcs smoothly as camera approaches surface
             const ringFade = Math.max(0, 1 - u * 2.1);
             bezelRingMat.opacity = 0.58 * ringFade;
             bezelRing2Mat.opacity = 0.34 * ringFade;
@@ -7747,7 +8030,6 @@ ${message}`
             arcMats.forEach(m => { m.opacity = 0.78 * Math.max(0, 1 - u * 2.4); });
             if (levShadow) levShadow.style.opacity = String(Math.max(0, 1 - u * 2.4));
 
-            // Bring in high-density Texas/Coahuila topography & 3D highways during mid-altitude approach!
             const midApproach = Math.max(0, Math.min(1, (u - 0.10) / 0.35));
             regMat.opacity = 0.90 * midApproach;
             hwy3DMat.opacity = 0.72 * midApproach;
@@ -7763,10 +8045,8 @@ ${message}`
               hb.mesh.scale.setScalar((isAct ? 1.35 : 0.85) * Math.max(0.28, 1 - 0.65 * diveT));
             });
 
-            // Cross-dissolve 3D Planet -> Stratosphere Cloud Veil -> Live Fractional Aerial Satellite Map
             const globeAlpha = u <= 0.48 ? 1 : Math.max(0, 1 - (u - 0.48) / 0.24);
             const mapAlpha = u <= 0.42 ? 0 : Math.min(1, (u - 0.42) / 0.24);
-            // Bell-curve atmospheric cloud-bloom peaking right at u = 0.59
             const veilPeak = Math.exp(-Math.pow((u - 0.59) / 0.10, 2)) * 0.88;
 
             if (earthDiv) {
@@ -7779,24 +8059,27 @@ ${message}`
               mapDiv.style.opacity = mapAlpha.toFixed(3);
               mapDiv.style.pointerEvents = u >= 0.64 ? 'auto' : 'none';
             }
-            if (atmoVeil) {
-              atmoVeil.style.opacity = veilPeak.toFixed(3);
-            }
+            if (atmoVeil) atmoVeil.style.opacity = veilPeak.toFixed(3);
             if (reticleHud) {
               const retAlpha = (u > 0.08 && u < 0.74) ? Math.sin(Math.min(1, (u - 0.08) / 0.66) * Math.PI) * 0.85 : 0;
               reticleHud.style.opacity = retAlpha.toFixed(3);
             }
-            if (mapTopHud) mapTopHud.style.opacity = u >= 0.68 ? '1' : '0';
-            if (mapLegendHud) mapLegendHud.style.opacity = u >= 0.68 ? '1' : '0';
+            const showHuds = u >= 0.66 ? '1' : '0';
+            if (mapTopHud) mapTopHud.style.opacity = showHuds;
+            if (mapOrbitHud) mapOrbitHud.style.opacity = showHuds;
+            if (mapLegendHud) mapLegendHud.style.opacity = showHuds;
             if (viewportEl) viewportEl.classList.toggle('is-surface-engaged', u >= 0.44);
 
-            // Continuously drive fractional Leaflet zoom & center during descent/ascent!
-            if (epLeafletMap && u >= 0.40 && Math.abs(u - lastLeafletSyncU) > 0.0012) {
-              // Don't overwrite manual map panning when settled at high zoom unless slider/fly is actively moving
-              if (Math.abs(diffU) > 0.0005 || flyAnimFrame || u < 0.72) {
+            // Continuously drive fractional Leaflet zoom (preserving user's panned center if they panned!)
+            if (epLeafletMap && u >= 0.40 && Math.abs(u - lastLeafletSyncU) > 0.001) {
+              if (Math.abs(diffU) > 0.0004 || flyAnimFrame || u < 0.70) {
                 isSyncingFromSlider = true;
                 const lz = leafletZoomForU(u);
-                epLeafletMap.setView([activeHub.lat, activeHub.lon], lz, { animate: false });
+                if (userPannedSurface && u >= 0.66) {
+                  epLeafletMap.setZoom(lz, { animate: false });
+                } else {
+                  epLeafletMap.setView([activeHub.lat, activeHub.lon], lz, { animate: false });
+                }
                 isSyncingFromSlider = false;
               }
               lastLeafletSyncU = u;
@@ -7809,11 +8092,12 @@ ${message}`
               if (surfaceNow && epLeafletMap) {
                 epLeafletMap.invalidateSize();
                 updateLeafletPinHighlights();
+              } else {
+                hideUnSkewed3DHubCard();
               }
               syncHeroEditorialAndLens();
             }
 
-            // Floating Pin Tracking on 3D Globe (fades away neatly once descent passes u = 0.28)
             if (pinBtn) {
               if (u < 0.30) {
                 projVec.copy(epAnchor3D).applyMatrix4(globeGroup.matrixWorld);
