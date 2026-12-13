@@ -664,7 +664,7 @@
     @media (prefers-reduced-motion: reduce) {
       .twf-cad-ticker-track { animation: none; }
     }
-    /* === v19.0 STATE-OF-THE-ART SINGLE-CANVAS WEBGL 3D GLOBE-TO-STREET ENGINE (MAPLIBRE GL v5.1.0) === */
+    /* === v19.1 STATE-OF-THE-ART SINGLE-CANVAS WEBGL 3D GLOBE-TO-STREET ENGINE (MAPLIBRE GL v5.1.0) === */
     #twf-orbital-viewport {
       height: 455px;
       width: 100%;
@@ -1662,7 +1662,7 @@
     directPayPct: "Off-TBPP Daily Bill-Saver: 30% § 6417 LFP ($0.29M) + CTE ($0.21M) + SECO LoanSTAR (1.5%-2.5%) / § 44.901 Surety-Bonded ESPC ($2.15M)",
     plainEn: "Brings down daytime & afternoon AEP electric bills every school day across EPISD's Student Activity Center (SAC), C.C. Winn High School, and Eagle Pass High School (with 0 high schools designated as disaster shelters), hosts hands-on CTE solar/electrical apprenticeships, and opens an immediate Tex. Educ. Code § 44.901 + 1.5% SECO LoanSTAR expansion track to all 24 EPISD campuses (13,450 students) ASAP at $0 bond-tax hike.",
     plainEs: "Baja el recibo de luz diario de AEP en el Student Activity Center (SAC), C.C. Winn HS y Eagle Pass HS (sin usar preparatorias como refugios de desastre), equipa prácticas CTE y abre expansión inmediata § 44.901 + SECO LoanSTAR 1.5% a las 24 escuelas de EPISD (13,450 alumnos) sin subir impuestos.",
-    techEn: "AACE Class-5 Pre-PE Estimate ($2.65M, 100% Off Emergency-Only TBPP): 3-site Class-4 hail canopies ($1.15M: SAC 150 kW DC/120 kW AC, C.C. Winn 175 kW DC/140 kW AC, EPHS 175 kW DC/140 kW AC) + 1,100 kWh daily peak-shaving LFP ($0.52M: 350/375/375 kWh) + 3-campus 480V demand-shaving tie-ins ($0.42M; 0 unpriced genset gap) + CTE solar/electrical lab ($0.21M) + PE & 13% contingency ($0.35M)."
+    techEn: "AACE Class-5 Pre-PE Estimate ($2.65M, 100% Off Emergency-Only TBPP): 3-site Class-4 hail canopies ($1.15M: 806x 620W panels [242 SAC 150 kW + 282 Winn 175 kW + 282 EPHS 175 kW] on 2.875-in. ASTM A500 Gr. C galv. helical piles, W-beam steel w/ 3/4-in. & 7/8-in. ASTM F3125 Gr. A325 bolts/A563 DH nuts/F436 washers, 3,224x M8 316-SS UL 2703 clamps @ 13-15 ft-lbs & 1/4-14 SS EPDM Tek screws) + 18x L3 HVR-60 UL 9540A LFP cabinets (1,100 kWh, $0.52M: 6/6/6 anchored +3.0 ft BFE w/ 5/8-in. x 6-in. 316-SS Titen HD/TZ2 bolts) + 3-campus 480V NEMA 3R fused disconnects, 0.2% Rogowski/CT peak-shaving meters & 185 ft-lb shear-head Al9Cu lugs ($0.42M; 0 genset gap) + CTE lab ($0.21M) + PE & 13% contingency ($0.35M); modular kit scales ASAP to EPJH, Memorial JH & all 24 EPISD schools via free SECO PEA + 1.5% SECO LoanSTAR ($3M+ tier) + § 44.901 bonded ESPC."
   },
   {
     id: "HUB-04",
@@ -2293,7 +2293,7 @@
         code: 'DOC 03',
         titleEn: 'Guaranteed Utility-Savings & Continuous Public Title Rules',
         titleEs: 'Reglas de Ahorro Garantizado y Propiedad Pública Continua',
-        plainEn: 'Ensures the public host or nonprofit retains 100% land, water-rights, and equipment ownership from Day 1 (preventing federal clawback traps) while requiring a bonded third-party engineer to guarantee utility bill savings.',
+        plainEn: 'Ensures MCHD, City, County, MCWCID #1, and EPISD (SAC, C.C. Winn, EPHS & all 24 campuses — 0 high-school shelters) retain 100% land, water-rights, and equipment title from Day 1 while requiring a 100% statutory Ch. 302 / Tex. Educ. Code § 44.901 surety bond guaranteeing metered utility savings >= payments.',
         plainEs: 'Garantiza que la entidad pública conserve el 100% de sus escrituras, derechos de agua y equipos desde el Día 1 con ahorro eléctrico respaldado por fianza.'
       },
       {
@@ -2348,7 +2348,7 @@
     ];
 
     const WAGE_TIERS = [
-      { key: 'apprentice', roleEn: 'Local Trade Apprentice / Safety Spotter (C.C. Winn & SWTJC Pipeline)', roleEs: 'Aprendiz Local / Vigía Vial (Jóvenes de Eagle Pass)', rate: 18, fringe: '$420/mo Tax-Free Health + Day-1 Workers Comp', defaultCrew: 6 },
+      { key: 'apprentice', roleEn: 'Local Trade Apprentice / Safety Spotter (C.C. Winn, EPHS & SWTJC CTE Pipeline)', roleEs: 'Aprendiz Local / Vigía Vial (Jóvenes de Eagle Pass)', rate: 18, fringe: '$420/mo Tax-Free Health + Day-1 Workers Comp', defaultCrew: 6 },
       { key: 'installer', roleEn: 'Helical Pile, Solar Structural & Trenchless HDPE Pipe Tech', roleEs: 'Técnico de Pilotes Helicoidales, Estructura Solar y Tubería HDPE', rate: 26, fringe: '$420/mo Tax-Free Health + Day-1 Workers Comp', defaultCrew: 8 },
       { key: 'electrician', roleEn: 'Licensed Journeyman Electrician / Heavy Equipment Operator', roleEs: 'Electricista Certificado / Operador de Maquinaria', rate: 36, fringe: '$420/mo Tax-Free Health + Day-1 Workers Comp', defaultCrew: 5 },
       { key: 'lead', roleEn: 'Master Electrician / Critical-Environment & Safety Lead', roleEs: 'Maestro Electricista / Líder de Seguridad y Sistemas Críticos', rate: 45, fringe: '$420/mo Tax-Free Health + Day-1 Workers Comp', defaultCrew: 2 }
@@ -4968,8 +4968,8 @@
                 <div class="twf-sub text-[11px] leading-snug">${isEs ? 'HUB-05: 3.5 millas iluminadas con energía solar desde los Puentes hasta Fort Duncan.' : 'HUB-05: 3.5-mi solar-lit walking & bike path from International Bridges to Fort Duncan.'}</div>
               </button>
               <button type="button" id="zone-lifeline-power" data-quick-hub="HUB-03" class="quick-zone-hub-btn text-left p-3 twf-inset twf-hover-accent space-y-1">
-                <div class="font-extrabold twf-accent-label">3. ${isEs ? '911, Hospital y Tubería ($13.75M)' : '911, Hospital & Pipes ($13.75M)'}</div>
-                <div class="twf-sub text-[11px] leading-snug">${isEs ? 'HUB-01..04 y 07: 72 hrs de energía para 911, Bomberos y Hospital + tuberías sin romper calles.' : 'HUB-01..04 & 07: 72-hr backup power for ER, 911 & Fire + underground pipe renewal.'}</div>
+                <div class="font-extrabold twf-accent-label">3. ${isEs ? '911, MCHD, Luz EPISD y Tubería ($10.23M)' : '911, MCHD, EPISD Light & Pipes ($10.23M)'}</div>
+                <div class="twf-sub text-[11px] leading-snug">${isEs ? 'HUB-01..04 y 07: Respaldo MCHD/911 + menos luz diaria en SAC, C.C. Winn, EPHS y las 24 escuelas + tubería.' : 'HUB-01..04 & 07: MCHD/911 backup + daily AEP bill cuts at SAC, C.C. Winn, EPHS & all 24 EPISD schools + pipe.'}</div>
               </button>
               <button type="button" id="zone-loop480-homes" data-quick-hub="HUB-11" class="quick-zone-hub-btn text-left p-3 twf-inset twf-hover-accent space-y-1">
                 <div class="font-extrabold twf-accent-label">4. ${isEs ? 'Casas y Veteranos Loop 480 ($6.40M)' : 'Loop 480 Homes & Vets ($6.40M)'}</div>
@@ -5363,7 +5363,7 @@
           tag: 'FIELD LOCK 04',
           titleEn: 'Non-Invasive Helical Steel Piles for Black Clay & 120-Mph Winds',
           titleEs: 'Pilotes Helicoidales Sin Excavación para Arcilla y Viento de 120 Mph',
-          bodyEn: 'Instead of digging huge concrete trenches that crack in Maverick County’s expanding black clay, 2.875-in. galvanized helical steel piles twist cleanly into the ground to 5,500 ft-lbs torque, delivering a 3.34x safety factor against 120-mph storm uplift with zero dust disruption.',
+          bodyEn: 'Instead of digging huge concrete trenches that crack in Maverick County’s expanding black clay, 2.875-in. OD × 0.276-in. ASTM A500 Gr. C hot-dip galvanized helical steel piles twist cleanly to 5,500 ft-lbs (pinned w/ 3/4-in. ASTM F3125 Gr. A325 bolts, M8 316-SS UL 2703 panel clamps @ 13–15 ft-lbs, 5/8-in. 316-SS LFP skid anchors & 185 ft-lb Al9Cu shear lugs), delivering a 3.34x safety factor against 120-mph storm uplift with zero dust disruption.',
           bodyEs: 'En vez de zanjas de concreto que se parten con la arcilla expansiva, atornillamos pilotes galvanizados a 5,500 lb-pie con factor de seguridad 3.34x contra huracanes de 120 mph.'
         }
       ];
@@ -6619,7 +6619,7 @@ ${message}`
     renderApp();
     startAutoRefreshLoop();
 
-    // === v19.0 STATE-OF-THE-ART SINGLE-CANVAS WEBGL 3D GLOBE-TO-STREET ENGINE (MAPLIBRE GL JS v5.1.0) ===
+    // === v19.1 STATE-OF-THE-ART SINGLE-CANVAS WEBGL 3D GLOBE-TO-STREET ENGINE (MAPLIBRE GL JS v5.1.0) ===
     let activeMapHubId = 'HUB-10';
     let activeSchoolSubId = null;
     let epUsingSatellite = true;
