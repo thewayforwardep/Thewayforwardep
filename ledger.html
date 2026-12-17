@@ -664,7 +664,7 @@
     @media (prefers-reduced-motion: reduce) {
       .twf-cad-ticker-track { animation: none; }
     }
-    /* === v19.5 STATE-OF-THE-ART SINGLE-CANVAS WEBGL 3D GLOBE-TO-STREET ENGINE (MAPLIBRE GL v5.1.0) === */
+    /* === v19.7 STATE-OF-THE-ART SINGLE-CANVAS WEBGL 3D GLOBE-TO-STREET ENGINE (MAPLIBRE GL v5.1.0) === */
     #twf-orbital-viewport {
       height: 455px;
       width: 100%;
@@ -834,7 +834,7 @@
     }
 
   
-    /* v19.5 In-Place Expandable Quick-Tab & Hub Drawers (Zero Forced Page Scroll!) */
+    /* v19.7 In-Place Expandable Quick-Tab & Hub Drawers (Zero Forced Page Scroll!) */
     .twf-inline-drawer-shell {
       border: 1.5px solid var(--accent);
       border-radius: 16px;
@@ -1043,7 +1043,7 @@
               🏘 Veterans &amp; Lower Rent →
             </button>
           </div>
-          <!-- v19.5 In-Place Expandable Quick-Tab Drawer (Opens right here, closes with 1 tap, zero downward scroll!) -->
+          <!-- v19.7 In-Place Expandable Quick-Tab Drawer (Opens right here, closes with 1 tap, zero downward scroll!) -->
           <div id="hero-inline-tab-drawer" class="w-full"></div>
         </div>
 
@@ -1286,7 +1286,7 @@
           </p>
           <div class="twf-inset rounded-md p-3.5 text-xs space-y-1.5">
             <div class="font-black twf-accent-label" id="bc-selected-county-readout">Selected County: Maverick County (Eagle Pass Anchor)</div>
-            <div class="twf-sub" id="bc-selected-plan-readout">0% Grants Awarded Yet Today • 0% Property-Tax-Rate Hike Sought • ~63% Phase-1 Core Lifelines / ~37% Phase-2 Expansion • 100% Board & Legal Review Control</div>
+            <div class="twf-sub" id="bc-selected-plan-readout">0% Grants Awarded Yet Today • Requests No Property-Tax-Rate Increase • ~63% Phase-1 Core Lifelines / ~37% Phase-2 Expansion • 100% Board & Legal Review Control</div>
           </div>
         </div>
 
@@ -1350,7 +1350,7 @@
           </div>
 
           <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
-            <span class="text-xs twf-muted font-semibold">Sends directly to director@thewayforwardep.org + logs to your county board</span>
+            <span class="text-xs twf-muted font-semibold" id="bc-privacy-note">Sends to The Way Forward EP civic team (director@thewayforwardep.org — not an official City/County inbox; contact info is used only for civic follow-up &amp; never sold)</span>
             <button type="submit" class="px-5 py-2.5 rounded text-xs sm:text-sm twf-btn" id="bc-submit-btn">
               Send My County Concern to Project Director →
             </button>
@@ -1367,7 +1367,7 @@
         <div>
           <div class="font-black text-base mb-1.5">The Way Forward EP — El Camino Hacia Adelante</div>
           <p class="twf-sub leading-relaxed text-xs" id="footer-mission-text">
-            Humbly dedicated to the Lord (Colossians 3:23 • Proverbs 16:3): giving God our very best through honest engineering, no-tax-rate-hike public power, clean water, County Lake rescue, and street safety serving every family equally across Eagle Pass and our 8 neighboring counties.
+            Humbly dedicated to the Lord (Colossians 3:23 • Proverbs 16:3): giving God our very best through honest engineering, public power requesting no tax-rate increase, clean water, County Lake rescue, and street safety serving every family equally across Eagle Pass and our 8 neighboring counties.
           </p>
           <div class="mt-3 flex flex-wrap gap-2">
             <button type="button" id="footer-msg-btn" class="px-3 py-1.5 rounded text-xs twf-btn">
@@ -1392,7 +1392,7 @@
         <div>
           <div class="font-extrabold text-sm mb-2 twf-accent-label" id="footer-shield-hdr">Public-Treasury &amp; $0 Tax-Rate-Hike Locks</div>
           <ul class="space-y-1 text-xs twf-sub">
-            <li>• $0 Pre-App Fee on DOC-01; Post-Award Debt Capped at 25.1%–38.3% Core / 21.7%–30.0% Full (Art. XI §§ 5–7 Bond-Counsel Gate)</li>
+            <li>• $0 Pre-App Fee on DOC-01; Planned Debt Share 25.1%–38.3% Core / 20.4%–28.6% Full (13.5%–19.4% Core / 18.8% Full Post-Savings-Gate; Bond-Counsel Security Gate)</li>
             <li>• 30% Base Statutory LFP Storage Direct Pay (§ 6417 on $2.14M Non-Grant LFP = $0.64M; $0 Bonus Adders Assumed)</li>
             <li>• 70%–75% Disadvantaged Rural Water Forgiveness Tiers</li>
             <li>• 35% Max Annual Cap Per Local Subcontractor</li>
@@ -1649,8 +1649,8 @@
     pctBadgeEn: "50%–100% Park & Canal Grants",
     pctBadgeEs: "50%–100% Fondos de Parque y Canal",
     directPayPct: "50% Park Grant Match + 30% Battery Credit",
-    plainEn: "Keeps Maverick County Lake 100% public forever: lines the leaky feeder canal so ~33% of water stops soaking into cracked dirt, refills the lake, adds shaded solar parking canopies whose savings fund a 20-year park upkeep reserve, and places a fenced equipment yard in the maintenance corner.",
-    plainEs: "Mantiene el Lago del Condado 100% público para siempre: reviste el canal alimentador para frenar ~33% de pérdida de agua, recarga el lago, instala sombra solar en el estacionamiento para financiar 20 años de mantenimiento y asegura un corral de equipo.",
+    plainEn: "Keeps Maverick County Lake and the Wall of Hometown Heroes Veterans Monument 100% protected and public forever: upgrades vulnerable low plaza lamps to elevated, tamper-resistant solar lighting and deterrent motion cameras, lines the leaky feeder canal to stop ~33% water loss, refills the lake, and locks solar parking savings into a 20-year upkeep reserve for the reflecting pool and park.",
+    plainEs: "Mantiene el Lago del Condado y el Monumento a Veteranos Wall of Hometown Heroes 100% protegidos y públicos: sustituye lámparas bajas vulnerables por iluminación solar elevada antivandalismo y cámaras disuasivas, reviste el canal alimentador para frenar ~33% de pérdida de agua, recarga el lago y asegura 20 años de limpieza del espejo de agua y parque.",
     techEn: "Reserved in Official Technical & Legal Briefing Packet."
   },
   {
@@ -1665,8 +1665,8 @@
     pctBadgeEn: "30% Battery Credit + State Lifeline Tier",
     pctBadgeEs: "30% Crédito Batería + Respaldo Estatal",
     directPayPct: "30% Federal Battery Credit + State Backup Program",
-    plainEn: "Shades existing public clinic and EMS parking lots with hail-rated solar carports and flood-raised backup batteries—keeping cold-chain medicine, diagnostic rooms, and ambulance bays running during storms while trimming daytime facility power bills by ~25%–35%.",
-    plainEs: "Cubre estacionamientos existentes de la clínica pública y ambulancias EMS con domos solares contra granizo y baterías elevadas sobre inundaciones—manteniendo refrigeración médica y atención de urgencias en tormentas y bajando ~25%–35% el recibo de luz diario.",
+    plainEn: "Shades existing public clinic and EMS parking lots with hail-rated solar carports and flood-raised backup batteries—keeping cold-chain medicine, diagnostic rooms, and ambulance bays running for 48+ continuous hours during blackouts (emergency-only TBPP operation per 16 TAC § 25.513; no normal-time bill savings claimed without written PUCT confirmation).",
+    plainEs: "Cubre estacionamientos existentes de la clínica pública y ambulancias EMS con domos solares contra granizo y baterías elevadas sobre inundaciones—manteniendo refrigeración médica y urgencias operando 48+ horas continuas en apagones (operación exclusiva de emergencia TBPP según 16 TAC § 25.513; sin reclamo de ahorro diario salvo confirmación escrita de PUCT).",
     techEn: "Reserved in Official Technical & Legal Briefing Packet."
   },
   {
@@ -1681,8 +1681,8 @@
     pctBadgeEn: "30% Battery Credit + State Lifeline Tier",
     pctBadgeEs: "30% Crédito Batería + Respaldo Estatal",
     directPayPct: "30% Federal Battery Credit + State Backup Program",
-    plainEn: "Shades patrol and fire vehicles over existing downtown parking lots while keeping 911 emergency radios, Police HQ, Fire Station 1 bay doors, and low-water crossing sensors online when severe weather knocks out grid lines.",
-    plainEs: "Da sombra solar a patrullas y camiones de bomberos sobre estacionamientos oficiales mientras mantiene activos los radios del 911, Comandancia de Policía, puertas de Bomberos y alertas de inundación durante apagones.",
+    plainEn: "Shades patrol and fire vehicles over existing downtown parking lots while keeping 911 emergency radios, Police HQ, Fire Station 1 bay doors, and low-water crossing sensors online for 48+ continuous hours when severe weather knocks out grid lines (emergency-only TBPP operation per 16 TAC § 25.513).",
+    plainEs: "Da sombra solar a patrullas y camiones de bomberos sobre estacionamientos oficiales mientras mantiene activos por 48+ horas continuas los radios del 911, Comandancia de Policía, puertas de Bomberos y alertas de inundación durante apagones (operación exclusiva de emergencia TBPP según 16 TAC § 25.513).",
     techEn: "Reserved in Official Technical & Legal Briefing Packet."
   },
   {
@@ -2236,7 +2236,7 @@
         titleEn: '20-Year Public Maintenance, Technician & Equipment Refresh Reserve',
         titleEs: 'Reserva Pública a 20 Años para Técnicos, Filtros y Reemplazo de Equipos',
         plainEn: 'Kept 100% inside Official Public Host accounts (0% transferred to the nonprofit): locks in a portion of utility-bill savings for 20 years of local W-2 maintenance technicians, insurance, water-filter membranes, lake/canal care, and Year-12 battery refreshes—while any low-interest state energy loans (~22%–30% of the full plan) are sized to be repaid from utility savings rather than property-tax hikes (full schedules in the Official Technical & Legal Briefing Packet).',
-        plainEs: 'Retenido 100% en cuentas oficiales de los entes públicos (0% transferido a la asociación): asegura parte del ahorro en recibos durante 20 años para técnicos locales W-2, seguros, filtros de agua, cuidado del lago/canales y renovación de baterías al Año 12—mientras los préstamos estatales de bajo interés (~22%–30% del plan completo) se cubren con ahorros de servicios y nunca con alzas prediales (tablas completas en el Paquete Técnico Oficial).'
+        plainEs: 'Retenido 100% en cuentas oficiales de los entes públicos (0% transferido a la asociación): asegura parte del ahorro en recibos durante 20 años para técnicos locales W-2, seguros, filtros de agua, cuidado del lago/canales y renovación de baterías al Año 12—mientras los préstamos estatales de bajo interés (20.4%–28.6% planeado del plan completo; 18.8% base ajustada tras candado de ahorro) se dimensionan contra ahorros auditados con garantía definida por el asesor de bonos (tablas completas en el Paquete Técnico Oficial).'
       }
     ];
 
@@ -2386,8 +2386,8 @@
     stat: "100% Public Park Forever", statEs: "100% Parque Público",
     titleEn: "Maverick County Lake Stays 100% Public & Funds 20 Years of Its Own Upkeep",
     titleEs: "El Lago del Condado Se Mantiene 100% Público y Financia 20 Años de Mantenimiento",
-    bodyEn: "Selling off public parkland permanently costs Eagle Pass families their lakeside green space and risks federal recreation-grant restrictions. Sealing the leaky feeder canal stops ~33% water loss, refills the lake, and uses shaded solar parking canopies to fund a 20-year park upkeep reserve at a 0% county tax-rate hike.",
-    bodyEs: "Vender terrenos del parque haría perder para siempre un espacio familiar protegido por convenios recreativos. Sellar el canal alimentador frena ~33% de pérdida de agua, recarga el Lago y usa sombra solar en el estacionamiento para financiar 20 años de cuidado con 0% de alza predial."
+    bodyEn: "Selling off public parkland permanently costs Eagle Pass families their lakeside green space and risks federal recreation-grant restrictions. Sealing the leaky feeder canal stops ~33% water loss, refills the lake, and uses shaded solar parking canopies to fund a 20-year park upkeep reserve while requesting no county tax-rate increase.",
+    bodyEs: "Vender terrenos del parque haría perder para siempre un espacio familiar protegido por convenios recreativos. Sellar el canal alimentador frena ~33% de pérdida de agua, recarga el Lago y usa sombra solar en el estacionamiento para financiar 20 años de cuidado sin solicitar alza predial."
   },
   {
     stat: "70%–75% Water Grant Tier", statEs: "70%–75% Apoyo en Agua",
@@ -2434,7 +2434,7 @@
 ];
 
     const FLASH_CARDS = [
-      { id: 'fc1', cat: 'money', catEn: 'Money & Taxes', catEs: 'Dinero e Impuestos', qEn: 'Why does this cost Eagle Pass families $0 in higher taxes?', qEs: '¿Por qué cuesta $0 en nuevos impuestos para las familias de Eagle Pass?', aEn: 'Our express $0-obligation MOU (Tex. Const. Art. XI §§ 5 & 7 and Ch. 380/381) bars any local tax or bond pledge, and zero dirt moves unless external grants are won first. Instead, we stack 30% base statutory § 6417 LFP battery-cabinet refunds ($0.64M on $2.14M non-grant LFP cabinets), 55%–80% rural water & lifeline grants, bonded Ch. 302 / § 44.901 utility bill savings, and non-tax match.', aEs: 'Nuestro acuerdo exploratorio (Const. Art. XI §§ 5 y 7) pide $0 cuota previa y requiere un Voto #2 formal antes de cualquier obra o deuda (25.1%–38.3% Núcleo / 21.7%–30.0% Completo). Apilamos 30% base legal § 6417 en gabinetes LFP ($0.64M), 55%–80% en subvenciones de agua e infraestructura y ahorros eléctricos afianzados.' },
+      { id: 'fc1', cat: 'money', catEn: 'Money & Taxes', catEs: 'Dinero e Impuestos', qEn: 'Why does this cost Eagle Pass families $0 in higher taxes?', qEs: '¿Por qué cuesta $0 en nuevos impuestos para las familias de Eagle Pass?', aEn: 'Our exploratory LOI (DOC-01) carries a $0 upfront fee, requests no property-tax-rate increase, and requires bond-counsel security review plus a formal Vote #2 before any build or loan closing (planned debt share 25.1%–38.3% Core / 20.4%–28.6% Full; 13.5%–19.4% Core / 18.8% Full after the cash-flow savings gate). Projects stack 30% base statutory § 6417 LFP battery Direct Pay ($0.64M on $2.14M non-grant LFP cabinets), 55%–80% rural water & lifeline grants, and audited facility efficiency retrofits.', aEs: 'Nuestro acuerdo exploratorio (DOC-01) pide $0 cuota previa, no solicita aumento a la tasa predial y exige revisión del asesor de bonos más un Voto #2 formal antes de cualquier obra o deuda (proporción planeada 25.1%–38.3% Núcleo / 20.4%–28.6% Completo; 13.5%–19.4% Núcleo / 18.8% Completo tras candado de ahorro). Apilamos 30% base legal § 6417 en gabinetes LFP ($0.64M), 55%–80% en subvenciones de agua e infraestructura y eficiencia auditada.' },
       { id: 'fc2', cat: 'money', catEn: 'Money & Taxes', catEs: 'Dinero e Impuestos', qEn: 'Why don’t we publish specific grant program names on the public website?', qEs: '¿Por qué no publicamos los nombres exactos de las becas en el sitio público?', aEn: 'Every target grant program (TWDB FY27 Ag Water, TxDOT TA, U.S. EDA Public Works, TxCDBG, NADBank, DOL HVRP & IRC § 6417 Direct Pay) is published openly for City/County Attorney and public review under the Texas Public Information Act (Ch. 552), with 100% of municipal awards wired directly to the Official Public Treasury.', aEs: 'Publicamos con total apertura el calendario de subvenciones bajo la Ley de Información Pública de Texas (Cap. 552), con custodia directa en la Tesorería Pública Oficial.' },
       { id: 'fc3', cat: 'water', catEn: 'Lake & Water', catEs: 'Lago y Agua', qEn: 'How does HUB-10 rescue Maverick County Lake permanently?', qEs: '¿Cómo rescata el HUB-10 al Lago del Condado de Maverick de forma permanente?', aEn: 'It refills 4.56M gallons for $7,000, seals the leaking feeder lateral with 60-mil HDPE, shades the amphitheater with a 250 kW DC (200 kW AC) solar canopy whose 20-yr reserve pays ongoing upkeep, and places a locked 100×100 ft GPS gear yard in the maintenance corner.', aEs: 'Rellena 4.56M de galones por $7,000, sella con HDPE el canal alimentador con fugas, instala un domo solar de 250 kW DC (200 kW AC) cuya reserva paga 20 años de mantenimiento y asegura un corral GPS de 100×100 pies.' },
       { id: 'fc4', cat: 'water', catEn: 'Lake & Water', catEs: 'Lago y Agua', qEn: 'How do Rosita Valley & Seco Mines get clean drinking water without river permits?', qEs: '¿Cómo reciben agua potable Rosita Valley y Seco Mines sin permisos del Río Bravo?', aEn: 'Modular solar-powered ~10,000 GPD brackish groundwater reverse-osmosis skids run at a smart 72% recovery cap (making membranes last 38 months) with lined TCEQ evaporation ponds, zero river water diverted.', aEs: 'Unidades solares de ósmosis inversa (~10,000 GPD) purifican agua subterránea salobre al 72% de recuperación (membranas de 38 meses) con evaporación autorizada, sin tocar el Río Bravo.' },
@@ -2562,8 +2562,8 @@
       'veterans': {
         labelEn: 'For Veterans & Young Families',
         labelEs: 'Para Veteranos y Familias',
-        textEn: '“To our local veterans and every hard-working Eagle Pass and Maverick County family tired of rent and electric bills eating up your paycheck: starter homes cost too much when buyers get stuck paying for brand-new underground water mains, sewer lines, drainage, and paved streets on top of the house itself. Our Loop 480 corridor flips that around. We target 70%–80% outside infrastructure grants to lay the underground water, sewer, storm-drainage, and paved street lines FIRST on Phase-1 open-lottery lots. That brings a starter home’s monthly payment and utilities roughly 23% below a new-build lease—and roughly 5% below existing 3-bedroom rent when paired with down-payment assistance—while 100% of the houses themselves are financed through normal private VLB, VA, or FHA homebuyer mortgages. Corporate LLC landlords are banned 100%, families keep 100% of the principal they pay plus their upgrades and 30% of market appreciation, 70% of resale appreciation stays locked in the Community Land Trust so the home stays affordable for the next local family, and existing homeowners see a 0% property-tax-rate hike.”',
-        textEs: '“Para nuestros veteranos locales y cada familia trabajadora de Eagle Pass y Maverick County cansada de que la renta y la luz se coman la quincena: las casas iniciales salen carísimas cuando al comprador le cargan el costo de meter tuberías nuevas de agua, drenaje y pavimento encima del precio de la casa. Nuestro corredor en Loop 480 cambia eso por completo. Buscamos 70%–80% en subvenciones externas de infraestructura para instalar PRIMERO el agua, drenaje, pluvial y calles pavimentadas en lotes Fase-1 por sorteo abierto. Eso baja el pago mensual con servicios cerca de un 23% por debajo de una renta nueva—y alrededor de 5% por debajo de una renta actual de 3 recámaras con apoyo de enganche—mientras que el 100% de las casas se financia con hipotecas privadas VLB, VA o FHA. Se prohíben al 100% los caseros corporativos LLC, cada familia conserva el 100% de su capital pagado más sus mejoras y 30% de la plusvalía, el 70% de la plusvalía protege a la siguiente familia local, y todo con 0% de aumento en la tasa predial.”'
+        textEn: '“To our local veterans and every hard-working Eagle Pass and Maverick County family tired of rent and electric bills eating up your paycheck: starter homes cost too much when buyers get stuck paying for brand-new underground water mains, sewer lines, drainage, and paved streets on top of the house itself. Our Loop 480 corridor flips that around. We target 70%–80% outside infrastructure grants to lay the underground water, sewer, storm-drainage, and paved street lines FIRST on Phase-1 open-lottery lots. That brings a starter home’s monthly payment and utilities roughly 23% below a new-build lease—and roughly 5% below existing 3-bedroom rent when paired with down-payment assistance—while 100% of the houses themselves are financed through normal private VLB, VA, or FHA homebuyer mortgages. Corporate LLC landlords are banned 100%, families keep 100% of the principal they pay plus their upgrades and 30% of market appreciation, 70% of resale appreciation stays locked in the Community Land Trust so the home stays affordable for the next local family, and existing homeowners face no property-tax-rate increase request from this plan.”',
+        textEs: '“Para nuestros veteranos locales y cada familia trabajadora de Eagle Pass y Maverick County cansada de que la renta y la luz se coman la quincena: las casas iniciales salen carísimas cuando al comprador le cargan el costo de meter tuberías nuevas de agua, drenaje y pavimento encima del precio de la casa. Nuestro corredor en Loop 480 cambia eso por completo. Buscamos 70%–80% en subvenciones externas de infraestructura para instalar PRIMERO el agua, drenaje, pluvial y calles pavimentadas en lotes Fase-1 por sorteo abierto. Eso baja el pago mensual con servicios cerca de un 23% por debajo de una renta nueva—y alrededor de 5% por debajo de una renta actual de 3 recámaras con apoyo de enganche—mientras que el 100% de las casas se financia con hipotecas privadas VLB, VA o FHA. Se prohíben al 100% los caseros corporativos LLC, cada familia conserva el 100% de su capital pagado más sus mejoras y 30% de la plusvalía, el 70% de la plusvalía protege a la siguiente familia local, y todo sin solicitar aumento en la tasa predial.”'
       }
     };
 
@@ -2631,7 +2631,7 @@
         const svgLake = isAfter
           ? `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480">
               <rect width="640" height="480" fill="#102033"/>
-              <text x="320" y="34" text-anchor="middle" fill="#22C55E" font-family="sans-serif" font-size="15" font-weight="bold">WITH PLAN: KEPT 100% PUBLIC FOREVER ($0 COUNTY TAX)</text>
+              <text x="320" y="34" text-anchor="middle" fill="#22C55E" font-family="sans-serif" font-size="15" font-weight="bold">WITH PLAN: KEPT 100% PUBLIC FOREVER (NO COUNTY TAX HIKE REQUESTED)</text>
               <ellipse cx="320" cy="175" rx="250" ry="102" fill="#0284C7" fill-opacity="0.82" stroke="#38BDF8" stroke-width="3"/>
               <ellipse cx="320" cy="175" rx="264" ry="114" fill="none" stroke="#22C55E" stroke-width="2.5" stroke-dasharray="10 6"/>
               <text x="320" y="168" text-anchor="middle" fill="#F8FAFC" font-family="sans-serif" font-size="18" font-weight="bold">REFILLED MAVERICK CO. LAKE</text>
@@ -2662,7 +2662,7 @@
 
       const bg = isAfter ? '#071124' : '#1E2430';
       const accent = isAfter ? '#F0B429' : '#64748B';
-      const status = isAfter ? 'WITH UPGRADE: SOLAR CANOPY + 72-HR LFP' : 'BEFORE: EXPOSED SITE • 0-HR BACKUP';
+      const status = isAfter ? 'WITH UPGRADE: SOLAR CANOPY + 48+ HR LFP' : 'BEFORE: EXPOSED SITE • 0-HR BACKUP';
       const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480">
         <rect width="640" height="480" fill="${bg}"/>
         <rect x="24" y="24" width="592" height="432" rx="12" fill="none" stroke="${accent}" stroke-width="3"/>
@@ -2675,7 +2675,7 @@
           <line x1="223" y1="199" x2="223" y2="360" stroke="#CBD5E1" stroke-width="7"/>
           <line x1="320" y1="199" x2="320" y2="360" stroke="#CBD5E1" stroke-width="7"/>
           <rect x="400" y="205" width="160" height="130" rx="8" fill="#1E293B" stroke="#22C55E" stroke-width="3"/>
-          <text x="480" y="260" fill="#F8FAFC" font-family="sans-serif" font-size="17" font-weight="bold" text-anchor="middle">72-HR LFP</text>
+          <text x="480" y="260" fill="#F8FAFC" font-family="sans-serif" font-size="17" font-weight="bold" text-anchor="middle">48+ HR LFP</text>
           <text x="480" y="288" fill="#22C55E" font-family="sans-serif" font-size="14" font-weight="bold" text-anchor="middle">+3.0 FT PAD</text>
         ` : `
           <line x1="80" y1="285" x2="560" y2="285" stroke="#64748B" stroke-width="3" stroke-dasharray="10 8"/>
@@ -2931,7 +2931,7 @@
         descEn: 'Every hub budget, 72-hour GPS receipt rule, family utility-savings waterfall, and local W-2 wage tier in one clean, full-color ledger, with one-click CSV download for any citizen or county auditor.',
         descEs: 'Cada presupuesto por centro, regla de recibos con foto GPS en 72 horas, calculadora de ahorros para familias y tabulador salarial W-2 con descarga CSV.',
         subs: [
-          { id: 'ledger_hubs', en: '11-Hub Money & Receipt Ledger', es: 'Libro de los 11 Centros', ovEn: 'Filter or search all 11 Maverick County hubs, review the 0% tax-rate-hike & ≤35% contractor-cap safeguards, and export the public CSV.', ovEs: 'Filtra los 11 centros de Maverick County, revisa las reglas de 0% alza predial y tope ≤35% por contratista, y descarga el CSV público.' },
+          { id: 'ledger_hubs', en: '11-Hub Money & Receipt Ledger', es: 'Libro de los 11 Centros', ovEn: 'Filter or search all 11 Maverick County hubs, review the no-tax-hike-request & ≤35% contractor-cap safeguards, and export the public CSV.', ovEs: 'Filtra los 11 centros de Maverick County, revisa la propuesta sin solicitud de alza predial y tope ≤35% por contratista, y descarga el CSV público.' },
           { id: 'waterfall', en: 'Family Savings Calculator', es: 'Calculadora de Ahorro Familiar', ovEn: 'Slide the annual surplus bar to see how modeled savings split automatically into resident utility bill credits, home cooling fixes, and street upgrades.', ovEs: 'Mueve la barra para calcular cómo se reparten los ahorros anuales en créditos de luz, mejoras de vivienda e iluminación.' },
           { id: 'wages', en: 'Local W-2 Pay & 35% Sub Rule', es: 'Salarios W-2 y Regla 35%', ovEn: 'Adjust crew headcount across all 4 local trade tiers ($18–$45/hr) to test weekly Friday payroll and the 4-week emergency payroll reserve.', ovEs: 'Ajusta el número de trabajadores locales ($18–$45/hr) para calcular la nómina semanal de cada viernes y el fondo de reserva de 4 semanas.' }
         ]
@@ -3185,6 +3185,32 @@
     // Baseline Cross-Checked Local Briefings + Real-Time Headline-to-Solution Matcher
     const BASELINE_CIVIC_BRIEFINGS = [
       {
+        id: 'cb-vets-monument-lake',
+        cat: 'vets_homes',
+        countyId: 'eagle_pass',
+        source: 'Eagle Pass Business Journal • Maverick Co. Veterans Service Office',
+        sourceEs: 'Eagle Pass Business Journal • Oficina de Veteranos Maverick Co.',
+        date: 'Dec 13, 2026 Report',
+        link: '',
+        titleEn: 'Vandalism Strikes Newly Inaugurated Maverick County Wall of Hometown Heroes Veterans Monument at Maverick County Lake (Plaza Lamps Broken & Debris in Reflecting Pool)',
+        titleEs: 'Reportan Vandalismo en el Recién Inaugurado Monumento a Veteranos “Wall of Hometown Heroes” en el Lago del Condado (Lámparas Dañadas y Basura en Espejo de Agua)',
+        jumpTab: 'hubs',
+        jumpSub: 'lake_rescue'
+      },
+      {
+        id: 'cb-blue-yellow-cards',
+        cat: 'city_audit',
+        countyId: 'eagle_pass',
+        source: 'City of Eagle Pass Official Council Notice',
+        sourceEs: 'Aviso Oficial del Cabildo • Ciudad de Eagle Pass',
+        date: 'Dec 13, 2026 Official Notice',
+        link: 'https://www.eaglepasstx.gov/calendar.aspx',
+        titleEn: 'City of Eagle Pass Launches Color-Coded Council Public Comment Cards: Blue Card (Agenda Items Before Vote) & Yellow Card (General Comments Before Executive Session/Adjournment)',
+        titleEs: 'Ciudad de Eagle Pass Estrena Tarjetas de Participación Ciudadana en Cabildo: Tarjeta Azul (Puntos de Agenda Antes del Voto) y Tarjeta Amarilla (Comentarios Generales al Cierre)',
+        jumpTab: 'overview',
+        jumpSub: 'officials_brief'
+      },
+      {
         id: 'cb-debt-eidson',
         cat: 'city_audit',
         countyId: 'eagle_pass',
@@ -3212,10 +3238,10 @@
         id: 'cb-mpo-us277',
         cat: 'roads',
         countyId: 'eagle_pass',
-        source: 'Eagle Pass MPO (2050 MTP / FY27–30 TIP) & Highway Safety', sourceEs: 'MPO Eagle Pass (MTP 2050 / TIP) y Seguridad Vial',
-        date: 'Dec 2026 Open Comment',
-        link: '',
-        titleEn: 'Eagle Pass MPO Opens 2050 MTP & FY 2027–2030 TIP Comment Following Nighttime Semi/Freight Closure on US 277 North @ Fire Fly Ln / SH 131',
+        source: 'Eagle Pass MPO 20-Day Public Notice • TxDOT 2027 TA & BDO Windows', sourceEs: 'Aviso Público 20 Días MPO Eagle Pass • Ventanas TxDOT TA y BDO',
+        date: 'MPO Open Thru Jan 9, 2027 • TA Jan 8 • BDO Jan 28',
+        link: 'https://www.eaglepasstx.gov/362/Metropolitan-Planning-Organization-Old-U',
+        titleEn: 'Eagle Pass MPO 20-Day Written Comment Open Now Through Jan. 9, 2027 (sfigueroa@eaglepasstx.gov), Ahead of TxDOT 2027 TA Call (Jan. 8) & Texas BDO 45-Day BEAD Challenge Cutoff (Jan. 28)',
         titleEs: 'MPO de Eagle Pass Abre Consulta Vial 2050 / TIP 2027–2030 Tras Cierre Nocturno por Choque de Carga en US 277 Norte (Fire Fly Ln / SH 131)',
         jumpTab: 'safety',
         jumpSub: 'pipes_streets'
@@ -3225,7 +3251,7 @@
         cat: 'water',
         countyId: 'eagle_pass',
         source: 'TWDB FY27 Ag Water Conservation RFA (Brd06.pdf)', sourceEs: 'Convocatoria TWDB Agua Agrícola FY27 (Brd06.pdf)',
-        date: 'Approved Dec 3, 2026 • Due Mar 10, 2027',
+        date: 'Questions Due Feb 24 • Apps Due Mar 10, 2027 (2 PM CST)',
         link: 'https://www.twdb.texas.gov/board/2026/12/Board/Brd06.pdf',
         titleEn: 'TWDB Opens $1.50M Zero-Match FY27 Agricultural Water Conservation Grant Window (Due Mar 10, 2027 for Irrigation Districts)',
         titleEs: 'TWDB Abre Subvención Agrícola FY27 de Hasta $1.50M con 0% de Contrapartida Local (Vence 10 Mar 2027)',
@@ -3260,6 +3286,28 @@
 
     function matchHeadlineToBlueprintFix(rawTitle, cnty) {
       const t = String(rawTitle || '').toLowerCase();
+      if (/(vandalism|hometown heroes|monument|reflecting pool|mike chavez)/.test(t)) {
+        return {
+          cat: 'vets_homes',
+          badgeEn: 'HUB-10 VETERANS MONUMENT SHIELD • NO TAX-RATE HIKE REQUESTED • 20-YR UPKEEP',
+          badgeEs: 'PROTECCIÓN MONUMENTO A VETERANOS HUB-10 • NO SOLICITA ALZA PREDIAL • 20 AÑOS',
+          solEn: 'HUB-10 keeps Maverick County Lake and the Wall of Hometown Heroes 100% protected and public while requesting no county tax-rate increase: replaces vulnerable ground-level pedestal lamps with elevated, tamper-resistant solar security lighting and motion-deterrent cameras tied to Sheriff/Police dispatch, stops ~33% feeder-canal water loss, and locks solar parking savings into a 20-year Public Account #5 reserve for regular reflecting-pool and park care.',
+          solEs: 'El HUB-10 protege al 100% el Lago del Condado y el Muro de Héroes Veteranos sin solicitar alza predial: sustituye lámparas bajas vulnerables por iluminación solar elevada antivandalismo y cámaras disuasivas enlazadas con Sheriff/Policía, frena ~33% de fuga en el canal alimentador y asegura 20 años de limpieza para el espejo de agua y el parque en la Cuenta Pública #5.',
+          jumpTab: 'hubs',
+          jumpSub: 'lake_rescue'
+        };
+      }
+      if (/(blue card|yellow card|public comment process|color-coded public comment)/.test(t)) {
+        return {
+          cat: 'city_audit',
+          badgeEn: 'BLUE-CARD REGULAR AGENDA TRACK • 100% PUBLIC VOTE CONTROL',
+          badgeEs: 'VÍA TARJETA AZUL EN AGENDA REGULAR • 100% VOTO PÚBLICO',
+          solEn: 'Built 100% for Eagle Pass’s open public-comment rules: our 2-page non-binding Exploratory Letter of Intent (0% upfront fee, requests no tax-rate increase, 100% Official Public Treasury custody) is submitted for a posted Regular Agenda item so residents, veterans, and farmers can speak on a Blue Card right before Council votes—backed by a mandatory second public vote before any construction.',
+          solEs: 'Alineado al 100% con el nuevo proceso ciudadano: nuestra Carta de Intención exploratoria no vinculante de 2 páginas ($0 cuota previa, sin solicitud de alza predial y 100% custodia en Tesorería Pública) ingresa como punto formal de Agenda Regular para que vecinos, veteranos y agricultores participen con Tarjeta Azul antes de votar—más un segundo voto público obligatorio antes de construir.',
+          jumpTab: 'overview',
+          jumpSub: 'officials_brief'
+        };
+      }
       if (/(bridge|port of entry|paisano|277|57|loop 480|83|90|35|mpo|tip|mtp|traffic|crash|collision|accident|truck|highway|road|street|paving|crosswalk|pedestrian)/.test(t)) {
         return {
           cat: 'roads',
@@ -3296,10 +3344,10 @@
       if (/(debt|bond|certificate|budget|tax|audit|forensic|ethics|finance|council|commissioner|reimbursement|grant|contract|compliance)/.test(t)) {
         return {
           cat: 'city_audit',
-          badgeEn: '100% PUBLIC TREASURY • 0% TAX-RATE HIKE SOUGHT',
-          badgeEs: '100% TESORERÍA PÚBLICA • 0% ALZA A TASA PREDIAL',
-          solEn: 'Our exploratory agreement carries a 0% upfront fee, seeks a 0% property-tax-rate increase (0% grants awarded yet today), and keeps 100% of government grants inside Official Public Treasury accounts across 5 transparent buckets—capping admin and engineering at ≤8%, capping any single local contractor at 35% per year, and keeping a mandatory second board vote before any build.',
-          solEs: 'Nuestro acuerdo exploratorio tiene 0% de cuota previa, busca 0% de aumento en la tasa predial (0% becas otorgadas aún hoy) y mantiene el 100% de los fondos públicos en la Tesorería Oficial bajo 5 cuentas claras—tope ≤8% admin/ingeniería, máximo 35% anual por contratista local y segundo voto obligatorio antes de construir.',
+          badgeEn: '100% PUBLIC TREASURY • NO TAX-RATE HIKE REQUESTED',
+          badgeEs: '100% TESORERÍA PÚBLICA • NO SOLICITA ALZA PREDIAL',
+          solEn: 'Our exploratory agreement carries a 0% upfront fee, requests no property-tax-rate increase (0% grants awarded yet today), and keeps 100% of government grants inside Official Public Treasury accounts across 5 transparent buckets—capping admin and engineering at ≤8%, capping any single local contractor at 35% per year, and keeping a mandatory second board vote before any build.',
+          solEs: 'Nuestro acuerdo exploratorio tiene 0% de cuota previa, no solicita aumento en la tasa predial (0% becas otorgadas aún hoy) y mantiene el 100% de los fondos públicos en la Tesorería Oficial bajo 5 cuentas claras—tope ≤8% admin/ingeniería, máximo 35% anual por contratista local y segundo voto obligatorio antes de construir.',
           jumpTab: 'overview',
           jumpSub: 'officials_brief'
         };
@@ -3328,10 +3376,10 @@
       }
       return {
         cat: 'all',
-        badgeEn: '100% BOARD CONTROL • 0% TAX-RATE HIKE SOUGHT',
-        badgeEs: '100% CONTROL PÚBLICO • 0% ALZA A TASA PREDIAL',
-        solEn: 'Built for 100% local board control with a 0% property-tax-rate hike sought: combines the 30% federal battery direct-pay credit with 50%–80% outside water, canal, and street grants, dedicating 50% of construction funds to U.S. materials, 14% to open-bid local shops (35% max per firm), and 28% to local Friday W-2 crew paychecks.',
-        solEs: 'Diseñado bajo 100% control de cada junta local y 0% aumento a la tasa predial: combina el 30% de Pago Directo federal en baterías con 50%–80% en fondos de agua, canales y calles, destinando 50% a materiales de EE.UU., 14% a talleres locales (máximo 35% por empresa) y 28% a nómina local W-2 cada viernes.',
+        badgeEn: '100% BOARD CONTROL • NO TAX-RATE HIKE REQUESTED',
+        badgeEs: '100% CONTROL PÚBLICO • NO SOLICITA ALZA PREDIAL',
+        solEn: 'Built for 100% local board control with no property-tax-rate increase requested: combines the 30% federal battery direct-pay credit with 50%–80% outside water, canal, and street grants, dedicating 50% of construction funds to U.S. materials, 14% to open-bid local shops (35% max per firm), and 28% to local Friday W-2 crew paychecks.',
+        solEs: 'Diseñado bajo 100% control de cada junta local y sin solicitar aumento a la tasa predial: combina el 30% de Pago Directo federal en baterías con 50%–80% en fondos de agua, canales y calles, destinando 50% a materiales de EE.UU., 14% a talleres locales (máximo 35% por empresa) y 28% a nómina local W-2 cada viernes.',
         jumpTab: 'overview',
         jumpSub: 'mission_bio'
       };
@@ -3513,8 +3561,8 @@
       const ro2 = document.getElementById('bc-selected-plan-readout');
       if (ro2) {
         ro2.textContent = isEs
-          ? `Resumen Claro: 0% Alza a Tasa Predial • 30%–80% Meta en Subvenciones y Créditos • ≤35% Tope por Contratista Local • 100% Control Público`
-          : `Plain Summary: 0% Tax-Rate Hike Sought • 30%–80% Target Grant & Credit Share • ≤35% Max Per Local Contractor • 100% Public Control`;
+          ? `Resumen Claro: No Solicita Alza Predial • 30%–80% Meta en Subvenciones y Créditos • ≤35% Tope por Contratista Local • 100% Control Público`
+          : `Plain Summary: Requests No Tax-Rate Increase • 30%–80% Target Grant & Credit Share • ≤35% Max Per Local Contractor • 100% Public Control`;
       }
 
       // Live Auto-Updating Pulse Strip (4 live cards)
@@ -3642,7 +3690,7 @@
       if (footerMission) {
         footerMission.textContent = isEs
           ? 'Dedicado con humildad al Señor (Colosenses 3:23 • Proverbios 16:3): entregando a Dios nuestra mejor ingeniería en energía, agua limpia, rescate del Lago y seguridad vial a $0 impuesto local para Eagle Pass y nuestros 8 condados vecinos.'
-          : 'Humbly dedicated to the Lord (Colossians 3:23 • Proverbs 16:3): giving God our very best through honest engineering, no-tax-rate-hike public power, clean water, County Lake rescue, and street safety serving every family equally across Eagle Pass and our 8 neighboring counties.';
+          : 'Humbly dedicated to the Lord (Colossians 3:23 • Proverbs 16:3): giving God our very best through honest engineering, public power requesting no tax-rate increase, clean water, County Lake rescue, and street safety serving every family equally across Eagle Pass and our 8 neighboring counties.';
       }
 
       const hdrContact = document.getElementById('header-contact-label');
@@ -3777,7 +3825,7 @@
                 ${isEs ? meta.navEs : meta.navEn}
               </span>
               <span class="text-xs font-bold twf-muted">
-                ${isEs ? '0% Alza Predial • 30%–80% Meta de Apoyo Externo • 100% Control de Juntas Locales' : '0% Tax-Rate Hike Sought • 30%–80% Target Grant & Credit Tiers • 100% Local Board Control'}
+                ${isEs ? 'No Solicita Alza Predial • 30%–80% Meta de Apoyo Externo • 100% Control de Juntas Locales' : 'Requests No Tax-Rate Increase • 30%–80% Target Grant & Credit Tiers • 100% Local Board Control'}
               </span>
             </div>
             <h1 class="text-xl sm:text-3xl font-black tracking-tight leading-snug mb-2">
@@ -4211,10 +4259,10 @@
           {
             tag: 'PROBLEM 01 • TIGHT CITY & COUNTY DEBT LIMITS',
             tagEs: 'PROBLEMA 01 • LÍMITES DE DEUDA MUNICIPAL Y DEL CONDADO',
-            headEn: '0% Property-Tax-Rate Hike Sought & 0% General-Fund Drain',
-            headEs: '0% Alza a la Tasa Predial y 0% Carga al Fondo General',
-            fixEn: 'Local governments face tight debt limits and rising utility costs. Our plan seeks a 0% property-tax-rate increase, charges a 0% upfront fee, and targets ~70%–78% in outside infrastructure grants and statutory 30% battery direct-pay credits—with any remaining ~22%–30% low-interest or 0% state loans sized to be repaid from utility savings and subject to a mandatory second board vote.',
-            fixEs: 'Ante los límites de deuda local, nuestro plan busca 0% de alza a la tasa predial, 0% de cuota previa y gestiona ~70%–78% en subvenciones externas y el 30% legal de Pago Directo en baterías—donde cualquier ~22%–30% restante en préstamos estatales de bajo interés se cubre con ahorros en recibos y requiere un segundo voto obligatorio.'
+            headEn: 'No Property-Tax-Rate Increase Requested & Bond-Counsel Debt Gate',
+            headEs: 'Sin Solicitud de Aumento Predial y Candado Legal de Deuda',
+            fixEn: 'Local governments face tight debt limits (including Eagle Pass’s Oct. 2026 up-to-$15.0M Patsy Winn SIB commitment) and rising utility costs. Our proposal requests no property-tax-rate increase, charges a $0 upfront fee, and targets ~71.4%–79.6% in outside grants and statutory 30% battery Direct Pay ($0.64M)—with planned debt shares of 25.1%–38.3% Core / 20.4%–28.6% Full trimmed to 13.5%–19.4% Core / 18.8% Full under our 1.0x utility-savings gate, and bond counsel setting security before any Vote #2.',
+            fixEs: 'Ante los límites de deuda local (incluido el préstamo SIB de oct. 2026 por hasta $15.0M para Patsy Winn Blvd.), la propuesta no solicita aumento a la tasa predial, pide $0 cuota previa y gestiona ~71.4%–79.6% en subvenciones y Pago Directo § 6417 ($0.64M)—ajustando la deuda base de 25.1% Núcleo / 20.4% Completo a 13.5%–19.4% Núcleo / 18.8% Completo bajo el candado de ahorro auditado, con garantía definida por el asesor de bonos antes del Voto #2.'
           },
           {
             tag: 'PROBLEM 02 • STRICT PUBLIC-TREASURY ACCOUNTABILITY',
@@ -4301,7 +4349,7 @@
                 <span class="px-2.5 py-1 rounded text-xs font-black uppercase twf-badge">
                   ${isEs ? 'RESUMEN EJECUTIVO PARA ALCALDE, CABILDO, JUEZ Y JUNTAS • 0% CUOTA PREVIA • 100% CONTROL PÚBLICO' : 'EXECUTIVE BRIEFING FOR MAYOR, COUNCIL, COUNTY JUDGE & BOARDS • 0% UPFRONT FEE • 100% BOARD CONTROL'}
                 </span>
-                <span class="text-xs sm:text-sm font-black twf-accent-label tabular-nums">${isEs ? '0% Alza Predial • ~70%–78% Meta en Subvenciones y Créditos • Segundo Voto Obligatorio' : '0% Tax-Rate Hike Sought • ~70%–78% Target Grants & Credits • Mandatory Second Vote'}</span>
+                <span class="text-xs sm:text-sm font-black twf-accent-label tabular-nums">${isEs ? 'No Solicita Alza Predial • ~70%–78% Meta en Subvenciones y Créditos • Segundo Voto Obligatorio' : 'Requests No Tax-Rate Increase • ~70%–78% Target Grants & Credits • Mandatory Second Vote'}</span>
               </div>
               <h2 class="text-xl sm:text-3xl font-black leading-tight">
                 ${isEs
@@ -4310,8 +4358,8 @@
               </h2>
               <p class="text-sm sm:text-base twf-sub leading-relaxed">
                 ${isEs
-                  ? 'Cada junta pública en Eagle Pass y Maverick County cuida su límite de deuda, exige transparencia total en Tesorería Pública y busca resultados reales con 0% de aumento a la tasa predial. El Documento 01 es una Carta de Intención exploratoria 100% no vinculante (0% cuota previa, 0% becas otorgadas aún hoy, salida en cualquier momento por correo y segundo voto formal obligatorio antes de cualquier obra) para que sus equipos técnicos y legales evalúen la Fase 1 de líneas vitales (~63% del plan) y la Fase 2 de expansión (~37%). Nuestro Paquete Técnico y Legal Oficial completo está listo para sus ingenieros y abogados.'
-                  : 'Every governing board in Eagle Pass and Maverick County is protecting debt limits, demanding 100% public-treasury transparency, and looking for practical relief with a 0% property-tax-rate hike. Document 01 is a 100% non-binding exploratory Letter of Intent (0% upfront fee, 0% grants awarded yet today, anytime email exit, and a mandatory second board vote before any construction) allowing your staff and legal counsel to evaluate Phase-1 lifelines (~63% of the plan) and Phase-2 expansion (~37%). Full engineering and statutory tables are provided in our separate Official Technical & Legal Briefing Packet.'}
+                  ? 'Cada junta pública en Eagle Pass y Maverick County cuida su límite de deuda, exige transparencia total en Tesorería Pública y busca resultados reales sin solicitar aumento a la tasa predial. El Documento 01 es una Carta de Intención exploratoria 100% no vinculante (0% cuota previa, 0% becas otorgadas aún hoy, salida en cualquier momento por correo y segundo voto formal obligatorio antes de cualquier obra) para que sus equipos técnicos y legales evalúen la Fase 1 de líneas vitales (~63% del plan) y la Fase 2 de expansión (~37%). Nuestro Paquete Técnico y Legal Oficial completo está listo para sus ingenieros y abogados.'
+                  : 'Every governing board in Eagle Pass and Maverick County is protecting debt limits, demanding 100% public-treasury transparency, and looking for practical relief while requesting no property-tax-rate increase. Document 01 is a 100% non-binding exploratory Letter of Intent (0% upfront fee, 0% grants awarded yet today, anytime email exit, and a mandatory second board vote before any construction) allowing your staff and legal counsel to evaluate Phase-1 lifelines (~63% of the plan) and Phase-2 expansion (~37%). Full engineering and statutory tables are provided in our separate Official Technical & Legal Briefing Packet.'}
               </p>
               <div class="flex flex-wrap gap-2.5 pt-1">
                 <button type="button" id="off-req-mou-btn" class="px-4 py-2.5 rounded text-xs sm:text-sm twf-btn">
@@ -4497,7 +4545,7 @@
                 </div>
                 <div class="p-3.5 rounded twf-inset space-y-1">
                   <div class="font-black twf-accent-label">${isEs ? '4. Agua y Red Confiables' : '4. Dependable Lifelines'}</div>
-                  <div class="twf-sub leading-snug">${isEs ? 'Canales sellados, tubería renovada y respaldo de 72 horas para hospital, 911 y bombeo.' : 'Lined canals, renewed water mains, and 72-hour backup power for hospital, 911, and water plants.'}</div>
+                  <div class="twf-sub leading-snug">${isEs ? 'Canales sellados, tubería renovada y respaldo de emergencia de 48+ horas para clínica pública, 911 y bombeo.' : 'Lined canals, renewed water mains, and 48+ hour emergency backup power for public clinic, 911, and water plants.'}</div>
                 </div>
                 <div class="p-3.5 rounded twf-inset space-y-1">
                   <div class="font-black twf-accent-label">${isEs ? '5. Legado Generacional' : '5. Next-Gen Opportunity'}</div>
@@ -4548,7 +4596,7 @@
               </p>
               <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs">
                 <div class="p-2.5 rounded twf-inset"><span class="font-black twf-accent-label">${isEs ? '1. Agua:' : '1. Water:'}</span> <span class="twf-sub">${isEs ? 'Canales sellados, tratamiento salobre, Lago y tubería.' : 'Lined canals, brackish RO, Lake rescue & mains.'}</span></div>
-                <div class="p-2.5 rounded twf-inset"><span class="font-black twf-accent-label">${isEs ? '2. Energía:' : '2. Energy:'}</span> <span class="twf-sub">${isEs ? 'Sombra solar y baterías LFP (respaldo 72 hrs y ahorro).' : 'Solar canopies & LFP storage (72-hr backup & lower bills).'}</span></div>
+                <div class="p-2.5 rounded twf-inset"><span class="font-black twf-accent-label">${isEs ? '2. Energía:' : '2. Energy:'}</span> <span class="twf-sub">${isEs ? 'Respaldo de emergencia 48+ hrs (centros TBPP) y eficiencia auditada (escuelas/agua).' : '48+ hr emergency backup (TBPP hubs) & audited facility efficiency retrofits (non-TBPP).'}</span></div>
                 <div class="p-2.5 rounded twf-inset"><span class="font-black twf-accent-label">${isEs ? '3. Transporte:' : '3. Transportation:'}</span> <span class="twf-sub">${isEs ? 'Senderos ADA iluminados al trabajo, escuela y hospital.' : 'Lighted ADA trails connecting work, school & hospital.'}</span></div>
                 <div class="p-2.5 rounded twf-inset"><span class="font-black twf-accent-label">${isEs ? '4. Vivienda:' : '4. Housing Spine:'}</span> <span class="twf-sub">${isEs ? 'Agua, drenaje y calles previas para casas accesibles.' : 'Horizontal utility & street bones for affordable homes.'}</span></div>
                 <div class="p-2.5 rounded twf-inset"><span class="font-black twf-accent-label">${isEs ? '5. Empleo W-2:' : '5. Employment:'}</span> <span class="twf-sub">${isEs ? 'Contratación local en obra y mantenimiento con salud.' : 'Local build & upkeep W-2 jobs with health benefits.'}</span></div>
@@ -4612,7 +4660,7 @@
             <div class="twf-card rounded-md p-4 border-t-4" style="border-top-color: var(--accent);">
               <div class="text-xs font-extrabold uppercase twf-muted">${isEs ? 'Impuestos y Control Público' : 'Tax Rate & Board Control'}</div>
               <div class="text-2xl sm:text-3xl font-black mt-1 tabular-nums">0% • 100%</div>
-              <div class="text-xs twf-sub mt-1">${isEs ? '0% alza a tasa predial • 0% becas otorgadas aún hoy • 100% custodia en Tesorería Pública Oficial' : '0% tax-rate hike sought • 0% grants awarded yet today • 100% Official Public Treasury custody'}</div>
+              <div class="text-xs twf-sub mt-1">${isEs ? 'no solicita alza predial • 0% becas otorgadas aún hoy • 100% custodia en Tesorería Pública Oficial' : 'requests no tax-rate increase • 0% grants awarded yet today • 100% Official Public Treasury custody'}</div>
             </div>
           </div>
 
@@ -4968,7 +5016,7 @@
               </button>
               <button type="button" id="zone-lifeline-power" data-quick-hub="HUB-03" class="quick-zone-hub-btn text-left p-3 twf-inset twf-hover-accent space-y-1">
                 <div class="font-extrabold twf-accent-label">3. ${isEs ? '911, MCHD, Luz EPISD y Tubería ($10.23M)' : '911, MCHD, EPISD Light & Pipes ($10.23M)'}</div>
-                <div class="twf-sub text-[11px] leading-snug">${isEs ? 'HUB-01..04 y 07: Respaldo MCHD/911 + menos luz diaria en SAC, C.C. Winn, EPHS y las 24 escuelas + tubería.' : 'HUB-01..04 & 07: MCHD/911 backup + daily AEP bill cuts at SAC, C.C. Winn, EPHS & all 24 EPISD schools + pipe.'}</div>
+                <div class="twf-sub text-[11px] leading-snug">${isEs ? 'HUB-01/02 (TBPP): respaldo MCHD/911 48+ hrs • HUB-03/04 y 07 (no TBPP): ahorro escolar auditado en SAC, Winn y EPHS + tubería.' : 'HUB-01/02 (TBPP): 48+ hr MCHD/911 emergency backup • HUB-03/04 & 07 (non-TBPP): audited school retrofits at SAC, C.C. Winn & EPHS + pipe.'}</div>
               </button>
               <button type="button" id="zone-loop480-homes" data-quick-hub="HUB-11" class="quick-zone-hub-btn text-left p-3 twf-inset twf-hover-accent space-y-1">
                 <div class="font-extrabold twf-accent-label">4. ${isEs ? '35 Lotes Fase-1 Loop 480 ($6.40M)' : 'Loop 480 35-Lot Ph-1 & Trunk ($6.40M)'}</div>
@@ -4992,7 +5040,7 @@
               ${list.map(h => `
                 <button type="button" data-pick-hub="${h.id}" class="hub-pick-btn w-full text-left p-3.5 rounded-md transition-all flex items-start justify-between gap-2 ${sel.id === h.id ? 'twf-subtab-active' : 'twf-card twf-hover-accent'}">
                   <div>
-                    <div class="text-[11px] font-black uppercase opacity-90">${h.id} • ${isEs && h.pctBadgeEs ? h.pctBadgeEs : (h.pctBadgeEn || "0% Tax-Rate Hike")}</div>
+                    <div class="text-[11px] font-black uppercase opacity-90">${h.id} • ${isEs && h.pctBadgeEs ? h.pctBadgeEs : (h.pctBadgeEn || "Requests No Tax-Rate Hike")}</div>
                     <div class="text-sm font-extrabold leading-snug mt-0.5">${isEs ? h.nameEs : h.nameEn}</div>
                   </div>
                   <span class="text-xs font-black shrink-0">→</span>
@@ -5004,7 +5052,7 @@
             <div class="lg:col-span-7 twf-card rounded-md p-5 sm:p-6 shadow-sm space-y-4">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <span class="px-2.5 py-1 rounded text-xs font-black uppercase twf-badge">${sel.id}</span>
-                <span class="text-xs sm:text-sm font-black twf-accent-label">${isEs ? '0% Alza a Tasa Predial • 100% Propiedad Pública • 0% Otorgado Hoy' : '0% Tax-Rate Hike Sought • 100% Public Ownership • 0% Awarded Today'}</span>
+                <span class="text-xs sm:text-sm font-black twf-accent-label">${isEs ? 'No Solicita Alza Predial • 100% Propiedad Pública • 0% Otorgado Hoy' : 'Requests No Tax-Rate Increase • 100% Public Ownership • 0% Awarded Today'}</span>
               </div>
               <h2 class="text-xl sm:text-2xl font-black leading-snug">${isEs ? sel.nameEs : sel.nameEn}</h2>
               <div class="text-xs font-bold twf-muted uppercase">${isEs ? sel.zoneEs : sel.zoneEn}</div>
@@ -5167,7 +5215,7 @@
                     <div class="p-3 rounded twf-inset"><div class="twf-muted font-bold">${isEs ? 'Redes y Calles' : 'Utility Spine Grants'}</div><div class="font-black text-base mt-0.5 tabular-nums">70%–80%</div></div>
                     <div class="p-3 rounded twf-inset"><div class="twf-muted font-bold">${isEs ? 'Vs. Renta Nueva' : 'Vs. New-Build Lease'}</div><div class="font-black text-base text-emerald-500 mt-0.5 tabular-nums">~23% ${isEs ? 'Menos' : 'Lower'}</div></div>
                     <div class="p-3 rounded twf-inset"><div class="twf-muted font-bold">${isEs ? 'Hipoteca Casa' : 'Home Mortgages'}</div><div class="font-black text-base twf-accent-label mt-0.5 tabular-nums">100% ${isEs ? 'Privada' : 'Private'}</div></div>
-                    <div class="p-3 rounded twf-inset"><div class="twf-muted font-bold">${isEs ? 'Alza a Tasa Predial' : 'Tax-Rate Hike'}</div><div class="font-black text-base text-emerald-500 mt-0.5 tabular-nums">0%</div></div>
+                    <div class="p-3 rounded twf-inset"><div class="twf-muted font-bold">${isEs ? 'Alza Solicitada' : 'Tax Hike Sought'}</div><div class="font-black text-sm text-emerald-500 mt-0.5">${isEs ? 'Ninguna*' : 'None*'}</div></div>
                   </div>
                 </div>
                 <button type="button" id="vets-interest-jump-btn" class="w-full py-2.5 px-4 rounded text-xs twf-btn">
@@ -5204,9 +5252,9 @@
                   : 'Whenever the water level drops, officials talk about selling off Maverick County Lake to cut maintenance bills. Preserving the park protects active walking-trail investments (subject to County counsel TPWD/LWCF covenant review) and keeps Maverick County Lake open for Eagle Pass families.'}
               </p>
               <div class="space-y-2 text-xs sm:text-sm">
-                <div class="p-3.5 rounded twf-inset"><strong class="twf-accent-label">${isEs ? '1. 100% Parque Público + Recarga de Agua:' : '1. 100% Public Park Forever + Lake Refill:'}</strong> ${isEs ? 'Recarga el espejo del Lago sin tocar la tasa de impuestos familiares.' : 'Refills the lake basin for local families with a 0% county tax-rate hike.'}</div>
+                <div class="p-3.5 rounded twf-inset"><strong class="twf-accent-label">${isEs ? '1. 100% Parque Público + Recarga de Agua:' : '1. 100% Public Park Forever + Lake Refill:'}</strong> ${isEs ? 'Recarga el espejo del Lago sin tocar la tasa de impuestos familiares.' : 'Refills the lake basin for local families while requesting no county tax-rate increase.'}</div>
                 <div class="p-3.5 rounded twf-inset"><strong class="twf-accent-label">${isEs ? '2. Frena ~33% de Fuga en el Canal Alimentador:' : '2. Stops ~33% Feeder-Canal Water Loss:'}</strong> ${isEs ? 'El revestimiento impermeable elimina la filtración en tierra que vaciaba el Lago cada verano.' : 'Waterproof canal lining stops the cracked-dirt seepage that drained the lake in the first place.'}</div>
-                <div class="p-3.5 rounded twf-inset"><strong class="twf-accent-label">${isEs ? '3. 50% Fondo de Parques + 30% Crédito en Batería → 20 Años de Cuidado:' : '3. 50% Park Grant Share + 30% Battery Credit → 20-Yr Upkeep:'}</strong> ${isEs ? 'El ahorro solar del estacionamiento financia 20 años de iluminación, aireadores y limpieza en la cuenta pública #5.' : 'Shaded solar parking savings fund 20 years of park lighting, water aerators, and upkeep inside Public Account #5.'}</div>
+                <div class="p-3.5 rounded twf-inset"><strong class="twf-accent-label">${isEs ? '3. Protección Antivandalismo al Monumento de Veteranos + 20 Años de Cuidado:' : '3. Tamper-Resistant Veterans Monument Lighting, Cameras & 20-Yr Upkeep:'}</strong> ${isEs ? 'Sustituye lámparas bajas vulnerables por luminarias solares elevadas antivandalismo y cámaras disuasivas frente al Wall of Hometown Heroes, financiando 20 años de limpieza del espejo de agua y parque en la Cuenta Pública #5 (50% fondo parques + 30% crédito batería).' : 'Replaces vulnerable low pedestal lights with elevated, tamper-resistant solar floodlights and motion-deterrent cameras at the Wall of Hometown Heroes plaza, while solar parking savings fund 20 years of reflecting-pool cleaning, aerators, and park upkeep in Public Account #5 (50% park grant share + 30% battery credit).'}</div>
               </div>
             </div>
             <div class="twf-inset rounded-md p-5 space-y-3 flex flex-col justify-between">
@@ -5318,7 +5366,7 @@
             </div>
 
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs">
-              <div class="p-3 rounded twf-card"><div class="twf-muted font-bold">${isEs ? 'Alza a Tasa Predial' : 'Tax-Rate Hike Sought'}</div><div class="font-black text-base text-emerald-500 mt-0.5 tabular-nums">0%</div></div>
+              <div class="p-3 rounded twf-card"><div class="twf-muted font-bold">${isEs ? 'Alza Solicitada' : 'Tax Hike Sought'}</div><div class="font-black text-sm text-emerald-500 mt-0.5">${isEs ? 'Ninguna*' : 'None*'}</div></div>
               <div class="p-3 rounded twf-card"><div class="twf-muted font-bold">${isEs ? 'Nivel Agua / Redes' : 'Water & Spine Grant Tier'}</div><div class="font-black text-base twf-accent-label mt-0.5 tabular-nums">70%–80%</div></div>
               <div class="p-3 rounded twf-card"><div class="twf-muted font-bold">${isEs ? 'Tubería Bajo Tierra' : 'Underground Pipe Savings'}</div><div class="font-black text-base mt-0.5 tabular-nums">~42%</div></div>
               <div class="p-3 rounded twf-card"><div class="twf-muted font-bold">${isEs ? 'Tope por Contratista' : 'Max Per Local Shop'}</div><div class="font-black text-base mt-0.5 tabular-nums">≤35%</div></div>
@@ -5403,11 +5451,11 @@
             </div>
             <div class="twf-card rounded-md p-5 sm:p-6 space-y-3">
               <span class="px-2.5 py-1 rounded text-xs font-black uppercase twf-badge">${isEs ? 'NIVEL RURAL DE EMERGENCIA MÉDICA 55%–75%' : '55%–75% RURAL TRAUMA TIER'}</span>
-              <h2 class="text-lg sm:text-xl font-black">${isEs ? 'Clínicas Públicas / EMS Respaldados 72-Hrs y Helipuertos en los 5 Condados Sin Hospital' : '72-Hr Public Clinic / EMS Microgrids & Night-Vision Air-Evac Pads for Zero-Hospital Counties'}</h2>
+              <h2 class="text-lg sm:text-xl font-black">${isEs ? 'Clínicas Públicas / EMS con Respaldo de 48+ Hrs y Helipuertos en los 5 Condados Sin Hospital' : '48+ Hr Public Clinic / EMS Emergency Backup & Night-Vision Air-Evac Pads for Zero-Hospital Counties'}</h2>
               <p class="text-sm twf-sub leading-relaxed">
                 ${isEs
-                  ? 'Cinco condados vecinos (Zavala, La Salle, Real, Kinney y Edwards) no tienen ni un solo hospital. Nuestro plan equipa helipuertos solares nocturnos de evacuación aérea y respalda por 72+ horas la Clínica Pública MCHD (3406 Bob Rogers Dr) y EMS Municipal en Eagle Pass, más nodos médicos regionales en Del Rio, Uvalde y Carrizo Springs (por PE local).'
-                  : 'Five neighboring counties (Zavala, La Salle, Real, Kinney, and Edwards) have zero hospitals. Rural facility cost-share tiers (55%–75%) fund solar-lit night-vision helicopter medevac pads there while keeping the MCHD Public Specialty Clinic (3406 Bob Rogers Dr) & City ICT/EMS in Eagle Pass—plus regional medical nodes in Del Rio, Uvalde, and Carrizo Springs (TBD by local PE)—powered for 72+ hours.'}
+                  ? 'Cinco condados vecinos (Zavala, La Salle, Real, Kinney y Edwards) no tienen ni un solo hospital. Nuestro plan equipa helipuertos solares nocturnos de evacuación aérea y respalda por 48+ horas continuas la Clínica Pública MCHD (3406 Bob Rogers Dr) y EMS Municipal en Eagle Pass, más nodos médicos regionales en Del Rio, Uvalde y Carrizo Springs (por PE local).'
+                  : 'Five neighboring counties (Zavala, La Salle, Real, Kinney, and Edwards) have zero hospitals. Rural facility cost-share tiers (55%–75%) fund solar-lit night-vision helicopter medevac pads there while keeping the MCHD Public Specialty Clinic (3406 Bob Rogers Dr) & City ICT/EMS in Eagle Pass—plus regional medical nodes in Del Rio, Uvalde, and Carrizo Springs (TBD by local PE)—powered for 48+ continuous hours.'}
               </p>
             </div>
           </div>
@@ -5472,14 +5520,34 @@
             <div class="lg:col-span-5 twf-card rounded-md p-5 flex flex-col justify-between">
               <div>
                 <h3 class="font-black text-base mb-1">${isEs ? 'Composición de Capital Pre-PE ($0 Otorgado Hoy)' : 'Pre-PE Capital Stack Percentages ($0 Awarded Today)'}</h3>
-                <p class="text-xs twf-muted mb-4">${isEs ? '0% proviene de alzas al impuesto predial local.' : '0% comes from local property tax hikes or municipal bond debt.'}</p>
+                <p class="text-xs twf-muted mb-4">${isEs ? 'No solicita aumento a la tasa predial; el asesor de bonos define la garantía antes de votar ($17.47M becas + $5.17M deuda base + $2.10M TBPP + $0.64M § 6417 = $25.38M).' : 'Requests no property-tax-rate increase; bond counsel sets security before any vote ($17.47M grants/match + $5.17M base loans + $2.10M TBPP + $0.64M § 6417 = $25.38M).'}</p>
                 <div class="relative h-64">
                   <canvas id="direct-pay-chart"></canvas>
                 </div>
               </div>
               <div class="text-xs twf-inset p-3 rounded mt-3">
                 <strong class="twf-accent-label">${isEs ? 'Transparencia Pública (Cap. 551/552):' : 'Open Public-Meetings & Grant Transparency (Ch. 551/552):'}</strong>
-                ${isEs ? 'Compartimos el calendario exacto de solicitudes únicamente con el cabildo o junta directiva tras firmar el MOU no vinculante.' : 'Exact filing schedules are shared directly with participating public boards under MOU so outside competitors cannot poach local awards.'}
+                ${isEs ? 'Publicamos el calendario de convocatorias abiertas bajo la Ley de Información Pública (Cap. 552) y coordinamos cada expediente formal tras revisión legal.' : 'Target grant windows are disclosed openly under the Texas Public Information Act (Ch. 552), with formal filings advancing only after board and counsel review.'}
+              </div>
+            </div>
+          </div>
+          <div class="twf-card rounded-md p-5 mt-5 border-l-4 space-y-3 text-xs sm:text-sm" style="border-left-color: var(--accent);">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="font-black uppercase twf-accent-label">${isEs ? 'CANDADOS PRE-CIERRE Y CONTEXTO DE DEUDA MUNICIPAL (DIC. 2026)' : 'PRE-COMMITMENT GATES & MUNICIPAL DEBT CONTEXT (DEC. 2026)'}</span>
+              <span class="px-2.5 py-0.5 rounded text-[11px] font-black twf-badge">${isEs ? '0 CARTAS LOI • $0 OTORGADO HOY' : '0 LOIs • $0 AWARDED YET'}</span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs leading-relaxed">
+              <div class="p-3.5 rounded twf-inset space-y-1.5">
+                <div class="font-black twf-accent-label">${isEs ? '1. Ahorro Auditado vs. O&M + Deuda Base 2.5% (SECO FY25–26):' : '1. Audited Savings vs. O&M + 2.5% Base Debt (SECO FY25–26 Rate):'}</div>
+                <p class="twf-sub">${isEs
+                  ? 'Núcleo ($15.91M): $439.0K/año ($163.0K O&M + $276.0K deuda base) frente a $288.5K/año de ahorro base sin compensación solar TBPP (-$150.5K/año -> $1.86M pasan de préstamo a beca/aporte antes de cerrar, bajando deuda base a 13.5% [$2.14M]; o $364.5K/año y 19.4% [$3.08M] si PUCT confirma por escrito compensación solar sin exportación bajo 16 TAC § 25.513). Plan Completo ($25.38M): $668.1K/año ($298.0K O&M + $370.1K deuda base) frente a $635.5K/año de ahorro base (-$32.6K/año -> $0.40M pasan a beca, dejando deuda base ajustada en 18.8% [$4.77M]; o $711.5K/año [+6.5% margen] con confirmación escrita de PUCT). HUB-03 ($2.26M LoanSTAR) requiere aporte previo de $362.5K (16.0%) para retorno <15 años en Form 50-831 ($693.8K para 1.0x DSCR).'
+                  : 'Tier-1 Core ($15.91M): $439.0K/yr ($163.0K O&M + $276.0K base debt) vs. $288.5K/yr planning savings excluding barred peak-shaving & unconfirmed TBPP PV offset (-$150.5K/yr -> $1.86M shifts from loan to grant/buy-down pre-closing, trimming base debt to 13.5% [$2.14M]; or $364.5K/yr & 19.4% [$3.08M] if PUCT confirms non-export TBPP PV offset in writing under 16 TAC § 25.513). Full Blueprint ($25.38M): $668.1K/yr ($298.0K Playbook/Binder O&M + $370.1K base debt; $668.0K rounded) vs. $635.5K/yr planning savings (-$32.6K/yr -> $0.40M shifts to grant, setting adjusted Full base debt at 18.8% [$4.77M]; or $711.5K/yr [+6.5% buffer] with written PUCT confirmation). HUB-03 ($2.26M LoanSTAR) requires a $362.5K (16.0%) upfront buy-down for Form 50-831 <15-yr payback ($693.8K for 1.0x DSCR).'}</p>
+              </div>
+              <div class="p-3.5 rounded twf-inset space-y-1.5">
+                <div class="font-black twf-accent-label">${isEs ? '2. Préstamo SIB Oct. 2026 ($15.0M) y Garantía del Asesor de Bonos:' : '2. Oct. 2026 Patsy Winn SIB Loan ($15.0M) & Bond-Counsel Gate:'}</div>
+                <p class="twf-sub">${isEs
+                  ? 'El 29 de oct. de 2026 (Orden TxDOT 117317, S2026-012-02), el Estado aprobó a la Ciudad de Eagle Pass un préstamo SIB de hasta $15.0M con garantía predial (10 años, 2 años diferidos, 2.11%) para Patsy Winn Blvd. Frente a la deuda predial certificada 2026 de $6,317,484 sobre una recaudación total de $12,714,414 ($0.480052/$100, +5.49%; deuda = 49.69% del total), un pago ilustrativo de ~$1.7M–$2.1M/año equivale a ~13.4%–16.5% de la recaudación total salvo pago con otros ingresos. *La garantía de cada obligación municipal en este Plan será definida por el asesor de bonos antes de votar; el Plan no solicita nueva garantía ni alza predial salvo que el asesor lo requiera.'
+                  : 'On Oct. 29, 2026 (TxDOT Minute Order 117317, S2026-012-02), the State approved an up-to-$15.0M ad-valorem-pledged SIB loan (10 yrs, 2-yr deferral, 2.11%) to the City of Eagle Pass for Patsy Winn Blvd. Against the City’s certified 2026 property-tax debt levy of $6,317,484 out of $12,714,414 total tax levy at $0.480052/$100 (+5.49%; existing debt = 49.69% of total levy), an illustrative ~$1.7M–$2.1M/yr SIB payment equals ~13.4%–16.5% of total levy (26.9%–33.2% of current debt levy) unless paid from non-tax revenues. *Each City-borne obligation’s security and pledge under this Blueprint will be determined by bond counsel before any board vote; the Blueprint requests no new ad-valorem pledge unless counsel requires one.'}</p>
               </div>
             </div>
           </div>
@@ -5581,7 +5649,7 @@
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
                 <div class="text-xs font-black uppercase twf-accent-label">${isEs ? 'REGLA DE 72 HORAS • FOTO GPS + FACTURA + NÓMINA' : '72-HOUR RECEIPT RULE • GPS PHOTO + INVOICE + W-2 TALLY'}</div>
-                <h2 class="text-lg sm:text-xl font-black">${isEs ? 'Registro Público de los 11 Centros y Metas de Apoyo (0% Alza Predial)' : '11-Hub Public Accountability & Target Grant-Share Ledger (0% Tax-Rate Hike)'}</h2>
+                <h2 class="text-lg sm:text-xl font-black">${isEs ? 'Registro Público de los 11 Centros y Metas de Apoyo (No Solicita Alza Predial)' : '11-Hub Public Accountability & Target Grant-Share Ledger (No Tax-Rate Increase Requested)'}</h2>
               </div>
               <div class="flex flex-wrap items-center gap-2">
                 <input id="ledger-search-box" type="text" value="${escapeHtml(state.ledgerSearch)}" placeholder="${isEs ? 'Buscar centro o zona...' : 'Search hub or zone...'}" class="px-3 py-1.5 rounded text-xs twf-input" />
@@ -5591,13 +5659,34 @@
               </div>
             </div>
 
+
+          <div class="twf-card rounded-md p-5 mt-5 border-l-4 space-y-3 text-xs sm:text-sm" style="border-left-color: var(--accent);">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="font-black uppercase twf-accent-label">${isEs ? 'CANDADOS PRE-CIERRE Y CONTEXTO DE DEUDA MUNICIPAL (DIC. 2026)' : 'PRE-COMMITMENT GATES & MUNICIPAL DEBT CONTEXT (DEC. 2026)'}</span>
+              <span class="px-2.5 py-0.5 rounded text-[11px] font-black twf-badge">${isEs ? '0 CARTAS LOI • $0 OTORGADO HOY' : '0 LOIs • $0 AWARDED YET'}</span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs leading-relaxed">
+              <div class="p-3.5 rounded twf-inset space-y-1.5">
+                <div class="font-black twf-accent-label">${isEs ? '1. Ahorro Auditado vs. O&M + Deuda Base 2.5% (SECO FY25–26):' : '1. Audited Savings vs. O&M + 2.5% Base Debt (SECO FY25–26 Rate):'}</div>
+                <p class="twf-sub">${isEs
+                  ? 'Núcleo ($15.91M): $439.0K/año ($163.0K O&M + $276.0K deuda base) frente a $288.5K/año de ahorro base sin compensación solar TBPP (-$150.5K/año -> $1.86M pasan de préstamo a beca/aporte antes de cerrar, bajando deuda base a 13.5% [$2.14M]; o $364.5K/año y 19.4% [$3.08M] si PUCT confirma por escrito compensación solar sin exportación bajo 16 TAC § 25.513). Plan Completo ($25.38M): $668.1K/año ($298.0K O&M + $370.1K deuda base) frente a $635.5K/año de ahorro base (-$32.6K/año -> $0.40M pasan a beca, dejando deuda base ajustada en 18.8% [$4.77M]; o $711.5K/año [+6.5% margen] con confirmación escrita de PUCT). HUB-03 ($2.26M LoanSTAR) requiere aporte previo de $362.5K (16.0%) para retorno <15 años en Form 50-831 ($693.8K para 1.0x DSCR).'
+                  : 'Tier-1 Core ($15.91M): $439.0K/yr ($163.0K O&M + $276.0K base debt) vs. $288.5K/yr planning savings excluding barred peak-shaving & unconfirmed TBPP PV offset (-$150.5K/yr -> $1.86M shifts from loan to grant/buy-down pre-closing, trimming base debt to 13.5% [$2.14M]; or $364.5K/yr & 19.4% [$3.08M] if PUCT confirms non-export TBPP PV offset in writing under 16 TAC § 25.513). Full Blueprint ($25.38M): $668.1K/yr ($298.0K Playbook/Binder O&M + $370.1K base debt; $668.0K rounded) vs. $635.5K/yr planning savings (-$32.6K/yr -> $0.40M shifts to grant, setting adjusted Full base debt at 18.8% [$4.77M]; or $711.5K/yr [+6.5% buffer] with written PUCT confirmation). HUB-03 ($2.26M LoanSTAR) requires a $362.5K (16.0%) upfront buy-down for Form 50-831 <15-yr payback ($693.8K for 1.0x DSCR).'}</p>
+              </div>
+              <div class="p-3.5 rounded twf-inset space-y-1.5">
+                <div class="font-black twf-accent-label">${isEs ? '2. Préstamo SIB Oct. 2026 ($15.0M) y Garantía del Asesor de Bonos:' : '2. Oct. 2026 Patsy Winn SIB Loan ($15.0M) & Bond-Counsel Gate:'}</div>
+                <p class="twf-sub">${isEs
+                  ? 'El 29 de oct. de 2026 (Orden TxDOT 117317, S2026-012-02), el Estado aprobó a la Ciudad de Eagle Pass un préstamo SIB de hasta $15.0M con garantía predial (10 años, 2 años diferidos, 2.11%) para Patsy Winn Blvd. Frente a la deuda predial certificada 2026 de $6,317,484 sobre una recaudación total de $12,714,414 ($0.480052/$100, +5.49%; deuda = 49.69% del total), un pago ilustrativo de ~$1.7M–$2.1M/año equivale a ~13.4%–16.5% de la recaudación total salvo pago con otros ingresos. *La garantía de cada obligación municipal en este Plan será definida por el asesor de bonos antes de votar; el Plan no solicita nueva garantía ni alza predial salvo que el asesor lo requiera.'
+                  : 'On Oct. 29, 2026 (TxDOT Minute Order 117317, S2026-012-02), the State approved an up-to-$15.0M ad-valorem-pledged SIB loan (10 yrs, 2-yr deferral, 2.11%) to the City of Eagle Pass for Patsy Winn Blvd. Against the City’s certified 2026 property-tax debt levy of $6,317,484 out of $12,714,414 total tax levy at $0.480052/$100 (+5.49%; existing debt = 49.69% of total levy), an illustrative ~$1.7M–$2.1M/yr SIB payment equals ~13.4%–16.5% of total levy (26.9%–33.2% of current debt levy) unless paid from non-tax revenues. *Each City-borne obligation’s security and pledge under this Blueprint will be determined by bond counsel before any board vote; the Blueprint requests no new ad-valorem pledge unless counsel requires one.'}</p>
+              </div>
+            </div>
+          </div>
             <div class="overflow-x-auto">
               <table class="w-full text-left border-collapse text-xs sm:text-sm">
                 <thead>
                   <tr class="twf-inset border-b twf-border text-[11px] uppercase font-black">
                     <th class="p-3">Hub</th>
                     <th class="p-3">${isEs ? 'Beneficio Claro para la Comunidad' : 'Plain-English Community Role'}</th>
-                    <th class="p-3 text-right">${isEs ? 'Alza Predial' : 'Tax-Rate Hike'}</th>
+                    <th class="p-3 text-right">${isEs ? 'Alza Solicitada' : 'Tax Hike Requested'}</th>
                     <th class="p-3 text-right">${isEs ? 'Tope por Taller' : 'Contractor Cap'}</th>
                     <th class="p-3">${isEs ? 'Porcentaje Meta de Apoyo' : 'Target Grant & Credit %'}</th>
                   </tr>
@@ -5610,7 +5699,7 @@
                         <div class="font-extrabold">${isEs ? h.nameEs : h.nameEn}</div>
                         <div class="text-xs twf-sub mt-0.5">${isEs ? h.zoneEs : h.zoneEn}</div>
                       </td>
-                      <td class="p-3 text-right font-black tabular-nums whitespace-nowrap text-emerald-500">0%</td>
+                      <td class="p-3 text-right font-black tabular-nums whitespace-nowrap text-emerald-500">${isEs ? 'Ninguna*' : 'None*'}</td>
                       <td class="p-3 text-right font-black tabular-nums whitespace-nowrap">≤35%</td>
                       <td class="p-3 text-xs font-bold">${isEs && h.pctBadgeEs ? h.pctBadgeEs : h.pctBadgeEn}</td>
                     </tr>
@@ -5696,7 +5785,7 @@
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
             <div class="lg:col-span-7 twf-card rounded-md p-5 sm:p-6">
               <h2 class="text-lg sm:text-xl font-black mb-1">${isEs ? 'Envía un Mensaje Directo al Director del Proyecto' : 'Send a Direct Email to the Project Director'}</h2>
-              <p class="text-xs sm:text-sm twf-sub mb-4">${isEs ? 'Llega directo a director@thewayforwardep.org sin intermediarios.' : 'Routes straight to director@thewayforwardep.org so you always get a direct response.'}</p>
+              <p class="text-xs sm:text-sm twf-sub mb-4">${isEs ? 'Llega al equipo cívico de The Way Forward EP (director@thewayforwardep.org — no es buzón oficial de gobierno; tus datos se usan solo para seguimiento cívico y nunca se venden).' : 'Routes to The Way Forward EP civic organizing team (director@thewayforwardep.org — not an official government inbox; contact details are used solely for civic follow-up and never sold).'}</p>
               <form id="inline-contact-form" class="space-y-3 text-sm">
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
@@ -5841,9 +5930,9 @@
           type: 'doughnut',
           data: {
             labels: state.lang === 'es'
-              ? ['Subvenciones y Contrapartida (67.5%)', 'Deuda Base 0%–2.5% (21.7%)', 'Préstamo TBPP 1–5 Años (8.3%)', '30% Base § 6417 Gabinetes LFP (2.5%)']
-              : ['Competitive Grants & Match (67.5%)', 'Base 0%–2.5% Debt (21.7%)', 'TBPP 1–5 Yr Loan (8.3%)', '30% Base § 6417 LFP Cabinets (2.5%)'],
-            datasets: [{ data: [67.5, 21.7, 8.3, 2.5], backgroundColor: [accent, accent2, neutral, '#94A3B8'], borderWidth: 1 }]
+              ? ['Subvenciones y Contrapartida (68.8%)', 'Deuda Base 0%–2.5% (20.4%)', 'Préstamo TBPP 1–5 Años (8.3%)', '30% Base § 6417 Gabinetes LFP (2.5%)']
+              : ['Competitive Grants & Match (68.8%)', 'Base 0%–2.5% Debt (20.4%)', 'TBPP 1–5 Yr Loan (8.3%)', '30% Base § 6417 LFP Cabinets (2.5%)'],
+            datasets: [{ data: [68.8, 20.4, 8.3, 2.5], backgroundColor: [accent, accent2, neutral, '#94A3B8'], borderWidth: 1 }]
           },
           options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom', labels: { color: labelColor, boxWidth: 12 } } } }
         }));
@@ -5896,7 +5985,7 @@
 
 
 
-    // ==================== v19.5 IN-PLACE QUICK-TABS & 100% SPANISH DOM SYNC ====================
+    // ==================== v19.7 IN-PLACE QUICK-TABS & 100% SPANISH DOM SYNC ====================
     const HERO_QUICK_TABS_META = {
       founding_story: {
         btnId: 'top-founding-story-btn',
@@ -6002,7 +6091,7 @@
       if (tickerTrack) {
         const items = isEs
           ? [
-              '0% ALZA A TASA PREDIAL • 100% TESORERÍA PÚBLICA OFICIAL',
+              'NO SOLICITA ALZA PREDIAL • 100% TESORERÍA PÚBLICA OFICIAL',
               'AGUA Y AGRICULTURA: FRENA ~33% DE FUGA EN CANALES • 0% TIERRA O DERECHOS QUITADOS',
               'CALLES Y TUBERÍAS: ~42% MENOR COSTO BAJO TIERRA SIN CERRAR NEGOCIOS',
               'ESCUELAS Y EMERGENCIAS: ~25%–35% AHORRO DIARIO EN LUZ ESCOLAR + RESPALDO CLÍNICA/911',
@@ -6010,7 +6099,7 @@
               'TRABAJO LOCAL JUSTO: 28% NÓMINA W-2 CADA VIERNES • MÁXIMO 35% POR CONTRATISTA'
             ]
           : [
-              '0% PROPERTY-TAX-RATE HIKE SOUGHT • 100% OFFICIAL PUBLIC-TREASURY CUSTODY',
+              'NO PROPERTY-TAX-RATE INCREASE REQUESTED • 100% OFFICIAL PUBLIC-TREASURY CUSTODY',
               'FARMERS & RIVERS: STOPS ~33% CANAL WATER LOSS • 0% FARMLAND OR WATER RIGHTS TAKEN',
               'STREETS & PIPES: ~42% LOWER UNDERGROUND PIPE COST WITHOUT TEARING UP STREETS',
               'SCHOOLS & LIFELINES: ~25%–35% DAYTIME SCHOOL LIGHT RELIEF + CLINIC/EMS/911 BACKUP',
@@ -6042,6 +6131,7 @@
       setPh('bc-contact', 'you@example.com or (830)...', 'tucorreo@ejemplo.com o (830)...');
       setPh('bc-message', 'Tell us the exact road, water line, park, clinic, or custom project idea in your county...', 'Indica la calle, línea de agua, parque, escuela o propuesta exacta en tu condado...');
       setTxt('bc-submit-btn', 'Send My County Concern to Project Director →', 'Enviar Mi Reporte Directo al Director del Proyecto →');
+      setTxt('bc-privacy-note', 'Sends to The Way Forward EP civic team (director@thewayforwardep.org — not an official City/County inbox; contact info is used only for civic follow-up & never sold)', 'Se envía al equipo cívico de The Way Forward EP (director@thewayforwardep.org — no es buzón oficial municipal ni del condado; datos solo para seguimiento cívico, nunca vendidos)');
 
       const bcCat = document.getElementById('bc-category');
       if (bcCat && bcCat.options.length >= 8) {
@@ -6072,7 +6162,7 @@
       // Footer & Contact Modal
       setTxt('footer-ledger-btn', 'Open 72-Hr Money Ledger', 'Abrir Libro Mayor 72-Hrs');
       setTxt('footer-topics-hdr', 'Explore Topics', 'Explorar Secciones');
-      setTxt('footer-shield-hdr', 'Public-Treasury & No-Tax-Rate-Hike Locks', 'Candados de Tesorería Pública y Sin Alza Predial');
+      setTxt('footer-shield-hdr', 'Public-Treasury & No-Tax-Hike-Request Locks', 'Candados de Tesorería Pública y Sin Alza Predial');
       const fLinks = document.querySelectorAll('.footer-tab-link');
       const fMap = {
         overview: isEs ? 'Inicio y Bio Pitch' : 'Overview & Bio Pitch',
@@ -6114,7 +6204,7 @@
           </div>
           <div class="p-4 space-y-3 text-xs sm:text-sm">
             <div class="grid grid-cols-3 gap-2 text-xs">
-              <div class="p-2.5 rounded twf-inset"><div class="twf-muted font-bold">${isEs ? 'Alza Predial' : 'Tax-Rate Hike'}</div><div class="font-black text-base text-emerald-500 mt-0.5 tabular-nums">0%</div></div>
+              <div class="p-2.5 rounded twf-inset"><div class="twf-muted font-bold">${isEs ? 'Alza Solicitada' : 'Tax Hike Sought'}</div><div class="font-black text-sm text-emerald-500 mt-0.5">${isEs ? 'Ninguna*' : 'None*'}</div></div>
               <div class="p-2.5 rounded twf-inset"><div class="twf-muted font-bold">${isEs ? 'Tierra Privada' : 'Private Land Taken'}</div><div class="font-black text-base text-emerald-500 mt-0.5 tabular-nums">0%</div></div>
               <div class="p-2.5 rounded twf-inset"><div class="twf-muted font-bold">${isEs ? 'Control Público' : 'Public Ownership'}</div><div class="font-black text-base mt-0.5 tabular-nums">100%</div></div>
             </div>
@@ -6154,7 +6244,7 @@
     }
 
     function scrollToWorkspace() {
-      // v19.5: Only scroll if user explicitly clicked a bottom-workspace jump when no inline drawer is open;
+      // v19.7: Only scroll if user explicitly clicked a bottom-workspace jump when no inline drawer is open;
       // never yank the user down the page when opening top or hero quick-tabs!
       if (state.activeHeroDrawerKey || state.topNavDrawerOpen) return;
       requestAnimationFrame(() => {
@@ -6979,7 +7069,7 @@ ${message}`
     renderApp();
     startAutoRefreshLoop();
 
-    // === v19.5 STATE-OF-THE-ART SINGLE-CANVAS WEBGL 3D GLOBE-TO-STREET ENGINE (MAPLIBRE GL JS v5.1.0) ===
+    // === v19.7 STATE-OF-THE-ART SINGLE-CANVAS WEBGL 3D GLOBE-TO-STREET ENGINE (MAPLIBRE GL JS v5.1.0) ===
     let activeMapHubId = 'HUB-10';
     let activeSchoolSubId = null;
     let epUsingSatellite = true;
@@ -7003,8 +7093,8 @@ ${message}`
         lon: -100.4822,
         zoom: 16,
         capexM: 1.85,
-        specEn: '0% Tax-Rate Hike • 0% Private Land Taken • 100% Public',
-        specEs: '0% Alza Predial • 0% Tierra Privada • 100% Público',
+        specEn: 'Requests No Tax-Rate Hike • 0% Private Land • 100% Public',
+        specEs: 'No Solicita Alza Predial • 0% Tierra Privada • 100% Público',
         spotEn: 'Maverick County Lake Public Park Lot & Feeder Lateral (28.7070°N, 100.4822°W)',
         spotEs: 'Estacionamiento Público del Lago del Condado y Canal Alimentador',
         rowEn: 'Elevated Solar Carports Over Existing County Lake Public Parking + MCWCID #1 Feeder Easement (0% private land)',
@@ -7021,14 +7111,14 @@ ${message}`
         lon: -100.4563,
         zoom: 16,
         capexM: 1.60,
-        specEn: '0% Tax-Rate Hike • 0% Private Land Taken • 100% Public',
-        specEs: '0% Alza Predial • 0% Tierra Privada • 100% Público',
+        specEn: 'Requests No Tax-Rate Hike • 0% Private Land • 100% Public',
+        specEs: 'No Solicita Alza Predial • 0% Tierra Privada • 100% Público',
         spotEn: '3406 Bob Rogers Dr (MCHD Outpatient Specialty Clinic) & 3295 Bob Rogers Dr (City ICT / EMS Lot)',
         spotEs: '3406 Bob Rogers Dr (Clínica Pública MCHD) y 3295 Bob Rogers Dr (Predio Municipal ICT / EMS)',
         rowEn: 'Elevated Solar Carports Dedicated 100% to Publicly Owned & Metered Lots (3406 Bob Rogers Dr MCHD Specialty Clinic & 3295 Bob Rogers Dr City ICT/EMS — defaulted to MCHD & City public meters; any optional public-purpose resilience agreement with UHS-operated Fort Duncan ER requires MCHD/City bond & tax counsel approval under Tex. Const. Art. III § 52(a), 16 TAC § 25.211 & IRC § 6417)',
         rowEs: 'Domos solares elevados sobre lotes públicos 3406 y 3295 Bob Rogers Dr (0 cajones perdidos; medidores públicos MCHD y Ciudad; cualquier enlace opcional con Fort Duncan requiere dictamen legal)',
-        whatEn: 'Hail-rated 250 kW DC / 200 kW AC elevated solar parking canopies + flood-elevated (+3 ft) 600 kWh UL 9540A LFP microgrid keeping MCHD public specialty clinics, pharmacy/vaccine cold-chain, and City ICT/EMS online 72+ hours.',
-        whatEs: 'Domos solares elevados de 250 kW DC / 200 kW AC + microred LFP de 600 kWh elevada (+3 pies) para respaldar la Clínica Pública MCHD, cadena de frío y Centro ICT / EMS Municipal por 72+ horas.'
+        whatEn: 'Hail-rated 250 kW DC / 200 kW AC elevated solar parking canopies + flood-elevated (+3 ft) 600 kWh UL 9540A LFP microgrid keeping MCHD public specialty clinics, pharmacy/vaccine cold-chain, and City ICT/EMS online 48+ continuous hours (emergency-only TBPP operation per 16 TAC § 25.513; right-sizes from $3.25M combined HUB-01/02 to $1.15M if $2.10M TBPP loan clawback terms are declined pre-closing).',
+        whatEs: 'Domos solares elevados de 250 kW DC / 200 kW AC + microred LFP de 600 kWh elevada (+3 pies) para respaldar la Clínica Pública MCHD, cadena de frío y Centro ICT / EMS Municipal por 48+ horas continuas (operación exclusiva de emergencia TBPP según 16 TAC § 25.513).'
       },
       {
         id: 'HUB-02',
@@ -7039,14 +7129,14 @@ ${message}`
         lon: -100.5009,
         zoom: 16,
         capexM: 1.65,
-        specEn: '0% Tax-Rate Hike • 0% Private Land Taken • 100% Public',
-        specEs: '0% Alza Predial • 0% Tierra Privada • 100% Público',
+        specEn: 'Requests No Tax-Rate Hike • 0% Private Land • 100% Public',
+        specEs: 'No Solicita Alza Predial • 0% Tierra Privada • 100% Público',
         spotEn: '100–110 S. Monroe St (City Hall & Police HQ) + 580 Quarry St (Central Fire Station #1)',
         spotEs: '100–110 S. Monroe St (Presidencia y Policía) + 580 Quarry St (Bomberos Estación Central #1)',
         rowEn: 'Elevated Solar Carports Over Existing Patrol & Fire Fleet Parking Lots at 100–110 S. Monroe St & 580 Quarry St (ties straight into building meters)',
         rowEs: 'Domos solares elevados sobre estacionamientos oficiales existentes en 100–110 S. Monroe St y 580 Quarry St',
-        whatEn: 'Elevated solar carport canopies shading patrol/fire vehicles + LFP battery bank keeping 911 dispatch radios, apparatus bay doors, and command servers running 72+ hours in any blackout.',
-        whatEs: 'Domos solares sobre unidades de patrulla/bomberos + banco LFP que mantiene radios 911 y puertas de emergencia operando 72+ horas.'
+        whatEn: 'Elevated solar carport canopies shading patrol/fire vehicles + LFP battery bank keeping 911 dispatch radios, apparatus bay doors, and command servers running 48+ continuous hours in any blackout (emergency-only TBPP operation per 16 TAC § 25.513; no normal-time bill savings claimed).',
+        whatEs: 'Domos solares sobre unidades de patrulla/bomberos + banco LFP que mantiene radios 911 y puertas de emergencia operando 48+ horas continuas en apagones (operación exclusiva de emergencia TBPP según 16 TAC § 25.513).'
       },
       {
         id: 'HUB-03',
@@ -7057,14 +7147,14 @@ ${message}`
         lon: -100.4360,
         zoom: 13.6,
         capexM: 2.65,
-        specEn: '0% Tax-Rate Hike • 0% Private Land Taken • 100% Public',
-        specEs: '0% Alza Predial • 0% Tierra Privada • 100% Público',
+        specEn: 'Requests No Tax-Rate Hike • 0% Private Land • 100% Public',
+        specEs: 'No Solicita Alza Predial • 0% Tierra Privada • 100% Público',
         spotEn: '5021 E. US Hwy 277 (SAC) • 265 N. Foster Maldonado (C.C. Winn HS) • 2020 2nd St (Eagle Pass HS)',
         spotEs: '5021 E. US Hwy 277 (SAC) • 265 N. Foster Maldonado (C.C. Winn HS) • 2020 2nd St (Eagle Pass HS)',
         rowEn: 'Elevated Solar Carports Over Existing SAC, C.C. Winn & EPHS Parking Lots (0 high schools used as disaster shelters; 0 classrooms or fields touched)',
         rowEs: 'Domos solares elevados sobre estacionamientos existentes de SAC, C.C. Winn y EPHS (0 preparatorias usadas como refugio de desastre)',
-        whatEn: 'Cuts daytime AEP electric bills daily across SAC (150 kW DC + 350 kWh LFP), C.C. Winn (175 kW + 375 kWh) & EPHS (175 kW + 375 kWh + $0.21M CTE lab), and unlocks an ASAP Tex. Educ. Code § 44.901 + 1.5% SECO LoanSTAR expansion to all 24 EPISD schools (13,450 students).',
-        whatEs: 'Baja el recibo diario de luz de AEP en SAC, C.C. Winn y EPHS + taller CTE ($0.21M), y abre expansión inmediata § 44.901 + SECO LoanSTAR 1.5% a las 24 escuelas de EPISD.'
+        whatEn: 'Cuts daytime AEP electric bills daily across SAC (150 kW DC + 350 kWh LFP), C.C. Winn (175 kW + 375 kWh) & EPHS (175 kW + 375 kWh + $0.21M CTE lab; $2.65M total w/ $2.26M SECO LoanSTAR @ 2.5% FY25–26 planning rate, subject to $362.5K–$693.8K Form 50-831 <15-yr payback buy-down), and charts a Tex. Educ. Code § 44.901 + SECO LoanSTAR (2.5% planning rate; 1.5% ARRA requires >=$3.0M single loan) path for all 24 EPISD schools.',
+        whatEs: 'Baja el recibo diario de luz de AEP en SAC, C.C. Winn y EPHS + taller CTE ($0.21M; $2.65M total con $2.26M SECO LoanSTAR a tasa de planeación 2.5% FY25–26, sujeto a aporte previo de $362.5K–$693.8K para retorno <15 años en Form 50-831), y traza ruta § 44.901 + SECO LoanSTAR (tasa base 2.5%; 1.5% ARRA exige préstamo único >=$3.0M) hacia las 24 escuelas de EPISD.'
       },
       {
         id: 'HUB-04',
@@ -7075,8 +7165,8 @@ ${message}`
         lon: -100.4780,
         zoom: 13,
         capexM: 1.95,
-        specEn: '0% Tax-Rate Hike • 0% Private Land Taken • 100% Public',
-        specEs: '0% Alza Predial • 0% Tierra Privada • 100% Público',
+        specEn: 'Requests No Tax-Rate Hike • 0% Private Land • 100% Public',
+        specEs: 'No Solicita Alza Predial • 0% Tierra Privada • 100% Público',
         spotEn: 'North Loop 480 × US 277 North (Elm Creek & County Airport Public Corridor)',
         spotEs: 'Entronque Norte Loop 480 × US 277 Norte (Elm Creek y Corredor Público Aeropuerto)',
         rowEn: 'Non-ALP County/TxDOT US 277 North Buffer Pad (subject to FAA Form 7460-1 glare/obstruction & airport-revenue rules if near County Airport)',
@@ -7093,14 +7183,14 @@ ${message}`
         lon: -100.5115,
         zoom: 15,
         capexM: 2.45,
-        specEn: '0% Tax-Rate Hike • 0% Private Land Taken • 100% Public',
-        specEs: '0% Alza Predial • 0% Tierra Privada • 100% Público',
+        specEn: 'Requests No Tax-Rate Hike • 0% Private Land • 100% Public',
+        specEs: 'No Solicita Alza Predial • 0% Tierra Privada • 100% Público',
         spotEn: 'Bridge I Plaza (28.7056°N, 100.5115°W) & Bridge II → Fort Duncan + 1100 Eidson Rd Public Works Yard',
         spotEs: 'Puentes Internacionales I y II → Hospital Fort Duncan + Patio Obras Públicas 1100 Eidson Rd',
         rowEn: 'Inland City/TxDOT Street Sidewalk ROW (subject to CBP port setback, IBWC floodway license & FEMA floodplain permit) + 1100 Eidson Rd Yard Carport',
         rowEs: 'Derecho de vía peatonal municipal/TxDOT + domo solar sobre patio municipal 1100 Eidson Rd y bombeo de agua',
-        whatEn: '3.5-mile ADA solar-lighted commuter trail ($1.25M TxDOT TA trail scope [$1.03M direct + $0.22M PE]; $2.15M full HUB-05 w/ Eidson carport) from the Rio Grande bridges to schools & hospital, plus water-booster battery backup & trenchless pipe renewal.',
-        whatEs: 'Sendero ADA iluminado con sol de 3.5 millas desde los Puentes hasta el Hospital + respaldo a bombas de agua y renovación sin zanja de tuberías.'
+        whatEn: '3.5-mile ADA solar-lighted commuter trail ($1.35M booked T1-2/3: $1.25M federal TxDOT TA [~$1.09M buildable scope + up to 15% TxDOT oversight fee per 2025 Guide; $0 cash match if non-cash TDCs awarded, or ~$0.21M–$0.31M local cash in 80/20 fallback; recheck Jan. 8, 2027 Guide] + $0.10M CRA; $2.45M full HUB-05 w/ water-booster backup).',
+        whatEs: 'Sendero ADA iluminado con sol de 3.5 millas ($1.35M T1-2/3: $1.25M TxDOT TA federal [~$1.09M obra construible + hasta 15% supervisión TxDOT según Guía 2025; $0 efectivo local si otorgan TDCs no monetarios, o ~$0.21M–$0.31M en esquema 80/20; revisar Guía 8 ene. 2027] + $0.10M CRA; $2.45M HUB-05 completo con respaldo de bombeo).'
       },
       {
         id: 'HUB-06',
@@ -7111,8 +7201,8 @@ ${message}`
         lon: -100.3112,
         zoom: 14,
         capexM: 2.15,
-        specEn: '0% Tax-Rate Hike • 0% Private Land Taken • 100% Public',
-        specEs: '0% Alza Predial • 0% Tierra Privada • 100% Público',
+        specEn: 'Requests No Tax-Rate Hike • 0% Private Land • 100% Public',
+        specEs: 'No Solicita Alza Predial • 0% Tierra Privada • 100% Público',
         spotEn: 'El Indio Irrigated Valley (FM 1021 & FM 2644 Junction)',
         spotEs: 'Valle Agrícola de El Indio (Cruce FM 1021 y FM 2644)',
         rowEn: 'Existing MCWCID #1 Canal Prism & FM 2644 / FM 1021 Public Utility ROW (0% crop rows lost; 16-ft cleanout lane preserved)',
@@ -7129,8 +7219,8 @@ ${message}`
         lon: -100.6240,
         zoom: 14,
         capexM: 2.38,
-        specEn: '0% Tax-Rate Hike • 0% Private Land Taken • 100% Public',
-        specEs: '0% Alza Predial • 0% Tierra Privada • 100% Público',
+        specEn: 'Requests No Tax-Rate Hike • 0% Private Land • 100% Public',
+        specEs: 'No Solicita Alza Predial • 0% Tierra Privada • 100% Público',
         spotEn: 'Quemado Valley (US 277 N • FM 1590 & FM 1665 East of Rio Grande)',
         spotEs: 'Valle de Quemado (US 277 N • FM 1590 y FM 1665 junto al Río Bravo)',
         rowEn: 'Elevated Single-Bank MCWCID #1 Canal Berm Canopy Easement & Precinct 4 Public ROW (opposite 16-ft bank stays wide open for excavators)',
@@ -7147,8 +7237,8 @@ ${message}`
         lon: -100.4150,
         zoom: 14,
         capexM: 1.15,
-        specEn: '0% Tax-Rate Hike • 0% Private Land Taken • 100% Public',
-        specEs: '0% Alza Predial • 0% Tierra Privada • 100% Público',
+        specEn: 'Requests No Tax-Rate Hike • 0% Private Land • 100% Public',
+        specEs: 'No Solicita Alza Predial • 0% Tierra Privada • 100% Público',
         spotEn: 'Rosita Valley Colonia & Chula Vista South FM 1021 Precinct Pad',
         spotEs: 'Colonia Rosita Valley y Corredor Sur Chula Vista (FM 1021)',
         rowEn: 'Elevated Solar Canopy Over 40×60 ft County Precinct Public Parking / Utility Pad off FM 1021',
@@ -7165,8 +7255,8 @@ ${message}`
         lon: -100.5020,
         zoom: 14,
         capexM: 1.15,
-        specEn: '0% Tax-Rate Hike • 0% Private Land Taken • 100% Public',
-        specEs: '0% Alza Predial • 0% Tierra Privada • 100% Público',
+        specEn: 'Requests No Tax-Rate Hike • 0% Private Land • 100% Public',
+        specEs: 'No Solicita Alza Predial • 0% Tierra Privada • 100% Público',
         spotEn: 'Seco Mines North High-Need Census Tract Public Pad',
         spotEs: 'Corredor Norte Seco Mines (Plataforma Pública de Agua)',
         rowEn: 'Elevated Solar Canopy Over 40×60 ft County North Public Parking / Utility Easement Pad',
@@ -7183,8 +7273,8 @@ ${message}`
         lon: -100.4540,
         zoom: 14,
         capexM: 6.40,
-        specEn: '0% Tax-Rate Hike • 0% Private Land Taken • 100% Public',
-        specEs: '0% Alza Predial • 0% Tierra Privada • 100% Público',
+        specEn: 'Requests No Tax-Rate Hike • 0% Private Land • 100% Public',
+        specEs: 'No Solicita Alza Predial • 0% Tierra Privada • 100% Público',
         spotEn: 'Single Contiguous 9–12 Gross-Acre Tract Near Existing Water/Sewer Trunk (State Loop 480 / FM 1021 / City Surplus Corridor)',
         spotEs: 'Un Solo Predio Contiguo de 9–12 Gross-Acres Junto a Red de Agua/Drenaje (Corredor Loop 480 / FM 1021 / Excedente Municipal)',
         rowEn: '9–12 Gross-Acre Residential-Zoned Tract Near EPWWS Trunk Main (RFQ #2027-005 is an independent City process, not pre-claimed; 17-ac Mini Ind. Park excluded as industrial; Tax-Trust infill subject to § 34.21 redemption)',
