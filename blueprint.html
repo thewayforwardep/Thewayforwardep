@@ -664,7 +664,7 @@
     @media (prefers-reduced-motion: reduce) {
       .twf-cad-ticker-track { animation: none; }
     }
-    /* === v19.9 STATE-OF-THE-ART SINGLE-CANVAS WEBGL 3D GLOBE-TO-STREET ENGINE (MAPLIBRE GL v5.1.0) === */
+    /* === v20.0 STATE-OF-THE-ART SINGLE-CANVAS WEBGL 3D GLOBE-TO-STREET ENGINE (MAPLIBRE GL v5.1.0) === */
     #twf-orbital-viewport {
       height: 455px;
       width: 100%;
@@ -834,7 +834,7 @@
     }
 
   
-    /* v19.9 In-Place Expandable Quick-Tab & Hub Drawers (Zero Forced Page Scroll!) */
+    /* v20.0 In-Place Expandable Quick-Tab & Hub Drawers (Zero Forced Page Scroll!) */
     .twf-inline-drawer-shell {
       border: 1.5px solid var(--accent);
       border-radius: 16px;
@@ -1043,7 +1043,7 @@
               🏘 Veterans &amp; Lower Rent →
             </button>
           </div>
-          <!-- v19.9 In-Place Expandable Quick-Tab Drawer (Opens right here, closes with 1 tap, zero downward scroll!) -->
+          <!-- v20.0 In-Place Expandable Quick-Tab Drawer (Opens right here, closes with 1 tap, zero downward scroll!) -->
           <div id="hero-inline-tab-drawer" class="w-full"></div>
         </div>
 
@@ -3065,13 +3065,45 @@
 
     function getDynamicDirectPayCountdowns(isEs) {
       const now = new Date();
-      const solarDeadline = new Date('2027-12-31T23:59:59');
-      const bessDeadline = new Date('2033-12-31T23:59:59');
-      const daysSolar = Math.max(0, Math.ceil((solarDeadline.getTime() - now.getTime()) / 86400000));
-      const daysBess = Math.max(0, Math.ceil((bessDeadline.getTime() - now.getTime()) / 86400000));
+      const msDay = 86400000;
+      const taOpen = new Date('2027-01-08T08:00:00-06:00');
+      const beadClose = new Date('2027-01-28T23:59:59-06:00');
+      const twdbAgDue = new Date('2027-03-10T17:00:00-05:00');
+      const solarDeadline = new Date('2027-12-31T23:59:59-06:00');
+      const bessDeadline = new Date('2033-12-31T23:59:59-06:00');
+
+      const daysTa = Math.ceil((taOpen.getTime() - now.getTime()) / msDay);
+      const daysBead = Math.ceil((beadClose.getTime() - now.getTime()) / msDay);
+      const daysTwdbAg = Math.ceil((twdbAgDue.getTime() - now.getTime()) / msDay);
+      const daysSolar = Math.max(0, Math.ceil((solarDeadline.getTime() - now.getTime()) / msDay));
+      const daysBess = Math.max(0, Math.ceil((bessDeadline.getTime() - now.getTime()) / msDay));
+
+      const taStatus = daysTa > 0
+        ? (isEs ? `TxDOT TA: Abre 8 Ene (${daysTa}d)` : `TxDOT TA Call: Opens Jan 8 (${daysTa}d)`)
+        : (isEs ? 'TxDOT TA 2027: Ciclo Activo' : 'TxDOT TA 2027: Active Intake Cycle');
+      const beadStatus = daysBead >= 0
+        ? (isEs ? `Reto BDO BEAD: ${daysBead}d restantes (28 Ene)` : `TX BDO BEAD Challenge: ${daysBead}d left (Jan 28)`)
+        : (isEs ? 'BDO BEAD: Fase Cotización ISP Activa' : 'TX BDO BEAD: ISP Bidding Phase Active');
+      const twdbStatus = daysTwdbAg >= 0
+        ? (isEs ? `TWDB Riego $0-Match: ${daysTwdbAg}d (10 Mar)` : `TWDB $0-Match Ag RFA: ${daysTwdbAg}d left (Mar 10)`)
+        : (isEs ? 'TWDB Riego: Ciclo Anual en Curso' : 'TWDB Ag Water: Rolling Annual Track');
+      const solarStatus = daysSolar > 0
+        ? (isEs ? `Solar <1MW §6417: ${daysSolar}d` : `Solar <1MW §6417: ${daysSolar}d left`)
+        : (isEs ? 'Baterías LFP §6417 Activas → 2033' : 'Pivoted to 2033 LFP Storage §6417 Track');
+      const bessStatus = isEs
+        ? `Baterías LFP 30% §6417: Activo hasta 2033 (${daysBess}d)`
+        : `LFP Storage 30% §6417: Active → 2033 (${daysBess}d)`;
+
       return {
         daysSolar,
         daysBess,
+        taStatus,
+        beadStatus,
+        twdbStatus,
+        solarStatus,
+        bessStatus,
+        founderAge: Math.max(27, now.getFullYear() - 1999),
+        careerYears: Math.max(9, now.getFullYear() - 2017),
         todayLabel: now.toLocaleDateString(isEs ? 'es-US' : 'en-US', { month: 'short', day: 'numeric', year: 'numeric' }),
         timeLabel: now.toLocaleTimeString(isEs ? 'es-US' : 'en-US', { hour: 'numeric', minute: '2-digit' })
       };
@@ -3140,19 +3172,23 @@
       // 4) Dual-Engine Daily News & Official Briefings to Automatic Blueprint Fix Matcher
       const freshItems = [];
 
-      // 4a) Check optional 6:00 AM GitHub Actions daily_briefing.json on live domain first
+      // 4a) Check 24/7 Every-4-Hour GitHub Actions daily_briefing.json (live domain with cache-buster)
       try {
-        const djResp = await fetch('https://thewayforwardep.org/daily_briefing.json');
+        const bust = Math.floor(Date.now() / 300000);
+        const djResp = await fetch(`https://thewayforwardep.org/daily_briefing.json?v=${bust}`);
         if (djResp.ok) {
           const dj = await djResp.json();
+          if (dj && dj.usgsSnapshot && !state.liveFeed.usgsSummary) {
+            state.liveFeed.usgsSummary = String(dj.usgsSnapshot);
+          }
           if (dj && Array.isArray(dj.items)) {
             dj.items.forEach(it => {
               if (it && it.title && (!it.countyId || it.countyId === cnty.id || it.countyId === 'all')) {
                 freshItems.push({
                   title: it.title,
-                  date: it.date || 'Daily Auto-Brief',
+                  date: it.date || '24/7 Auto-Wire',
                   link: it.link || '',
-                  source: it.source || 'Daily Briefing Feed',
+                  source: it.source || 'Autonomous 4-Hr Briefing',
                   isLiveWeb: true
                 });
               }
@@ -3216,6 +3252,36 @@
         } catch (err) {}
       }
 
+      // 4c-2) Third CORS XML RSS Fallback (api.codetabs.com) for 100% hands-free resilience
+      if (freshItems.length < 3) {
+        try {
+          const ctUrl = `https://api.codetabs.com/v1/proxy/?quest=${encodeURIComponent(rssTarget)}`;
+          const ctResp = await fetch(ctUrl);
+          if (ctResp.ok) {
+            const rawXml = await ctResp.text();
+            if (rawXml && typeof DOMParser !== 'undefined') {
+              const xml = new DOMParser().parseFromString(rawXml, 'text/xml');
+              const nodes = Array.from(xml.querySelectorAll('item')).slice(0, 6);
+              nodes.forEach(nd => {
+                const t = nd.querySelector('title') ? nd.querySelector('title').textContent : '';
+                const l = nd.querySelector('link') ? nd.querySelector('link').textContent : '';
+                const d = nd.querySelector('pubDate') ? nd.querySelector('pubDate').textContent : '';
+                const s = nd.querySelector('source') ? nd.querySelector('source').textContent : 'Live Regional Wire';
+                if (t && l) {
+                  freshItems.push({
+                    title: t,
+                    date: d ? new Date(d).toLocaleDateString() : 'Live Today',
+                    link: l,
+                    source: s || 'Live Regional Wire',
+                    isLiveWeb: true
+                  });
+                }
+              });
+            }
+          }
+        } catch (err) {}
+      }
+
       // 4d) Inject any active live NOAA/NWS severe weather alert right at the top of Today's Feed
       if (state.liveFeed.nwsAlertCount > 0 && state.liveFeed.nwsTopHeadline) {
         freshItems.unshift({
@@ -3244,6 +3310,71 @@
 
     // Baseline Cross-Checked Local Briefings + Real-Time Headline-to-Solution Matcher
     const BASELINE_CIVIC_BRIEFINGS = [
+      {
+        id: 'cb-eidson-pw-cobalt',
+        cat: 'roads',
+        countyId: 'eagle_pass',
+        source: 'City of Eagle Pass Official Notice & The News Gram • Eidson Rd Public Works',
+        sourceEs: 'Aviso Oficial Ciudad de Eagle Pass y The News Gram • Obras Públicas Eidson Rd',
+        date: 'Dec 16–17, 2026 Verified Local Update',
+        link: 'https://www.eaglepasstx.gov/',
+        titleEn: 'Eagle Pass City Council Unanimously Selects Cobalt Construction Within Firm $4.8M Cap for New Eidson Rd Public Works Facility as Director Daniel Ibarra Earns CPWIP-M Certification',
+        titleEs: 'Cabildo de Eagle Pass Selecciona por Unanimidad a Cobalt Construction con Tope Firme de $4.8M para Nueva Sede de Obras Públicas en Eidson Rd y Director Daniel Ibarra Obtiene Certificación CPWIP-M',
+        jumpTab: 'hubs',
+        jumpSub: 'all_hubs'
+      },
+      {
+        id: 'cb-judge-morales-summit',
+        cat: 'city_audit',
+        countyId: 'eagle_pass',
+        source: 'Maverick County Transition Briefing • 9-County Regional Summit (San Antonio)',
+        sourceEs: 'Transición Condado de Maverick • Cumbre Regional de Jueces (San Antonio)',
+        date: 'Dec 15–17, 2026 Regional Update',
+        link: 'https://www.co.maverick.tx.us/',
+        titleEn: 'Maverick County Judge-Elect Gerardo “Jerry” Morales Convenes With Zavala, Bexar, Webb & South/Central Texas County Judges on Inter-County Emergency Readiness Ahead of Jan. 1 Term',
+        titleEs: 'Juez Electo Gerardo “Jerry” Morales Se Reúne con Jueces de Zavala, Bexar, Webb y el Sur/Centro de Texas para Coordinar Respuesta Regional ante Emergencias previo al 1 de Enero',
+        jumpTab: 'overview',
+        jumpSub: 'officials_brief'
+      },
+      {
+        id: 'cb-mcwcid-dec17-radar',
+        cat: 'water',
+        countyId: 'eagle_pass',
+        source: 'MCWCID No. 1 Posted Agenda (1622 Maverick Industrial Park Rd) • Eagle Pass Business Journal',
+        sourceEs: 'Agenda Oficial MCWCID No. 1 (1622 Maverick Industrial Park Rd) • EP Business Journal',
+        date: 'Dec 17, 2026 District Notice',
+        link: 'https://www.twdb.texas.gov/board/2026/12/Board/Brd06.pdf',
+        titleEn: 'MCWCID No. 1 Holds Dec. 17 Special Board Session at Radar Base Reviewing Counsel/GM Transition, Bylaws & Federal Border-Barrier Headgate ROE-C (Tract DRT-BRA-1001) Ahead of Mar. 10 TWDB Ag Window',
+        titleEs: 'MCWCID No. 1 Celebra Sesión Especial el 17 de Dic. en Radar Base sobre Transición Legal/Gerencial, Estatutos y Acceso ROE-C en Compuertas Principales previo a Ventana TWDB del 10 de Marzo',
+        jumpTab: 'hubs',
+        jumpSub: 'canals_ro'
+      },
+      {
+        id: 'cb-ng-pipeline-2029',
+        cat: 'grid',
+        countyId: 'eagle_pass',
+        source: 'Del Rio Blvd. Community Infrastructure Briefing • Maverick County Route',
+        sourceEs: 'Reunión Comunitaria Del Rio Blvd. • Ruta Gasoducto Condado de Maverick',
+        date: 'Dec 16–17, 2026 Energy Update',
+        link: 'https://www.ercot.com/files/docs/2026/11/05/Community-Impact-RFI-PUC-Update.pdf',
+        titleEn: 'Proposed Eagle Pass Natural Gas Pipeline Route Targets Early 2029 Completion (Currently in Research & Design) — Highlighting Why 2027–2028 Behind-the-Meter Solar + LFP Peak Relief Is Needed First',
+        titleEs: 'Proyecto de Gasoducto en Eagle Pass Proyecta Terminación a Principios de 2029 (en Fase de Diseño) — Subrayando por qué el Alivio Solar + Baterías LFP 2027–2028 Se Necesita Primero',
+        jumpTab: 'hubs',
+        jumpSub: 'all_hubs'
+      },
+      {
+        id: 'cb-portep-bridge2-card',
+        cat: 'roads',
+        countyId: 'eagle_pass',
+        source: 'Eagle Pass News Leader Live • PortEP International Bridge II Update',
+        sourceEs: 'Eagle Pass News Leader en Vivo • Actualización Puente Internacional II PortEP',
+        date: 'Dec 17, 2026 PortEP Update',
+        link: 'https://www.eaglepasstx.gov/',
+        titleEn: 'PortEP International Bridge II Express Crossing Card Fund-Reload Outage Underscores Need for Resilient Municipal Backup Power/Comms & Blind Merit Technical Testing (DOC-09)',
+        titleEs: 'Falla en Recarga de Tarjeta Express en Puente Internacional II (PortEP) Refuerza Urgencia de Respaldo Eléctrico/TI Municipal y Contratación Técnica por Mérito Ciego (DOC-09)',
+        jumpTab: 'overview',
+        jumpSub: 'officials_brief'
+      },
       {
         id: 'cb-mpo-us277',
         cat: 'roads',
@@ -3352,13 +3483,68 @@
 
     function matchHeadlineToBlueprintFix(rawTitle, cnty) {
       const t = String(rawTitle || '').toLowerCase();
+      if (/(cobalt construction|daniel ibarra|cpwip|eidson rd|eidson road|public works facility)/.test(t)) {
+        return {
+          cat: 'roads',
+          badgeEn: 'HUB-05 EIDSON RD BOLT-ON • $0 TAKEN FROM CITY’S $4.8M BUILDING CAP • DOC-09 CREW UPSKILLING',
+          badgeEs: 'COMPLEMENTO HUB-05 EIDSON RD • $0 DEL TOPE MUNICIPAL DE $4.8M • CAPACITACIÓN DOC-09',
+          solEn: 'Protects Eagle Pass’s firm $4.8M Cobalt Construction ceiling for the new Eidson Rd Public Works building: HUB-05 pursues separate outside energy/TA grants for the 1100 Eidson Rd solar fleet canopy, water-booster LFP backup, and shaded corridor to Bob Rogers Public Clinic/EMS, while DOC-09 Lane 1 backs Director Daniel Ibarra’s 6 Public Works divisions with Force-Account match and zero crew displacement.',
+          solEs: 'Respeta al 100% el tope firme de $4.8M con Cobalt Construction para el edificio de Obras Públicas en Eidson Rd: el HUB-05 gestiona becas externas separadas para el domo solar de flotilla en 1100 Eidson Rd, baterías LFP de bombeo y corredor hacia Clínica/EMS Bob Rogers, mientras DOC-09 respalda a las 6 divisiones del Dir. Daniel Ibarra sin desplazar personal.',
+          jumpTab: 'hubs',
+          jumpSub: 'all_hubs'
+        };
+      }
+      if (/(jerry morales|gerardo morales|jueces electos|multi-county|regional leaders|cooperación regional|inter-county)/.test(t)) {
+        return {
+          cat: 'city_audit',
+          badgeEn: 'CH. 791 REGIONAL MUTUAL-READINESS PACT • $0 FEE/DEBT AT VOTE #1 • 9-COUNTY OPT-IN',
+          badgeEs: 'PACTO REGIONAL CAP. 791 • $0 CUOTA/DEUDA EN VOTO #1 • 9 CONDADOS OPCIONALES',
+          solEn: 'Built directly for incoming County Judge Gerardo “Jerry” Morales’s multi-county emergency-readiness coalition: DOC-01 uses Texas Gov’t Code Ch. 791 so Maverick, Zavala, and neighboring counties can coordinate 48+ hr clinic/EMS/911 lifelines, Lake/canal water resilience, and regional grant capture with $0 cash/debt at Vote #1 and 100% local Commissioners Court control.',
+          solEs: 'Alineado directamente con la coordinación intercondal de emergencias del Juez Electo Gerardo “Jerry” Morales: el DOC-01 opera bajo el Cap. 791 de Texas para que Maverick, Zavala y condados vecinos coordinen respaldo de 48+ hrs en clínicas/EMS/911, agua y becas con $0 deuda en el Voto #1 y 100% control local.',
+          jumpTab: 'overview',
+          jumpSub: 'officials_brief'
+        };
+      }
+      if (/(radar base|roe-c|headgate|drt-bra-1001|sanchez & wilson|randal edwards|randy edwards|mcwcid #1 bylaws|special meeting.*water control)/.test(t)) {
+        return {
+          cat: 'water',
+          badgeEn: '100% DISTRICT TREASURY CUSTODY (31 TAC § 367.2) • HEADGATE NON-INTERFERENCE • FY27/FY28 FLEXIBILITY',
+          badgeEs: '100% TESORERÍA DEL DISTRITO (31 TAC § 367.2) • CERO INTERFERENCIA EN COMPUERTAS • RUTA FLEXIBLE',
+          solEn: 'Respects MCWCID No. 1’s sovereign Board governance at 1622 Maverick Industrial Park Rd: 100% of TWDB/USBR canal funds wire directly to the District’s own depository (31 TAC § 367.2), single-bank 60-mil HDPE lining stays clear of headgate border-barrier ROE-C tracts and leaves a 16-ft maintenance road (0% farmland/water rights touched), with a zero-pressure FY28/WaterSMART option if Board transition compresses Mar. 10.',
+          solEs: 'Respeta la soberanía de la Junta de MCWCID No. 1 en 1622 Maverick Industrial Park Rd: el 100% de fondos TWDB/USBR ingresa a la tesorería del Distrito (31 TAC § 367.2), el revestimiento HDPE deja libre una vía de 16 pies sin interferir con compuertas ROE-C (0% tierras/derechos tocados), y mantiene opción sin presión para FY28/WaterSMART.',
+          jumpTab: 'hubs',
+          jumpSub: 'canals_ro'
+        };
+      }
+      if (/(pipeline project|natural gas|early 2029|morris libson|gasoducto)/.test(t)) {
+        return {
+          cat: 'grid',
+          badgeEn: '2027–2028 BEHIND-THE-METER BRIDGE AHEAD OF 2029 GAS PIPELINE • TEXAS 811 CORRIDOR LOCK',
+          badgeEs: 'PUENTE SOLAR + LFP 2027–2028 PREVIO AL GASODUCTO 2029 • CANDADO TEXAS 811',
+          solEn: 'Because Maverick County’s proposed natural gas pipeline remains in engineering toward an early-2029 target, behind-the-meter solar canopies + liquid-cooled LFP batteries deliver immediate 2027–2028 3–7 PM peak-bill relief (~$126.5K/yr modeled EPISD trio) and 48+ hr clinic/911 backup—while DOC-04 enforces strict Texas 811 potholing and canal-crossing protection across shared corridors.',
+          solEs: 'Dado que el gasoducto propuesto proyecta terminar a inicios de 2029, los domos solares y baterías LFP brindan alivio inmediato 2027–2028 en horas pico (~$126.5K/año modelado en trío EPISD) y respaldo de 48+ hrs en clínica/911—mientras DOC-04 exige sondeo Texas 811 y protección de cruces de canal.',
+          jumpTab: 'hubs',
+          jumpSub: 'all_hubs'
+        };
+      }
+      if (/(express crossing card|portep|patricia mancha|bridge 2|bridge ii|add funds)/.test(t)) {
+        return {
+          cat: 'city_audit',
+          badgeEn: 'MUNICIPAL POWER/IT RESILIENCE + DOC-09 BLIND MERIT TECHNICAL TESTING',
+          badgeEs: 'RESPALDO ELÉCTRICO/TI MUNICIPAL + PRUEBAS TÉCNICAS POR MÉRITO CIEGO DOC-09',
+          solEn: 'Directly addresses resident frustration when municipal toll/payment systems go offline: pairs clean behind-the-meter UPS/LFP power resilience on critical city corridors with DOC-09’s anti-patronage hiring firewall—requiring blind hands-on technical competency testing and paid SWTJC / Sul Ross RGC IT, SCADA, and electrical upskilling.',
+          solEs: 'Responde directamente a fallas en sistemas municipales como la Tarjeta Express: combina respaldo limpio LFP/UPS en nodos municipales críticos con el candado antipatronazgo DOC-09—exigiendo pruebas prácticas ciegas de competencia técnica y capacitación pagada con SWTJC y Sul Ross RGC.',
+          jumpTab: 'overview',
+          jumpSub: 'officials_brief'
+        };
+      }
       if (/(vandalism|hometown heroes|monument|reflecting pool|mike chavez)/.test(t)) {
         return {
           cat: 'vets_homes',
           badgeEn: 'HUB-10 VETERANS MONUMENT SHIELD • NO TAX-RATE HIKE REQUESTED • 20-YR UPKEEP',
           badgeEs: 'PROTECCIÓN MONUMENTO A VETERANOS HUB-10 • NO SOLICITA ALZA PREDIAL • 20 AÑOS',
-          solEn: 'HUB-10 keeps Maverick County Lake and the Wall of Hometown Heroes 100% protected and public while requesting no county tax-rate increase: replaces vulnerable ground-level pedestal lamps with elevated, tamper-resistant solar security lighting and motion-deterrent cameras tied to Sheriff/Police dispatch, stops ~33% feeder-canal water loss, and locks solar parking savings into a 20-year Public Account #5 reserve for regular reflecting-pool and park care.',
-          solEs: 'El HUB-10 protege al 100% el Lago del Condado y el Muro de Héroes Veteranos sin solicitar alza predial: sustituye lámparas bajas vulnerables por iluminación solar elevada antivandalismo y cámaras disuasivas enlazadas con Sheriff/Policía, frena ~33% de fuga en el canal alimentador y asegura 20 años de limpieza para el espejo de agua y el parque en la Cuenta Pública #5.',
+          solEn: 'HUB-10 keeps Maverick County Lake and the Wall of Hometown Heroes 100% protected and public while requesting no county tax-rate increase: replaces vulnerable ground-level pedestal lamps with elevated, tamper-resistant solar security lighting and motion-deterrent cameras tied to Sheriff/Police dispatch, cuts ~29.2% Region M unlined-canal seepage loss, and locks solar parking savings into a 20-year Public Account #5 reserve for regular reflecting-pool and park care.',
+          solEs: 'El HUB-10 protege al 100% el Lago del Condado y el Muro de Héroes Veteranos sin solicitar alza predial: sustituye lámparas bajas vulnerables por iluminación solar elevada antivandalismo y cámaras disuasivas enlazadas con Sheriff/Policía, frena ~29.2% de pérdida por filtración en canal de tierra y asegura 20 años de limpieza para el espejo de agua y el parque en la Cuenta Pública #5.',
           jumpTab: 'hubs',
           jumpSub: 'lake_rescue'
         };
@@ -3388,10 +3574,10 @@
       if (/(water|canal|wcid|irrigation|lake|river|rio grande|amistad|falcon|drought|boil|leak|pipe|main break|sewer|aquifer|frio|nueces|well)/.test(t)) {
         return {
           cat: 'water',
-          badgeEn: 'WATER & CANALS • ~33% LOSS STOPPED • 0% FARM LAND TAKEN',
-          badgeEs: 'AGUA Y CANALES • FRENA ~33% DE FUGA • 0% TIERRA QUITADA',
-          solEn: 'Roughly 33% of canal water currently seeps into unlined dirt ditches before reaching crops. Our plan targets 70% disadvantaged state water-grant forgiveness and 0%-match state ag-water grants to line leaky canal stretches (+82% faster gravity flow with 0% of farmers’ land or water rights taken) and renew failing city pipes underground for ~42% less cost.',
-          solEs: 'Cerca del 33% del agua en canales de tierra se pierde antes de llegar a la siembra. Buscamos niveles del 70% en subvenciones estatales de agua y 0% de contrapartida agrícola para revestir canales con fugas (+82% flujo por gravedad con 0% pérdida de tierras o derechos de agua) y renovar tuberías bajo tierra costando ~42% menos.',
+          badgeEn: 'WATER & CANALS • ~29.2% REGION M LOSS TARGETED • 0% FARM LAND TAKEN',
+          badgeEs: 'AGUA Y CANALES • FRENA ~29.2% DE FUGA REGIONAL • 0% TIERRA QUITADA',
+          solEn: 'Region M engineering studies document ~29.2% conveyance loss in unlined dirt canals (with ≥33% of districts reporting head deficits). Our plan targets 70% disadvantaged state water-grant forgiveness and 0%-match state ag-water grants to line leaky canal stretches (+82% faster gravity flow with 0% of farmers’ land or water rights taken) and renew failing city pipes underground for ~42% less cost.',
+          solEs: 'Estudios de la Región M documentan ~29.2% de pérdida en canales de tierra sin revestir (y ≥33% con déficit de carga). Buscamos niveles del 70% en subvenciones estatales de agua y 0% de contrapartida agrícola para revestir canales con fugas (+82% flujo por gravedad con 0% pérdida de tierras o derechos de agua) y renovar tuberías bajo tierra costando ~42% menos.',
           jumpTab: 'hubs',
           jumpSub: 'canals_ro'
         };
@@ -3531,10 +3717,20 @@
       return combined;
     }
 
+    let autoVisibilityBound = false;
     function startAutoRefreshLoop() {
       if (livePollTimer) clearInterval(livePollTimer);
       refreshLiveRegionalFeed();
-      livePollTimer = setInterval(refreshLiveRegionalFeed, 300000); // Auto-updates every 5 minutes
+      livePollTimer = setInterval(refreshLiveRegionalFeed, 300000); // Hands-free background sync every 5 minutes
+      if (!autoVisibilityBound && typeof document !== 'undefined') {
+        autoVisibilityBound = true;
+        document.addEventListener('visibilitychange', () => {
+          if (document.visibilityState === 'visible') {
+            const ageMs = state.liveFeed.lastSync ? (Date.now() - state.liveFeed.lastSync.getTime()) : 999999;
+            if (ageMs > 240000 && !state.liveFeed.loading) refreshLiveRegionalFeed();
+          }
+        });
+      }
     }
 
     function updateCountyAndPulseDom() {
@@ -3559,6 +3755,26 @@
         scrollBtn.textContent = isEs
           ? '⬇ Bajar al Final: Enviar Problema o Tema Libre'
           : '⬇ Scroll to Bottom: Submit Your Concern / Custom Topic';
+      }
+      const uBar = document.getElementById('twf-universal-live-bar');
+      if (uBar) {
+        const curTab = state.mainTab || 'overview';
+        const curSub = (state.subTab && state.subTab[curTab]) || '';
+        uBar.innerHTML = renderUniversalLiveAutoWireBar(isEs, curTab, curSub);
+        uBar.querySelectorAll('[data-open-live-wire]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.mainTab = 'overview';
+            state.subTab.overview = 'live_feed';
+            renderApp();
+            scrollToWorkspace();
+          });
+        });
+      }
+      const pHook = document.getElementById('twf-pitch-live-hook');
+      if (pHook && state.mainTab === 'overview' && state.subTab.overview === 'mission_bio') {
+        const tmp = document.createElement('div');
+        tmp.innerHTML = renderPitchAutonomousNewsHook(isEs).trim();
+        if (tmp.firstElementChild) pHook.replaceWith(tmp.firstElementChild);
       }
       const refBtn = document.getElementById('refresh-live-feed-btn');
       if (refBtn) {
@@ -3655,7 +3871,7 @@
 
         const waterSub = state.liveFeed.usgsSummary
           ? escapeHtml(state.liveFeed.usgsSummary)
-          : (isEs ? 'Amistad -46 pies • 33% pérdida en canal' : 'Amistad -46 ft • 1-in-3 canal loss monitored');
+          : (isEs ? 'Amistad -45.9 pies • ~29.2% pérdida canal Región M' : 'Amistad -45.9 ft • ~29.2% Region M canal loss monitored');
 
         pulseEl.innerHTML = `
           <div class="p-2.5 rounded twf-card flex items-start justify-between gap-2">
@@ -3901,6 +4117,7 @@
               ${isEs ? meta.descEs : meta.descEn}
             </p>
           </div>
+          <div id="twf-universal-live-bar">${renderUniversalLiveAutoWireBar(isEs, tabKey, activeSubId)}</div>
 
           <!-- Clickable Sub-Topic Tabs Bar -->
           <div class="p-3.5 sm:px-7 twf-inset border-0 border-b twf-border">
@@ -3987,6 +4204,82 @@
           ? (isEs ? '⏸ Detener Barrido' : '⏸ Stop Auto-Sweep')
           : (isEs ? '▶ Animar 0%–100%' : '▶ Auto-Sweep 0%–100%');
       }
+    }
+
+    function selectBestHeadlineForContext(items, tabKey, subKey) {
+      if (!items || !items.length) return null;
+      const livePreferred = items.filter(x => x.isLiveWeb);
+      const pool = livePreferred.length ? livePreferred : items;
+      if (tabKey === 'safety') return pool.find(x => x.cat === 'roads' || x.cat === 'grid') || pool[0];
+      if (tabKey === 'hubs') return pool.find(x => x.cat === 'water' || x.cat === 'grid' || x.cat === 'roads' || x.cat === 'vets_homes') || pool[0];
+      if (tabKey === 'funding' || tabKey === 'ledger' || subKey === 'officials_brief') {
+        return pool.find(x => x.cat === 'city_audit' || x.cat === 'grid' || x.cat === 'water') || pool[0];
+      }
+      return pool[0];
+    }
+
+    function renderUniversalLiveAutoWireBar(isEs, tabKey, subKey) {
+      if (tabKey === 'overview' && subKey === 'live_feed') return '';
+      const cnty = getVisitorCountyObj();
+      const cd = getDynamicDirectPayCountdowns(isEs);
+      const list = (state.liveFeed.headlines && state.liveFeed.headlines.length)
+        ? state.liveFeed.headlines
+        : mergeAndMatchDailyBriefings([], cnty);
+      const topIt = selectBestHeadlineForContext(list, tabKey, subKey);
+      if (!topIt) return '';
+      const syncStamp = state.liveFeed.lastSync
+        ? state.liveFeed.lastSync.toLocaleTimeString(isEs ? 'es-US' : 'en-US', { hour: 'numeric', minute: '2-digit' })
+        : cd.timeLabel;
+      const titleTxt = escapeHtml(isEs ? (topIt.titleEs || topIt.titleEn) : topIt.titleEn);
+      const badgeTxt = escapeHtml(isEs ? (topIt.badgeEs || topIt.badgeEn) : topIt.badgeEn);
+      return `
+        <div class="px-5 sm:px-7 py-3 border-b twf-border twf-inset flex flex-col lg:flex-row lg:items-center justify-between gap-2.5 text-xs">
+          <div class="space-y-1 min-w-0">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="inline-block w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+              <span class="font-black uppercase twf-accent-label">${isEs ? `PULSO AUTÓNOMO 24/7 (${cd.todayLabel} • ${syncStamp})` : `24/7 AUTONOMOUS LIVE WIRE (${cd.todayLabel} • ${syncStamp})`}</span>
+              <span class="px-1.5 py-0.5 rounded text-[10px] font-extrabold twf-badge">${badgeTxt}</span>
+            </div>
+            <div class="font-bold truncate" title="${titleTxt}">${titleTxt}</div>
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5 shrink-0">
+            <span class="px-2 py-0.5 rounded text-[10px] font-bold twf-card border twf-border">${escapeHtml(cd.taStatus)}</span>
+            <span class="px-2 py-0.5 rounded text-[10px] font-bold twf-card border twf-border">${escapeHtml(cd.twdbStatus)}</span>
+            <button type="button" data-open-live-wire="1" class="px-2.5 py-1 rounded text-[11px] font-black twf-btn whitespace-nowrap">
+              ${isEs ? 'Ver Noticias + Solución →' : 'Open Live Wire →'}
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderPitchAutonomousNewsHook(isEs) {
+      const cnty = getVisitorCountyObj();
+      const cd = getDynamicDirectPayCountdowns(isEs);
+      const list = (state.liveFeed.headlines && state.liveFeed.headlines.length)
+        ? state.liveFeed.headlines
+        : mergeAndMatchDailyBriefings([], cnty);
+      const top2 = list.slice(0, 2);
+      if (!top2.length) return '';
+      return `
+        <div id="twf-pitch-live-hook" class="mt-4 p-3.5 rounded-md twf-inset border-l-4 space-y-2" style="border-left-color: #10b981;">
+          <div class="flex flex-wrap items-center justify-between gap-2 text-[11px]">
+            <span class="font-black uppercase twf-accent-label">
+              ${isEs ? `● GANCHO DE NOTICIAS EN VIVO PARA TU PITCH HOY (${cd.todayLabel}) — SE ACTUALIZA SOLO` : `● TODAY’S AUTO-UPDATING LOCAL PITCH HOOK (${cd.todayLabel}) — HANDS-FREE 24/7 SYNC`}
+            </span>
+            <span class="font-bold twf-muted">${escapeHtml(cd.beadStatus)} • ${escapeHtml(cd.solarStatus)}</span>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs">
+            ${top2.map(it => `
+              <div class="p-2.5 rounded twf-card border twf-border space-y-1">
+                <div class="text-[10px] font-black uppercase twf-accent-label">${escapeHtml(isEs ? (it.sourceEs || it.source) : it.source)} • ${escapeHtml(it.date || '')}</div>
+                <div class="font-extrabold leading-snug">${escapeHtml(isEs ? (it.titleEs || it.titleEn) : it.titleEn)}</div>
+                <div class="text-[11px] twf-sub leading-relaxed">${escapeHtml(isEs ? it.solEs : it.solEn)}</div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
     }
 
     function renderHomeDailyNewsPreviewWidget(isEs) {
@@ -4320,7 +4613,13 @@
       const sub = state.subTab.overview;
 
       if (sub === 'officials_brief') {
-        const offPitch = BIO_PITCHES['officials'];
+        const rawOffPitch = BIO_PITCHES['officials'];
+        const cdOff = getDynamicDirectPayCountdowns(isEs);
+        const offPitch = {
+          ...rawOffPitch,
+          textEn: String(rawOffPitch.textEn || '').replace(/27-year-old/g, cdOff.founderAge + '-year-old'),
+          textEs: String(rawOffPitch.textEs || '').replace(/27 años/g, cdOff.founderAge + ' años')
+        };
         const problems6 = [
           {
             tag: 'PROBLEM 01 • TIGHT CITY & COUNTY DEBT LIMITS',
@@ -4624,7 +4923,13 @@
       }
 
       if (sub === 'mission_bio') {
-        const pitch = BIO_PITCHES[state.pitchKey] || BIO_PITCHES['60s'];
+        const rawPitch = BIO_PITCHES[state.pitchKey] || BIO_PITCHES['60s'];
+        const cdPitch = getDynamicDirectPayCountdowns(isEs);
+        const pitch = {
+          ...rawPitch,
+          textEn: String(rawPitch.textEn || '').replace(/27-year-old/g, cdPitch.founderAge + '-year-old'),
+          textEs: String(rawPitch.textEs || '').replace(/27 años/g, cdPitch.founderAge + ' años')
+        };
         return `
           <!-- Instant Executive Callout Bar for Visiting Mayor / Council / Judge / Board Members -->
           <div class="twf-card rounded-md p-4 mb-5 border-l-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3" style="border-left-color: var(--accent);">
@@ -4778,6 +5083,7 @@
                   </div>
                 </div>
                 <p class="text-sm sm:text-base leading-relaxed font-semibold">${isEs ? pitch.textEs : pitch.textEn}</p>
+                ${renderPitchAutonomousNewsHook(isEs)}
               </div>
               <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t twf-border">
                 <span class="text-xs twf-muted font-semibold">director@thewayforwardep.org</span>
@@ -4815,7 +5121,7 @@
           </div>
 
 
-          <!-- v19.9 Eagle Pass Plain-Talk Analogies & "Why Eagle Pass Goes First, Not Last" Strip -->
+          <!-- v20.0 Eagle Pass Plain-Talk Analogies & "Why Eagle Pass Goes First, Not Last" Strip -->
           <div class="twf-card rounded-md p-5 sm:p-6 mt-6 shadow-sm space-y-4 border-t-4" style="border-top-color: var(--accent);">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div>
@@ -6101,7 +6407,7 @@
 
 
 
-    // ==================== v19.9 IN-PLACE QUICK-TABS & 100% SPANISH DOM SYNC ====================
+    // ==================== v20.0 IN-PLACE QUICK-TABS & 100% SPANISH DOM SYNC ====================
     const HERO_QUICK_TABS_META = {
       founding_story: {
         btnId: 'top-founding-story-btn',
@@ -6360,7 +6666,7 @@
     }
 
     function scrollToWorkspace() {
-      // v19.9: Only scroll if user explicitly clicked a bottom-workspace jump when no inline drawer is open;
+      // v20.0: Only scroll if user explicitly clicked a bottom-workspace jump when no inline drawer is open;
       // never yank the user down the page when opening top or hero quick-tabs!
       if (state.activeHeroDrawerKey || state.topNavDrawerOpen) return;
       requestAnimationFrame(() => {
@@ -6711,6 +7017,14 @@
       if (subRef) subRef.addEventListener('click', () => refreshLiveRegionalFeed());
       const homeSyncBtn = document.getElementById('home-sync-news-btn');
       if (homeSyncBtn) homeSyncBtn.addEventListener('click', () => refreshLiveRegionalFeed());
+      document.querySelectorAll('[data-open-live-wire]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.mainTab = 'overview';
+          state.subTab.overview = 'live_feed';
+          renderApp();
+          scrollToWorkspace();
+        });
+      });
       const homeOpenNewsBtn = document.getElementById('home-open-all-news-btn');
       if (homeOpenNewsBtn) {
         homeOpenNewsBtn.addEventListener('click', () => {
@@ -7185,7 +7499,7 @@ ${message}`
     renderApp();
     startAutoRefreshLoop();
 
-    // === v19.9 STATE-OF-THE-ART SINGLE-CANVAS WEBGL 3D GLOBE-TO-STREET ENGINE (MAPLIBRE GL JS v5.1.0) ===
+    // === v20.0 STATE-OF-THE-ART SINGLE-CANVAS WEBGL 3D GLOBE-TO-STREET ENGINE (MAPLIBRE GL JS v5.1.0) ===
     let activeMapHubId = 'HUB-10';
     let activeSchoolSubId = null;
     let epUsingSatellite = true;
