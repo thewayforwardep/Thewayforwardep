@@ -1246,7 +1246,7 @@
             EAGLE PASS ANCHOR EDITION • MAVERICK + 8 NEIGHBORING COUNTIES (9-COUNTY REGION)
           </div>
           <div class="text-sm sm:text-base font-extrabold" id="county-bar-question">
-            What County Are You From? Pick Your County Below — or Submit Any Local Concern:
+            Tap Any of Our 9 Counties Below to Open That County’s Live News, “Did You Know?” Facts & $0 Grant-Prep Options:
           </div>
         </div>
         <div class="flex flex-wrap items-center gap-2 shrink-0">
@@ -1259,8 +1259,11 @@
         </div>
       </div>
 
-      <!-- Fluid 9-County Segmented Pill Ribbon -->
+      <!-- Fluid 9-County Dedicated Portal Tabs -->
       <div id="top-county-pills" class="flex flex-wrap gap-1.5"></div>
+
+      <!-- In-Place Expandable County News, Did-You-Know Facts & $0 Grant-Prep Portal Drawer -->
+      <div id="top-county-portal-drawer" class="w-full"></div>
 
       <!-- Aerodynamic 4-Channel Live Telemetry Instrument Strip -->
       <div id="live-pulse-strip" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-2.5 text-xs"></div>
@@ -1548,7 +1551,8 @@
       newsCatFilter: 'all',
       selectedHubId: 'HUB-10',
       hubFilter: 'All',
-      selectedCityId: 'eagle_pass',
+      topCountyDrawerOpen: false,
+      selectedCityId: (() => { try { return localStorage.getItem('twf_county_v6') || 'eagle_pass'; } catch (e) { return 'eagle_pass'; } })(),
       visitorCountyId: (() => { try { return localStorage.getItem('twf_county_v6') || 'eagle_pass'; } catch (e) { return 'eagle_pass'; } })(),
       liveFeed: {
         lastSync: null,
@@ -1697,8 +1701,8 @@
     pctBadgeEn: "~$126.5K/Yr Modeled 3-Campus Bill & Peak Shield (Pre-Audit)",
     pctBadgeEs: "~$126.5K/Año Ahorro y Escudo Pico Modelado (Pre-Auditoría)",
     directPayPct: "30% Battery Credit + 100% Savings-Bonded School Track",
-    plainEn: "Kept off emergency-only TBPP so 500 kW DC / 400 kW AC carports and 1,100 kWh LFP batteries model ~$126.5K/yr in pre-audit AEP kWh & peak-demand relief across SAC, C.C. Winn HS, and Eagle Pass HS (subject to SECO Form 50-831 <15-yr payback UAR audit & AEP Texas Central’s 80% 11-month commercial >10 kW demand ratchet) while backing up classroom A/C and cafeteria cold-storage strictly for students and staff (0% of schools used as public shelters), plus a $0.21M CTE lab and § 44.901 path to all 24 EPISD campuses.",
-    plainEs: "Fuera del programa restringido TBPP para que 500 kW DC / 400 kW AC en domos solares y 1,100 kWh LFP modelen ~$126.5K/año de ahorro pre-auditoría en consumo y demanda pico de AEP en SAC, C.C. Winn HS y Eagle Pass HS (sujeto a auditoría SECO Form 50-831 <15 años y cláusula comercial de demanda 80% de AEP) mientras respaldan aulas y cafeterías solo para alumnos y personal (0% de escuelas como refugio público), más taller CTE ($0.21M) y ruta § 44.901 a las 24 escuelas.",
+    plainEn: "Kept off emergency-only TBPP so 500 kW DC / 400 kW AC carports and 1,100 kWh LFP batteries model ~$126.5K/yr in pre-audit AEP kWh & peak-demand relief across SAC, C.C. Winn HS, and Eagle Pass HS (subject to SECO Form 50-831 <15-yr payback UAR audit & AEP Texas Central’s 80% 11-month commercial >10 kW demand ratchet) while backing up classroom A/C and cafeteria cold-storage strictly for students and staff (strictly for students and staff), plus a $0.21M CTE lab and § 44.901 path to all 24 EPISD campuses.",
+    plainEs: "Fuera del programa restringido TBPP para que 500 kW DC / 400 kW AC en domos solares y 1,100 kWh LFP modelen ~$126.5K/año de ahorro pre-auditoría en consumo y demanda pico de AEP en SAC, C.C. Winn HS y Eagle Pass HS (sujeto a auditoría SECO Form 50-831 <15 años y cláusula comercial de demanda 80% de AEP) mientras respaldan aulas y cafeterías solo para alumnos y personal (exclusivo para alumnos y personal), más taller CTE ($0.21M) y ruta § 44.901 a las 24 escuelas.",
     techEn: "Reserved in Official Technical & Legal Briefing Packet."
   },
   {
@@ -1777,8 +1781,8 @@
     pctBadgeEn: "70%–75% Water Tier + Daytime Cooling & Charging",
     pctBadgeEs: "70%–75% Agua + Punto Diurno de Clima y Carga",
     directPayPct: "70%–75% Rural Water Grant Tier + 30% Battery Credit",
-    plainEn: "Uses solar power and 500 kWh LFP battery storage to purify deep salty well water into clean drinking water for Rosita Valley families (0% additional water taken from the Rio Grande) while operating a Daytime Cooling & Medical-Charging Station—daytime A/C plus oxygen, CPAP, and phone outlets for local elders during 110°F heatwaves or ERCOT outages (0% overnight shelter).",
-    plainEs: "Usa energía solar y batería LFP de 500 kWh para purificar agua subterránea salobre y entregar agua limpia en Rosita Valley (0% de agua adicional del Río Bravo), operando además un Punto Diurno de Enfriamiento y Carga Médica—clima y enchufes para oxígeno y teléfonos de adultos mayores durante apagones a 110°F o heladas (0% refugio nocturno).",
+    plainEn: "Uses solar power and 500 kWh LFP battery storage to purify deep salty well water into clean drinking water for Rosita Valley families (0% additional water taken from the Rio Grande) while operating a Daytime Cooling & Medical-Charging Station—daytime A/C plus oxygen, CPAP, and phone outlets for local elders during 110°F heatwaves or ERCOT outages (daytime hours only).",
+    plainEs: "Usa energía solar y batería LFP de 500 kWh para purificar agua subterránea salobre y entregar agua limpia en Rosita Valley (0% de agua adicional del Río Bravo), operando además un Punto Diurno de Enfriamiento y Carga Médica—clima y enchufes para oxígeno y teléfonos de adultos mayores durante apagones a 110°F o heladas (solo horario diurno).",
     techEn: "Reserved in Official Technical & Legal Briefing Packet."
   },
   {
@@ -1793,8 +1797,8 @@
     pctBadgeEn: "70%–75% Water Tier + Daytime Cooling & Charging",
     pctBadgeEs: "70%–75% Agua + Punto Diurno de Clima y Carga",
     directPayPct: "70%–75% Distressed Water Tier + 30% Battery Credit",
-    plainEn: "Purifies brackish groundwater with solar + 500 kWh LFP battery storage to stabilize clean drinking water and solar street lighting in Seco Mines (0% river water drawn), paired with a Daytime Cooling & Medical-Charging Station providing daytime A/C and medical-device outlets for residents during grid outages (0% overnight shelter).",
-    plainEs: "Purifica agua subterránea salobre con energía solar y batería LFP de 500 kWh para dar agua limpia e iluminación vial en Seco Mines (0% agua del río), junto con un Punto Diurno de Enfriamiento y Carga Médica con clima y enchufes para equipos médicos en apagones (0% refugio nocturno).",
+    plainEn: "Purifies brackish groundwater with solar + 500 kWh LFP battery storage to stabilize clean drinking water and solar street lighting in Seco Mines (0% river water drawn), paired with a Daytime Cooling & Medical-Charging Station providing daytime A/C and medical-device outlets for residents during grid outages (daytime hours only).",
+    plainEs: "Purifica agua subterránea salobre con energía solar y batería LFP de 500 kWh para dar agua limpia e iluminación vial en Seco Mines (0% agua del río), junto con un Punto Diurno de Enfriamiento y Carga Médica con clima y enchufes para equipos médicos en apagones (solo horario diurno).",
     techEn: "Reserved in Official Technical & Legal Briefing Packet."
   },
   {
@@ -1818,8 +1822,8 @@
     const MRGDC_9_CITIES = [
   {
     id: "eagle_pass",
-    fixEn: "Phase-1 regional anchor ($15.91M Tier-1 Core / $25.38M Full horizontal target; $0 awarded today): pairs 48+ hr Critical Lifeline Backup on MCHD Public Clinic/EMS & 911 (HUB-01/02), ~$126.5K/yr modeled pre-audit EPISD campus bill & peak-demand relief (HUB-03, 0% school shelters), Maverick County Lake feeder sealing & 20-yr upkeep (HUB-10), Rosita Valley & Seco Mines solar RO + Daytime Cooling & Medical-Charging Stations (HUB-08/09, 0% overnight shelters), and 35 open-lottery Loop 480 lots ($1,261/mo Tier-1 Grid w/ $35K DPA = -23.1% vs. $1,640 new lease).",
-    fixEs: "Ancla regional Fase-1 ($15.91M Núcleo / $25.38M Plan Completo horizontal; $0 otorgado hoy): integra respaldo vital de 48+ hrs en Clínica Pública MCHD/EMS y 911 (HUB-01/02), ~$126.5K/año de ahorro escolar modelado pre-auditoría en EPISD (HUB-03, 0% escuelas refugio), rescate y sellado del Lago del Condado (HUB-10), agua solar RO + Puntos Diurnos de Enfriamiento y Carga Médica en Rosita Valley y Seco Mines (HUB-08/09, 0% refugio nocturno), y 35 lotes Fase-1 en Loop 480 ($1,261/mes Red Nivel-1 con $35K DPA = -23.1% vs. $1,640 renta nueva).",
+    fixEn: "Phase-1 regional anchor ($15.91M Tier-1 Core / $25.38M Full horizontal target; $0 awarded today): pairs 48+ hr Critical Lifeline Backup on MCHD Public Clinic/EMS & 911 (HUB-01/02), ~$126.5K/yr modeled pre-audit EPISD campus bill & peak-demand relief (HUB-03, campus bill relief only), Maverick County Lake feeder sealing & 20-yr upkeep (HUB-10), Rosita Valley & Seco Mines solar RO + Daytime Cooling & Medical-Charging Stations (HUB-08/09, daytime hours only), and 35 open-lottery Loop 480 lots ($1,261/mo Tier-1 Grid w/ $35K DPA = -23.1% vs. $1,640 new lease).",
+    fixEs: "Ancla regional Fase-1 ($15.91M Núcleo / $25.38M Plan Completo horizontal; $0 otorgado hoy): integra respaldo vital de 48+ hrs en Clínica Pública MCHD/EMS y 911 (HUB-01/02), ~$126.5K/año de ahorro escolar modelado pre-auditoría en EPISD (HUB-03, solo ahorro escolar), rescate y sellado del Lago del Condado (HUB-10), agua solar RO + Puntos Diurnos de Enfriamiento y Carga Médica en Rosita Valley y Seco Mines (HUB-08/09, solo horario diurno), y 35 lotes Fase-1 en Loop 480 ($1,261/mes Red Nivel-1 con $35K DPA = -23.1% vs. $1,640 renta nueva).",
     phase1Homes: 35,
     corridorEn: "Loop 480 & FM 1021 (El Indio Hwy) Corridor — or City/County-Selected Surplus Parcel",
     corridorEs: "Corredor Loop 480 y FM 1021 (El Indio Hwy) — o Terreno Elegido por Ciudad/Condado",
@@ -2331,7 +2335,7 @@
         code: 'DOC 03',
         titleEn: 'Guaranteed Utility-Savings & Continuous Public Title Rules',
         titleEs: 'Reglas de Ahorro Garantizado y Propiedad Pública Continua',
-        plainEn: 'Ensures MCHD, City, County, MCWCID #1, and EPISD (SAC, C.C. Winn, EPHS & all 24 campuses — 0 high-school shelters) retain 100% land, water-rights, and equipment title from Day 1 while requiring a 100% statutory Ch. 302 / Tex. Educ. Code § 44.901 surety bond guaranteeing metered utility savings >= payments.',
+        plainEn: 'Ensures MCHD, City, County, MCWCID #1, and EPISD (SAC, C.C. Winn, EPHS & all 24 campuses — campus bill relief only) retain 100% land, water-rights, and equipment title from Day 1 while requiring a 100% statutory Ch. 302 / Tex. Educ. Code § 44.901 surety bond guaranteeing metered utility savings >= payments.',
         plainEs: 'Garantiza que la entidad pública conserve el 100% de sus escrituras, derechos de agua y equipos desde el Día 1 con ahorro eléctrico respaldado por fianza.'
       },
       {
@@ -2486,8 +2490,8 @@
     stat: "0 Spots or Grass Lost", statEs: "0 Cajones o Pasto Perdido",
     titleEn: "Hail-Rated Steel Canopies Turn Burning 140°F Parking Lots Into Shade Armor",
     titleEs: "Domos de Acero Contra Granizo Convierten Estacionamientos Ardientes de 140°F en Sombra",
-    bodyEn: "Every Eagle Pass parent, student, officer, and paramedic knows what a burning steering wheel feels like in August—or what one spring hailstorm does to windshields. Elevating 120-mph galvanized steel solar carports over existing asphalt at SAC, C.C. Winn, EPHS, MCHD Clinic/EMS, Police/911, and County Lake shades cars, buses, and patrol units while taking 0% of grass, ballfields, or farmland (and 0% of schools or colonia stations ever used as overnight shelters).",
-    bodyEs: "Toda familia, estudiante, policía y paramédico en Eagle Pass sabe lo que quema un volante en agosto—o lo que hace una granizada. Elevar domos de acero galvanizado (120 mph) sobre asfalto ya existente en SAC, C.C. Winn, EPHS, Clínica MCHD/EMS, Policía/911 y el Lago protege vehículos, autobuses y patrullas sin tocar 0% de pasto, canchas o tierras agrícolas (y 0% de escuelas o estaciones usadas como refugio nocturno)."
+    bodyEn: "Every Eagle Pass parent, student, officer, and paramedic knows what a burning steering wheel feels like in August—or what one spring hailstorm does to windshields. Elevating 120-mph galvanized steel solar carports over existing asphalt at SAC, C.C. Winn, EPHS, MCHD Clinic/EMS, Police/911, and County Lake shades cars, buses, and patrol units while taking 0% of grass, ballfields, or farmland (with schools serving students/staff only and colonia stations operating daytime hours only).",
+    bodyEs: "Toda familia, estudiante, policía y paramédico en Eagle Pass sabe lo que quema un volante en agosto—o lo que hace una granizada. Elevar domos de acero galvanizado (120 mph) sobre asfalto ya existente en SAC, C.C. Winn, EPHS, Clínica MCHD/EMS, Policía/911 y el Lago protege vehículos, autobuses y patrullas sin tocar 0% de pasto, canchas o tierras agrícolas (escuelas exclusivas para alumnos/personal y estaciones en horario diurno)."
   }
 ];
 
@@ -3188,7 +3192,7 @@
                   title: it.title,
                   date: it.date || '24/7 Auto-Wire',
                   link: it.link || '',
-                  source: it.source || 'Autonomous 4-Hr Briefing',
+                  source: it.source || 'Autonomous 2-Hr Briefing',
                   isLiveWeb: true
                 });
               }
@@ -3198,7 +3202,10 @@
       } catch (err) {}
 
       // 4b) Live Google News RSS via api.rss2json.com (7-to-30 day rolling daily window for selected county)
-      const rssTarget = `https://news.google.com/rss/search?q=${encodeURIComponent(cnty.newsQuery + ' when:14d')}&hl=en-US&gl=US&ceid=US:en`;
+      const pureCountyQuery = cnty.id === 'eagle_pass'
+        ? '(Eagle Pass OR Maverick County OR site:epbusinessjournal.com) when:14d'
+        : `${cnty.newsQuery} when:21d`;
+      const rssTarget = `https://news.google.com/rss/search?q=${encodeURIComponent(pureCountyQuery)}&hl=en-US&gl=US&ceid=US:en`;
       if (freshItems.length < 4) {
         try {
           const rssApi = `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(rssTarget)}`;
@@ -3297,7 +3304,7 @@
       state.liveFeed.lastSync = new Date();
       state.liveFeed.loading = false;
       updateCountyAndPulseDom();
-      if (state.mainTab === 'overview' && (state.subTab.overview === 'live_feed' || state.subTab.overview === 'mission_bio')) {
+      if ((state.mainTab === 'overview' && (state.subTab.overview === 'live_feed' || state.subTab.overview === 'mission_bio')) || (state.mainTab === 'hubs' && state.subTab.hubs === 'nine_counties')) {
         const ws = document.getElementById('app-workspace');
         if (ws) {
           ws.innerHTML = renderTopicShell('overview', renderOverviewSub());
@@ -3337,15 +3344,145 @@
         jumpSub: 'officials_brief'
       },
       {
+        id: 'cb-valverde-laughlin-48m',
+        cat: 'vets_homes',
+        countyId: 'del_rio',
+        source: 'Eagle Pass Business Journal • Val Verde County & Laughlin AFB',
+        sourceEs: 'Eagle Pass Business Journal • Condado de Val Verde y Base Aérea Laughlin',
+        date: 'Dec 16, 2026 Verified Regional Award',
+        link: 'https://www.epbusinessjournal.com/',
+        titleEn: 'Val Verde County & Laughlin Air Force Base Project Receive $4.8M in State Funding for Advanced Manufacturing & Aircraft Repair — Anchoring Del Rio Technical Workforce & Amistad Water Priorities',
+        titleEs: 'Condado de Val Verde y Base Aérea Laughlin Reciben $4.8M Estatales para Manufactura Avanzada y Reparación Aérea — Impulsando Empleo Técnico y Prioridades de Agua en Del Rio',
+        jumpTab: 'hubs',
+        jumpSub: 'nine_counties'
+      },
+      {
+        id: 'cb-uvalde-jan19-broadband',
+        cat: 'roads',
+        countyId: 'uvalde',
+        source: 'MRGDC Regional Broadband Coalition (216 W. Main St., Uvalde) • TX BDO BEAD',
+        sourceEs: 'Coalición Regional de Banda Ancha MRGDC (216 W. Main St., Uvalde) • TX BDO BEAD',
+        date: 'Jan 19, 2027 Uvalde Intake (Active BDO Window)',
+        link: 'https://comptroller.texas.gov/programs/broadband/outreach/news.php',
+        titleEn: 'Uvalde Hosts Jan. 19 MRGDC Multi-County Broadband Session Ahead of Jan. 28 TX BDO BEAD Cutoff — Pairing Schedule-B Co-Trenching With Uvalde & Sabinal 70% Disadvantaged Water-Main Renewal ($53,801 MHI = 68.6% TX)',
+        titleEs: 'Uvalde Recibe el 19 de Enero la Sesión Regional MRGDC previo al Cierre BDO BEAD (28 Ene) — Uniendo Co-Zanjeo de Fibra con Renovación Subterránea de Agua al 70% en Uvalde y Sabinal (68.6% MHI TX)',
+        jumpTab: 'hubs',
+        jumpSub: 'nine_counties'
+      },
+      {
+        id: 'cb-dimmit-rural-water-75',
+        cat: 'water',
+        countyId: 'carrizo',
+        source: 'TWDB Disadvantaged Rural Water & US 83/277 Corridor Brief • Dimmit County',
+        sourceEs: 'Elegibilidad TWDB Agua Rural y Corredor US 83/277 • Condado de Dimmit',
+        date: 'FY2027 Distressed Tier Qualification',
+        link: 'https://www.twdb.texas.gov/financial/programs/DWSRF/',
+        titleEn: 'Carrizo Springs & Asherton (Dimmit County: $38,800 MHI = 49.4% of Texas MHI) Qualify for Maximum 70%–75% Distressed Water Forgiveness Tiers & 30% § 6417 LFP Direct Pay Without Raising Local Tax Rates',
+        titleEs: 'Carrizo Springs y Asherton (Condado de Dimmit: $38,800 MHI = 49.4% de Texas) Califican al Nivel Máximo 70%–75% de Condonación en Agua Rural y 30% Pago Directo LFP sin Subir la Tasa Predial',
+        jumpTab: 'hubs',
+        jumpSub: 'nine_counties'
+      },
+      {
+        id: 'cb-zavala-summit-water-ems',
+        cat: 'city_audit',
+        countyId: 'crystal_city',
+        source: 'Dec. 15 Multi-County Judges Readiness Summit & TWDB Rural Tier • Zavala County',
+        sourceEs: 'Cumbre Intercondal de Jueces (15 Dic) y Nivel Rural TWDB • Condado de Zavala',
+        date: 'Dec 15–18, 2026 Regional Coordination',
+        link: 'https://www.twdb.texas.gov/financial/programs/DWSRF/',
+        titleEn: 'Zavala County Joins Dec. 15 Multi-County Emergency-Readiness Summit — Unlocking Ch. 791 Opt-In Path for Crystal City & Batesville ($36,749 MHI = 46.8% TX) 70%–75% Trenchless Water Renewal & 48+ Hr EMS Air-Evac Pad',
+        titleEs: 'Condado de Zavala Participa en Cumbre Intercondal de Emergencias del 15 de Dic. — Abriendo Ruta Cap. 791 para Crystal City y Batesville ($36,749 MHI = 46.8% TX) en Agua al 70%–75% y Helipuerto EMS 48+ Hrs',
+        jumpTab: 'hubs',
+        jumpSub: 'nine_counties'
+      },
+      {
+        id: 'cb-lasalle-i35-lifeline',
+        cat: 'grid',
+        countyId: 'cotulla',
+        source: 'PUCT 16 TAC § 25.513 Lifeline & TWDB 73.5% MHI Gate • La Salle County',
+        sourceEs: 'Respaldo Vital PUCT 16 TAC § 25.513 y Agua TWDB • Condado de La Salle',
+        date: 'FY2027 Corridor & Rural EMS Brief',
+        link: 'https://ftp.puc.texas.gov/public/puct-info/agency/rulesnlaws/subrules/electric/25.513/59024adt.pdf',
+        titleEn: 'Cotulla & Encinal (La Salle County: $57,716 MHI = 73.5% of Texas MHI, 0 Inpatient Hospitals) Qualify Countywide Below 75% Water Gate + 48+ Hr Solar/LFP Emergency Outpatient & Air-Evac Backup Along I-35',
+        titleEs: 'Cotulla y Encinal (Condado de La Salle: $57,716 MHI = 73.5% de Texas, 0 Hospitales de Internamiento) Califican Bajo el Umbral 75% de Agua + Respaldo Solar/LFP de 48+ Hrs para EMS sobre I-35',
+        jumpTab: 'hubs',
+        jumpSub: 'nine_counties'
+      },
+      {
+        id: 'cb-real-frio-canyon-ems',
+        cat: 'water',
+        countyId: 'leakey',
+        source: 'USGS Frio River Basin Monitor & Rural Water/EMS Lifeline • Real County',
+        sourceEs: 'Monitor USGS Río Frío y Respaldo Rural Agua/EMS • Condado de Real',
+        date: 'Live USGS Basin & FY2027 Rural Brief',
+        link: 'https://waterservices.usgs.gov/',
+        titleEn: 'Leakey & Camp Wood (Real County: $39,600 MHI = 50.5% of Texas MHI, 0 Inpatient Hospitals) Target 70%–75% Frio Canyon Drinking-Water Main Protection & 48+ Hr Night-Vision Canyon Medevac Stabilization',
+        titleEs: 'Leakey y Camp Wood (Condado de Real: $39,600 MHI = 50.5% de Texas, 0 Hospitales de Internamiento) Apuntan a 70%–75% en Protección de Agua Potable y Helipuerto Nocturno EMS de 48+ Hrs',
+        jumpTab: 'hubs',
+        jumpSub: 'nine_counties'
+      },
+      {
+        id: 'cb-kinney-open-meetings-ems',
+        cat: 'city_audit',
+        countyId: 'brackettville',
+        source: 'The Maverick Times (Dec. 8) • Kinney County Governance & UMC #2 Outpatient EMS',
+        sourceEs: 'The Maverick Times (8 Dic) • Gobernanza Condado de Kinney y Clínica UMC #2',
+        date: 'Dec 8–18, 2026 County Accountability Update',
+        link: 'https://themavericktimesnews.com/2026/12/08/',
+        titleEn: 'Kinney County Auditor & Open-Meetings Debate Highlights Value of Posted Ch. 551 Two-Vote Locks & 100% County Treasury Custody for Brackettville Water Renewal & 48+ Hr UMC #2 Outpatient/EMS Backup',
+        titleEs: 'Debate sobre Auditoría y Reuniones Abiertas en Kinney County Subraya Valor del Doble Voto Público Cap. 551 y Custodia 100% en Tesorería para Agua en Brackettville y Respaldo 48+ Hrs en Clínica UMC #2',
+        jumpTab: 'hubs',
+        jumpSub: 'nine_counties'
+      },
+      {
+        id: 'cb-edwards-plateau-water-ems',
+        cat: 'water',
+        countyId: 'rocksprings',
+        source: 'TWDB Distressed Rural Water & Plateau EMS Brief • Edwards County',
+        sourceEs: 'Agua Rural TWDB y Respaldo EMS en la Meseta • Condado de Edwards',
+        date: 'FY2027 Distressed Rural Tier Brief',
+        link: 'https://www.twdb.texas.gov/financial/programs/DWSRF/',
+        titleEn: 'Rocksprings & Barksdale (Edwards County: $40,313 MHI = 51.4% of Texas MHI, 0 Inpatient Hospitals) Qualify for 70%–75% Rural Water Main Renewal & 48+ Hr Solar/LFP Plateau EMS & Dispatch Resilience',
+        titleEs: 'Rocksprings y Barksdale (Condado de Edwards: $40,313 MHI = 51.4% de Texas, 0 Hospitales de Internamiento) Califican a 70%–75% en Renovación de Agua y 48+ Hrs de Respaldo Solar/LFP para EMS',
+        jumpTab: 'hubs',
+        jumpSub: 'nine_counties'
+      },
+      {
+        id: 'cb-nadbank-tornillo-1375m',
+        cat: 'water',
+        countyId: 'all',
+        source: 'NADBank & U.S. EPA Official Press Release • Border Water Investment Program (WIP)',
+        sourceEs: 'Comunicado Oficial NADBank y U.S. EPA • Programa Fronterizo de Agua (BEIF / WIP)',
+        date: 'Dec 15, 2026 Verified Border Award',
+        link: 'https://nadbank.org/news/press-release/texas-state-rep.-mary-e.-gonz%C3%A1lez-nadbank-and-epa-announce-funding-to-bring-first-time-wastewater-service-to-residents-in-tornillo-texas?hsLang=en',
+        titleEn: 'NADBank & U.S. EPA Announce $13.75M Texas Border Colonia Water Package in Tornillo ($10.0M EPA BEIF Grant [72.7%] + $3.75M NADBank Loan [27.3%] for 239 Households) — Mirroring Eagle Pass’s ~71% Non-Debt / ~20%–29% Loan Stack',
+        titleEs: 'NADBank y EPA Anuncian Paquete Fronterizo de $13.75M en Tornillo, TX ($10.0M Beca EPA BEIF [72.7%] + $3.75M Préstamo NADBank [27.3%] para 239 Hogares) — Confirmando Nuestra Mezcla ~71% No-Deuda / ~20%–29% Préstamo',
+        jumpTab: 'funding',
+        jumpSub: 'direct_pay'
+      },
+      {
+        id: 'cb-comp-plan-dec16',
+        cat: 'vets_homes',
+        countyId: 'eagle_pass',
+        source: 'Eagle Pass City Council Dec. 16 Comprehensive Plan Study (Arista Design) • EP Business Journal',
+        sourceEs: 'Estudio Plan Integral Cabildo de Eagle Pass (16 Dic • Arista Design) • EP Business Journal',
+        date: 'Dec 16–17, 2026 Official City Study',
+        link: 'https://www.epbusinessjournal.com/2026/12/eagle-pass-comprehensive-plan-study-points-to-slower-growth-aging-population-and-young-adults-leaving/',
+        titleEn: 'Eagle Pass Dec. 16 Comprehensive Plan Study Documents Young-Adult Departure to San Antonio/Austin (~4,300 → 3,186 Cohort), 85–190 New Households/Yr Demand, >2× Colonia Growth & 1-in-6 Residents Now 65+',
+        titleEs: 'Estudio del Plan Integral de Eagle Pass (16 Dic) Documenta Salida de Jóvenes a San Antonio/Austin (~4,300 → 3,186), Demanda de 85–190 Hogares/Año, Colonias Creciendo >2× y 1 de Cada 6 Vecinos con 65+ Años',
+        jumpTab: 'hubs',
+        jumpSub: 'vets_homes'
+      },
+      {
         id: 'cb-mcwcid-dec17-radar',
         cat: 'water',
         countyId: 'eagle_pass',
-        source: 'MCWCID No. 1 Posted Agenda (1622 Maverick Industrial Park Rd) • Eagle Pass Business Journal',
-        sourceEs: 'Agenda Oficial MCWCID No. 1 (1622 Maverick Industrial Park Rd) • EP Business Journal',
-        date: 'Dec 17, 2026 District Notice',
+        source: 'Eagle Pass Business Journal • MCWCID No. 1 Radar Base Vote (Ordered by 293rd Dist. Court)',
+        sourceEs: 'Eagle Pass Business Journal • Voto MCWCID No. 1 en Radar Base (Orden 293ª Corte)',
+        date: 'Dec 17–18, 2026 Confirmed Board Vote',
         link: 'https://www.twdb.texas.gov/board/2026/12/Board/Brd06.pdf',
-        titleEn: 'MCWCID No. 1 Holds Dec. 17 Special Board Session at Radar Base Reviewing Counsel/GM Transition, Bylaws & Federal Border-Barrier Headgate ROE-C (Tract DRT-BRA-1001) Ahead of Mar. 10 TWDB Ag Window',
-        titleEs: 'MCWCID No. 1 Celebra Sesión Especial el 17 de Dic. en Radar Base sobre Transición Legal/Gerencial, Estatutos y Acceso ROE-C en Compuertas Principales previo a Ventana TWDB del 10 de Marzo',
+        titleEn: 'MCWCID No. 1 Board Votes Dec. 17 to Remove Interim General Manager & Replace Legal Counsel at Court-Ordered Radar Base Special Meeting Ahead of Mar. 10 TWDB $0-Match Ag Window',
+        titleEs: 'Junta de MCWCID No. 1 Vota el 17 de Dic. Remover al Gerente Interino y Cambiar Asesoría Legal en Sesión Especial en Radar Base previo a Ventana TWDB $0-Match del 10 de Marzo',
         jumpTab: 'hubs',
         jumpSub: 'canals_ro'
       },
@@ -3483,7 +3620,40 @@
 
     function matchHeadlineToBlueprintFix(rawTitle, cnty) {
       const t = String(rawTitle || '').toLowerCase();
-      if (/(cobalt construction|daniel ibarra|cpwip|eidson rd|eidson road|public works facility)/.test(t)) {
+      if (/(nadbank|north american development bank|beif|tornillo|mary gonz|border environment infrastructure)/.test(t)) {
+        return {
+          cat: 'water',
+          badgeEn: 'LIVE BORDER CAPITAL-STACK PROOF • 72.7% EPA BEIF GRANT + 27.3% NADBANK LOAN',
+          badgeEs: 'PRUEBA REAL EN LA FRONTERA • 72.7% BECA EPA BEIF + 27.3% PRÉSTAMO NADBANK',
+          solEn: 'Proves small Texas Rio Grande border communities are actively closing ~70%+ grant / ~25%–29% loan infrastructure stacks right now: NADBank & EPA’s Dec. 15, 2026 $13.75M Tornillo award ($10.0M BEIF grant + $3.75M loan covering 239 households) mirrors our reconciled $25.38M Eagle Pass stack (68.8% grants + 2.5% LFP Direct Pay + 20.4%–28.6% low-interest loans) for HUB-06/07/08/09/11 water & colonia systems.',
+          solEs: 'Comprueba que comunidades fronterizas del Río Bravo están cerrando mezclas de ~70%+ beca y ~25%–29% préstamo hoy mismo: el paquete NADBank/EPA del 15 de dic. por $13.75M en Tornillo ($10.0M beca BEIF + $3.75M préstamo) refleja nuestra estructura de $25.38M en Eagle Pass para agua y colonias (HUB-06/07/08/09/11).',
+          jumpTab: 'funding',
+          jumpSub: 'direct_pay'
+        };
+      }
+      if (/(falcon dam|falcon lake|falcon reservoir|amistad dam|ibwc|dam security)/.test(t)) {
+        return {
+          cat: 'water',
+          badgeEn: 'DISTRIBUTED LOCAL WATER SHIELD • FALCON AT 24.2% & AMISTAD AT 54.4% • 0% EXTRA RIVER DRAW ON RO',
+          badgeEs: 'ESCUDO LOCAL DE AGUA DISTRIBUIDA • FALCON 24.2% Y AMISTAD 54.4% • 0% EXTRACCIÓN EXTRA EN RO',
+          solEn: 'Because giant single-point Rio Grande reservoirs like Falcon Dam (built 1953, sitting near ~24.2% storage downstream) and Amistad (~54.4%, -45.9 ft) face historic drought and physical vulnerability, our plan builds distributed local water security in Maverick County: cutting ~29.2% dirt-canal loss (HUB-06/10), renewing city mains underground (HUB-05/07), and purifying deep brackish groundwater via solar + LFP RO pods (HUB-08/09) with 0% extra Rio Grande draw.',
+          solEs: 'Ante la sequía histórica y vulnerabilidad de grandes presas del Río Bravo como Falcón (~24.2%) y Amistad (~54.4%, -45.9 pies), nuestro plan crea seguridad hídrica local distribuida en Maverick: frena ~29.2% de pérdida en canales (HUB-06/10), renueva tuberías subterráneas (HUB-05/07) y purifica agua salobre de pozo con RO solar + LFP (HUB-08/09) sin sacar más agua del río.',
+          jumpTab: 'hubs',
+          jumpSub: 'canals_ro'
+        };
+      }
+      if (/(comprehensive plan|arista design|young adults leaving|85 to 190|aging population|placido madera)/.test(t)) {
+        return {
+          cat: 'vets_homes',
+          badgeEn: 'VALIDATES HUB-11 (35 LOTS vs. 85–190/YR DEMAND), W-2 TRADE CAREERS & HUB-08/09 COLONIA WATER',
+          badgeEs: 'VALIDA HUB-11 (35 LOTES vs. 85–190/AÑO), EMPLEOS TÉCNICOS W-2 Y AGUA EN COLONIAS HUB-08/09',
+          solEn: 'Directly answers City Council’s Dec. 16 Comprehensive Plan findings: 35 Phase-1 Loop 480 starter lots (-9.8% to -23.1% monthly cost vs. new leases, barred from LLCs/STRs under Ch. 373B) equal just 18%–41% of a single year’s 85–190 household demand, $18–$45/hr W-2 technical careers give young adults a reason to stay or return, and HUB-08/09 + HUB-01/02 serve fast-growing colonias and 1-in-6 seniors (65+).',
+          solEs: 'Responde directo al Estudio del Plan Integral (16 dic): 35 lotes iniciales Fase-1 (-9.8% a -23.1% pago mensual vs. renta nueva, sin LLCs ni renta corta Cap. 373B) cubren solo 18%–41% de la demanda anual de 85–190 hogares, empleos W-2 ($18–$45/hr) retienen a jóvenes en casa y HUB-08/09 + HUB-01/02 atienden colonias y adultos mayores (1 de cada 6).',
+          jumpTab: 'hubs',
+          jumpSub: 'vets_homes'
+        };
+      }
+      if (/(cobalt construction|daniel ibarra|cpwip|eidson rd|eidson road|public works facility|2219 eidson|sheriff substation)/.test(t)) {
         return {
           cat: 'roads',
           badgeEn: 'HUB-05 EIDSON RD BOLT-ON • $0 TAKEN FROM CITY’S $4.8M BUILDING CAP • DOC-09 CREW UPSKILLING',
@@ -3587,8 +3757,8 @@
           cat: 'grid',
           badgeEn: 'PEAK-HOUR GRID-STRESS SHIELD • ~$126.5K/YR MODELED EPISD TRIO + 48+ HR LIFELINES',
           badgeEs: 'ESCUDO EN HORAS PICO • ~$126.5K/AÑO TRÍO EPISD MODELADO + 48+ HRS EMERGENCIAS',
-          solEn: 'With ERCOT’s Nov. 2026 RFI logging 433 large-load requests (~177 GW), behind-the-meter canopies and liquid-cooled LFP batteries act as Peak-Hour Grid-Stress Insurance: modeling ~$126.5K/yr in pre-audit kWh & peak-demand savings across SAC, C.C. Winn, and EPHS (0% school shelters; gated on SECO UAR audit) while powering MCHD Public Clinic/EMS and Police/911 for 48+ continuous hours.',
-          solEs: 'Ante las 433 solicitudes de carga grande en ERCOT (~177 GW, nov. 2026), los domos solares y baterías LFP actúan como Seguro en Horas Pico: modelan ~$126.5K/año de ahorro pre-auditoría en SAC, C.C. Winn y EPHS (0% escuelas refugio; sujeto a auditoría SECO) y respaldan por 48+ horas continuas la Clínica Pública MCHD/EMS y Policía/911.',
+          solEn: 'With ERCOT’s Nov. 2026 RFI logging 433 large-load requests (~177 GW), behind-the-meter canopies and liquid-cooled LFP batteries act as Peak-Hour Grid-Stress Insurance: modeling ~$126.5K/yr in pre-audit kWh & peak-demand savings across SAC, C.C. Winn, and EPHS (campus bill relief only; gated on SECO UAR audit) while powering MCHD Public Clinic/EMS and Police/911 for 48+ continuous hours.',
+          solEs: 'Ante las 433 solicitudes de carga grande en ERCOT (~177 GW, nov. 2026), los domos solares y baterías LFP actúan como Seguro en Horas Pico: modelan ~$126.5K/año de ahorro pre-auditoría en SAC, C.C. Winn y EPHS (solo ahorro escolar; sujeto a auditoría SECO) y respaldan por 48+ horas continuas la Clínica Pública MCHD/EMS y Policía/911.',
           jumpTab: 'hubs',
           jumpSub: 'all_hubs'
         };
@@ -3666,8 +3836,12 @@
         });
       });
 
-      BASELINE_CIVIC_BRIEFINGS.forEach(b => {
-        if (b.countyId === 'all' || b.countyId === cnty.id || cnty.id === 'eagle_pass') {
+      const orderedBaseline = [
+        ...BASELINE_CIVIC_BRIEFINGS.filter(b => b.countyId === cnty.id),
+        ...BASELINE_CIVIC_BRIEFINGS.filter(b => b.countyId === 'all')
+      ];
+      orderedBaseline.forEach(b => {
+        if (b.countyId === cnty.id || b.countyId === 'all') {
           const key = b.titleEn.toLowerCase().slice(0, 65);
           if (!seen[key]) {
             seen[key] = true;
@@ -3810,16 +3984,28 @@
           const shortCity = c.city.split('&')[0].split(',')[0].trim();
           const star = c.id === 'eagle_pass' ? ' ★ EP' : '';
           return `
-            <button type="button" data-visitor-county="${c.id}" class="visitor-county-btn px-2.5 py-1.5 rounded text-xs transition-colors ${active ? 'twf-subtab-active' : 'twf-subtab-idle'}">
+            <button type="button" data-visitor-county="${c.id}" class="visitor-county-btn px-3 py-1.5 rounded text-xs font-extrabold transition-colors ${active ? 'twf-subtab-active' : 'twf-subtab-idle'}">
               ${c.countyClean.replace(' County', '')} (${shortCity}${star})
             </button>
           `;
-        }).join('');
+        }).join('') + `
+          <button type="button" id="toggle-top-county-drawer-btn" class="px-3 py-1.5 rounded text-xs font-black twf-btn-ghost ml-auto">
+            ${state.topCountyDrawerOpen
+              ? (isEs ? '✕ Cerrar Panel del Condado' : '✕ Hide County Tab Panel')
+              : (isEs ? `📂 Ver Noticias, Datos y Apoyo $0 de ${cnty.countyClean} ▾` : `📂 Open ${cnty.countyClean} News, Facts & $0 Grant-Prep ▾`)}
+          </button>
+        `;
         pillsEl.querySelectorAll('.visitor-county-btn').forEach(btn => {
           btn.addEventListener('click', () => {
             const picked = btn.getAttribute('data-visitor-county');
+            if (state.visitorCountyId === picked && state.topCountyDrawerOpen) {
+              state.topCountyDrawerOpen = false;
+              updateCountyAndPulseDom();
+              return;
+            }
             state.visitorCountyId = picked;
             state.selectedCityId = picked;
+            state.topCountyDrawerOpen = true;
             try { localStorage.setItem('twf_county_v6', picked); } catch (e) {}
             const bcSel = document.getElementById('bc-county');
             if (bcSel) bcSel.value = picked;
@@ -3827,6 +4013,75 @@
             refreshLiveRegionalFeed();
           });
         });
+        const togDrawerBtn = document.getElementById('toggle-top-county-drawer-btn');
+        if (togDrawerBtn) {
+          togDrawerBtn.addEventListener('click', () => {
+            state.topCountyDrawerOpen = !state.topCountyDrawerOpen;
+            updateCountyAndPulseDom();
+          });
+        }
+      }
+
+      const cDrawer = document.getElementById('top-county-portal-drawer');
+      if (cDrawer) {
+        if (!state.topCountyDrawerOpen) {
+          cDrawer.innerHTML = '';
+        } else {
+          cDrawer.innerHTML = `
+            <div class="twf-inline-drawer-shell p-4 sm:p-5 mt-2 mb-1 space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b twf-border">
+                <div>
+                  <span class="text-[11px] font-black uppercase twf-accent-label">${isEs ? `PORTAL DEDICADO • ${cnty.countyClean.toUpperCase()} (${cnty.city.toUpperCase()})` : `DEDICATED COUNTY TAB • ${cnty.countyClean.toUpperCase()} (${cnty.city.toUpperCase()})`}</span>
+                  <h2 class="text-lg sm:text-xl font-black">${isEs ? `${cnty.city}: Noticias en Vivo, ¿Sabías Que? y Gestión de Becas $0` : `${cnty.city}: Live Local News, Did-You-Know Facts & $0 Grant Research`}</h2>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <button type="button" id="top-county-open-full-tab-btn" class="px-3 py-1.5 rounded text-xs font-black twf-btn-ghost">
+                    ${isEs ? '🗺 Ver Ficha Técnica Completa →' : '🗺 Open Full 9-County Specs →'}
+                  </button>
+                  <button type="button" id="close-top-county-drawer-btn" class="px-3 py-1.5 rounded text-xs font-black twf-btn-ghost">
+                    ${isEs ? '✕ Cerrar' : '✕ Close'}
+                  </button>
+                </div>
+              </div>
+              ${renderCountyDedicatedExperience(cnty, isEs, 'top_drawer')}
+            </div>
+          `;
+          const clsBtn = document.getElementById('close-top-county-drawer-btn');
+          if (clsBtn) {
+            clsBtn.addEventListener('click', () => {
+              state.topCountyDrawerOpen = false;
+              updateCountyAndPulseDom();
+            });
+          }
+          const fullBtn = document.getElementById('top-county-open-full-tab-btn');
+          if (fullBtn) {
+            fullBtn.addEventListener('click', () => {
+              state.topCountyDrawerOpen = false;
+              state.mainTab = 'hubs';
+              state.subTab.hubs = 'nine_counties';
+              state.selectedCityId = cnty.id;
+              renderApp();
+              scrollToWorkspace();
+            });
+          }
+          cDrawer.querySelectorAll('[data-county-refresh-wire]').forEach(b => {
+            b.addEventListener('click', () => refreshLiveRegionalFeed());
+          });
+          cDrawer.querySelectorAll('[data-county-partner-cta]').forEach(b => {
+            b.addEventListener('click', () => {
+              const cid = b.getAttribute('data-county-partner-cta');
+              state.visitorCountyId = cid;
+              state.selectedCityId = cid;
+              const bcSel = document.getElementById('bc-county');
+              if (bcSel) bcSel.value = cid;
+              const catSel = document.getElementById('bc-category');
+              if (catSel) catSel.value = 'Official / Board Exploratory LOI ($0)';
+              updateCountyAndPulseDom();
+              const box = document.getElementById('bottom-concern-box');
+              if (box) box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+          });
+        }
       }
 
       // Sync bottom concern form county readout & dropdown
@@ -4204,6 +4459,197 @@
           ? (isEs ? '⏸ Detener Barrido' : '⏸ Stop Auto-Sweep')
           : (isEs ? '▶ Animar 0%–100%' : '▶ Auto-Sweep 0%–100%');
       }
+    }
+
+    function getCountyTailoredDidYouKnowCards(city, isEs) {
+      const zeroHosp = /0 Inpatient|0 Hospitales/i.test(city.hospitalStatusEn || '');
+      const tractReq = /84\.2%|89\.2%/.test(city.incPct || '');
+      const tier23Monthly = Math.round(city.baseMonthlyUsd * 0.769);
+      const tier10Monthly = Math.round(city.baseMonthlyUsd * 0.902);
+      return [
+        {
+          badgeEn: `${city.countyClean.toUpperCase()} GRANT ADVANTAGE • ${city.incPct}`,
+          badgeEs: `VENTAJA DE BECAS EN ${city.countyClean.toUpperCase()} • ${city.incPct}`,
+          titleEn: tractReq
+            ? `Why Targeted LMI Tracts in ${city.city} Beat Wealthy Metro Cities for Outside Grants`
+            : `Why ${city.city} Qualifies Countywide for 70%–75% Grant Tiers Big Cities Can’t Touch`,
+          titleEs: tractReq
+            ? `Por Qué Zonas Elegibles en ${city.city} Superan a Grandes Ciudades en Becas Externas`
+            : `Por Qué ${city.city} Califica en Todo el Condado a Niveles 70%–75% que Ciudades Ricas No Tienen`,
+          bodyEn: tractReq
+            ? `Wealthy Austin or Dallas suburbs have to buy water pipes and backup batteries 100% out of local property taxes. At ${city.incPct}, qualifying low-to-moderate-income census tracts or service-area surveys in ${city.city} unlock federal/state water, CDBG, and statutory 30% (§ 6417) LFP battery refunds—letting ${city.countyClean} build first with outside funds.`
+            : `Wealthy metro cities must pay 100% out of local taxes. Because ${city.countyClean} sits at ${city.incPct} (well below Texas’s 75% disadvantaged water threshold), ${city.city} qualifies countywide for 70%–75% water grant forgiveness tiers, NADBank/TWDB rural programs, and 30% (§ 6417) LFP battery Direct Pay.`,
+          bodyEs: tractReq
+            ? `Las ciudades ricas pagan su infraestructura 100% con impuestos locales. Con ${city.incPct}, las secciones censales o encuestas LMI en ${city.city} abren becas estatales/federales de agua, CDBG y 30% Pago Directo (§ 6417) en baterías LFP.`
+            : `Las metrópolis ricas pagan el 100% con impuestos locales. Con ${city.incPct} (bajo el umbral estatal del 75%), ${city.city} califica en todo el condado a niveles del 70%–75% en agua rural y 30% Pago Directo (§ 6417) en baterías LFP.`
+        },
+        {
+          badgeEn: `KEYHOLE PIPE SURGERY • ${city.pipeLf.toLocaleString()} LF CONCEPT`,
+          badgeEs: `CIRUGÍA SUBTERRÁNEA DE TUBERÍA • ${city.pipeLf.toLocaleString()} PIES`,
+          titleEn: `Fix Aging ${city.city} Water Mains Underground for ~42.2% Less Without Closing Main Street`,
+          titleEs: `Renovar Tuberías en ${city.city} Bajo Tierra Costando ~42.2% Menos sin Cerrar Negocios`,
+          bodyEn: `Ripping up paved ${city.city} streets ($204/LF) is like open-chest surgery when underground keyhole pipe-pulling ($118/LF Class-5 pre-PE estimate) pulls smooth new DR-11 HDPE mains through two small entry pits—keeping local storefronts open and stretching grant dollars across ~${city.pipeLf.toLocaleString()} LF.`,
+          bodyEs: `Romper calles pavimentadas en ${city.city} ($204/pie) es cirugía abierta cuando el reemplazo subterráneo sin zanja ($118/pie estimado Clase-5) instala tubería nueva HDPE por dos pozos pequeños sin cerrar comercios locales.`
+        },
+        {
+          badgeEn: zeroHosp ? '48+ HR RURAL EMS / AIR-EVAC LIFELINE' : '48+ HR MEDICAL/911 BACKUP + “NOON YETI COOLER”',
+          badgeEs: zeroHosp ? 'RESPALDO EMS / HELIPUERTO 48+ HRS' : 'RESPALDO CLÍNICO/911 48+ HRS + “HIELERA AL MEDIODÍA”',
+          titleEn: zeroHosp
+            ? `Closing ${city.countyClean}’s 0-Inpatient-Hospital Gap With 48+ Hr Solar/LFP EMS & Air-Evac Power`
+            : `48+ Hr Blackout Backup for ${city.city} Medical/911 + 3–7 PM Campus Electric-Bill Shaving`,
+          titleEs: zeroHosp
+            ? `Cubriendo la Falta de Hospital en ${city.countyClean} con Respaldo Solar/LFP 48+ Hrs para EMS y Evacuación Aérea`
+            : `48+ Hrs de Respaldo Médico/911 en ${city.city} + Ahorro Eléctrico Escolar de 3 a 7 PM`,
+          bodyEn: zeroHosp
+            ? `Because ${city.countyClean} has 0 inpatient hospitals, golden-hour survival depends on local clinics, dispatch, and night-vision air-evac pads staying energized. Under PUCT 16 TAC § 25.513, liquid-cooled LFP batteries keep emergency EMS/911 online for 48+ continuous hours—while off-TBPP school/civic solar carports freeze our “Noon Yeti Cooler” to shave 3–7 PM peak bills.`
+            : `With ERCOT logging 433 large-load requests (~177 GW), we “freeze our Yeti cooler at noon” off South Texas sun: off-TBPP school/civic carports shave expensive 3–7 PM peak electric bills (students & staff bill relief only), while PUCT 16 TAC § 25.513 LFP banks power critical clinic/EMS & 911 loads for 48+ continuous hours.`,
+          bodyEs: zeroHosp
+            ? `Como ${city.countyClean} tiene 0 hospitales de internamiento, las baterías LFP bajo 16 TAC § 25.513 mantienen clínicas, 911 y helipuerto EMS encendidos por 48+ horas continuas—mientras domos solares cívicos/escolares recortan recibos pico de 3 a 7 PM.`
+            : `Ante las 433 cargas grandes en ERCOT (~177 GW), cargamos baterías LFP al mediodía con sol local para bajar recibos pico de 3 a 7 PM (solo ahorro escolar/cívico) y respaldar clínicas/EMS y 911 por 48+ horas continuas.`
+        },
+        {
+          badgeEn: `KEEP YOUNG ADULTS HOME • ${city.phase1Homes} PH-1 STARTER LOTS`,
+          badgeEs: `RETENER JÓVENES EN CASA • ${city.phase1Homes} LOTES INICIALES`,
+          titleEn: `Cut Starter-Home Monthly Costs 9.8%–23.1% (~$${tier23Monthly}–$${tier10Monthly}/Mo vs. ~$${city.baseMonthlyUsd} New Lease) & Ban Corporate Flippers`,
+          titleEs: `Bajar Pago Mensual Inicial 9.8%–23.1% (~$${tier23Monthly}–$${tier10Monthly}/Mes vs. ~$${city.baseMonthlyUsd} Renta) sin Inversionistas LLC`,
+          bodyEn: `Across our border and rural counties, young adults leave for San Antonio or Austin when rent + utilities (~$${city.baseMonthlyUsd}/mo) outrun wages. Grant-funded horizontal utility bones (${city.skeletalLf.toLocaleString()} LF concept for ${city.phase1Homes} Phase-1 open-lottery lots) + Ch. 373B deeds permanently bar LLCs and short-term rentals while local builds pay $18–$45/hr Friday W-2 wages.`,
+          bodyEs: `Nuestros jóvenes emigran a San Antonio o Austin cuando renta + luz (~$${city.baseMonthlyUsd}/mes) ahogan el sueldo. Instalar primero agua/calles con becas (${city.skeletalLf.toLocaleString()} pies para ${city.phase1Homes} lotes Fase-1) + escrituras Cap. 373B bloquea LLCs y renta corta mientras las obras pagan $18–$45/hr W-2.`
+        }
+      ];
+    }
+
+    function renderCountyDedicatedExperience(city, isEs, contextPrefix) {
+      const cd = getDynamicDirectPayCountdowns(isEs);
+      const countyHeadlines = mergeAndMatchDailyBriefings(
+        (state.liveFeed.headlines || []).filter(h => h.isLiveWeb).map(h => ({
+          title: h.titleEn,
+          date: h.date,
+          link: h.link,
+          source: h.source
+        })),
+        city
+      ).slice(0, 4);
+      const dyk4 = getCountyTailoredDidYouKnowCards(city, isEs);
+      const syncStamp = state.liveFeed.lastSync
+        ? state.liveFeed.lastSync.toLocaleTimeString(isEs ? 'es-US' : 'en-US', { hour: 'numeric', minute: '2-digit' })
+        : cd.timeLabel;
+
+      return `
+        <div class="space-y-5">
+          <!-- 1. $0-Upfront Free Grant-Research Partner Offer & Modular Open-Book Menu (100% 2 CFR § 200.319 & Ch. 791 Compliant) -->
+          <div class="twf-card rounded-md p-4 sm:p-5 border-l-4 space-y-3" style="border-left-color: #10b981;">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-2.5">
+              <div>
+                <div class="text-[11px] font-black uppercase twf-accent-label">
+                  ${isEs
+                    ? `OFERTA ABIERTA PARA ${city.countyClean.toUpperCase()} (${city.city.toUpperCase()}) • $0 COSTO / $0 ANTICIPO / 0% COMISIÓN`
+                    : `OPEN OFFER FOR ${city.countyClean.toUpperCase()} (${city.city.toUpperCase()}) • $0 RETAINER / $0 UPFRONT FEE / 0% COMMISSION`}
+                </div>
+                <h3 class="text-base sm:text-lg font-black mt-0.5">
+                  ${isEs
+                    ? '2 Formas Fáciles en que Tu Condado o Ciudad Puede Usar Esto Hoy Mismo (Sin Deuda y Sin Compromiso)'
+                    : '2 Friction-Free Ways Your County, City, Water District, or ISD Can Use This Right Now'}
+                </h3>
+              </div>
+              <button type="button" data-county-partner-cta="${city.id}" class="px-4 py-2 rounded text-xs font-black twf-btn whitespace-nowrap self-start">
+                ${isEs ? `✉ Pedir Apoyo $0 de Becas para ${city.countyClean} →` : `✉ Request $0 Grant-Prep for ${city.countyClean} →`}
+              </button>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+              <div class="p-3.5 rounded twf-inset space-y-1">
+                <div class="font-black uppercase twf-accent-label">
+                  ${isEs ? 'Opción A — Copiar Cualquier Pieza Gratis ($0 Libro Abierto)' : 'Option A — Copy Any Single Piece Free ($0 Open-Book Blueprint)'}
+                </div>
+                <p class="twf-sub leading-relaxed">
+                  ${isEs
+                    ? `No tienen que adoptar todo el plan. Su propio Juez del Condado, Alcalde o Ingeniero puede tomar gratis cualquier módulo (tubería subterránea ~42% más barata, reglas de 5 cuentas en Tesorería Pública, respaldo EMS 48+ hrs o lotes iniciales sin LLCs Cap. 373B) con $0 costo.`
+                    : `You never have to adopt an all-or-nothing package. Your County Judge, Mayor, Water Board, or local engineer can copy any single module—underground keyhole pipe specs (~42% cheaper), 5-jar Public Treasury rules, 48+ hr EMS/clinic backup, or Ch. 373B anti-LLC starter-home deeds—100% free.`}
+                </p>
+              </div>
+              <div class="p-3.5 rounded twf-inset space-y-1">
+                <div class="font-black uppercase twf-accent-label">
+                  ${isEs ? 'Opción B — Usarnos como Preparador de Becas $0 Anticipo (Carta DOC-01)' : 'Option B — Use Us for $0-Upfront Pre-Application Grant Research (DOC-01)'}
+                </div>
+                <p class="twf-sub leading-relaxed">
+                  ${isEs
+                    ? `Condados rurales pequeños no deberían pagar $50K–$100K en anticipos de consultoría solo para solicitar becas. Con la Carta Exploratoria no vinculante DOC-01 ($0 cuota, $0 deuda, 0% comisión por porcentaje), armamos la investigación y elegibilidad pre-solicitud gratis: el 100% de fondos ganados entra directo a la Tesorería Oficial de ${city.countyClean}, con licitación abierta (2 CFR § 200.319) y Voto #2 obligatorio.`
+                    : `Small rural counties shouldn’t have to pay $50K–$100K consultant retainers just to apply for outside grants. Under our non-binding 2-page DOC-01 LOI ($0 fee, $0 debt, 0% contingency commission), we research and assemble pre-application grant packages at $0 cost to ${city.countyClean} taxpayers—100% of awarded funds wire directly to your Official County/City Treasury, with open competitive bidding (2 CFR § 200.319) and a mandatory Vote #2.`}
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. Live Auto-Updating News & Matched Solutions Specifically for This County -->
+          <div class="twf-card rounded-md p-4 sm:p-5 space-y-3.5 border-t-4" style="border-top-color: var(--accent);">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div>
+                <div class="flex flex-wrap items-center gap-1.5 text-[11px] font-black uppercase twf-accent-label">
+                  <span class="inline-block w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                  <span>${isEs ? `NOTICIAS EN VIVO DE ${city.countyClean.toUpperCase()} (${cd.todayLabel} • ${syncStamp}) — SE ACTUALIZA CADA 2 HRS` : `LIVE ${city.countyClean.toUpperCase()} NEWS & GRANT FEED (${cd.todayLabel} • ${syncStamp}) — AUTO-UPDATES EVERY 2 HRS`}</span>
+                </div>
+                <h3 class="text-base sm:text-lg font-black mt-0.5">
+                  ${isEs ? `Titulares en ${city.city} y Cómo Nuestro Modelo Ayuda Aquí` : `What’s Happening Around ${city.city} & How Adopting These Modules Helps`}
+                </h3>
+              </div>
+              <button type="button" data-county-refresh-wire="${city.id}" class="px-3 py-1.5 rounded text-xs twf-btn-ghost shrink-0 self-start">
+                ${state.liveFeed.loading ? (isEs ? '⟳ Actualizando...' : '⟳ Syncing...') : (isEs ? '⟳ Actualizar Noticias del Condado' : '⟳ Refresh County News')}
+              </button>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+              ${countyHeadlines.map(it => `
+                <div class="p-3.5 rounded twf-inset flex flex-col justify-between space-y-2.5">
+                  <div class="space-y-1.5">
+                    <div class="flex items-center justify-between gap-2 text-[10px] font-black uppercase">
+                      <span class="px-2 py-0.5 rounded ${it.isLiveWeb ? 'bg-emerald-600 text-white' : 'twf-badge'}">
+                        ${it.isLiveWeb ? (isEs ? '● EN VIVO HOY' : '● LIVE COUNTY WIRE') : (isEs ? '● REPORTE VERIFICADO' : '● VERIFIED COUNTY BRIEF')}
+                      </span>
+                      <span class="twf-muted truncate">${escapeHtml(isEs ? (it.sourceEs || it.source) : it.source)}</span>
+                    </div>
+                    <div class="font-black text-xs sm:text-sm leading-snug">${escapeHtml(isEs ? (it.titleEs || it.titleEn) : it.titleEn)}</div>
+                    <div class="p-2.5 rounded twf-card border twf-border space-y-1">
+                      <div class="text-[10px] font-black uppercase twf-accent-label">${escapeHtml(isEs ? it.badgeEs : it.badgeEn)}</div>
+                      <p class="twf-sub text-[11px] leading-relaxed">${escapeHtml(isEs ? it.solEs : it.solEn)}</p>
+                    </div>
+                  </div>
+                  <div class="flex items-center justify-between pt-1 text-[11px]">
+                    <span class="twf-muted font-semibold">${escapeHtml(it.date || '')}</span>
+                    ${it.link ? `<a href="${escapeHtml(it.link)}" target="_blank" rel="noopener noreferrer" class="font-black twf-accent-label underline">${isEs ? 'Fuente Oficial ↗' : 'Read Source ↗'}</a>` : ''}
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- 3. 4 County-Tailored "Did You Know?" & Local Analogy Cards -->
+          <div class="twf-card rounded-md p-4 sm:p-5 space-y-3.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <div class="text-[11px] font-black uppercase twf-accent-label">
+                  ${isEs ? `¿SABÍAS QUE...? • DATOS REALES Y COMPARACIONES PARA ${city.countyClean.toUpperCase()}` : `DID YOU KNOW? • VERIFIED COUNTY FACTS & PLAIN-TALK COMPARISONS FOR ${city.countyClean.toUpperCase()}`}
+                </div>
+                <h3 class="text-base sm:text-lg font-black mt-0.5">
+                  ${isEs ? `4 Datos Clave de ${city.city} que Cualquier Vecino o Juez Puede Verificar` : `4 Verified Facts Showing Why ${city.city} Has a Built-In Relief Advantage`}
+                </h3>
+              </div>
+              <span class="px-2.5 py-1 rounded text-[10px] font-black uppercase twf-badge">
+                ${city.id === 'eagle_pass' ? (isEs ? 'FASE-1 ANCLA ($25.38M)' : 'PHASE-1 ANCHOR ($25.38M)') : (isEs ? 'CONCEPTO OPTATIVO PRE-PE' : 'OPT-IN PRE-PE CONCEPT')}
+              </span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+              ${dyk4.map(card => `
+                <div class="p-3.5 rounded twf-inset border-l-2 space-y-1.5" style="border-left-color: var(--accent);">
+                  <div class="text-[10px] font-black uppercase twf-accent-label">${escapeHtml(isEs ? card.badgeEs : card.badgeEn)}</div>
+                  <div class="font-black text-xs sm:text-sm leading-snug">${escapeHtml(isEs ? card.titleEs : card.titleEn)}</div>
+                  <p class="twf-sub leading-relaxed">${escapeHtml(isEs ? card.bodyEs : card.bodyEn)}</p>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
     }
 
     function selectBestHeadlineForContext(items, tabKey, subKey) {
@@ -4642,8 +5088,8 @@
             tagEs: 'PROBLEMA 03 • AUMENTO DE CASI 200% (~3×) EN DEMANDA ELÉCTRICA',
             headEn: '~$126.5K/Yr Modeled EPISD Peak-Stress Relief + 48+ Hr Lifeline Backup',
             headEs: '~$126.5K/Año Alivio Escolar en Horas Pico + Respaldo Clínico/911 48+ Hrs',
-            fixEn: 'With ERCOT logging 433 large-load requests (~177 GW), Eagle Pass’s 3,107 annual sunshine hours and behind-the-meter LFP batteries act as Peak-Hour Grid-Stress Insurance—modeling ~$126.5K/yr in pre-audit school bill & demand shaving across SAC, C.C. Winn, and EPHS (0% school shelters; gated on SECO UAR audit & AEP 80% ratchet check) while powering MCHD Public Clinic/EMS and Police/911 for 48+ continuous hours.',
-            fixEs: 'Ante las 433 cargas grandes registradas por ERCOT (~177 GW), las 3,107 horas anuales de sol de Eagle Pass y baterías LFP operan como Seguro en Horas Pico—modelando ~$126.5K/año de ahorro pre-auditoría en SAC, C.C. Winn y EPHS (0% escuelas refugio; sujeto a auditoría SECO) y respaldando Clínica Pública MCHD/EMS y 911 por 48+ horas continuas.'
+            fixEn: 'With ERCOT logging 433 large-load requests (~177 GW), Eagle Pass’s 3,107 annual sunshine hours and behind-the-meter LFP batteries act as Peak-Hour Grid-Stress Insurance—modeling ~$126.5K/yr in pre-audit school bill & demand shaving across SAC, C.C. Winn, and EPHS (campus bill relief only; gated on SECO UAR audit & AEP 80% ratchet check) while powering MCHD Public Clinic/EMS and Police/911 for 48+ continuous hours.',
+            fixEs: 'Ante las 433 cargas grandes registradas por ERCOT (~177 GW), las 3,107 horas anuales de sol de Eagle Pass y baterías LFP operan como Seguro en Horas Pico—modelando ~$126.5K/año de ahorro pre-auditoría en SAC, C.C. Winn y EPHS (solo ahorro escolar; sujeto a auditoría SECO) y respaldando Clínica Pública MCHD/EMS y 911 por 48+ horas continuas.'
           },
           {
             tag: 'PROBLEM 04 • HIGHWAY SAFETY, WALKWAYS & BURSTING PIPES',
@@ -5164,8 +5610,8 @@
               <div class="p-3.5 rounded twf-inset space-y-1.5 border-l-2" style="border-left-color: var(--accent);">
                 <div class="font-black twf-accent-label uppercase">${isEs ? '4. Cinco Frascos de Vidrio + Sombra Contra Granizo' : '4. Five Clear Glass Jars + 140°F Hail Armor'}</div>
                 <p class="twf-sub leading-relaxed">${isEs
-                  ? 'Cero bolsas oscuras: el 100% de las becas gubernamentales se queda en la Tesorería Pública Oficial en 5 frascos transparentes (≤8% PE/CPA/gestión, 50% material EE.UU., 14% talleres locales máx 35%, 28% nómina viernes W-2 y mantenimiento a 20 años + foto GPS en 72 hrs)—cubriendo volantes ardientes de 140°F en SAC, Winn, EPHS y el Lago (0% escuelas refugio).'
-                  : 'Zero dark money pots: 100% of government grants stay in Official Public Treasury accounts split across 5 clear glass jars (≤8% PE/CPA/PM cap, 50% U.S. gear, 14% local shops ≤35% cap, 28% Friday W-2 pay & 20-yr upkeep + 72-hr GPS receipts)—turning 140°F burning lots at SAC, Winn, EPHS & County Lake into hail-rated shade (0% school shelters).'}</p>
+                  ? 'Cero bolsas oscuras: el 100% de las becas gubernamentales se queda en la Tesorería Pública Oficial en 5 frascos transparentes (≤8% PE/CPA/gestión, 50% material EE.UU., 14% talleres locales máx 35%, 28% nómina viernes W-2 y mantenimiento a 20 años + foto GPS en 72 hrs)—cubriendo volantes ardientes de 140°F en SAC, Winn, EPHS y el Lago (solo ahorro escolar).'
+                  : 'Zero dark money pots: 100% of government grants stay in Official Public Treasury accounts split across 5 clear glass jars (≤8% PE/CPA/PM cap, 50% U.S. gear, 14% local shops ≤35% cap, 28% Friday W-2 pay & 20-yr upkeep + 72-hr GPS receipts)—turning 140°F burning lots at SAC, Winn, EPHS & County Lake into hail-rated shade (campus bill relief only).'}</p>
               </div>
             </div>
           </div>
@@ -5446,7 +5892,7 @@
               </button>
               <button type="button" id="zone-rural-water" data-quick-hub="HUB-08" class="quick-zone-hub-btn text-left p-3 twf-inset twf-hover-accent space-y-1">
                 <div class="font-extrabold twf-accent-label">5. ${isEs ? 'Agua RO Rosita y Seco Mines ($2.30M)' : 'Rosita & Seco Mines RO ($2.30M)'}</div>
-                <div class="twf-sub text-[11px] leading-snug">${isEs ? 'HUB-08 y HUB-09: Agua potable solar + Puntos Diurnos de Enfriamiento y Carga Médica (0% refugio nocturno).' : 'HUB-08 & HUB-09: Solar drinking-water pods + Daytime Cooling & Medical-Charging Stations (0% overnight shelter).'}</div>
+                <div class="twf-sub text-[11px] leading-snug">${isEs ? 'HUB-08 y HUB-09: Agua potable solar + Puntos Diurnos de Enfriamiento y Carga Médica (solo horario diurno).' : 'HUB-08 & HUB-09: Solar drinking-water pods + Daytime Cooling & Medical-Charging Stations (daytime hours only).'}</div>
               </button>
             </div>
           </div>
@@ -5794,6 +6240,8 @@
               <div class="p-3 rounded twf-card"><div class="twf-muted font-bold">${isEs ? 'Tope por Contratista' : 'Max Per Local Shop'}</div><div class="font-black text-base mt-0.5 tabular-nums">≤35%</div></div>
             </div>
           </div>
+
+          ${renderCountyDedicatedExperience(city, isEs, 'nine_counties')}
         </div>
       `;
     }
@@ -5931,7 +6379,7 @@
                 <p class="text-xs sm:text-sm twf-sub mt-1">${isEs ? 'Califica a niveles estatales del 70% de condonación en agua potable rural y convocatorias agrícolas con 0% de contrapartida obligatoria para frenar ~33% de pérdida en canales (+82% flujo por gravedad) y renovar tuberías ~42% más barato bajo tierra.' : 'Targets 70% disadvantaged state drinking-water forgiveness tiers and 0%-match state agricultural water conservation grants to stop ~33% canal seepage (+82% gravity flow) and renew aging water pipes underground for ~42% less cost.'}</p>
               </div>
               <div class="p-4 rounded-md twf-card border-l-4" style="border-left-color: var(--accent);">
-                <div class="flex items-center justify-between gap-2"><span class="font-black text-sm twf-accent-label">${isEs ? '~$126.5K/AÑO TRÍO EPISD MODELADO PRE-AUDITORÍA + 48+ HRS EMERGENCIAS' : '~$126.5K/YR MODELED EPISD TRIO (PRE-AUDIT) + 48+ HR LIFELINES'}</span><span class="text-xs font-black twf-badge px-2 py-0.5 rounded shrink-0">${isEs ? '0% ESCUELAS REFUGIO' : '0% SCHOOL SHELTERS'}</span></div>
+                <div class="flex items-center justify-between gap-2"><span class="font-black text-sm twf-accent-label">${isEs ? '~$126.5K/AÑO TRÍO EPISD MODELADO PRE-AUDITORÍA + 48+ HRS EMERGENCIAS' : '~$126.5K/YR MODELED EPISD TRIO (PRE-AUDIT) + 48+ HR LIFELINES'}</span><span class="text-xs font-black twf-badge px-2 py-0.5 rounded shrink-0">${isEs ? 'SOLO AHORRO ESCOLAR' : 'CAMPUS BILL RELIEF ONLY'}</span></div>
                 <p class="text-xs sm:text-sm twf-sub mt-1">${isEs ? 'Respalda Clínica Pública MCHD/EMS y Policía/911 por 48+ horas continuas bajo TBPP, mientras modela ~$126.5K/año de ahorro pre-auditoría en consumo y picos en SAC, C.C. Winn y EPHS (sujeto a auditoría SECO Form 50-831 <15 años y fianza 100% bajo § 44.901).' : 'Backs up MCHD Public Clinic/EMS and Police/911 for 48+ continuous hours under TBPP while modeling ~$126.5K/yr in pre-audit kWh & peak-demand relief at SAC, C.C. Winn, and EPHS (gated on SECO Form 50-831 <15-yr UAR audit & 100% § 44.901 ESCO savings bond).'}</p>
               </div>
               <div class="p-4 rounded-md twf-card border-l-4" style="border-left-color: var(--accent);">
@@ -7233,7 +7681,31 @@
       const lakeMou = document.getElementById('lake-mou-btn');
       if (lakeMou) lakeMou.addEventListener('click', () => openContactModal('HUB-10'));
       document.querySelectorAll('.city-pick-btn').forEach(btn => {
-        btn.addEventListener('click', () => { state.selectedCityId = btn.getAttribute('data-city-id'); renderApp(); });
+        btn.addEventListener('click', () => {
+          const picked = btn.getAttribute('data-city-id');
+          state.selectedCityId = picked;
+          state.visitorCountyId = picked;
+          try { localStorage.setItem('twf_county_v6', picked); } catch (e) {}
+          renderApp();
+          refreshLiveRegionalFeed();
+        });
+      });
+      document.querySelectorAll('[data-county-refresh-wire]').forEach(b => {
+        b.addEventListener('click', () => refreshLiveRegionalFeed());
+      });
+      document.querySelectorAll('[data-county-partner-cta]').forEach(b => {
+        b.addEventListener('click', () => {
+          const cid = b.getAttribute('data-county-partner-cta');
+          state.visitorCountyId = cid;
+          state.selectedCityId = cid;
+          const bcSel = document.getElementById('bc-county');
+          if (bcSel) bcSel.value = cid;
+          const catSel = document.getElementById('bc-category');
+          if (catSel) catSel.value = 'Official / Board Exploratory LOI ($0)';
+          updateCountyAndPulseDom();
+          const box = document.getElementById('bottom-concern-box');
+          if (box) box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
       });
 
       // Safety, Buckets, Shields, Docs
@@ -7581,8 +8053,8 @@ ${message}`
         specEs: 'No Solicita Alza Predial • 0% Tierra Privada • 100% Público',
         spotEn: '5021 E. US Hwy 277 (SAC) • 265 N. Foster Maldonado (C.C. Winn HS) • 2020 2nd St (Eagle Pass HS)',
         spotEs: '5021 E. US Hwy 277 (SAC) • 265 N. Foster Maldonado (C.C. Winn HS) • 2020 2nd St (Eagle Pass HS)',
-        rowEn: 'Elevated Solar Carports Over Existing SAC, C.C. Winn & EPHS Parking Lots (0 high schools used as disaster shelters; 0 classrooms or fields touched)',
-        rowEs: 'Domos solares elevados sobre estacionamientos existentes de SAC, C.C. Winn y EPHS (0 preparatorias usadas como refugio de desastre)',
+        rowEn: 'Elevated Solar Carports Over Existing SAC, C.C. Winn & EPHS Parking Lots (strictly student & staff parking shade; 0 classrooms or fields touched)',
+        rowEs: 'Domos solares elevados sobre estacionamientos existentes de SAC, C.C. Winn y EPHS (exclusivo para sombra y ahorro escolar)',
         whatEn: 'Cuts daytime AEP electric bills daily across SAC (150 kW DC + 350 kWh LFP), C.C. Winn (175 kW + 375 kWh) & EPHS (175 kW + 375 kWh + $0.21M CTE lab; $2.65M total w/ $2.26M SECO LoanSTAR @ 2.5% FY25–26 planning rate, subject to $362.5K–$693.8K Form 50-831 <15-yr payback buy-down), and charts a Tex. Educ. Code § 44.901 + SECO LoanSTAR (2.5% planning rate; 1.5% ARRA requires >=$3.0M single loan) path for all 24 EPISD schools.',
         whatEs: 'Baja el recibo diario de luz de AEP en SAC, C.C. Winn y EPHS + taller CTE ($0.21M; $2.65M total con $2.26M SECO LoanSTAR a tasa de planeación 2.5% FY25–26, sujeto a aporte previo de $362.5K–$693.8K para retorno <15 años en Form 50-831), y traza ruta § 44.901 + SECO LoanSTAR (tasa base 2.5%; 1.5% ARRA exige préstamo único >=$3.0M) hacia las 24 escuelas de EPISD.'
       },
@@ -7673,8 +8145,8 @@ ${message}`
         spotEs: 'Colonia Rosita Valley y Corredor Sur Chula Vista (FM 1021)',
         rowEn: 'Elevated Solar Canopy Over 40×60 ft County Precinct Public Parking / Utility Pad off FM 1021',
         rowEs: 'Domo solar elevado sobre plataforma pública de 40×60 pies del Precinto en FM 1021',
-        whatEn: 'Solar-canopy-shaded brackish-groundwater RO drinking-water station (10,000 gal/day pure water; 0% Rio Grande draw) + 500 kWh LFP Daytime Cooling & Medical-Charging Station (daytime A/C & oxygen/phone outlets during blackouts; 0% overnight shelter) + weatherization intake.',
-        whatEs: 'Planta purificadora RO bajo domo solar (10,000 gal/día sin tocar el Río Bravo) + Punto Diurno de Enfriamiento y Carga Médica con batería LFP de 500 kWh (clima y enchufes para oxígeno/teléfonos en apagones; 0% refugio nocturno).'
+        whatEn: 'Solar-canopy-shaded brackish-groundwater RO drinking-water station (10,000 gal/day pure water; 0% Rio Grande draw) + 500 kWh LFP Daytime Cooling & Medical-Charging Station (daytime A/C & oxygen/phone outlets during blackouts; daytime hours only) + weatherization intake.',
+        whatEs: 'Planta purificadora RO bajo domo solar (10,000 gal/día sin tocar el Río Bravo) + Punto Diurno de Enfriamiento y Carga Médica con batería LFP de 500 kWh (clima y enchufes para oxígeno/teléfonos en apagones; solo horario diurno).'
       },
       {
         id: 'HUB-09',
@@ -7691,8 +8163,8 @@ ${message}`
         spotEs: 'Corredor Norte Seco Mines (Plataforma Pública de Agua)',
         rowEn: 'Elevated Solar Canopy Over 40×60 ft County North Public Parking / Utility Easement Pad',
         rowEs: 'Domo solar elevado sobre plataforma pública de 40×60 pies en Seco Mines',
-        whatEn: 'Solar-canopy-shaded RO drinking-water unit (10,000 gal/day; 0% river draw) + 500 kWh LFP Daytime Cooling & Medical-Charging Station for elders during grid outages (0% overnight shelter) + colonia water-pressure & storm-drainage stabilization.',
-        whatEs: 'Unidad de ósmosis inversa bajo domo solar (10,000 gal/día) + Punto Diurno de Enfriamiento y Carga Médica con batería LFP de 500 kWh para adultos mayores en apagones (0% refugio nocturno) y mejora de presión/drenaje.'
+        whatEn: 'Solar-canopy-shaded RO drinking-water unit (10,000 gal/day; 0% river draw) + 500 kWh LFP Daytime Cooling & Medical-Charging Station for elders during grid outages (daytime hours only) + colonia water-pressure & storm-drainage stabilization.',
+        whatEs: 'Unidad de ósmosis inversa bajo domo solar (10,000 gal/día) + Punto Diurno de Enfriamiento y Carga Médica con batería LFP de 500 kWh para adultos mayores en apagones (solo horario diurno) y mejora de presión/drenaje.'
       },
       {
         id: 'HUB-11',
@@ -7736,12 +8208,12 @@ ${message}`
         lat: 28.7042,
         lon: -100.4533,
         zoom: 16.1,
-        kickerEn: 'HUB-03B • C.C. WINN ANCHOR (0 SHELTER DESIGNATION)',
-        kickerEs: 'HUB-03B • ANCLA C.C. WINN (0 USO COMO REFUGIO)',
+        kickerEn: 'HUB-03B • C.C. WINN ANCHOR (CAMPUS BILL RELIEF ONLY)',
+        kickerEs: 'HUB-03B • ANCLA C.C. WINN (SOLO AHORRO ESCOLAR)',
         titleEn: 'C.C. Winn High School — 265 N. Foster Maldonado Blvd (1,781 Students)',
         titleEs: 'Preparatoria C.C. Winn — 265 N. Foster Maldonado Blvd (1,781 Alumnos)',
-        rowEn: 'Elevated Solar Carports Over Existing C.C. Winn Student & Bus Parking (0 classrooms or fields touched; NOT a disaster shelter)',
-        rowEs: 'Domos solares sobre estacionamiento existente de C.C. Winn (0 aulas/canchas afectadas; NO es refugio de desastre)',
+        rowEn: 'Elevated Solar Carports Over Existing C.C. Winn Student & Bus Parking (0 classrooms or fields touched; student & staff bill relief only)',
+        rowEs: 'Domos solares sobre estacionamiento existente de C.C. Winn (0 aulas/canchas afectadas; exclusivo ahorro escolar)',
         whatEn: '175 kW DC / 140 kW AC solar shade canopy + 375 kWh LFP battery shaving afternoon AEP electric demand daily via SECO LoanSTAR / Tex. Educ. Code § 44.901 + 30% § 6417 Direct Pay.'
       },
       {
@@ -7750,12 +8222,12 @@ ${message}`
         lat: 28.7203,
         lon: -100.4858,
         zoom: 16.1,
-        kickerEn: 'HUB-03C • EPHS + CTE LAB (0 SHELTER DESIGNATION)',
-        kickerEs: 'HUB-03C • EPHS + TALLER CTE (0 USO COMO REFUGIO)',
+        kickerEn: 'HUB-03C • EPHS + CTE LAB (CAMPUS BILL RELIEF ONLY)',
+        kickerEs: 'HUB-03C • EPHS + TALLER CTE (SOLO AHORRO ESCOLAR)',
         titleEn: 'Eagle Pass High School — 2020 2nd St (2,249+ Students)',
         titleEs: 'Preparatoria Eagle Pass High — 2020 2nd St (2,249+ Alumnos)',
-        rowEn: 'Elevated Solar Carports Over Existing EPHS Parking Lot (0 classrooms or fields touched; NOT a disaster shelter)',
-        rowEs: 'Domos solares sobre estacionamiento existente de EPHS (0 aulas/canchas afectadas; NO es refugio de desastre)',
+        rowEn: 'Elevated Solar Carports Over Existing EPHS Parking Lot (0 classrooms or fields touched; student & staff bill relief only)',
+        rowEs: 'Domos solares sobre estacionamiento existente de EPHS (0 aulas/canchas afectadas; exclusivo ahorro escolar)',
         whatEn: '175 kW DC / 140 kW AC solar shade canopy + 375 kWh daily peak-shaving LFP + $0.21M hands-on CTE solar/electrical bay, leading Wave-1B rollout to EPJH (1750 N. Bibb), Memorial JH (1800 Lewis) & all 24 EPISD schools ASAP.'
       }
     ];
