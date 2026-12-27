@@ -1491,23 +1491,29 @@
                 <button type="button" data-ep-cam="quemado" class="ep-cam-btn px-2 py-0.5 text-[10px] font-mono-tech twf-hud-btn">Quemado North</button>
                 <button type="button" data-ep-cam="south" class="ep-cam-btn px-2 py-0.5 text-[10px] font-mono-tech twf-hud-btn">Rosita &amp; El Indio</button>
               </div>
-              <div class="inline-flex items-center gap-1.5 pointer-events-auto">
-                <button type="button" id="ep-quick-dive-btn" class="hidden px-2.5 py-1 text-[10px] font-mono-tech font-extrabold twf-btn shadow-md cursor-pointer" style="background:linear-gradient(135deg,#F59E0B,#EA580C);color:#050B16;">
+              <div class="flex items-center gap-1 max-w-full overflow-x-auto no-scrollbar pointer-events-auto pb-0.5">
+                <button type="button" id="ep-quick-dive-btn" class="hidden px-2 py-0.5 text-[10px] font-mono-tech font-extrabold twf-btn shadow-md cursor-pointer whitespace-nowrap shrink-0" style="background:linear-gradient(135deg,#F59E0B,#EA580C);color:#050B16;">
                   🚀 Zoom to Eagle Pass
                 </button>
-                <button type="button" id="ep-neon-holo-btn" class="hidden px-2.5 py-1 text-[10px] font-mono-tech font-extrabold twf-float-pill shadow-md cursor-pointer">
+                <button type="button" id="ep-neon-holo-btn" class="hidden px-2 py-0.5 text-[10px] font-mono-tech font-extrabold twf-float-pill shadow-md cursor-pointer whitespace-nowrap shrink-0">
                   ⚡ Neon Hologram: ON (Tron 3D)
                 </button>
-                <button type="button" id="ep-open-streetview-btn" class="hidden px-2.5 py-1 text-[10px] font-mono-tech font-extrabold twf-float-pill shadow-md cursor-pointer" style="background:rgba(6,182,212,0.22);border:1px solid #22D3EE;color:#ECFEFF;">
+                <button type="button" id="ep-birdseye-btn" class="px-2 py-0.5 text-[10px] font-mono-tech font-extrabold twf-float-pill shadow-md cursor-pointer whitespace-nowrap shrink-0" title="High-resolution 58° Bird’s-Eye 3D Aerial View">
+                  🦅 Bird’s-Eye 3D
+                </button>
+                <button type="button" id="ep-topdown-btn" class="px-2 py-0.5 text-[10px] font-mono-tech font-extrabold twf-float-pill shadow-md cursor-pointer whitespace-nowrap shrink-0" title="High-resolution 0° Top-Down Rooftop Satellite View">
+                  🛰️ Top-Down HD
+                </button>
+                <button type="button" id="ep-open-streetview-btn" class="px-2 py-0.5 text-[10px] font-mono-tech font-extrabold twf-float-pill shadow-md cursor-pointer whitespace-nowrap shrink-0" style="background:rgba(14,165,233,0.28);border:1px solid #38BDF8;color:#F8FAFC;">
                   🚶 360° Street View
                 </button>
-                <button type="button" id="ep-cinema-tour-btn" class="px-2.5 py-1 text-[10px] font-mono-tech font-extrabold twf-btn shadow-md">
+                <button type="button" id="ep-cinema-tour-btn" class="px-2 py-0.5 text-[10px] font-mono-tech font-extrabold twf-btn shadow-md whitespace-nowrap shrink-0">
                   🎥 3D Cinema Tour
                 </button>
-                <button type="button" id="ep-basemap-toggle-btn" class="px-2.5 py-1 text-[10px] font-mono-tech font-extrabold twf-float-pill pointer-events-auto">
+                <button type="button" id="ep-basemap-toggle-btn" class="px-2 py-0.5 text-[10px] font-mono-tech font-extrabold twf-float-pill pointer-events-auto whitespace-nowrap shrink-0">
                   🗺 Switch to Street/Topo
                 </button>
-                <button type="button" id="ep-expand-map-btn" class="px-2.5 py-1 text-[10px] font-mono-tech font-extrabold twf-float-pill pointer-events-auto cursor-pointer" title="Expand 3D Earth &amp; Satellite Map for easy viewing">
+                <button type="button" id="ep-expand-map-btn" class="px-2 py-0.5 text-[10px] font-mono-tech font-extrabold twf-float-pill pointer-events-auto cursor-pointer whitespace-nowrap shrink-0" title="Expand 3D Earth &amp; Satellite Map for easy viewing">
                   ⛶ Larger View
                 </button>
               </div>
@@ -1528,7 +1534,7 @@
             </div>
 
             <!-- Right-Side 3D Camera Controls: 1-Thumb Pan vs 3D Turn + 360° Compass + 3D Pitch -->
-            <div id="ep-3d-orbit-controls" class="absolute right-2.5 top-12 z-[25] flex flex-col items-end gap-1.5 pointer-events-none">
+            <div id="ep-3d-orbit-controls" class="absolute right-2.5 top-[78px] z-[24] flex flex-col items-end gap-1.5 pointer-events-none">
               <div class="inline-flex items-center p-1 twf-float-pill gap-1 pointer-events-auto">
                 <button type="button" id="ep-drag-pan-btn" class="px-2 py-0.5 text-[10px] font-mono-tech twf-hud-btn twf-hud-btn-active" title="1-finger drag pans globe/map; 2-finger twist turns 360°">
                   🖐 Pan
@@ -1557,7 +1563,7 @@
               <div id="ep-card-row" class="text-[10.5px] text-sky-300 font-semibold mt-1 leading-snug"></div>
               <div id="ep-card-what" class="text-[10.5px] text-slate-200 mt-1 leading-snug"></div>
               <div class="mt-2 pt-2 border-t border-slate-700/70 flex flex-wrap items-center gap-1.5">
-                <button type="button" id="ep-card-streetview-btn" class="hidden px-2.5 py-1 rounded-full text-[10px] font-mono-tech font-extrabold cursor-pointer" style="background:linear-gradient(135deg,#06B6D4,#10B981);color:#03101C;">
+                <button type="button" id="ep-card-streetview-btn" class="px-2.5 py-1 rounded-full text-[10px] font-mono-tech font-extrabold cursor-pointer" style="background:linear-gradient(135deg,#06B6D4,#10B981);color:#03101C;">
                   🚶 Enter 360° Street View →
                 </button>
               </div>
@@ -1587,9 +1593,9 @@
                     </div>
                   </div>
                   <div class="flex items-center gap-1 shrink-0">
-                    <button type="button" data-sv-vision="tron" class="twf-sv-pill twf-sv-pill-active" style="padding:3px 8px;">⚡ <span class="hidden sm:inline">Tron Legacy </span>3D</button>
+                    <button type="button" data-sv-vision="day" class="twf-sv-pill twf-sv-pill-active" style="padding:3px 8px;">☀️ Day<span class="hidden sm:inline">light Street</span></button>
                     <button type="button" data-sv-vision="xray" class="twf-sv-pill" style="padding:3px 8px;">🔍 <span class="hidden sm:inline">Underground </span>Pipe X-Ray</button>
-                    <button type="button" data-sv-vision="day" class="twf-sv-pill" style="padding:3px 8px;">☀️ Day<span class="hidden sm:inline">light Street</span></button>
+                    <button type="button" data-sv-vision="tron" class="twf-sv-pill" style="padding:3px 8px;">⚡ <span class="hidden sm:inline">Tron Legacy </span>3D</button>
                     <button type="button" id="ep-close-streetview-btn" class="px-2 py-1 rounded-full text-[10px] font-mono-tech font-black cursor-pointer shrink-0" style="background:#EF4444;color:#FFFFFF;">
                       🌍 <span class="hidden sm:inline">Back to 3D </span>Earth
                     </button>
@@ -1696,20 +1702,20 @@
 
       </div>
 
-      <!-- v21.5 INTERACTIVE EAGLE PASS BEFORE/AFTER CUTAWAY SIMULATOR (WATER, LIGHT BILLS & 48-HR LIFELINES) -->
-      <section id="twf-grid-water-crisis-sim" class="mt-6 rounded-2xl border p-3.5 sm:p-5 space-y-3.5" style="background: linear-gradient(145deg, #07111F 0%, #0B192C 58%, #081322 100%); border-color: rgba(56, 189, 248, 0.36); color: #F8FAFC; box-shadow: 0 20px 48px -18px rgba(2, 6, 23, 0.78);">
+      <!-- v21.5 SELF-SUSTAINING 6-STAGE EAGLE PASS LIFE CYCLE & BEFORE/AFTER CUTAWAY SIMULATOR -->
+      <section id="twf-grid-water-crisis-sim" class="mt-6 rounded-2xl border p-3.5 sm:p-5 space-y-3.5" style="background: linear-gradient(145deg, #07111F 0%, #0B192C 58%, #081322 100%); border-color: rgba(52, 211, 153, 0.40); color: #F8FAFC; box-shadow: 0 20px 48px -18px rgba(2, 6, 23, 0.78);">
         <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-2.5">
           <div class="space-y-1">
             <div class="inline-flex flex-wrap items-center gap-2">
-              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono-tech font-black uppercase tracking-wider" style="background: rgba(56, 189, 248, 0.15); color: #7DD3FC; border: 1px solid rgba(56, 189, 248, 0.42);" id="twf-crisis-eyebrow">
-                🎬 INTERACTIVE EAGLE PASS CUTAWAY • ERCOT / EIA-861 / TWDB / NWS
+              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono-tech font-black uppercase tracking-wider" style="background: rgba(16, 185, 129, 0.16); color: #6EE7B7; border: 1px solid rgba(52, 211, 153, 0.45);" id="twf-crisis-eyebrow">
+                🔄 SELF-SUSTAINING 6-STAGE CLOSED LOOP • WATER → SOLAR → RO → 48H LFP → ~$120 BILLS
               </span>
               <span class="text-[11px] font-mono-tech" style="color: #94A3B8;" id="twf-crisis-live-badge">
                 NWS Dec 26–Jan 1: 31°F–35°F Lows • 0% Rain All 7 Days
               </span>
             </div>
             <h3 class="text-base sm:text-lg font-extrabold tracking-tight leading-snug" id="twf-crisis-heading">
-              Why Eagle Pass Pays More &amp; Risks Cutoffs — Tap Any Scene &amp; Flip the Way Forward Fix Live
+              How Every Eagle Pass Hub Feeds the Next in One Self-Sustaining Water &amp; Power Life Cycle
             </h3>
           </div>
           <div class="flex flex-wrap items-center gap-2 shrink-0">
@@ -1719,88 +1725,115 @@
           </div>
         </div>
 
-        <!-- Compact 2x2 Mobile / 4-Col Desktop Scenario Selector (Zero Mobile Scroll Wall!) -->
-        <div class="grid grid-cols-2 lg:grid-cols-4 gap-1.5 sm:gap-2" id="twf-crisis-mode-bar">
-          <button type="button" data-crisis-mode="drought" class="twf-crisis-tab-btn twf-crisis-active px-2.5 py-2 sm:px-3 sm:py-2.5 text-left cursor-pointer rounded-xl border transition-all" style="background:#0B1E36; color:#F8FAFC; border-color:#38BDF8;">
-            <div class="text-[9.5px] sm:text-[10px] font-mono-tech font-black uppercase leading-tight" style="color:#FB923C;" id="cm-kicker-drought">🏜 1. RIVER &amp; DAM DROUGHT</div>
-            <div class="text-[11px] sm:text-xs font-extrabold mt-0.5 leading-tight" id="cm-title-drought">Amistad -45.5 ft • Falcon 24.9%</div>
-            <div class="text-[10.5px] opacity-80 mt-0.5 hidden sm:block" id="cm-sub-drought">1,047 ft near-dry low + 29.2% canal loss</div>
+        <!-- Lead Full-Width Self-Sustaining 6-Stage Life Cycle Selector + 2x2 Deep-Dive Cutaways -->
+        <div class="space-y-2">
+          <button type="button" data-crisis-mode="lifecycle" id="twf-lifecycle-lead-btn" class="twf-crisis-tab-btn twf-crisis-active w-full px-3 py-2.5 text-left cursor-pointer rounded-xl border transition-all flex flex-wrap items-center justify-between gap-2" style="background: linear-gradient(135deg, #062825, #0B253C); color: #F8FAFC; border-color: #34D399;">
+            <div>
+              <div class="text-[10px] font-mono-tech font-black uppercase tracking-wider" style="color:#6EE7B7;" id="cm-kicker-lifecycle">🔄 MAIN VIEW • 6-STAGE SELF-SUSTAINING CLOSED-LOOP LIFE CYCLE</div>
+              <div class="text-xs sm:text-sm font-extrabold mt-0.5" id="cm-title-lifecycle">1. Canal Shade &amp; HDPE → 2. Solar Canopies → 3. Brackish RO &amp; PE4710 → 4. 48h LFP → 5. ~$120 Light Bills → 6. Public Treasury</div>
+            </div>
+            <span class="px-2.5 py-1 rounded-full text-[10px] font-mono-tech font-black shrink-0" style="background: rgba(52, 211, 153, 0.22); color: #A7F3D0; border: 1px solid rgba(52, 211, 153, 0.45);" id="cm-pill-lifecycle">TAP ANY STAGE ↓</span>
           </button>
-          <button type="button" data-crisis-mode="peak4cp" class="twf-crisis-tab-btn px-2.5 py-2 sm:px-3 sm:py-2.5 text-left cursor-pointer rounded-xl border transition-all" style="background:#0D1526; color:#E2E8F0; border-color:#334155;">
-            <div class="text-[9.5px] sm:text-[10px] font-mono-tech font-black uppercase leading-tight" style="color:#FBBF24;" id="cm-kicker-peak4cp">🔥 2. 3–8 PM PEAK &amp; NEAR-OUTAGES</div>
-            <div class="text-[11px] sm:text-xs font-extrabold mt-0.5 leading-tight" id="cm-title-peak4cp">EEA-2 Near-Miss • $5,000/MWh Cap</div>
-            <div class="text-[10.5px] opacity-80 mt-0.5 hidden sm:block" id="cm-sub-peak4cp">30-min 12CP (eff. Jan 6, 2027) locks bills</div>
-          </button>
-          <button type="button" data-crisis-mode="freeze" class="twf-crisis-tab-btn px-2.5 py-2 sm:px-3 sm:py-2.5 text-left cursor-pointer rounded-xl border transition-all" style="background:#0D1526; color:#E2E8F0; border-color:#334155;">
-            <div class="text-[9.5px] sm:text-[10px] font-mono-tech font-black uppercase leading-tight" style="color:#38BDF8;" id="cm-kicker-freeze">🥶 3. 6–9 AM FREEZE &amp; OUTAGES</div>
-            <div class="text-[11px] sm:text-xs font-extrabold mt-0.5 leading-tight" id="cm-title-freeze">9h 44m/yr Local • $2.1B Uri Tax</div>
-            <div class="text-[10.5px] opacity-80 mt-0.5 hidden sm:block" id="cm-sub-freeze">31°F–35°F strip-heat spike when solar = 0</div>
-          </button>
-          <button type="button" data-crisis-mode="shield" class="twf-crisis-tab-btn px-2.5 py-2 sm:px-3 sm:py-2.5 text-left cursor-pointer rounded-xl border transition-all" style="background:#0D1526; color:#E2E8F0; border-color:#334155;">
-            <div class="text-[9.5px] sm:text-[10px] font-mono-tech font-black uppercase leading-tight" style="color:#34D399;" id="cm-kicker-shield">🛡 4. WAY FORWARD SHIELD ON</div>
-            <div class="text-[11px] sm:text-xs font-extrabold mt-0.5 leading-tight" id="cm-title-shield">80–100% 12CP Cut • +2,421 ac-ft/yr</div>
-            <div class="text-[10.5px] opacity-80 mt-0.5 hidden sm:block" id="cm-sub-shield">48h LFP clinic/911 + 60-mil HDPE + PE4710</div>
-          </button>
+
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-1.5 sm:gap-2" id="twf-crisis-mode-bar">
+            <button type="button" data-crisis-mode="drought" class="twf-crisis-tab-btn px-2.5 py-2 sm:px-3 sm:py-2 text-left cursor-pointer rounded-xl border transition-all" style="background:#0D1526; color:#E2E8F0; border-color:#334155;">
+              <div class="text-[9.5px] sm:text-[10px] font-mono-tech font-black uppercase leading-tight" style="color:#FB923C;" id="cm-kicker-drought">🏜 1. RIVER &amp; DAM DROUGHT</div>
+              <div class="text-[11px] sm:text-xs font-extrabold mt-0.5 leading-tight" id="cm-title-drought">Amistad -45.5 ft • Falcon 24.9%</div>
+              <div class="text-[10.5px] opacity-80 mt-0.5 hidden sm:block" id="cm-sub-drought">1,047 ft near-dry low + 29.2% canal loss</div>
+            </button>
+            <button type="button" data-crisis-mode="peak4cp" class="twf-crisis-tab-btn px-2.5 py-2 sm:px-3 sm:py-2 text-left cursor-pointer rounded-xl border transition-all" style="background:#0D1526; color:#E2E8F0; border-color:#334155;">
+              <div class="text-[9.5px] sm:text-[10px] font-mono-tech font-black uppercase leading-tight" style="color:#FBBF24;" id="cm-kicker-peak4cp">🔥 2. 3–8 PM PEAK &amp; NEAR-OUTAGES</div>
+              <div class="text-[11px] sm:text-xs font-extrabold mt-0.5 leading-tight" id="cm-title-peak4cp">EEA-2 Near-Miss • $5,000/MWh Cap</div>
+              <div class="text-[10.5px] opacity-80 mt-0.5 hidden sm:block" id="cm-sub-peak4cp">30-min 12CP (eff. Jan 6, 2027) locks bills</div>
+            </button>
+            <button type="button" data-crisis-mode="freeze" class="twf-crisis-tab-btn px-2.5 py-2 sm:px-3 sm:py-2 text-left cursor-pointer rounded-xl border transition-all" style="background:#0D1526; color:#E2E8F0; border-color:#334155;">
+              <div class="text-[9.5px] sm:text-[10px] font-mono-tech font-black uppercase leading-tight" style="color:#38BDF8;" id="cm-kicker-freeze">🥶 3. 6–9 AM FREEZE &amp; OUTAGES</div>
+              <div class="text-[11px] sm:text-xs font-extrabold mt-0.5 leading-tight" id="cm-title-freeze">9h 44m/yr Local • $2.1B Uri Tax</div>
+              <div class="text-[10.5px] opacity-80 mt-0.5 hidden sm:block" id="cm-sub-freeze">31°F–35°F strip-heat spike when solar = 0</div>
+            </button>
+            <button type="button" data-crisis-mode="shield" class="twf-crisis-tab-btn px-2.5 py-2 sm:px-3 sm:py-2 text-left cursor-pointer rounded-xl border transition-all" style="background:#0D1526; color:#E2E8F0; border-color:#334155;">
+              <div class="text-[9.5px] sm:text-[10px] font-mono-tech font-black uppercase leading-tight" style="color:#34D399;" id="cm-kicker-shield">🛡 4. WAY FORWARD SHIELD ON</div>
+              <div class="text-[11px] sm:text-xs font-extrabold mt-0.5 leading-tight" id="cm-title-shield">80–100% 12CP Cut • +2,421 ac-ft/yr</div>
+              <div class="text-[10.5px] opacity-80 mt-0.5 hidden sm:block" id="cm-sub-shield">48h LFP clinic/911 + 60-mil HDPE + PE4710</div>
+            </button>
+          </div>
         </div>
 
-        <!-- Live 60fps Interactive Eagle Pass Cutaway Stage + 4 Grounded KPI Cards -->
+        <!-- Live 60fps Interactive Stage + Plain-English On-Page Chain-Reaction Breakdown (Zero External Link Hunting!) -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-3.5 items-stretch">
-          <div class="lg:col-span-7 rounded-xl border p-2.5 sm:p-3 flex flex-col justify-between" style="background: rgba(3, 9, 21, 0.88); border-color: rgba(56, 189, 248, 0.32);">
+          <div class="lg:col-span-7 rounded-xl border p-2.5 sm:p-3 flex flex-col justify-between space-y-2" style="background: rgba(3, 9, 21, 0.90); border-color: rgba(52, 211, 153, 0.32);">
             <!-- Interactive Before / After Live Morph Switcher Bar -->
-            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
               <div class="inline-flex items-center rounded-full p-0.5 border" style="background: #081223; border-color: rgba(148, 163, 184, 0.28);">
-                <button type="button" id="twf-sim-before-btn" class="px-2.5 sm:px-3 py-1 rounded-full text-[10.5px] sm:text-[11px] font-mono-tech font-extrabold cursor-pointer transition-all" style="background: #EF4444; color: #FFFFFF;">
+                <button type="button" id="twf-sim-before-btn" class="px-2.5 sm:px-3 py-1 rounded-full text-[10.5px] sm:text-[11px] font-mono-tech font-extrabold cursor-pointer whitespace-nowrap transition-all" style="background: transparent; color: #94A3B8;">
                   ⚠️ Today (No Fix)
                 </button>
-                <button type="button" id="twf-sim-after-btn" class="px-2.5 sm:px-3 py-1 rounded-full text-[10.5px] sm:text-[11px] font-mono-tech font-extrabold cursor-pointer transition-all" style="background: transparent; color: #94A3B8;">
-                  🛡️ Activate Way Forward Fix
+                <button type="button" id="twf-sim-after-btn" class="px-2.5 sm:px-3 py-1 rounded-full text-[10.5px] sm:text-[11px] font-mono-tech font-extrabold cursor-pointer whitespace-nowrap transition-all" style="background: linear-gradient(135deg, #059669, #10B981); color: #02130D;">
+                  🛡️ Way Forward Loop ON
                 </button>
               </div>
               <div class="flex items-center gap-1.5">
-                <button type="button" id="twf-sim-autoplay-btn" class="px-2.5 py-1 rounded-full text-[10px] font-mono-tech font-extrabold cursor-pointer border transition-all" style="background: rgba(56, 189, 248, 0.12); color: #7DD3FC; border-color: rgba(56, 189, 248, 0.35);">
+                <button type="button" id="twf-sim-autoplay-btn" class="px-2.5 py-1 rounded-full text-[10px] font-mono-tech font-extrabold cursor-pointer whitespace-nowrap border transition-all" style="background: rgba(56, 189, 248, 0.12); color: #7DD3FC; border-color: rgba(56, 189, 248, 0.35);">
                   ▶ Auto-Tour
                 </button>
-                <span class="hidden sm:inline-block text-[10px] font-mono-tech px-2 py-0.5 rounded" style="background: rgba(16, 185, 129, 0.16); color: #6EE7B7;" id="twf-wave-status-pill">
-                  60 FPS CUTAWAY
+                <span class="hidden sm:inline-block text-[10px] font-mono-tech px-2 py-0.5 rounded" style="background: rgba(16, 185, 129, 0.22); color: #6EE7B7;" id="twf-wave-status-pill">
+                  LOOP ACTIVE
                 </span>
               </div>
             </div>
 
-            <div class="text-[10.5px] sm:text-[11px] font-mono-tech font-bold mb-1.5 truncate" style="color: #7DD3FC;" id="twf-wave-canvas-title">
-              SCENE 1: AMISTAD &amp; FALCON DROUGHT → MCWCID #1 DIRT CANAL SEEPAGE (-29.2%)
+            <!-- Native Responsive HTML Header & Hint Pill (Wraps 100% cleanly on every mobile width — NEVER overflows!) -->
+            <div class="text-[10.5px] sm:text-[11px] font-mono-tech font-bold leading-snug" style="color: #6EE7B7;" id="twf-wave-canvas-title">
+              CLOSED-LOOP LIFE CYCLE: STAGE 1 SAVED WATER → STAGE 2 SOLAR → STAGE 3 RO &amp; PIPES → STAGE 4 LFP → STAGE 5 ~$120 BILLS → STAGE 6 TREASURY
             </div>
 
             <div class="relative h-64 sm:h-72 w-full select-none">
-              <canvas id="twf-crisis-wave-canvas" class="w-full h-full block rounded-lg cursor-pointer" title="Tap anywhere on scene to toggle Way Forward Fix ON / OFF"></canvas>
+              <canvas id="twf-crisis-wave-canvas" class="w-full h-full block rounded-lg cursor-pointer" title="Tap any stage node or toggle Today vs. Way Forward Loop"></canvas>
+            </div>
+
+            <!-- Native Responsive HTML Bottom Status Highlight Pill (Replaces clipped Canvas badge — wraps 100% of every word!) -->
+            <div id="twf-sim-bottom-callout" class="w-full rounded-xl px-3 py-2 text-[11px] sm:text-xs font-mono-tech font-bold leading-snug border text-center" style="background: rgba(6, 78, 59, 0.88); border-color: #34D399; color: #A7F3D0;">
+              🔄 Tap Stages ①–⑥ below (or tap any node above) to trace how each step powers the next with $0 tax-rate increase.
+            </div>
+
+            <!-- 6 Tappable Closed-Loop Stage Pills (Always fits 3x2 on iPhone, 6x1 on Desktop!) -->
+            <div class="grid grid-cols-3 sm:grid-cols-6 gap-1.5" id="twf-lifecycle-stage-bar">
+              <button type="button" data-lc-stage="0" class="px-2 py-1.5 rounded-lg text-[10px] font-mono-tech font-extrabold border cursor-pointer text-center transition-all" style="background:#064E3B;border-color:#34D399;color:#ECFDF5;">① Canal &amp; Shade</button>
+              <button type="button" data-lc-stage="1" class="px-2 py-1.5 rounded-lg text-[10px] font-mono-tech font-extrabold border cursor-pointer text-center transition-all" style="background:#0F172A;border-color:#334155;color:#CBD5E1;">② Solar Roofs</button>
+              <button type="button" data-lc-stage="2" class="px-2 py-1.5 rounded-lg text-[10px] font-mono-tech font-extrabold border cursor-pointer text-center transition-all" style="background:#0F172A;border-color:#334155;color:#CBD5E1;">③ RO &amp; PE4710</button>
+              <button type="button" data-lc-stage="3" class="px-2 py-1.5 rounded-lg text-[10px] font-mono-tech font-extrabold border cursor-pointer text-center transition-all" style="background:#0F172A;border-color:#334155;color:#CBD5E1;">④ 48h LFP Bank</button>
+              <button type="button" data-lc-stage="4" class="px-2 py-1.5 rounded-lg text-[10px] font-mono-tech font-extrabold border cursor-pointer text-center transition-all" style="background:#0F172A;border-color:#334155;color:#CBD5E1;">⑤ ~$120 Bills</button>
+              <button type="button" data-lc-stage="5" class="px-2 py-1.5 rounded-lg text-[10px] font-mono-tech font-extrabold border cursor-pointer text-center transition-all" style="background:#0F172A;border-color:#334155;color:#CBD5E1;">⑥ Public Ledger</button>
             </div>
           </div>
 
-          <!-- 4 Grounded Primary-Source Stat Cards (Updates Live by Selected Mode) -->
+          <!-- Right Column: Plain-English Stage Handoff Card + 4 Grounded Metrics (Zero External Link Hunting!) -->
           <div class="lg:col-span-5 flex flex-col justify-between gap-2.5">
+            <div class="rounded-xl p-3 border text-xs leading-relaxed space-y-1.5" style="background: rgba(6, 78, 59, 0.24); border-color: rgba(52, 211, 153, 0.48); color: #F1F5F9;" id="twf-crisis-explainer-box">
+              <strong>① Stage 1 — Canal Shade &amp; 60-Mil HDPE Liner:</strong> Elevated single-bank solar shade + 15,000 LF of Solmax 60-mil HDPE liner inside porous MCWCID #1 dirt laterals (keeping the 16-ft cleanout lane &amp; 100% of farm water deeds untouched) stops ~29.2% mud seepage (+2,421 ac-ft/yr = ~789M gal/yr benchmark), refills 4.56M-gal County Lake ($7,000), and cuts river drawdown pressure on Amistad &amp; Falcon.<br><span style="color:#6EE7B7;font-weight:800;">➔ Feeds Stage 2:</span> Those exact canal &amp; parking shade structures give Eagle Pass ready-made public solar mounts with 0 acres of farmland taken.
+            </div>
+
             <div class="grid grid-cols-2 gap-2" id="twf-crisis-kpi-grid">
               <div class="rounded-xl p-2.5 border" style="background: rgba(15, 23, 42, 0.85); border-color: rgba(56, 189, 248, 0.26);">
-                <div class="text-[10px] font-mono-tech uppercase opacity-75" id="ckpi-1-lbl">Amistad Dam (Dec 22)</div>
-                <div class="text-sm sm:text-base font-mono-tech font-black mt-0.5" style="color:#FB923C;" id="ckpi-1-val">1,071.5 ft (-45.5 ft)</div>
-                <div class="text-[10px] opacity-80 mt-0.5" id="ckpi-1-sub">Record low 1,047.0 ft (Jul ’24 &amp; Jun ’26)</div>
+                <div class="text-[10px] font-mono-tech uppercase opacity-75" id="ckpi-1-lbl">Water Kept in Basin</div>
+                <div class="text-sm sm:text-base font-mono-tech font-black mt-0.5" style="color:#38BDF8;" id="ckpi-1-val">+2,421 ac-ft/yr</div>
+                <div class="text-[10px] opacity-80 mt-0.5" id="ckpi-1-sub">60-mil HDPE + 0%-river colonia RO buffers Falcon/Amistad</div>
               </div>
               <div class="rounded-xl p-2.5 border" style="background: rgba(15, 23, 42, 0.85); border-color: rgba(56, 189, 248, 0.26);">
-                <div class="text-[10px] font-mono-tech uppercase opacity-75" id="ckpi-2-lbl">Falcon Lifeline</div>
-                <div class="text-sm sm:text-base font-mono-tech font-black mt-0.5" style="color:#F87171;" id="ckpi-2-val">24.9% Full (-38 ft)</div>
-                <div class="text-[10px] opacity-80 mt-0.5" id="ckpi-2-sub">Hit 13.1% combined in Feb 2026</div>
+                <div class="text-[10px] font-mono-tech uppercase opacity-75" id="ckpi-2-lbl">Lifelines &amp; 12CP Cut</div>
+                <div class="text-sm sm:text-base font-mono-tech font-black mt-0.5" style="color:#34D399;" id="ckpi-2-val">48+ Hrs • 80–100%</div>
+                <div class="text-[10px] opacity-80 mt-0.5" id="ckpi-2-sub">MCHD/EMS &amp; 911 (§25.513) + ~$120.5K/yr EPISD relief</div>
               </div>
               <div class="rounded-xl p-2.5 border" style="background: rgba(15, 23, 42, 0.85); border-color: rgba(56, 189, 248, 0.26);">
-                <div class="text-[10px] font-mono-tech uppercase opacity-75" id="ckpi-3-lbl">Dirt Canal + Main Loss</div>
-                <div class="text-sm sm:text-base font-mono-tech font-black mt-0.5" style="color:#FBBF24;" id="ckpi-3-val">29.2% (2,421 ac-ft)</div>
-                <div class="text-[10px] opacity-80 mt-0.5" id="ckpi-3-sub">Plus Dec 22–24 Cantera &amp; Chula Vista breaks</div>
+                <div class="text-[10px] font-mono-tech uppercase opacity-75" id="ckpi-3-lbl">Home Light-Bill Cut</div>
+                <div class="text-sm sm:text-base font-mono-tech font-black mt-0.5" style="color:#FBBF24;" id="ckpi-3-val">~$278 → ~$120/mo</div>
+                <div class="text-[10px] opacity-80 mt-0.5" id="ckpi-3-sub">90d §304.002 ($209) + weatherize + 9.9 MW ADESR (-57%)</div>
               </div>
               <div class="rounded-xl p-2.5 border" style="background: rgba(15, 23, 42, 0.85); border-color: rgba(56, 189, 248, 0.26);">
-                <div class="text-[10px] font-mono-tech uppercase opacity-75" id="ckpi-4-lbl">NWS 7-Day Forecast</div>
-                <div class="text-sm sm:text-base font-mono-tech font-black mt-0.5" style="color:#38BDF8;" id="ckpi-4-val">0% Rain • 31°–35°F</div>
-                <div class="text-[10px] opacity-80 mt-0.5" id="ckpi-4-sub">vs. 71.6% TX statewide lake avg</div>
+                <div class="text-[10px] font-mono-tech uppercase opacity-75" id="ckpi-4-lbl">Self-Sustaining Math</div>
+                <div class="text-sm sm:text-base font-mono-tech font-black mt-0.5" style="color:#6EE7B7;" id="ckpi-4-val">81.4–87% Grants</div>
+                <div class="text-[10px] opacity-80 mt-0.5" id="ckpi-4-sub">$0 tax hike • $0 banks • 0–2.5% state loans • 72h ledger</div>
               </div>
-            </div>
-            <div class="rounded-xl p-3 border text-xs leading-relaxed" style="background: rgba(14, 165, 233, 0.10); border-color: rgba(56, 189, 248, 0.34); color: #E2E8F0;" id="twf-crisis-explainer-box">
-              <strong>Why This Matters Right Now:</strong> While statewide Texas lakes sit at 71.6% full, Amistad nearly re-hit its all-time 1,047 ft near-dry record in June 2026 and remains 45.5 ft low, Falcon sits at 24.9% (-38 ft), and 29.2% of Maverick canal water soaks into dirt before reaching farms—all with 0% rain forecast through Jan. 1.
             </div>
           </div>
         </div>
@@ -9815,7 +9848,7 @@ ${message}`
       if (glOrbitalBeaconEl) {
         glOrbitalBeaconEl.style.display = showPins ? 'none' : 'inline-flex';
       }
-      const showReadableHubNames = z >= 11.6;
+      const showReadableHubNames = z >= 15.2;
       const isEsPin = state.lang === 'es';
       EP_REAL_HUBS.forEach(h => {
         const mkObj = glHubMarkers[h.id];
@@ -10345,48 +10378,54 @@ ${message}`
         try {
           const globeStyle = {
             version: 8,
+            projection: { type: 'globe' },
             sky: {
-              'sky-color': '#030914',
-              'sky-horizon-blend': 0.32,
-              'horizon-color': '#60a5fa',
-              'horizon-fog-blend': 0.45,
+              'sky-color': '#040b16',
+              'sky-horizon-blend': 0.34,
+              'horizon-color': '#38bdf8',
+              'horizon-fog-blend': 0.48,
               'fog-color': '#0b1d33',
-              'fog-ground-blend': 0.35,
-              'atmosphere-blend': ['interpolate', ['linear'], ['zoom'], 0, 0.92, 5.5, 0.45, 8.5, 0.0]
+              'fog-ground-blend': 0.38,
+              'atmosphere-blend': ['interpolate', ['linear'], ['zoom'], 0, 0.88, 5.5, 0.45, 8.5, 0.0]
             },
             sources: {
               'esri-imagery': {
                 type: 'raster',
-                tiles: ['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'],
+                tiles: [
+                  'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
+                  'https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'
+                ],
                 tileSize: 256,
-                maxzoom: 19,
-                attribution: 'Esri World Imagery • NASA Blue Marble'
+                maxzoom: 18,
+                attribution: 'Esri World Imagery'
               },
               'esri-trans': {
                 type: 'raster',
-                tiles: ['https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Transportation/MapServer/tile/{z}/{y}/{x}'],
+                tiles: [
+                  'https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Transportation/MapServer/tile/{z}/{y}/{x}',
+                  'https://services.arcgisonline.com/ArcGIS/rest/services/Reference/World_Transportation/MapServer/tile/{z}/{y}/{x}'
+                ],
                 tileSize: 256,
-                maxzoom: 19
+                maxzoom: 18
               },
               'esri-labels': {
                 type: 'raster',
-                tiles: ['https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}'],
+                tiles: [
+                  'https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}',
+                  'https://services.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}'
+                ],
                 tileSize: 256,
-                maxzoom: 19
+                maxzoom: 18
               },
               'esri-topo': {
                 type: 'raster',
-                tiles: ['https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}'],
+                tiles: [
+                  'https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}',
+                  'https://services.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}'
+                ],
                 tileSize: 256,
-                maxzoom: 19,
+                maxzoom: 18,
                 attribution: 'Esri World Topo'
-              },
-              'aws-terrain': {
-                type: 'raster-dem',
-                tiles: ['https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png'],
-                tileSize: 256,
-                maxzoom: 15,
-                encoding: 'terrarium'
               },
               'ep-corridors': {
                 type: 'geojson',
@@ -10394,32 +10433,19 @@ ${message}`
               }
             },
             layers: [
-              { id: 'space-bg', type: 'background', paint: { 'background-color': '#030814' } },
+              { id: 'space-bg', type: 'background', paint: { 'background-color': '#040b16' } },
               { id: 'layer-topo', type: 'raster', source: 'esri-topo', layout: { visibility: 'none' } },
               {
                 id: 'layer-imagery',
                 type: 'raster',
                 source: 'esri-imagery',
                 paint: {
-                  'raster-fade-duration': 90,
-                  'raster-contrast': 0.08,
-                  'raster-saturation': 0.12,
+                  'raster-fade-duration': 100,
                   'raster-resampling': 'linear'
                 }
               },
-              {
-                id: 'layer-hillshade',
-                type: 'hillshade',
-                source: 'aws-terrain',
-                minzoom: 8.5,
-                paint: {
-                  'hillshade-exaggeration': 0.28,
-                  'hillshade-shadow-color': 'rgba(2, 6, 23, 0.45)',
-                  'hillshade-highlight-color': 'rgba(255, 251, 235, 0.25)'
-                }
-              },
-              { id: 'layer-trans', type: 'raster', source: 'esri-trans', minzoom: 6, paint: { 'raster-opacity': 0.94, 'raster-fade-duration': 90 } },
-              { id: 'layer-labels', type: 'raster', source: 'esri-labels', minzoom: 2, paint: { 'raster-opacity': 0.98, 'raster-fade-duration': 90 } },
+              { id: 'layer-trans', type: 'raster', source: 'esri-trans', minzoom: 6, paint: { 'raster-opacity': 0.92, 'raster-fade-duration': 100 } },
+              { id: 'layer-labels', type: 'raster', source: 'esri-labels', minzoom: 2, paint: { 'raster-opacity': 0.96, 'raster-fade-duration': 100 } },
               {
                 id: 'corridor-glow',
                 type: 'line',
@@ -10428,7 +10454,7 @@ ${message}`
                 paint: {
                   'line-color': ['get', 'color'],
                   'line-width': ['interpolate', ['linear'], ['zoom'], 1.6, ['get', 'wOrbit'], 10, ['get', 'wCounty'], 15, ['get', 'wStreet']],
-                  'line-opacity': ['interpolate', ['linear'], ['zoom'], 1.6, ['get', 'opOrbit'], 8.5, 0.24, 13, 0.34],
+                  'line-opacity': ['interpolate', ['linear'], ['zoom'], 1.6, ['get', 'opOrbit'], 8.5, 0.25, 13, 0.34],
                   'line-blur': 3.0
                 }
               },
@@ -10449,21 +10475,19 @@ ${message}`
           glMap = new maplibregl.Map({
             container: container,
             style: globeStyle,
-            center: [-99.2, 27.5],
+            center: [-98.8, 26.8],
             zoom: ORBIT_MIN_ZOOM,
             minZoom: 1.35,
-            maxZoom: 19.2,
+            maxZoom: 19.0,
             pitch: 0,
-            maxPitch: 74,
+            maxPitch: 72,
             bearing: 0,
-            pixelRatio: Math.min(window.devicePixelRatio || 1, 2.5),
-            maxTileCacheSize: 240,
             attributionControl: { compact: true },
             dragRotate: true,
             touchZoomRotate: true,
             touchPitch: true,
             cooperativeGestures: false,
-            fadeDuration: 80
+            fadeDuration: 100
           });
           window.__twfGlMapActive = true;
 
@@ -10481,27 +10505,64 @@ ${message}`
               setTimeout(() => uStage.classList.add('hidden'), 360);
             }
           };
+          glMap.on('load', hideFrame0Underlay);
+          glMap.on('render', hideFrame0Underlay);
+          setTimeout(hideFrame0Underlay, 550);
           glMap.on('style.load', () => {
+            hideFrame0Underlay();
             try { glMap.setProjection({ type: 'globe' }); } catch (err) {}
           });
-          glMap.on('load', () => {
-            hideFrame0Underlay();
-            try {
-              glMap.setProjection({ type: 'globe' });
-            } catch (err) {}
-          });
-          // Enable real 3D topographic elevation automatically when zoomed into regional/city hills (z >= 9.8)
-          let terrainEnabledNow = false;
-          glMap.on('zoom', () => {
-            if (!glMap || !glMap.getSource('aws-terrain')) return;
-            const wantTerrain = glMap.getZoom() >= 9.8;
-            if (wantTerrain !== terrainEnabledNow) {
-              terrainEnabledNow = wantTerrain;
-              try {
-                glMap.setTerrain(wantTerrain ? { source: 'aws-terrain', exaggeration: 1.3 } : null);
-              } catch (err) {}
+
+          // Switch seamlessly to flat Mercator above z >= 12.2 for zero-distortion razor-sharp Bird's-Eye & Rooftop tiles,
+          // and back to 3D Globe below z < 11.4 when zooming out toward Texas / Space!
+          let usingMercatorNow = false;
+          glMap.on('zoomend', () => {
+            if (!glMap || !glMap.setProjection) return;
+            const zNow = glMap.getZoom();
+            if (!usingMercatorNow && zNow >= 12.2) {
+              usingMercatorNow = true;
+              try { glMap.setProjection({ type: 'mercator' }); } catch (err) {}
+            } else if (usingMercatorNow && zNow < 11.4) {
+              usingMercatorNow = false;
+              try { glMap.setProjection({ type: 'globe' }); } catch (err) {}
             }
           });
+
+          // Wire 1-Tap High-Resolution Bird's-Eye 3D & Top-Down HD Rooftop Camera Buttons
+          const birdsEyeBtn = document.getElementById('ep-birdseye-btn');
+          if (birdsEyeBtn) {
+            birdsEyeBtn.addEventListener('click', () => {
+              orbitalAutoSpin = false;
+              hideFrame0Underlay();
+              const h = (typeof getActiveRealHub === 'function' && getActiveRealHub()) || EP_REAL_HUBS[0];
+              preferredStreetPitch = 58;
+              glMap.flyTo({
+                center: [h.lon, h.lat],
+                zoom: 16.5,
+                pitch: 58,
+                bearing: -18,
+                duration: 1250,
+                essential: true
+              });
+            });
+          }
+          const topDownBtn = document.getElementById('ep-topdown-btn');
+          if (topDownBtn) {
+            topDownBtn.addEventListener('click', () => {
+              orbitalAutoSpin = false;
+              hideFrame0Underlay();
+              const h = (typeof getActiveRealHub === 'function' && getActiveRealHub()) || EP_REAL_HUBS[0];
+              preferredStreetPitch = 0;
+              glMap.flyTo({
+                center: [h.lon, h.lat],
+                zoom: 17.2,
+                pitch: 0,
+                bearing: 0,
+                duration: 1100,
+                essential: true
+              });
+            });
+          }
 
           // Stop idle orbital spin immediately on any user touch/mouse/wheel interaction
           ['mousedown', 'touchstart', 'wheel', 'dragstart'].forEach(ev => {
@@ -10589,7 +10650,7 @@ ${message}`
               e.stopPropagation();
               selectRealHubDirectly(h.id, true);
             });
-            const mk = new maplibregl.Marker({ element: wrap, anchor: 'left' })
+            const mk = new maplibregl.Marker({ element: wrap, anchor: 'center' })
               .setLngLat([h.lon, h.lat])
               .addTo(glMap);
             glHubMarkers[h.id] = { marker: mk, wrap, chip, pin, lbl };
@@ -10999,7 +11060,7 @@ ${message}`
     /* === v21.5 SPACE-EARTH -> ADVANCED TRON: LEGACY 3D EXTRUDED CITY -> 360° INTERACTIVE STREET VIEW === */
     (function initSpaceToTronAndStreetViewEngine() {
       let neonHoloEnabled = false;
-      let activeCrisisMode = 'drought';
+      let activeCrisisMode = 'lifecycle';
       let holoLandmarkMarkers = [];
       let holoDashStep = 0;
 
@@ -11392,7 +11453,7 @@ ${message}`
           if (showPrompt) {
             stPill.textContent = isEs
               ? ('🚶 NIVEL DE CALLE (' + near.es + ') • TOCA PARA ENTRAR A 360° →')
-              : ('🚶 STREET LEVEL (' + near.en + ') • TAP FOR 360° TRON STREET VIEW →');
+              : ('🚶 STREET LEVEL (' + near.en + ') • TAP FOR 360° STREET & PIPE VIEW →');
           }
         }
         holoLandmarkMarkers.forEach(item => {
@@ -11646,7 +11707,7 @@ ${message}`
       // -----------------------------------------------------------------------
       let svOpen = false;
       let svActiveSiteId = 'hl-lake';
-      let svVisionMode = 'tron'; // 'tron' | 'day' | 'xray'
+      let svVisionMode = 'day'; // 'tron' | 'day' | 'xray'
       let svAutoSpin = false;    // Default false so camera locks onto the hub's focal landmark instead of wandering!
       let svRenderer = null, svScene = null, svCamera = null, svDynamicGroup = null;
       let svPulseMeshes = [];
@@ -12379,7 +12440,10 @@ ${message}`
 
       document.querySelectorAll('[data-sv-vision]').forEach(b => {
         b.addEventListener('click', () => {
-          svVisionMode = b.getAttribute('data-sv-vision') || 'tron';
+          svVisionMode = b.getAttribute('data-sv-vision') || 'day';
+          document.querySelectorAll('[data-sv-vision]').forEach(x => {
+            x.classList.toggle('twf-sv-pill-active', x.getAttribute('data-sv-vision') === svVisionMode);
+          });
           const site = PRIORITY_SITES.find(s => s.id === svActiveSiteId) || PRIORITY_SITES[0];
           aimCameraForSiteAndMode(site);
           rebuildStreetView3DScene();
@@ -12406,21 +12470,98 @@ ${message}`
       }
 
       // -----------------------------------------------------------------------
-      // CRISIS SCENARIO DECK & 60FPS LIVING EAGLE PASS CUTAWAY ANIMATOR
+      // SELF-SUSTAINING 6-STAGE LIFE CYCLE & 60FPS EAGLE PASS CUTAWAY ENGINE
       // -----------------------------------------------------------------------
-      let simShieldActive = false;
-      let simMorph = 0.0; // Smooth 0.0 (Today Without Plan) -> 1.0 (Way Forward Fix Active)
+      let simShieldActive = true; // Default ON for the 6-Stage Self-Sustaining Life Cycle!
+      let simMorph = 1.0;
       let lastProblemMode = 'drought';
+      let activeLifecycleStage = 0; // 0..5
+      let lcNodeHitboxes = [];      // [{ idx, x, y, w, h }] for direct tap-on-canvas stage selection!
       let simAutoTour = false;
       let simTourStep = 0;
       let simTourTimer = null;
 
+      const LIFECYCLE_STAGES = [
+        {
+          num: '①',
+          shortEn: '1. CANAL & SHADE', shortEs: '1. CANAL Y SOMBRA',
+          subEn: '+2,421 ac-ft/yr',     subEs: '+2,421 ac-ft/año',
+          clr: '#38BDF8',
+          fly: { center: [-100.5112, 28.7090], zoom: 14.6, pitch: 58, bearing: -20 },
+          bannerEn: '① Stage 1 (Save Water First): 60-mil HDPE liner + elevated canal shade stops 29.2% dirt loss (+2,421 ac-ft/yr) & buffers Falcon/Amistad.',
+          bannerEs: '① Etapa 1 (Salvar Agua): Geomembrana HDPE 60-mil + sombra frena 29.2% de fuga (+2,421 ac-ft/año) y protege Falcón/Amistad.',
+          htmlEn: '<strong>① Stage 1 — Canal Shade &amp; 60-Mil HDPE Liner:</strong> Elevated single-bank solar shade + 15,000 LF of Solmax 60-mil HDPE liner inside porous MCWCID #1 dirt laterals (leaving the 16-ft cleanout lane &amp; 100% of farm water rights untouched) stops ~29.2% mud seepage (+2,421 ac-ft/yr = ~789M gal/yr benchmark), refills 4.56M-gal County Lake ($7,000), and lowers river withdrawal pressure on Amistad &amp; Falcon.<br><span style="color:#6EE7B7;font-weight:800;">➔ How It Feeds Stage 2:</span> Those elevated canal, park, and parking canopies double as zero-land-cost mounts for our public solar array.',
+          htmlEs: '<strong>① Etapa 1 — Sombra en Canal y Geomembrana HDPE 60-Mil:</strong> Sombra solar elevada + 15,000 pies de geomembrana HDPE Solmax 60-mil en canales MCWCID #1 (dejando libre el carril de limpieza de 16 pies y 100% de derechos agrícolas) frenan ~29.2% de infiltración (+2,421 ac-ft/año), llenan el Lago del Condado (4.56M gal) y reducen presión sobre Amistad y Falcón.<br><span style="color:#6EE7B7;font-weight:800;">➔ Alimenta Etapa 2:</span> Esos mismos domos elevados sirven de estructura solar sin tomar 1 pulgada de tierra privada.'
+        },
+        {
+          num: '②',
+          shortEn: '2. SOLAR ROOFS',  shortEs: '2. DOMOS SOLARES',
+          subEn: '3.45 + 9.9 MW',     subEs: '3.45 + 9.9 MW',
+          clr: '#FBBF24',
+          fly: { center: [-100.4570, 28.7150], zoom: 15.6, pitch: 58, bearing: -16 },
+          bannerEn: '② Stage 2 (Harvest 3,107 Hrs/Yr Sunshine): Public carports (3.45 MW DC) + non-bank 9.9 MW AC distribution pods generate clean daytime power.',
+          bannerEs: '② Etapa 2 (Capturar 3,107 Hrs/Año de Sol): Domos públicos (3.45 MW DC) + módulos locales de 9.9 MW AC generan energía limpia.',
+          htmlEn: '<strong>② Stage 2 — Public Solar Canopy &amp; Distribution Capture:</strong> Non-invasive elevated solar carports across 11 public hubs (3,450 kW DC / 52× Sol-Ark 60K inverters) plus modular &lt;10 MW (9.9 MW AC) neighborhood distribution pods turn Eagle Pass’s 3,107 sunshine hours/yr into cheap midday electricity on existing public easements.<br><span style="color:#6EE7B7;font-weight:800;">➔ How It Feeds Stage 3:</span> Free daytime solar kilowatts directly power our off-river brackish water purification skids and city water boosters.',
+          htmlEs: '<strong>② Etapa 2 — Captura Solar en Domos Públicos:</strong> Domos solares elevados en 11 sitios públicos (3,450 kW DC) más módulos locales de 9.9 MW AC convierten las 3,107 horas de sol/año de Eagle Pass en electricidad barata sobre terrenos públicos.<br><span style="color:#6EE7B7;font-weight:800;">➔ Alimenta Etapa 3:</span> Esa energía diurna mueve directamente las plantas solares de agua salobre RO y bombas municipales.'
+        },
+        {
+          num: '③',
+          shortEn: '3. RO & PE4710',  shortEs: '3. ÓSMOSIS Y PE4710',
+          subEn: '0% River • 0 Leaks', subEs: '0% Río • 0 Fugas',
+          clr: '#22D3EE',
+          fly: { center: [-100.4980, 28.6650], zoom: 14.8, pitch: 56, bearing: -12 },
+          bannerEn: '③ Stage 3 (Purify & Pipe Without Leaks): Solar brackish RO adds 0%-river potable water while trenchless 16" PE4710 mains (-42.2% cost) stop street bursts.',
+          bannerEs: '③ Etapa 3 (Purificar y Entubar Sin Fugas): Ósmosis salobre RO da agua con 0% extracción del río y tubería PE4710 (-42.2% costo) frena rupturas.',
+          htmlEn: '<strong>③ Stage 3 — Brackish Solar RO &amp; Fused PE4710 Mains:</strong> On-site solar drives two 10,000 GPD brackish-well RO stations in Rosita Valley &amp; Seco Mines (HUB-08/09, 0% extra Rio Grande draw under two-step TCEQ 30 TAC § 290.42(g) review), while trenchless heat-fused 16" PE4710 DR-11 mains (~42.2% lower cost than tearing up streets) + dual 2" SDR-11 Dig-Once fiber stop main breaks.<br><span style="color:#6EE7B7;font-weight:800;">➔ How It Feeds Stage 4:</span> Every surplus midday kilowatt not needed by water pumps flows straight into liquid-cooled LFP battery vaults.',
+          htmlEs: '<strong>③ Etapa 3 — Ósmosis Solar RO y Tubería Termofusionada PE4710:</strong> El sol alimenta dos plantas RO de pozo salobre de 10,000 GPD en Rosita y Seco Mines (0% extracción del Río Bravo bajo TCEQ 30 TAC § 290.42(g)), mientras tubería PE4710 DR-11 sin zanja (~42.2% más económica) + doble fibra de 2" eliminan fugas.<br><span style="color:#6EE7B7;font-weight:800;">➔ Alimenta Etapa 4:</span> La energía solar sobrante del mediodía carga los bancos de baterías LFP.'
+        },
+        {
+          num: '④',
+          shortEn: '4. 48H LFP BANK', shortEs: '4. BATERÍA LFP 48H',
+          subEn: '911 + 12CP Shave',  subEs: '911 + Recorte 12CP',
+          clr: '#34D399',
+          fly: { center: [-100.4716, 28.7091], zoom: 15.8, pitch: 58, bearing: 14 },
+          bannerEn: '④ Stage 4 (Noon "Yeti Cooler" LFP Storage): 7.9 MWh UL 9540A LFP keeps MCHD/911 running 48+ hrs (§25.513) & shaves 80–100% of non-TBPP 12CP peaks.',
+          bannerEs: '④ Etapa 4 (Baterías LFP Cargadas a Mediodía): 7.9 MWh LFP respaldan 48+ hrs a Clínica/911 (§25.513) y recortan 80–100% de picos 12CP.',
+          htmlEn: '<strong>④ Stage 4 — Noon-Charged LFP Battery Shield:</strong> Zero-cobalt UL 9540A LiFePO4 vaults (137× L3 HVR-60 = 7,900 kWh Track 1 + 20 MWh community pods) keep MCHD Clinic/EMS (HUB-01) and Police/911/Fire #1 (HUB-02) running 48+ continuous blackout hours in permanent island mode (16 TAC § 25.513), while non-TBPP school/water batteries discharge during 3–8 PM heat &amp; 6–9 AM freezes to shave 80%–100% of year-round 12CP penalties (PUCT #58000, eff. Jan. 6, 2027).<br><span style="color:#6EE7B7;font-weight:800;">➔ How It Feeds Stage 5:</span> Peak-hour battery dispatch + bulk power aggregation directly slash school, city, and household monthly bills.',
+          htmlEs: '<strong>④ Etapa 4 — Respaldo en Baterías LFP sin Cobalto:</strong> 7,900 kWh en gabinetes LFP UL 9540A mantienen a Clínica MCHD/EMS y Policía/911 operando 48+ horas continuas en apagones (16 TAC § 25.513), mientras en escuelas (HUB-03 EPISD, ~$120.5K/año) y bombeo recortan 80%–100% de los 12 picos mensuales 12CP (PUCT #58000).<br><span style="color:#6EE7B7;font-weight:800;">➔ Alimenta Etapa 5:</span> Ese alivio en horas pico y compra grupal baja directamente los recibos familiares y escolares.'
+        },
+        {
+          num: '⑤',
+          shortEn: '5. ~$120 BILLS',  shortEs: '5. LUZ A ~$120',
+          subEn: '+$1,149–$1,480 Lots', subEs: '+Casas $1,149–$1,480',
+          clr: '#A78BFA',
+          fly: { center: [-100.4555, 28.6875], zoom: 15.8, pitch: 58, bearing: -14 },
+          bannerEn: '⑤ Stage 5 (Family Wallet & Safe Corridors): Home light bills drop ~$278 → ~$209 (90d §304.002) → ~$120/mo (-57%), plus Loop 480 homes & 3.5-mi solar trail.',
+          bannerEs: '⑤ Etapa 5 (Alivio Familiar y Corredor Seguro): Luz baja de ~$278 → ~$209 (90d §304.002) → ~$120/mes (-57%), más casas Loop 480 y sendero solar.',
+          htmlEn: '<strong>⑤ Stage 5 — ~$120/Mo Home Bills, Loop 480 Homes &amp; 3.5-Mi Safe Trail:</strong> Ring-fenced Phase 2B cuts existing home light bills from ~$278/mo → ~$209/mo in 90 days (Tex. Loc. Gov’t Code § 304.002 bulk REP rate, $0 build cost) → ~$120/mo (-57%, saving ~$1,896/yr) via weatherization + ERCOT ADER Phase 4 credits; HUB-05 lights a 3.5-mi bridge-to-clinic solar trail ($2.45M, $0 AEP bill); and HUB-11 unlocks 35 resident-owned Loop 480 starter homes ($1,149–$1,480/mo).<br><span style="color:#6EE7B7;font-weight:800;">➔ How It Feeds Stage 6:</span> Verified utility savings + new Loop 480 tax base + 81.4%–87% grants/IRS cash flow into the 5-Bucket Public Ledger.',
+          htmlEs: '<strong>⑤ Etapa 5 — Luz a ~$120/Mes, Casas Loop 480 y Sendero Seguro:</strong> Fase 2B baja el recibo residencial de ~$278 → ~$209/mes en 90 días (§ 304.002) → ~$120/mes (-57%, ~$1,896/año ahorrados); HUB-05 ilumina 3.5 millas con postes solares Fonroche ($0 recibo AEP); y HUB-11 abre 35 casas propias en Loop 480 ($1,149–$1,480/mes).<br><span style="color:#6EE7B7;font-weight:800;">➔ Alimenta Etapa 6:</span> Los ahorros verificados, nueva base predial y 81.4%–87% en becas cierran el ciclo en Tesorería Pública.'
+        },
+        {
+          num: '⑥',
+          shortEn: '6. PUBLIC LEDGER', shortEs: '6. TESORERÍA 72H',
+          subEn: '81–87% Grants • $0 Tax', subEs: '81–87% Becas • $0 Alza',
+          clr: '#10B981',
+          fly: { center: [-100.4980, 28.7070], zoom: 14.5, pitch: 56, bearing: -14 },
+          bannerEn: '⑥ Stage 6 (72-Hr Open Treasury Closes the Loop): 81.4–87% grants/IRS §6417 + 0–2.5% state loans ($0 banks, $0 ESCOs) fund 20-yr upkeep & 9-county scale → Stage 1!',
+          bannerEs: '⑥ Etapa 6 (Tesorería Abierta 72-Hrs Cierra el Ciclo): 81.4–87% becas/IRS §6417 + préstamos estatales 0–2.5% ($0 bancos) sostienen 20 años y escalan a 9 condados → Etapa 1.',
+          htmlEn: '<strong>⑥ Stage 6 — 5-Bucket Public Treasury &amp; 9-County Reinvestment:</strong> 100% of funds stay inside Official City/County Public Treasury accounts ($15.91M Core / $25.38M Full 11-Hub stacked from 81.4%–87.0% outside grants + 30% IRS § 6417 battery Direct Pay + 0.0% TWDB DWSRF &amp; 2.5% SECO LoanSTAR state loans — zero commercial banks, zero ESCO middlemen, 35% local shop cap, 72-hr GPS photo audits).<br><span style="color:#6EE7B7;font-weight:800;">➔ Loops Back Into Stage 1:</span> Audited utility savings retire the 0%–2.5% state loans, fund 20-year park/O&amp;M reserves, and expand the next wave of canal lining &amp; pipes across all 9 MRGDC counties!',
+          htmlEs: '<strong>⑥ Etapa 6 — 5 Cuentas en Tesorería Oficial y Escala a 9 Condados:</strong> 100% del capital permanece en Tesorería Pública ($15.91M Base / $25.38M Total con 81.4%–87.0% becas/IRS § 6417 + préstamos estatales 0.0% TWDB y 2.5% SECO — cero bancos comerciales, cero intermediarios ESCO, tope 35% por contratista local y auditoría GPS en 72 hrs).<br><span style="color:#6EE7B7;font-weight:800;">➔ Regresa a Etapa 1:</span> Los ahorros pagan los préstamos de 0%–2.5%, cubren 20 años de mantenimiento y expanden canales y agua en los 9 condados MRGDC.'
+        }
+      ];
+
       const SCENE_TITLES = {
+        lifecycle: {
+          beforeEn: 'BROKEN TODAY: -29.2% CANAL LOSS • ~$278/MO LIGHT BILLS • 9H 44M OUTAGES',
+          afterEn:  'SELF-SUSTAINING 6-STAGE CYCLE: WATER → SOLAR → RO/PIPES → 48H LFP → ~$120 BILLS → TREASURY',
+          beforeEs: 'CICLO ROTO HOY: -29.2% FUGA EN CANAL • LUZ A ~$278/MES • 9H 44M APAGONES',
+          afterEs:  'CICLO AUTOSOSTENIBLE DE 6 ETAPAS: AGUA → SOL → RO/TUBERÍA → LFP 48H → LUZ ~$120 → TESORERÍA'
+        },
         drought: {
-          beforeEn: 'SCENE 1 (TODAY): AMISTAD -45.5 FT & FALCON 24.9% → 29.2% DIRT CANAL SEEPAGE',
-          afterEn:  'SCENE 1 (WAY FORWARD FIX): 60-MIL HDPE LINER + SOLAR SHADE + COUNTY LAKE & RO',
-          beforeEs: 'ESCENA 1 (HOY): AMISTAD -45.5 PIES Y FALCÓN 24.9% → 29.2% FUGA EN CANAL DE TIERRA',
-          afterEs:  'ESCENA 1 (SOLUCIÓN): GEOMEMBRANA HDPE 60-MIL + SOMBRA SOLAR + LAGO Y ÓSMOSIS RO'
+          beforeEn: 'SCENE 1 (TODAY): AMISTAD -45.5 FT & FALCON 24.9% CRITICAL + 29.2% DIRT CANAL LOSS',
+          afterEn:  'SCENE 1 (WAY FORWARD FIX): 60-MIL HDPE + 0%-RIVER RO BUFFERS FALCON & AMISTAD (-RIVER DRAW)',
+          beforeEs: 'ESCENA 1 (HOY): AMISTAD -45.5 PIES Y FALCÓN 24.9% CRÍTICO + 29.2% FUGA EN TIERRA',
+          afterEs:  'ESCENA 1 (SOLUCIÓN): HDPE 60-MIL + RO SALOBRE PROTEGE FALCÓN Y AMISTAD (MENOR EXTRACCIÓN)'
         },
         peak4cp: {
           beforeEn: 'SCENE 2 (TODAY): 3–8 PM 12CP PEAK ($5,000/MWH) → ~$278/MO HOME LIGHT BILL',
@@ -12435,10 +12576,37 @@ ${message}`
           afterEs:  'ESCENA 3 (SOLUCIÓN): MICRO-RED LFP 48+ HRS EN CLÍNICA/911 + TUBERÍA PE4710 Y FIBRA'
         },
         shield: {
-          beforeEn: 'SCENE 4: COMPLETE EAGLE PASS 3-TRACK WATER, POWER & FAMILY WALLET SHIELD',
-          afterEn:  'SCENE 4: COMPLETE EAGLE PASS 3-TRACK SHIELD ($0 TAX-RATE HIKE • $0 BANKS)',
-          beforeEs: 'ESCENA 4: ESCUDO INTEGRAL DE AGUA, ENERGÍA Y BOLSILLO FAMILIAR EN EAGLE PASS',
-          afterEs:  'ESCENA 4: ESCUDO INTEGRAL ACTIVO ($0 ALZA PREDIAL • $0 BANCOS COMERCIALES)'
+          beforeEn: 'SCENE 4: EAGLE PASS + 9-COUNTY MRGDC REGIONAL COALITION OVERVIEW',
+          afterEn:  'SCENE 4: COMPLETE EAGLE PASS + 9-COUNTY MRGDC SHIELD ($0 TAX HIKE • $0 BANKS)',
+          beforeEs: 'ESCENA 4: COALICIÓN REGIONAL EAGLE PASS + 9 CONDADOS MRGDC',
+          afterEs:  'ESCENA 4: ESCUDO REGIONAL COMPLETO ($0 ALZA PREDIAL • $0 BANCOS COMERCIALES)'
+        }
+      };
+
+      const SCENE_BOTTOM_BANNERS = {
+        drought: {
+          beforeEn: '⚠️ Today Without Fix: 29.2% of dirt-canal water seeps into mud while Falcon sits at 24.9% (-38 ft) and Amistad sits 45.5 ft low.',
+          afterEn:  '🛡️ Way Forward Fix Active: 60-mil HDPE liner (+2,421 ac-ft/yr) + 0%-river colonia Solar RO + PE4710 mains cut river withdrawals across 9 MRGDC counties, lifting Falcon & Amistad out of red cutoff risk!',
+          beforeEs: '⚠️ Hoy Sin Plan: 29.2% del canal se pierde en lodo mientras Falcón sigue al 24.9% (-38 pies) y Amistad 45.5 pies abajo.',
+          afterEs:  '🛡️ Solución Activa: HDPE 60-mil (+2,421 ac-ft/año) + RO salobre (0% río) + PE4710 reducen extracciones del Río Bravo en los 9 condados, dando colchón a Falcón y Amistad.'
+        },
+        peak4cp: {
+          beforeEn: '⚠️ Today Without Fix: 3–8 PM 12CP peaks ($5,000/MWh cap, eff. Jan. 6, 2027) penalize schools while a 1,600 kWh home pays ~$278/mo.',
+          afterEn:  '🛡️ Way Forward Fix Active: Noon-charged LFP shaves 80–100% of EPISD 12CP peaks (~$120.5K/yr) while § 304.002 + weatherization + 9.9 MW ADESR drop home bills to ~$120/mo (-57%).',
+          beforeEs: '⚠️ Hoy Sin Plan: Picos 12CP de 3–8 PM ($5,000/MWh) castigan escuelas y una casa de 1,600 kWh paga ~$278/mes.',
+          afterEs:  '🛡️ Solución Activa: Batería LFP recorta 80–100% del pico 12CP escolar (~$120.5K/año) y § 304.002 + 9.9 MW ADESR bajan el recibo familiar a ~$120/mes (-57%).'
+        },
+        freeze: {
+          beforeEn: '⚠️ Today Without Fix: 31°F pre-dawn freezes hit when solar = 0 MW (9h 44m/yr outage avg + $2.1B Uri surcharge) and brittle cast-iron mains burst.',
+          afterEn:  '🛡️ Way Forward Fix Active: MCHD Clinic/EMS & 911/Fire run 48+ hrs islanded (§ 25.513), Fonroche solar lights stay bright, and fused 16" PE4710 mains (-42.2% trenchless) + 2" fiber stop bursts.',
+          beforeEs: '⚠️ Hoy Sin Plan: Heladas de 31°F golpean con 0 MW solar (9h 44m/año apagón + deuda Uri $2.1B) y rompen tuberías viejas.',
+          afterEs:  '🛡️ Solución Activa: Clínica/EMS y 911 operan 48+ hrs en isla LFP (§ 25.513), postes solares Fonroche iluminan a $0/mes y tubería PE4710 (-42.2% sin zanja) elimina rupturas.'
+        },
+        shield: {
+          beforeEn: '🛡️ All 4 Pillars Connected Across Eagle Pass & 9 MRGDC Counties ($0 Tax-Rate Hike • $0 Commercial Banks).',
+          afterEn:  '🛡️ All 4 Pillars Active: +2,421 ac-ft/yr water benchmark • 48+ hr lifelines • -42.2% trenchless PE4710 + fiber • ~$120/mo light bills & $1,149–$1,480/mo Loop 480 starter homes.',
+          beforeEs: '🛡️ Los 4 Pilares Conectados en Eagle Pass y los 9 Condados MRGDC ($0 Alza Predial • $0 Bancos).',
+          afterEs:  '🛡️ Los 4 Pilares Activos: +2,421 ac-ft/año agua • 48+ hrs Clínica/911 • PE4710 sin zanja + fibra • luz a ~$120/mes y casas Loop 480 de $1,149–$1,480/mes.'
         }
       };
 
@@ -12450,6 +12618,8 @@ ${message}`
         const titleEl = document.getElementById('twf-wave-canvas-title');
         const statusEl = document.getElementById('twf-wave-status-pill');
         const flyBtnEl = document.getElementById('twf-crisis-fly-btn');
+        const botCallout = document.getElementById('twf-sim-bottom-callout');
+        const stageBar = document.getElementById('twf-lifecycle-stage-bar');
         const on = (activeCrisisMode === 'shield') || simShieldActive;
 
         if (flyBtnEl) {
@@ -12461,18 +12631,20 @@ ${message}`
           beforeBtn.style.color = !on ? '#FFFFFF' : '#94A3B8';
         }
         if (afterBtn) {
-          afterBtn.textContent = isEs ? '🛡️ Activar Solución Way Forward' : '🛡️ Activate Way Forward Fix';
+          afterBtn.textContent = activeCrisisMode === 'lifecycle'
+            ? (isEs ? '🛡️ Ciclo ON' : '🛡️ Way Forward Loop ON')
+            : (isEs ? '🛡️ Solución ON' : '🛡️ Way Forward Fix ON');
           afterBtn.style.background = on ? 'linear-gradient(135deg, #059669, #10B981)' : 'transparent';
           afterBtn.style.color = on ? '#02130D' : '#A7F3D0';
         }
         if (autoBtn) {
           autoBtn.textContent = simAutoTour
-            ? (isEs ? '⏸ Pausar Tour' : '⏸ Pause Tour')
-            : (isEs ? '▶ Auto-Tour' : '▶ Auto-Tour');
+            ? (isEs ? '⏸ Pausar' : '⏸ Pause')
+            : (isEs ? '▶ Auto-Ciclo' : '▶ Auto-Cycle');
           autoBtn.style.background = simAutoTour ? 'rgba(16, 185, 129, 0.24)' : 'rgba(56, 189, 248, 0.12)';
           autoBtn.style.color = simAutoTour ? '#6EE7B7' : '#7DD3FC';
         }
-        const meta = SCENE_TITLES[activeCrisisMode] || SCENE_TITLES.drought;
+        const meta = SCENE_TITLES[activeCrisisMode] || SCENE_TITLES.lifecycle;
         if (titleEl) {
           titleEl.textContent = on
             ? (isEs ? meta.afterEs : meta.afterEn)
@@ -12481,42 +12653,140 @@ ${message}`
         }
         if (statusEl) {
           statusEl.textContent = on
-            ? (isEs ? 'ESCUDO ACTIVO' : 'FIX ACTIVE')
-            : (isEs ? 'RIESGO ACTUAL' : 'TODAY RISK');
+            ? (isEs ? 'CICLO ACTIVO' : 'LOOP ACTIVE')
+            : (isEs ? 'FUGA ACTUAL' : 'TODAY RISK');
           statusEl.style.background = on ? 'rgba(16, 185, 129, 0.22)' : 'rgba(239, 68, 68, 0.20)';
           statusEl.style.color = on ? '#6EE7B7' : '#FCA5A5';
+        }
+
+        // Show 6-stage tap bar prominently in lifecycle mode (and keep accessible to jump straight into any stage!)
+        if (stageBar) {
+          stageBar.querySelectorAll('[data-lc-stage]').forEach(sb => {
+            const idx = Number(sb.getAttribute('data-lc-stage') || 0);
+            const st = LIFECYCLE_STAGES[idx];
+            const act = (activeCrisisMode === 'lifecycle' && idx === activeLifecycleStage);
+            sb.style.background = act ? '#064E3B' : '#0F172A';
+            sb.style.borderColor = act ? st.clr : '#334155';
+            sb.style.color = act ? '#ECFDF5' : '#CBD5E1';
+          });
+        }
+
+        // Update Native Responsive HTML Bottom Highlight Banner (100% immune to word clipping!)
+        if (botCallout) {
+          if (activeCrisisMode === 'lifecycle') {
+            const st = LIFECYCLE_STAGES[activeLifecycleStage] || LIFECYCLE_STAGES[0];
+            if (on) {
+              botCallout.textContent = isEs ? st.bannerEs : st.bannerEn;
+              botCallout.style.background = 'rgba(6, 78, 59, 0.88)';
+              botCallout.style.borderColor = '#34D399';
+              botCallout.style.color = '#ECFDF5';
+            } else {
+              botCallout.textContent = isEs
+                ? '⚠️ Ciclo Roto Hoy: El agua se filtra en tierra (-29.2%), los recibos suben a ~$278/mes y no hay fondo local autosostenible. Activa el Ciclo arriba.'
+                : '⚠️ Broken Today: 29.2% canal water seeps into mud, home bills hit ~$278/mo, and savings leak out instead of reinvesting. Tap "Way Forward Loop ON" above!';
+              botCallout.style.background = 'rgba(127, 29, 29, 0.88)';
+              botCallout.style.borderColor = '#F87171';
+              botCallout.style.color = '#FEE2E2';
+            }
+          } else {
+            const bm = SCENE_BOTTOM_BANNERS[activeCrisisMode] || SCENE_BOTTOM_BANNERS.drought;
+            botCallout.textContent = on ? (isEs ? bm.afterEs : bm.afterEn) : (isEs ? bm.beforeEs : bm.beforeEn);
+            botCallout.style.background = on ? 'rgba(6, 78, 59, 0.88)' : 'rgba(127, 29, 29, 0.88)';
+            botCallout.style.borderColor = on ? '#34D399' : '#F87171';
+            botCallout.style.color = on ? '#ECFDF5' : '#FEE2E2';
+          }
         }
       }
 
       function renderCrisisScenarioUI(shouldFly) {
         const isEs = (typeof state !== 'undefined' && state.lang === 'es');
-        const effectiveKpiKey = (simShieldActive && activeCrisisMode !== 'shield') ? activeCrisisMode : activeCrisisMode;
-        const d = CRISIS_DATA[effectiveKpiKey] || CRISIS_DATA.drought;
-        const kpis = (simShieldActive && activeCrisisMode !== 'shield')
-          ? (isEs ? CRISIS_DATA.shield.kpisEs : CRISIS_DATA.shield.kpisEn)
-          : (isEs ? d.kpisEs : d.kpisEn);
 
         document.querySelectorAll('[data-crisis-mode]').forEach(b => {
-          const act = b.getAttribute('data-crisis-mode') === activeCrisisMode;
+          const m = b.getAttribute('data-crisis-mode');
+          const act = m === activeCrisisMode;
           b.classList.toggle('twf-crisis-active', act);
-          b.style.borderColor = act ? '#38BDF8' : '#334155';
-          b.style.background = act ? '#0B1E36' : '#0D1526';
+          if (m === 'lifecycle') {
+            b.style.borderColor = act ? '#34D399' : '#334155';
+            b.style.background = act ? 'linear-gradient(135deg, #062825, #0B253C)' : '#0D1526';
+          } else {
+            b.style.borderColor = act ? '#38BDF8' : '#334155';
+            b.style.background = act ? '#0B1E36' : '#0D1526';
+          }
         });
 
-        for (let i = 0; i < 4; i++) {
-          const lEl = document.getElementById('ckpi-' + (i + 1) + '-lbl');
-          const vEl = document.getElementById('ckpi-' + (i + 1) + '-val');
-          const sEl = document.getElementById('ckpi-' + (i + 1) + '-sub');
-          if (lEl) lEl.textContent = kpis[i][0];
-          if (vEl) { vEl.textContent = kpis[i][1]; vEl.style.color = kpis[i][3]; }
-          if (sEl) sEl.textContent = kpis[i][2];
-        }
         const expEl = document.getElementById('twf-crisis-explainer-box');
-        if (expEl) {
-          const showShieldExp = (activeCrisisMode === 'shield') || simShieldActive;
-          expEl.innerHTML = showShieldExp
-            ? (isEs ? CRISIS_DATA.shield.expEs : CRISIS_DATA.shield.expEn)
-            : (isEs ? d.expEs : d.expEn);
+        let flyTarget = CRISIS_DATA.drought.fly;
+
+        if (activeCrisisMode === 'lifecycle') {
+          const st = LIFECYCLE_STAGES[activeLifecycleStage] || LIFECYCLE_STAGES[0];
+          flyTarget = st.fly;
+          const lcKpisEn = [
+            ['①–③ Water & Pipes', '+2,421 ac-ft/yr', '60-mil HDPE + 0%-river RO + PE4710 (-42.2% cost)', '#38BDF8'],
+            ['④ 48h Lifelines & 12CP', '48+ Hrs • 80–100%', 'MCHD/EMS & 911 (§25.513) + ~$120.5K/yr EPISD', '#34D399'],
+            ['⑤ Family Wallet Relief', '~$278 → ~$120/mo', '90d §304.002 ($209) + 9.9 MW ADESR + Loop 480', '#FBBF24'],
+            ['⑥ Self-Sustaining Loop', '81.4–87% Grants', '$0 tax hike • $0 banks • 0–2.5% state loans • 72h', '#6EE7B7']
+          ];
+          const lcKpisEs = [
+            ['①–③ Agua y Tubería', '+2,421 ac-ft/año', 'HDPE 60-mil + RO 0% río + PE4710 (-42.2% costo)', '#38BDF8'],
+            ['④ 48h Clínica/911 y 12CP', '48+ Hrs • 80–100%', 'MCHD/EMS y 911 (§25.513) + ~$120.5K/año EPISD', '#34D399'],
+            ['⑤ Bolsillo Familiar', '~$278 → ~$120/mes', '90d §304.002 ($209) + 9.9 MW ADESR + Loop 480', '#FBBF24'],
+            ['⑥ Ciclo Autosostenible', '81.4–87% Becas', '$0 alza predial • $0 bancos • préstamos 0–2.5%', '#6EE7B7']
+          ];
+          const kpis = isEs ? lcKpisEs : lcKpisEn;
+          for (let i = 0; i < 4; i++) {
+            const lEl = document.getElementById('ckpi-' + (i + 1) + '-lbl');
+            const vEl = document.getElementById('ckpi-' + (i + 1) + '-val');
+            const sEl = document.getElementById('ckpi-' + (i + 1) + '-sub');
+            if (lEl) lEl.textContent = kpis[i][0];
+            if (vEl) { vEl.textContent = kpis[i][1]; vEl.style.color = kpis[i][3]; }
+            if (sEl) sEl.textContent = kpis[i][2];
+          }
+          if (expEl) {
+            expEl.innerHTML = isEs ? st.htmlEs : st.htmlEn;
+          }
+        } else {
+          const d = CRISIS_DATA[activeCrisisMode] || CRISIS_DATA.drought;
+          flyTarget = d.fly;
+          const on = (activeCrisisMode === 'shield') || simShieldActive;
+          const droughtFixedKpisEn = [
+            ['Amistad Buffer (+9-Co)', 'Protected (-Draw)', 'Lower canal & city river pull keeps pool buffered', '#34D399'],
+            ['Falcon Lifeline Relief', 'Buffered (+RO 0%)', 'Off-river brackish RO + lined canals cut releases', '#22D3EE'],
+            ['MCWCID #1 Canal + Mains', '+2,421 ac-ft/yr', '60-mil HDPE stops 29.2% mud loss + PE4710 0 leaks', '#6EE7B7'],
+            ['County Lake + Farms', '4.56M Gal • 0 Acres', '$7,000 refill + 100% farm water rights untouched', '#38BDF8']
+          ];
+          const droughtFixedKpisEs = [
+            ['Colchón Amistad (+9-Co)', 'Protegida (-Extracción)', 'Menor extracción de canal y ciudad cuida el nivel', '#34D399'],
+            ['Alivio Presa Falcón', 'Protegida (+RO 0%)', 'Ósmosis salobre + canales recubiertos bajan presión', '#22D3EE'],
+            ['Canal MCWCID #1 + Red', '+2,421 ac-ft/año', 'HDPE 60-mil frena 29.2% fuga + PE4710 0 rupturas', '#6EE7B7'],
+            ['Lago Condado + Campo', '4.56M Gal • 0 Tierras', 'Recarga $7,000 + 100% derechos agrícolas intactos', '#38BDF8']
+          ];
+          let kpis;
+          if (on && activeCrisisMode === 'drought') {
+            kpis = isEs ? droughtFixedKpisEs : droughtFixedKpisEn;
+          } else if (on && activeCrisisMode !== 'shield') {
+            kpis = isEs ? CRISIS_DATA.shield.kpisEs : CRISIS_DATA.shield.kpisEn;
+          } else {
+            kpis = isEs ? d.kpisEs : d.kpisEn;
+          }
+          for (let i = 0; i < 4; i++) {
+            const lEl = document.getElementById('ckpi-' + (i + 1) + '-lbl');
+            const vEl = document.getElementById('ckpi-' + (i + 1) + '-val');
+            const sEl = document.getElementById('ckpi-' + (i + 1) + '-sub');
+            if (lEl) lEl.textContent = kpis[i][0];
+            if (vEl) { vEl.textContent = kpis[i][1]; vEl.style.color = kpis[i][3]; }
+            if (sEl) sEl.textContent = kpis[i][2];
+          }
+          if (expEl) {
+            if (on && activeCrisisMode === 'drought') {
+              expEl.innerHTML = isEs
+                ? '<strong>¿Por Qué Mejoran Falcón y Amistad con la Coalición de 9 Condados?</strong> Ningún municipio controla la lluvia, pero cuando Eagle Pass, MCWCID #1 y los 9 condados MRGDC frenan 29.2% de fuga en canales (+2,421 ac-ft/año = ~789M gal/año tan solo en Maverick), sombrean canales, sellan tuberías urbanas con PE4710 y abastecen colonias con pozos salobres RO (0% extracción del Río Bravo), necesitamos sacar mucha menos agua de Amistad y Falcón para entregar la misma agua al campo y a las familias.'
+                : '<strong>Why Falcon &amp; Amistad Stabilize Under Our 9-County Loop:</strong> No single town controls upstream rain—but when Eagle Pass, MCWCID #1, and all 9 MRGDC counties stop 29.2% dirt-canal seepage (+2,421 ac-ft/yr = ~789M gal/yr in Maverick alone), shade canals, replace leaking mains with fused PE4710, and serve colonias from off-river brackish Solar RO wells (0% Rio Grande draw), we cut daily river diversion pressure so Falcon &amp; Amistad hold vital drought buffer instead of dropping toward dead pool.';
+            } else if (on) {
+              expEl.innerHTML = isEs ? CRISIS_DATA.shield.expEs : CRISIS_DATA.shield.expEn;
+            } else {
+              expEl.innerHTML = isEs ? d.expEs : d.expEn;
+            }
+          }
         }
 
         syncSimToggleButtons();
@@ -12528,11 +12798,11 @@ ${message}`
           setNeonHoloMode(false);
           if (typeof orbitalAutoSpin !== 'undefined') orbitalAutoSpin = false;
           glMap.flyTo({
-            center: d.fly.center,
-            zoom: d.fly.zoom,
-            pitch: d.fly.pitch,
-            bearing: d.fly.bearing,
-            duration: 1550,
+            center: flyTarget.center,
+            zoom: flyTarget.zoom,
+            pitch: flyTarget.pitch,
+            bearing: flyTarget.bearing,
+            duration: 1450,
             essential: true
           });
         }
@@ -12553,15 +12823,24 @@ ${message}`
       document.querySelectorAll('[data-crisis-mode]').forEach(btn => {
         btn.addEventListener('click', () => {
           stopSimAutoTour();
-          const m = btn.getAttribute('data-crisis-mode') || 'drought';
+          const m = btn.getAttribute('data-crisis-mode') || 'lifecycle';
           activeCrisisMode = m;
-          if (m === 'shield') {
+          if (m === 'shield' || m === 'lifecycle') {
             simShieldActive = true;
           } else {
             lastProblemMode = m;
             simShieldActive = false;
           }
-          // Keep user's scroll focused right on the live cutaway animation
+          renderCrisisScenarioUI(false);
+        });
+      });
+
+      document.querySelectorAll('[data-lc-stage]').forEach(sb => {
+        sb.addEventListener('click', () => {
+          stopSimAutoTour();
+          activeCrisisMode = 'lifecycle';
+          simShieldActive = true;
+          activeLifecycleStage = Number(sb.getAttribute('data-lc-stage') || 0);
           renderCrisisScenarioUI(false);
         });
       });
@@ -12593,26 +12872,29 @@ ${message}`
             return;
           }
           simAutoTour = true;
-          const seq = [
-            { mode: 'drought', shield: false },
-            { mode: 'drought', shield: true },
-            { mode: 'peak4cp', shield: false },
-            { mode: 'peak4cp', shield: true },
-            { mode: 'freeze',  shield: false },
-            { mode: 'freeze',  shield: true },
-            { mode: 'shield',  shield: true }
-          ];
           simTourStep = 0;
           const applyStep = () => {
-            const st = seq[simTourStep % seq.length];
-            activeCrisisMode = st.mode;
-            if (st.mode !== 'shield') lastProblemMode = st.mode;
-            simShieldActive = st.shield;
+            if (activeCrisisMode === 'lifecycle') {
+              simShieldActive = true;
+              activeLifecycleStage = simTourStep % 6;
+            } else {
+              const seq = [
+                { mode: 'drought', shield: false },
+                { mode: 'drought', shield: true },
+                { mode: 'peak4cp', shield: false },
+                { mode: 'peak4cp', shield: true },
+                { mode: 'freeze',  shield: false },
+                { mode: 'freeze',  shield: true }
+              ];
+              const st = seq[simTourStep % seq.length];
+              activeCrisisMode = st.mode;
+              simShieldActive = st.shield;
+            }
             renderCrisisScenarioUI(false);
             simTourStep++;
           };
           applyStep();
-          simTourTimer = setInterval(applyStep, 3400);
+          simTourTimer = setInterval(applyStep, 2900);
           syncSimToggleButtons();
         });
       }
@@ -12665,15 +12947,30 @@ ${message}`
       setTimeout(() => renderCrisisScenarioUI(false), 30);
 
       // -----------------------------------------------------------------------
-      // 60FPS RETINA LIVING EAGLE PASS CUTAWAY ENGINE (ZERO CLIPPING ON MOBILE)
+      // 60FPS RETINA CLOSED-LOOP LIFE CYCLE & EAGLE PASS CUTAWAY CANVAS
+      // (Uses system-ui sans-serif + dynamic per-frame DPR sync = ZERO CLIPPING!)
       // -----------------------------------------------------------------------
       const waveCanvas = document.getElementById('twf-crisis-wave-canvas');
       if (waveCanvas) {
         const ctx = waveCanvas.getContext('2d');
         let phase = 0;
 
-        waveCanvas.addEventListener('click', () => {
+        waveCanvas.addEventListener('click', (ev) => {
           stopSimAutoTour();
+          const rect = waveCanvas.getBoundingClientRect();
+          const cx = ev.clientX - rect.left;
+          const cy = ev.clientY - rect.top;
+          if (activeCrisisMode === 'lifecycle' && lcNodeHitboxes.length) {
+            for (let i = 0; i < lcNodeHitboxes.length; i++) {
+              const b = lcNodeHitboxes[i];
+              if (cx >= b.x && cx <= b.x + b.w && cy >= b.y && cy <= b.y + b.h) {
+                activeLifecycleStage = b.idx;
+                simShieldActive = true;
+                renderCrisisScenarioUI(false);
+                return;
+              }
+            }
+          }
           if (activeCrisisMode === 'shield') {
             activeCrisisMode = lastProblemMode || 'drought';
             simShieldActive = false;
@@ -12683,18 +12980,21 @@ ${message}`
           renderCrisisScenarioUI(false);
         });
 
-        function resizeWaveCanvas() {
+        function syncCanvasDpr() {
           const rect = waveCanvas.parentElement.getBoundingClientRect();
           const dpr = Math.min(2.5, window.devicePixelRatio || 1);
-          waveCanvas.width = Math.max(280, Math.floor(rect.width * dpr));
-          waveCanvas.height = Math.max(220, Math.floor(rect.height * dpr));
+          const targetW = Math.max(260, Math.round(rect.width * dpr));
+          const targetH = Math.max(210, Math.round(rect.height * dpr));
+          if (waveCanvas.width !== targetW || waveCanvas.height !== targetH) {
+            waveCanvas.width = targetW;
+            waveCanvas.height = targetH;
+          }
           ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          return { W: Math.max(260, rect.width), H: Math.max(210, rect.height) };
         }
-        window.addEventListener('resize', resizeWaveCanvas, { passive: true });
-        setTimeout(resizeWaveCanvas, 50);
 
         function rr(x, y, w, h, r) {
-          const rad = Math.min(r, w * 0.5, h * 0.5);
+          const rad = Math.max(0, Math.min(r, w * 0.5, h * 0.5));
           ctx.beginPath();
           ctx.moveTo(x + rad, y);
           ctx.arcTo(x + w, y, x + w, y + h, rad);
@@ -12705,194 +13005,328 @@ ${message}`
         }
 
         function lerp(a, b, t) { return a + (b - a) * t; }
+        const UI_FONT = 'system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
 
-        // Clamped responsive badge helper: guarantees ZERO horizontal text clipping on 340px phones!
-        function drawBadge(W, cx, y, text, bg, border, fg, basePx) {
-          const fs = Math.max(8.2, Math.min(basePx || 10.5, W * 0.025));
-          ctx.font = '800 ' + fs.toFixed(1) + 'px "JetBrains Mono", monospace';
-          const tw = ctx.measureText(text).width;
-          const padX = Math.max(5, Math.min(9, W * 0.016));
-          const bw = Math.min(W - 10, tw + padX * 2);
-          const bh = fs + 8;
-          const bx = Math.max(5, Math.min(W - bw - 5, cx - bw * 0.5));
-          rr(bx, y, bw, bh, 6);
+        // =====================================================================
+        // MAIN VIEW: 6-STAGE SELF-SUSTAINING CLOSED-LOOP LIFE CYCLE ENGINE
+        // =====================================================================
+        function drawLifecycleScene(W, H, m, isEs) {
+          const narrow = W < 430;
+          const bg = ctx.createRadialGradient(W * 0.5, H * 0.5, 8, W * 0.5, H * 0.5, W * 0.72);
+          bg.addColorStop(0, m > 0.5 ? '#072C2B' : '#261017');
+          bg.addColorStop(1, '#040B16');
           ctx.fillStyle = bg;
-          ctx.fill();
-          if (border) {
-            ctx.strokeStyle = border;
-            ctx.lineWidth = 1.1;
-            ctx.stroke();
+          ctx.fillRect(0, 0, W, H);
+
+          // 6 nodes arranged in a clean clockwise stadium loop:
+          // Top row:    [0: Top-Left]   -> [1: Top-Mid]   -> [2: Top-Right]
+          // Bottom row: [5: Bot-Left]   <- [4: Bot-Mid]   <- [3: Bot-Right]
+          const padX = narrow ? 6 : 12;
+          const nw = Math.min(138, Math.floor((W - padX * 2 - (narrow ? 14 : 26)) / 3));
+          const nh = narrow ? 52 : 56;
+          const colX = [
+            padX + nw * 0.5,
+            W * 0.5,
+            W - padX - nw * 0.5
+          ];
+          const topY = nh * 0.5 + (narrow ? 12 : 15);
+          const botY = H - nh * 0.5 - (narrow ? 12 : 15);
+
+          const pts = [
+            { x: colX[0], y: topY }, // Stage 1
+            { x: colX[1], y: topY }, // Stage 2
+            { x: colX[2], y: topY }, // Stage 3
+            { x: colX[2], y: botY }, // Stage 4
+            { x: colX[1], y: botY }, // Stage 5
+            { x: colX[0], y: botY }  // Stage 6
+          ];
+
+          // Closed-loop track segments (0->1->2->3->4->5->0)
+          ctx.save();
+          if (m < 0.5) {
+            ctx.strokeStyle = 'rgba(248, 113, 113, 0.55)';
+            ctx.setLineDash([5, 5]);
+            ctx.lineWidth = 2.5;
+          } else {
+            ctx.strokeStyle = 'rgba(52, 211, 153, 0.52)';
+            ctx.lineWidth = 3.5;
           }
-          ctx.fillStyle = fg;
+          ctx.beginPath();
+          pts.forEach((p, idx) => {
+            if (idx === 0) ctx.moveTo(p.x, p.y);
+            else ctx.lineTo(p.x, p.y);
+          });
+          ctx.closePath();
+          ctx.stroke();
+          ctx.restore();
+
+          // Flowing water (cyan) & solar/savings (gold/emerald) particles orbiting 1->2->3->4->5->6->1!
+          if (m >= 0.25) {
+            ctx.save();
+            ctx.globalAlpha = m;
+            const totalSegs = 6;
+            for (let p = 0; p < 18; p++) {
+              const u = ((phase * 0.28 + p / 18) % 1) * totalSegs;
+              const segIdx = Math.floor(u) % 6;
+              const segT = u - Math.floor(u);
+              const A = pts[segIdx];
+              const B = pts[(segIdx + 1) % 6];
+              const px = lerp(A.x, B.x, segT);
+              const py = lerp(A.y, B.y, segT);
+              const clr = segIdx < 2 ? '#38BDF8' : (segIdx < 4 ? '#FDE047' : '#34D399');
+              ctx.fillStyle = clr;
+              ctx.beginPath();
+              ctx.arc(px, py, narrow ? 3.2 : 3.8, 0, Math.PI * 2);
+              ctx.fill();
+            }
+            ctx.restore();
+          } else {
+            // Broken loop leakage drops when Today (No Fix) is selected
+            ctx.fillStyle = '#F87171';
+            for (let d = 0; d < 8; d++) {
+              const t = ((phase * 0.8 + d * 0.25) % 1);
+              const lx = lerp(colX[0], colX[2], (d + 0.5) / 8);
+              const ly = H * 0.5 + t * (H * 0.42);
+              ctx.beginPath(); ctx.arc(lx, ly, 2.4 * (1 - t * 0.4), 0, Math.PI * 2); ctx.fill();
+            }
+          }
+
+          // Directional arrowheads between stages
+          pts.forEach((A, idx) => {
+            const B = pts[(idx + 1) % 6];
+            const mx = (A.x + B.x) * 0.5;
+            const my = (A.y + B.y) * 0.5;
+            const ang = Math.atan2(B.y - A.y, B.x - A.x);
+            ctx.save();
+            ctx.translate(mx, my);
+            ctx.rotate(ang);
+            ctx.fillStyle = m > 0.5 ? '#6EE7B7' : '#FCA5A5';
+            ctx.beginPath();
+            ctx.moveTo(5, 0); ctx.lineTo(-4, -4); ctx.lineTo(-4, 4);
+            ctx.closePath();
+            ctx.fill();
+            ctx.restore();
+          });
+
+          // Center Self-Sustaining Core Medallion
+          const coreW = Math.min(W - (narrow ? 96 : 140), 220);
+          const coreH = narrow ? 42 : 46;
+          const coreX = W * 0.5 - coreW * 0.5;
+          const coreY = H * 0.5 - coreH * 0.5;
+          rr(coreX, coreY, coreW, coreH, 22);
+          ctx.fillStyle = m > 0.5 ? 'rgba(6, 78, 59, 0.95)' : 'rgba(127, 29, 29, 0.92)';
+          ctx.fill();
+          ctx.strokeStyle = m > 0.5 ? '#34D399' : '#F87171';
+          ctx.lineWidth = 1.8;
+          ctx.stroke();
+
           ctx.textAlign = 'center';
-          ctx.textBaseline = 'middle';
-          ctx.fillText(text, bx + bw * 0.5, y + bh * 0.5 + 0.5, bw - 6);
+          ctx.font = '800 ' + (narrow ? '9.5px' : '11px') + ' ' + UI_FONT;
+          ctx.fillStyle = '#F8FAFC';
+          ctx.fillText(
+            m > 0.5
+              ? (isEs ? 'CICLO 100% AUTOSOSTENIBLE' : '100% SELF-SUSTAINING LOOP')
+              : (isEs ? 'CICLO ROTO (FUGA DE AGUA Y $)' : 'BROKEN LOOP (LEAKING WATER & $)'),
+            W * 0.5, coreY + (narrow ? 16 : 18)
+          );
+          ctx.font = '700 ' + (narrow ? '8.5px' : '9.5px') + ' ' + UI_FONT;
+          ctx.fillStyle = m > 0.5 ? '#6EE7B7' : '#FECACA';
+          ctx.fillText(
+            m > 0.5
+              ? (isEs ? '$0 Alza Predial • $0 Bancos • 9 Condados' : '$0 Tax Hike • $0 Banks • 9-Co Scale')
+              : (isEs ? '-29.2% Canal • ~$278/mes Luz' : '-29.2% Canal • ~$278/mo Light'),
+            W * 0.5, coreY + (narrow ? 31 : 34)
+          );
+
+          // Draw the 6 Tappable Stage Cards
+          lcNodeHitboxes = [];
+          pts.forEach((p, idx) => {
+            const st = LIFECYCLE_STAGES[idx];
+            const bx = p.x - nw * 0.5;
+            const by = p.y - nh * 0.5;
+            const isSel = (idx === activeLifecycleStage);
+            lcNodeHitboxes.push({ idx, x: bx, y: by, w: nw, h: nh });
+
+            if (isSel && m > 0.5) {
+              const glowR = 4 + Math.sin(phase * 3.2) * 2;
+              rr(bx - glowR * 0.5, by - glowR * 0.5, nw + glowR, nh + glowR, 11);
+              ctx.strokeStyle = 'rgba(250, 204, 21, 0.72)';
+              ctx.lineWidth = 2;
+              ctx.stroke();
+            }
+
+            rr(bx, by, nw, nh, 9);
+            ctx.fillStyle = isSel ? 'rgba(6, 78, 59, 0.96)' : 'rgba(15, 23, 42, 0.94)';
+            ctx.fill();
+            ctx.strokeStyle = m > 0.5 ? (isSel ? '#FACC15' : st.clr) : '#64748B';
+            ctx.lineWidth = isSel ? 2.0 : 1.4;
+            ctx.stroke();
+
+            ctx.font = '800 ' + (narrow ? '8.5px' : '9.8px') + ' ' + UI_FONT;
+            ctx.fillStyle = m > 0.5 ? st.clr : '#FCA5A5';
+            ctx.fillText(isEs ? st.shortEs : st.shortEn, p.x, by + (narrow ? 19 : 21));
+
+            ctx.font = '700 ' + (narrow ? '8.2px' : '9.2px') + ' ' + UI_FONT;
+            ctx.fillStyle = '#F8FAFC';
+            ctx.fillText(isEs ? st.subEs : st.subEn, p.x, by + (narrow ? 36 : 39));
+          });
           ctx.textAlign = 'left';
-          ctx.textBaseline = 'alphabetic';
-          return { bx, bw, bh };
         }
 
         // =====================================================================
         // SCENE 1: AMISTAD & FALCON DAM CLIFF -> CANAL SEEPAGE vs 60-MIL HDPE
+        //          (Now animates Amistad & Falcon into Protected Teal + Green
+        //           "+BUFFER (-DRAW)" relief when Way Forward Fix activates!)
         // =====================================================================
         function drawDroughtScene(W, H, m, isEs) {
           const narrow = W < 440;
-          // Sky & warm Chihuahuan horizon
-          const sky = ctx.createLinearGradient(0, 0, 0, H * 0.46);
-          sky.addColorStop(0, m > 0.5 ? '#07223B' : '#1E1324');
-          sky.addColorStop(1, m > 0.5 ? '#0D3656' : '#3B1F2B');
+          const sky = ctx.createLinearGradient(0, 0, 0, H * 0.45);
+          sky.addColorStop(0, m > 0.5 ? '#062038' : '#1E1324');
+          sky.addColorStop(1, m > 0.5 ? '#0C3554' : '#3B1F2B');
           ctx.fillStyle = sky;
-          ctx.fillRect(0, 0, W, H * 0.46);
+          ctx.fillRect(0, 0, W, H * 0.45);
 
-          // Ground earth cutaway strata
-          const soil = ctx.createLinearGradient(0, H * 0.44, 0, H);
+          const soil = ctx.createLinearGradient(0, H * 0.45, 0, H);
           soil.addColorStop(0, '#3D291A');
-          soil.addColorStop(0.45, '#291B11');
-          soil.addColorStop(1, '#170F0A');
+          soil.addColorStop(0.5, '#261910');
+          soil.addColorStop(1, '#140D08');
           ctx.fillStyle = soil;
-          ctx.fillRect(0, H * 0.44, W, H * 0.56);
+          ctx.fillRect(0, H * 0.45, W, H * 0.55);
 
-          // Pulsing Border Sun (3,107 hrs/yr sunshine, 0% rain)
-          const sunX = W * 0.53, sunY = H * 0.14, sunR = Math.max(11, Math.min(17, W * 0.032));
-          const pulseR = sunR + 4 + Math.sin(phase * 2.2) * 2.5;
-          const sunGlow = ctx.createRadialGradient(sunX, sunY, 2, sunX, sunY, pulseR * 2.1);
+          // Sun
+          const sunX = W * 0.54, sunY = H * 0.13, sunR = Math.max(10, Math.min(15, W * 0.03));
+          const sunGlow = ctx.createRadialGradient(sunX, sunY, 2, sunX, sunY, sunR * 2.4);
           sunGlow.addColorStop(0, 'rgba(253, 224, 71, 0.95)');
-          sunGlow.addColorStop(0.45, 'rgba(251, 146, 60, 0.38)');
+          sunGlow.addColorStop(0.5, 'rgba(251, 146, 60, 0.32)');
           sunGlow.addColorStop(1, 'rgba(251, 146, 60, 0)');
           ctx.fillStyle = sunGlow;
-          ctx.beginPath(); ctx.arc(sunX, sunY, pulseR * 2.1, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.arc(sunX, sunY, sunR * 2.4, 0, Math.PI * 2); ctx.fill();
           ctx.fillStyle = '#FDE047';
           ctx.beginPath(); ctx.arc(sunX, sunY, sunR * 0.72, 0, Math.PI * 2); ctx.fill();
 
-          // LEFT ZONE (4%..34% W): Twin Amistad (55.0%) & Falcon (24.9%) Dam Basins
-          const dTop = H * 0.24, dBot = H * 0.77, dH = dBot - dTop;
-          const colW = Math.max(34, W * 0.125);
-          const amX = W * 0.045;
-          const faX = amX + colW + Math.max(8, W * 0.025);
+          // LEFT ZONE: Amistad & Falcon Reservoir Columns (with live Protected Buffer lift when m > 0!)
+          const dTop = H * 0.19, dBot = H * 0.80, dH = dBot - dTop;
+          const colW = Math.max(36, W * 0.13);
+          const amX = W * 0.04;
+          const faX = amX + colW + Math.max(7, W * 0.022);
 
-          const dams = [
-            { x: amX, name: 'AMISTAD', pct: 0.550, clr: '#FB923C', drop: '-45.5ft', pctTxt: '55.0%' },
-            { x: faX, name: 'FALCON',  pct: 0.249, clr: '#EF4444', drop: '-38ft',   pctTxt: '24.9%' }
-          ];
-
-          // 71.6% TX Statewide Lake Avg reference line across both dams
           const txAvgY = dBot - 0.716 * dH;
           ctx.save();
-          ctx.strokeStyle = 'rgba(56, 189, 248, 0.75)';
+          ctx.strokeStyle = 'rgba(56, 189, 248, 0.72)';
           ctx.setLineDash([3, 3]);
-          ctx.lineWidth = 1.2;
-          ctx.beginPath(); ctx.moveTo(amX - 3, txAvgY); ctx.lineTo(faX + colW + 3, txAvgY); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(amX - 2, txAvgY); ctx.lineTo(faX + colW + 2, txAvgY); ctx.stroke();
           ctx.restore();
-          ctx.font = '700 ' + (narrow ? '8px' : '9px') + ' "JetBrains Mono", monospace';
+          ctx.font = '700 ' + (narrow ? '8px' : '9px') + ' ' + UI_FONT;
           ctx.fillStyle = '#7DD3FC';
-          ctx.fillText(isEs ? '71.6% Prom TX' : '71.6% TX Avg', amX, txAvgY - 4);
+          ctx.fillText(isEs ? '71.6% TX' : '71.6% TX Avg', amX, txAvgY - 4);
+
+          const dams = [
+            { x: amX, name: 'AMISTAD', basePct: 0.550, bufGain: 0.11, badClr: '#FB923C', badBot: '#7C2D12', dropTxt: '-45.5ft' },
+            { x: faX, name: 'FALCON',  basePct: 0.249, bufGain: 0.15, badClr: '#EF4444', badBot: '#7F1D1D', dropTxt: '-38ft' }
+          ];
 
           dams.forEach((dm, idx) => {
             rr(dm.x, dTop, colW, dH, 6);
-            ctx.fillStyle = 'rgba(15, 23, 42, 0.85)';
+            ctx.fillStyle = 'rgba(15, 23, 42, 0.86)';
             ctx.fill();
-            ctx.strokeStyle = 'rgba(148, 163, 184, 0.45)';
-            ctx.lineWidth = 1.3;
+            ctx.strokeStyle = m > 0.45 ? '#34D399' : 'rgba(148, 163, 184, 0.45)';
+            ctx.lineWidth = m > 0.45 ? 1.6 : 1.2;
             ctx.stroke();
 
-            // Rippling reservoir water level
-            const lvlH = Math.max(10, dm.pct * dH + Math.sin(phase * 2.4 + idx * 1.4) * 2.0);
-            const wy = dBot - lvlH;
+            const baseH = dm.basePct * dH;
+            const bonusH = dm.bufGain * dH * m;
+            const ripple = Math.sin(phase * 2.3 + idx * 1.4) * 1.8;
+            const totalH = Math.max(12, baseH + bonusH + ripple);
+            const wy = dBot - totalH;
+
+            // Base water column shifts from critical red/orange to healthy deep blue/teal as m -> 1!
             const wGrad = ctx.createLinearGradient(0, wy, 0, dBot);
-            wGrad.addColorStop(0, dm.clr);
-            wGrad.addColorStop(1, idx === 0 ? '#0369A1' : '#7F1D1D');
-            rr(dm.x + 2, wy, colW - 4, lvlH - 2, 4);
+            if (m > 0.45) {
+              wGrad.addColorStop(0, '#22D3EE');
+              wGrad.addColorStop(1, '#0369A1');
+            } else {
+              wGrad.addColorStop(0, dm.badClr);
+              wGrad.addColorStop(1, dm.badBot);
+            }
+            rr(dm.x + 2, wy, colW - 4, totalH - 2, 4);
             ctx.fillStyle = wGrad;
             ctx.fill();
 
-            // 1,047 ft near-dry warning line
-            const dryY = dBot - 0.19 * dH;
+            // Glowing emerald "+SAVED BUFFER (-DRAW)" top conservation cap when Way Forward Fix is ON!
+            if (m > 0.08) {
+              const capH = Math.max(5, bonusH);
+              rr(dm.x + 2, wy, colW - 4, capH, 3);
+              ctx.fillStyle = 'rgba(16, 185, 129, 0.88)';
+              ctx.fill();
+            }
+
+            // Baseline reference tick
+            const baseY = dBot - baseH;
             ctx.save();
-            ctx.strokeStyle = 'rgba(248, 113, 113, 0.85)';
+            ctx.strokeStyle = m > 0.45 ? 'rgba(255,255,255,0.65)' : 'rgba(248, 113, 113, 0.85)';
             ctx.setLineDash([2, 2]);
-            ctx.beginPath(); ctx.moveTo(dm.x + 2, dryY); ctx.lineTo(dm.x + colW - 2, dryY); ctx.stroke();
+            ctx.beginPath(); ctx.moveTo(dm.x + 2, m > 0.45 ? baseY : (dBot - 0.17 * dH)); ctx.lineTo(dm.x + colW - 2, m > 0.45 ? baseY : (dBot - 0.17 * dH)); ctx.stroke();
             ctx.restore();
 
             ctx.textAlign = 'center';
-            ctx.font = '800 ' + (narrow ? '8.2px' : '9.5px') + ' "JetBrains Mono", monospace';
-            ctx.fillStyle = '#F8FAFC';
-            ctx.fillText(dm.pctTxt, dm.x + colW * 0.5, wy - 4);
-            ctx.fillStyle = '#FCA5A5';
-            ctx.font = '700 ' + (narrow ? '7.8px' : '8.8px') + ' "JetBrains Mono", monospace';
-            ctx.fillText(dm.drop, dm.x + colW * 0.5, wy + 11);
+            ctx.font = '800 ' + (narrow ? '8px' : '9px') + ' ' + UI_FONT;
+            ctx.fillStyle = m > 0.45 ? '#6EE7B7' : '#F8FAFC';
+            const topLbl = m > 0.45
+              ? (isEs ? '+COLCHÓN' : '+BUFFER')
+              : (idx === 0 ? '55.0%' : '24.9%');
+            ctx.fillText(topLbl, dm.x + colW * 0.5, wy - 4);
+
+            ctx.font = '700 ' + (narrow ? '7.5px' : '8.5px') + ' ' + UI_FONT;
+            ctx.fillStyle = m > 0.45 ? '#E0F2FE' : '#FECACA';
+            ctx.fillText(m > 0.45 ? (isEs ? '-Extrac.' : '-Draw') : dm.dropTxt, dm.x + colW * 0.5, wy + 12);
+
             ctx.fillStyle = '#CBD5E1';
-            ctx.fillText(dm.name, dm.x + colW * 0.5, dBot + 12);
+            ctx.font = '800 ' + (narrow ? '7.8px' : '8.8px') + ' ' + UI_FONT;
+            ctx.fillText(dm.name, dm.x + colW * 0.5, dBot + 13);
             ctx.textAlign = 'left';
           });
 
-          // CENTER ZONE (37%..72% W): Trapezoidal MCWCID #1 Canal Cutaway
-          const cL = faX + colW + Math.max(10, W * 0.03);
-          const cR = W * 0.72;
-          const cW = Math.max(76, cR - cL);
-          const bankY = H * 0.44;
-          const bedY  = H * 0.65;
+          // CENTER ZONE: Trapezoidal MCWCID #1 Canal Cutaway
+          const cL = faX + colW + Math.max(9, W * 0.025);
+          const cR = W * 0.71;
+          const cW = Math.max(70, cR - cL);
+          const bankY = H * 0.45;
+          const bedY  = H * 0.69;
           const inL   = cL + cW * 0.13;
           const inR   = cR - cW * 0.13;
 
-          // Feed pipe from Dam into Canal
           ctx.strokeStyle = '#38BDF8';
-          ctx.lineWidth = 3;
+          ctx.lineWidth = 2.6;
           ctx.beginPath();
-          ctx.moveTo(faX + colW, dBot - 16);
-          ctx.lineTo(cL + 4, bankY + 14);
+          ctx.moveTo(faX + colW, dBot - 18);
+          ctx.lineTo(cL + 3, bankY + 14);
           ctx.stroke();
 
-          // Earthen canal cavity
           ctx.beginPath();
           ctx.moveTo(cL, bankY);
           ctx.lineTo(inL, bedY);
           ctx.lineTo(inR, bedY);
           ctx.lineTo(cR, bankY);
           ctx.closePath();
-          ctx.fillStyle = '#1E140C';
+          ctx.fillStyle = '#1C120B';
           ctx.fill();
 
-          // Unshielded mud cracks & downward seepage droplets (fades out as m -> 1)
+          // Unshielded downward mud seepage droplets
           if (m < 0.96) {
-            const leakAlpha = 1 - m;
             ctx.save();
-            ctx.globalAlpha = leakAlpha;
-            ctx.strokeStyle = '#78350F';
-            ctx.lineWidth = 1.4;
-            for (let k = 0; k < 4; k++) {
-              const kx = lerp(inL + 8, inR - 8, (k + 0.5) / 4);
-              ctx.beginPath();
-              ctx.moveTo(kx, bedY);
-              ctx.lineTo(kx - 4, bedY + 11);
-              ctx.lineTo(kx + 3, bedY + 23);
-              ctx.stroke();
-            }
-            // Animated downward seepage droplets into dirt!
+            ctx.globalAlpha = 1 - m;
             for (let d = 0; d < 14; d++) {
               const prog = ((phase * 0.55 + d * 0.23) % 1);
-              const dx = lerp(inL + 5, inR - 5, ((d * 37) % 100) / 100);
-              const dy = bedY + 3 + prog * (H * 0.27);
+              const dx = lerp(inL + 4, inR - 4, ((d * 37) % 100) / 100);
+              const dy = bedY + 3 + prog * (H * 0.25);
               ctx.fillStyle = d % 2 === 0 ? '#38BDF8' : '#FBBF24';
-              ctx.beginPath();
-              ctx.arc(dx, dy, 2.3 * (1 - prog * 0.4), 0, Math.PI * 2);
-              ctx.fill();
-            }
-            // Rising evaporation heat wisps
-            ctx.strokeStyle = 'rgba(251, 146, 60, 0.55)';
-            ctx.lineWidth = 1.3;
-            for (let v = 0; v < 4; v++) {
-              const vx = lerp(cL + 14, cR - 14, (v + 0.5) / 4);
-              const vy = bankY - 4 - ((phase * 14 + v * 9) % 24);
-              ctx.beginPath();
-              ctx.moveTo(vx, vy + 10);
-              ctx.quadraticCurveTo(vx + 4, vy + 5, vx - 2, vy);
-              ctx.stroke();
+              ctx.beginPath(); ctx.arc(dx, dy, 2.2 * (1 - prog * 0.4), 0, Math.PI * 2); ctx.fill();
             }
             ctx.restore();
           }
 
-          // Water volume inside canal (rises from shallow muddy blue to deep pure cyan as HDPE liner unrolls!)
-          const waterDepth = lerp(0.42, 0.80, m);
+          // Canal water volume
+          const waterDepth = lerp(0.40, 0.80, m);
           const wSurfY = bedY - (bedY - bankY) * waterDepth;
           const wLeftX = lerp(inL, cL, waterDepth);
           const wRightX = lerp(inR, cR, waterDepth);
@@ -12902,20 +13336,18 @@ ${message}`
           ctx.lineTo(inR, bedY);
           ctx.lineTo(wRightX, wSurfY);
           ctx.closePath();
-          const cwGrad = ctx.createLinearGradient(0, wSurfY, 0, bedY);
-          cwGrad.addColorStop(0, m > 0.5 ? '#22D3EE' : '#0284C7');
-          cwGrad.addColorStop(1, m > 0.5 ? '#0284C7' : '#334155');
-          ctx.fillStyle = cwGrad;
+          ctx.fillStyle = m > 0.5 ? '#06B6D4' : '#0369A1';
           ctx.fill();
 
-          // 60-Mil Solmax HDPE Geomembrane Liner unrolling across canal walls & bed!
+          // 60-Mil HDPE Liner + Elevated Canal Solar Shade Canopy + Green Return Buffer Arc to Falcon/Amistad!
           if (m > 0.02) {
             ctx.save();
             ctx.beginPath();
-            ctx.rect(cL - 3, bankY - 4, (cW + 6) * m, bedY - bankY + 12);
+            ctx.rect(cL - 3, bankY - 22, (cW + 6) * m, bedY - bankY + 32);
             ctx.clip();
+
             ctx.strokeStyle = '#10B981';
-            ctx.lineWidth = 4.2;
+            ctx.lineWidth = 4;
             ctx.beginPath();
             ctx.moveTo(cL - 2, bankY);
             ctx.lineTo(inL, bedY + 1);
@@ -12923,29 +13355,41 @@ ${message}`
             ctx.lineTo(cR + 2, bankY);
             ctx.stroke();
 
-            // Elevated Solar Canal Shade Canopy above canal
-            const canY = bankY - 16;
+            const canY = bankY - 15;
             ctx.strokeStyle = '#94A3B8';
-            ctx.lineWidth = 2;
+            ctx.lineWidth = 1.8;
             ctx.beginPath();
-            ctx.moveTo(cL + 10, bankY); ctx.lineTo(cL + 10, canY + 3);
-            ctx.moveTo(cR - 10, bankY); ctx.lineTo(cR - 10, canY - 2);
+            ctx.moveTo(cL + 8, bankY); ctx.lineTo(cL + 8, canY + 3);
+            ctx.moveTo(cR - 8, bankY); ctx.lineTo(cR - 8, canY - 2);
             ctx.stroke();
 
             ctx.strokeStyle = '#38BDF8';
-            ctx.lineWidth = 4;
+            ctx.lineWidth = 3.8;
             ctx.beginPath();
-            ctx.moveTo(cL + 4, canY + 4);
-            ctx.lineTo(cR - 4, canY - 3);
+            ctx.moveTo(cL + 3, canY + 4);
+            ctx.lineTo(cR - 3, canY - 3);
+            ctx.stroke();
+            ctx.restore();
+
+            // Animated green "-River Draw" conservation feedback arc back to Falcon & Amistad!
+            ctx.save();
+            ctx.globalAlpha = m;
+            ctx.strokeStyle = '#34D399';
+            ctx.setLineDash([4, 3]);
+            ctx.lineWidth = 1.8;
+            ctx.beginPath();
+            ctx.moveTo((cL + cR) * 0.5, bankY - 18);
+            ctx.quadraticCurveTo((faX + cL) * 0.5, H * 0.14, faX + colW * 0.5, dTop + 8);
             ctx.stroke();
             ctx.restore();
           }
 
-          // Animated horizontal flow chevrons inside canal water
+          // Flow chevrons
           const flowSpeed = lerp(0.5, 1.8, m);
-          ctx.fillStyle = 'rgba(240, 249, 255, 0.88)';
-          for (let f = 0; f < 4; f++) {
-            const fx = wLeftX + 8 + (((phase * 22 * flowSpeed) + f * 32) % Math.max(24, wRightX - wLeftX - 16));
+          ctx.fillStyle = '#F0F9FF';
+          for (let f = 0; f < 3; f++) {
+            const span = Math.max(20, wRightX - wLeftX - 14);
+            const fx = wLeftX + 6 + (((phase * 22 * flowSpeed) + f * (span / 3)) % span);
             const fy = (wSurfY + bedY) * 0.5;
             ctx.beginPath();
             ctx.moveTo(fx, fy - 3); ctx.lineTo(fx + 6, fy); ctx.lineTo(fx, fy + 3);
@@ -12953,82 +13397,61 @@ ${message}`
             ctx.fill();
           }
 
-          // RIGHT ZONE (74%..96% W): Farms + County Lake (4.56M Gal) + Brackish Solar RO
-          const rX = cR + Math.max(8, W * 0.022);
-          const rW = Math.max(58, W - rX - 8);
+          ctx.textAlign = 'center';
+          ctx.font = '800 ' + (narrow ? '8px' : '9px') + ' ' + UI_FONT;
+          ctx.fillStyle = m > 0.5 ? '#6EE7B7' : '#FCA5A5';
+          ctx.fillText(
+            m > 0.5 ? '60-MIL HDPE (0 LEAKS)' : '-29.2% MUD LOSS',
+            (cL + cR) * 0.5, bedY + 16
+          );
+          ctx.textAlign = 'left';
 
-          // Farm rows card (top right)
-          const farmY = H * 0.25, farmH = H * 0.25;
+          // RIGHT ZONE: Farms + County Lake (4.56M Gal) + Brackish Solar RO (0% River)
+          const rX = cR + Math.max(7, W * 0.02);
+          const rW = Math.max(54, W - rX - 6);
+
+          const farmY = H * 0.19, farmH = H * 0.28;
           rr(rX, farmY, rW, farmH, 7);
           ctx.fillStyle = m > 0.45 ? 'rgba(6, 78, 59, 0.88)' : 'rgba(69, 26, 3, 0.82)';
           ctx.fill();
           ctx.strokeStyle = m > 0.45 ? '#34D399' : '#F59E0B';
-          ctx.lineWidth = 1.2;
+          ctx.lineWidth = 1.3;
           ctx.stroke();
 
-          // Crop sprouts inside farm box
           for (let row = 0; row < 3; row++) {
-            const ry = farmY + farmH - 9 - row * 10;
+            const ry = farmY + farmH - 8 - row * 9;
             ctx.strokeStyle = m > 0.45 ? '#34D399' : '#A16207';
-            ctx.lineWidth = 2.2;
-            ctx.beginPath();
-            ctx.moveTo(rX + 8, ry);
-            ctx.lineTo(rX + rW - 8, ry);
-            ctx.stroke();
+            ctx.lineWidth = 2;
+            ctx.beginPath(); ctx.moveTo(rX + 7, ry); ctx.lineTo(rX + rW - 7, ry); ctx.stroke();
           }
-          ctx.font = '800 ' + (narrow ? '7.8px' : '8.8px') + ' "JetBrains Mono", monospace';
-          ctx.fillStyle = '#F8FAFC';
           ctx.textAlign = 'center';
-          ctx.fillText(isEs ? 'CULTIVOS EP' : 'EP FARMS', rX + rW * 0.5, farmY + 12);
+          ctx.font = '800 ' + (narrow ? '7.8px' : '8.8px') + ' ' + UI_FONT;
+          ctx.fillStyle = '#F8FAFC';
+          ctx.fillText(isEs ? 'CULTIVOS' : 'EP FARMS', rX + rW * 0.5, farmY + 13);
           ctx.fillStyle = m > 0.45 ? '#6EE7B7' : '#FCD34D';
-          ctx.fillText(m > 0.45 ? (isEs ? '0 Tierras Tomadas' : '0 Acres Taken') : (isEs ? 'Poca Agua' : 'Low Flow'), rX + rW * 0.5, farmY + 23);
+          ctx.font = '700 ' + (narrow ? '7.2px' : '8.2px') + ' ' + UI_FONT;
+          ctx.fillText(m > 0.45 ? (isEs ? '0 Tierras' : '0 Acres') : (isEs ? 'Bajo Flujo' : 'Low Flow'), rX + rW * 0.5, farmY + 25);
 
-          // County Lake (4.56M Gal) + Colonia Brackish Solar RO (bottom right)
-          const lkY = H * 0.54, lkH = H * 0.27;
+          const lkY = H * 0.52, lkH = H * 0.30;
           rr(rX, lkY, rW, lkH, 7);
-          ctx.fillStyle = 'rgba(15, 23, 42, 0.88)';
+          ctx.fillStyle = 'rgba(15, 23, 42, 0.90)';
           ctx.fill();
           ctx.strokeStyle = m > 0.45 ? '#22D3EE' : '#475569';
-          ctx.lineWidth = 1.2;
           ctx.stroke();
 
-          const lkFill = lerp(0.26, 0.72, m);
-          const lfy = lkY + lkH - lkFill * (lkH - 14);
+          const lkFill = lerp(0.24, 0.66, m);
+          const lfy = lkY + lkH - lkFill * (lkH - 16);
           rr(rX + 2, lfy, rW - 4, lkY + lkH - lfy - 2, 5);
           ctx.fillStyle = m > 0.45 ? '#0284C7' : '#334155';
           ctx.fill();
 
-          if (m > 0.45) {
-            // Animated County Lake fountain plume!
-            const fCx = rX + rW * 0.5;
-            ctx.strokeStyle = '#A5F3FC';
-            ctx.lineWidth = 1.6;
-            const jetH = 9 + Math.sin(phase * 4) * 2.5;
-            ctx.beginPath();
-            ctx.moveTo(fCx, lfy); ctx.lineTo(fCx - 5, lfy - jetH);
-            ctx.moveTo(fCx, lfy); ctx.lineTo(fCx + 5, lfy - jetH);
-            ctx.stroke();
-          }
+          ctx.font = '800 ' + (narrow ? '7.8px' : '8.8px') + ' ' + UI_FONT;
           ctx.fillStyle = '#F8FAFC';
-          ctx.font = '800 ' + (narrow ? '7.8px' : '8.8px') + ' "JetBrains Mono", monospace';
-          ctx.fillText(isEs ? 'LAGO 4.56M' : 'LAKE 4.56M', rX + rW * 0.5, lkY + 12);
+          ctx.fillText('LAKE 4.56M', rX + rW * 0.5, lkY + 13);
+          ctx.font = '700 ' + (narrow ? '7.2px' : '8.2px') + ' ' + UI_FONT;
           ctx.fillStyle = m > 0.45 ? '#67E8F9' : '#94A3B8';
-          ctx.fillText(m > 0.45 ? '+Solar RO 0%' : (isEs ? 'Nivel Bajo' : 'Low Basin'), rX + rW * 0.5, lkY + 23);
+          ctx.fillText(m > 0.45 ? '+RO 0% River' : 'Low Basin', rX + rW * 0.5, lkY + 25);
           ctx.textAlign = 'left';
-
-          // Top & Bottom Narrative Callout Badges (Clamped so zero text ever clips!)
-          if (m < 0.5) {
-            drawBadge(W, (cL + cR) * 0.5, H * 0.80,
-              isEs ? '⚠️ -29.2% Fuga en Tierra (2,421 ac-ft/año)' : '⚠️ -29.2% Dirt Canal Loss (2,421 ac-ft/yr)',
-              'rgba(127, 29, 29, 0.92)', '#F87171', '#FECACA', 10);
-          } else {
-            drawBadge(W, (cL + cR) * 0.5, H * 0.80,
-              isEs ? '🛡️ HDPE 60-Mil: +2,421 ac-ft/año • 0 Fugas' : '🛡️ 60-Mil HDPE: +2,421 ac-ft/yr • 0 Seepage',
-              'rgba(6, 78, 59, 0.94)', '#34D399', '#A7F3D0', 10);
-          }
-          drawBadge(W, W * 0.5, H * 0.03,
-            isEs ? '👆 Toca la escena para activar/apagar la solución' : '👆 Tap scene to flip Today vs. Way Forward Fix',
-            'rgba(15, 23, 42, 0.78)', 'rgba(56, 189, 248, 0.35)', '#BAE6FD', 9);
         }
 
         // =====================================================================
@@ -13036,80 +13459,59 @@ ${message}`
         // =====================================================================
         function drawPeakScene(W, H, m, isEs) {
           const narrow = W < 440;
-          // Late-afternoon heat sky -> calm twilight teal when shielded
-          const sky = ctx.createLinearGradient(0, 0, 0, H * 0.72);
+          const sky = ctx.createLinearGradient(0, 0, 0, H * 0.74);
           sky.addColorStop(0, m > 0.5 ? '#061A2E' : '#2B1118');
           sky.addColorStop(1, m > 0.5 ? '#0D2E47' : '#4A1D1F');
           ctx.fillStyle = sky;
-          ctx.fillRect(0, 0, W, H * 0.72);
+          ctx.fillRect(0, 0, W, H * 0.74);
 
           ctx.fillStyle = '#0F172A';
-          ctx.fillRect(0, H * 0.72, W, H * 0.28);
+          ctx.fillRect(0, H * 0.74, W, H * 0.26);
 
-          // High-voltage ERCOT / AEP transmission line across upper sky
-          const wireY = H * 0.22;
+          const wireY = H * 0.14;
           ctx.strokeStyle = m > 0.5 ? 'rgba(52, 211, 153, 0.65)' : 'rgba(248, 113, 113, 0.85)';
           ctx.lineWidth = 2.2;
           ctx.beginPath();
-          ctx.moveTo(12, wireY);
-          ctx.quadraticCurveTo(W * 0.5, wireY + 9, W - 12, wireY);
+          ctx.moveTo(10, wireY);
+          ctx.quadraticCurveTo(W * 0.5, wireY + 10, W - 10, wireY);
           ctx.stroke();
 
-          // Animated grid pulses along transmission wire
           for (let p = 0; p < 7; p++) {
             const t = ((phase * (m > 0.5 ? 0.25 : 0.65) + p / 7) % 1);
-            const px = 12 + t * (W - 24);
-            const py = wireY + 4.5 * 4 * t * (1 - t);
+            const px = 10 + t * (W - 20);
+            const py = wireY + 5 * 4 * t * (1 - t);
             ctx.fillStyle = m > 0.5 ? '#34D399' : '#EF4444';
             ctx.beginPath(); ctx.arc(px, py, 3.0, 0, Math.PI * 2); ctx.fill();
           }
 
-          drawBadge(W, W * 0.5, H * 0.04,
-            m < 0.5
-              ? (isEs ? '🔥 3–8 PM PICO 12CP • TOPE $5,000/MWH (ENE 6, 2027)' : '🔥 3–8 PM 12CP PEAK • $5,000/MWH CAP (EFF. JAN 6, 2027)')
-              : (isEs ? '🛡️ SOL GUARDADO A MEDIODÍA RECORTA 80–100% DEL PICO 12CP' : '🛡️ NOON-CHARGED LFP SHAVES 80–100% OF 12CP PEAK'),
-            m < 0.5 ? 'rgba(127, 29, 29, 0.90)' : 'rgba(6, 78, 59, 0.92)',
-            m < 0.5 ? '#F87171' : '#34D399',
-            m < 0.5 ? '#FECACA' : '#A7F3D0', 9.5);
+          const groundY = H * 0.75;
 
-          const groundY = H * 0.73;
-
-          // LEFT BUILDING (5%..46% W): EPISD School Campus (HUB-03) + Noon LFP "Yeti Cooler"
-          const sX = W * 0.05, sW = W * 0.40, sH = H * 0.26, sY = groundY - sH;
+          // EPISD School + Noon LFP Cabinet
+          const sX = W * 0.05, sW = W * 0.41, sH = H * 0.28, sY = groundY - sH;
           rr(sX, sY, sW * 0.66, sH, 5);
-          ctx.fillStyle = '#1E293B';
-          ctx.fill();
-          ctx.strokeStyle = m > 0.5 ? '#38BDF8' : '#FB923C';
-          ctx.lineWidth = 1.5;
-          ctx.stroke();
+          ctx.fillStyle = '#1E293B'; ctx.fill();
+          ctx.strokeStyle = m > 0.5 ? '#38BDF8' : '#FB923C'; ctx.lineWidth = 1.5; ctx.stroke();
 
-          // School windows
           for (let wx = 0; wx < 3; wx++) {
             for (let wy = 0; wy < 2; wy++) {
               ctx.fillStyle = m > 0.5 ? '#BAE6FD' : '#FDE047';
-              ctx.fillRect(sX + 8 + wx * ((sW * 0.66 - 20) / 3), sY + 14 + wy * 16, 10, 9);
+              ctx.fillRect(sX + 7 + wx * ((sW * 0.66 - 18) / 3), sY + 16 + wy * 16, 9, 9);
             }
           }
-          ctx.font = '800 ' + (narrow ? '8px' : '9.2px') + ' "JetBrains Mono", monospace';
+          ctx.font = '800 ' + (narrow ? '7.8px' : '9px') + ' ' + UI_FONT;
           ctx.fillStyle = '#F8FAFC';
-          ctx.fillText('EPISD HUB-03', sX + 6, sY + 10);
+          ctx.fillText('EPISD HUB-03', sX + 6, sY + 11);
 
-          // LFP Battery Cabinet ("Noon Yeti Cooler") next to school
-          const batX = sX + sW * 0.70, batW = Math.max(24, sW * 0.28), batH = sH * 0.78, batY = groundY - batH;
+          const batX = sX + sW * 0.70, batW = Math.max(24, sW * 0.28), batH = sH * 0.80, batY = groundY - batH;
           rr(batX, batY, batW, batH, 5);
-          ctx.fillStyle = '#0F172A';
-          ctx.fill();
-          ctx.strokeStyle = m > 0.2 ? '#10B981' : '#475569';
-          ctx.lineWidth = 1.5;
-          ctx.stroke();
+          ctx.fillStyle = '#0F172A'; ctx.fill();
+          ctx.strokeStyle = m > 0.2 ? '#10B981' : '#475569'; ctx.stroke();
 
-          const chargePct = lerp(0.12, 0.90, m);
-          const chH = (batH - 8) * chargePct;
+          const chH = (batH - 8) * lerp(0.14, 0.90, m);
           rr(batX + 3, batY + batH - 4 - chH, batW - 6, chH, 3);
           ctx.fillStyle = m > 0.2 ? '#10B981' : '#64748B';
           ctx.fill();
 
-          // Solar carport canopy deploying over school & battery when m > 0.1
           if (m > 0.08) {
             ctx.save();
             ctx.globalAlpha = m;
@@ -13117,101 +13519,74 @@ ${message}`
             ctx.lineWidth = 3.6;
             ctx.beginPath();
             ctx.moveTo(sX - 2, sY - 8);
-            ctx.lineTo(batX + batW + 2, sY - 15);
+            ctx.lineTo(batX + batW + 2, sY - 14);
             ctx.stroke();
             ctx.restore();
           }
 
-          drawBadge(W, sX + sW * 0.5, groundY + 7,
-            m < 0.5
-              ? (isEs ? 'Multa 12CP Escolar' : 'School 12CP Penalty')
-              : (isEs ? 'EPISD -$120.5K/año' : 'EPISD -$120.5K/yr'),
-            m < 0.5 ? 'rgba(124, 45, 18, 0.9)' : 'rgba(6, 78, 59, 0.92)',
-            m < 0.5 ? '#FB923C' : '#34D399',
-            '#F8FAFC', 9);
+          ctx.textAlign = 'center';
+          ctx.font = '800 ' + (narrow ? '8px' : '9.2px') + ' ' + UI_FONT;
+          ctx.fillStyle = m > 0.5 ? '#6EE7B7' : '#FDBA74';
+          ctx.fillText(m > 0.5 ? 'EPISD -$120.5K/yr' : '12CP Peak Penalty', sX + sW * 0.5, groundY + 16);
 
-          // RIGHT BUILDING (52%..95% W): Eagle Pass Family Home + Live Spinning Monthly Light-Bill Meter!
+          // Eagle Pass Family Home + Live Spinning Monthly Electric Bill Meter
           const hX = W * 0.53, hW = W * 0.42;
-          const houseW = hW * 0.56, houseH = H * 0.23, houseY = groundY - houseH;
+          const houseW = hW * 0.56, houseH = H * 0.24, houseY = groundY - houseH;
 
-          // Pitched roof + home body
           ctx.fillStyle = '#1E293B';
           ctx.strokeStyle = m > 0.5 ? '#34D399' : '#F87171';
           ctx.lineWidth = 1.5;
           ctx.beginPath();
-          ctx.moveTo(hX - 4, houseY + 2);
-          ctx.lineTo(hX + houseW * 0.5, houseY - 16);
-          ctx.lineTo(hX + houseW + 4, houseY + 2);
+          ctx.moveTo(hX - 3, houseY + 2);
+          ctx.lineTo(hX + houseW * 0.5, houseY - 15);
+          ctx.lineTo(hX + houseW + 3, houseY + 2);
           ctx.closePath();
           ctx.fill(); ctx.stroke();
 
           rr(hX, houseY, houseW, houseH, 4);
           ctx.fill(); ctx.stroke();
 
-          // Lit home windows
           ctx.fillStyle = '#FDE68A';
-          ctx.fillRect(hX + 9, houseY + 12, 12, 11);
-          ctx.fillRect(hX + houseW - 22, houseY + 12, 12, 11);
+          ctx.fillRect(hX + 8, houseY + 12, 10, 10);
+          ctx.fillRect(hX + houseW - 18, houseY + 12, 10, 10);
 
-          // 9.9 MW ADESR Community Solar+LFP Pod icon beside home when m > 0.15
-          const podX = hX + houseW + 6, podW = Math.max(26, hW - houseW - 8), podH = houseH * 0.68, podY = groundY - podH;
+          const podX = hX + houseW + 6, podW = Math.max(26, hW - houseW - 8), podH = houseH * 0.72, podY = groundY - podH;
           rr(podX, podY, podW, podH, 5);
           ctx.fillStyle = m > 0.3 ? 'rgba(6, 78, 59, 0.9)' : 'rgba(30, 41, 59, 0.7)';
           ctx.fill();
           ctx.strokeStyle = m > 0.3 ? '#34D399' : '#475569';
           ctx.stroke();
-          ctx.font = '800 ' + (narrow ? '7.2px' : '8.2px') + ' "JetBrains Mono", monospace';
+          ctx.font = '800 ' + (narrow ? '7.2px' : '8.2px') + ' ' + UI_FONT;
           ctx.fillStyle = m > 0.3 ? '#6EE7B7' : '#94A3B8';
-          ctx.textAlign = 'center';
-          ctx.fillText('9.9MW', podX + podW * 0.5, podY + 13);
-          ctx.fillText('ADESR', podX + podW * 0.5, podY + 24);
-          ctx.textAlign = 'left';
+          ctx.fillText('9.9MW', podX + podW * 0.5, podY + 14);
+          ctx.fillText('ADESR', podX + podW * 0.5, podY + 25);
 
-          // LIVE SPINNING ELECTRIC BILL METER CARD ABOVE HOME (~$278/mo -> ~$209 -> ~$120/mo!)
+          // Live Monthly Bill Meter Card
           const liveBill = Math.round(lerp(278, 120, m));
-          const meterW = Math.min(hW + 6, W * 0.44);
-          const meterH = H * 0.22;
+          const meterW = Math.min(hW + 4, W * 0.44);
+          const meterH = H * 0.23;
           const meterX = Math.min(W - meterW - 6, hX - 2);
-          const meterY = H * 0.27;
+          const meterY = H * 0.21;
 
           rr(meterX, meterY, meterW, meterH, 8);
           ctx.fillStyle = m > 0.5 ? 'rgba(4, 47, 46, 0.95)' : 'rgba(69, 10, 10, 0.94)';
           ctx.fill();
           ctx.strokeStyle = m > 0.5 ? '#34D399' : '#F87171';
-          ctx.lineWidth = 1.7;
+          ctx.lineWidth = 1.6;
           ctx.stroke();
 
-          // Spinning analog/smart meter disc wheel
-          const wheelR = Math.max(8, Math.min(12, meterH * 0.24));
-          const wheelX = meterX + wheelR + 8;
-          const wheelY = meterY + meterH * 0.52;
-          ctx.strokeStyle = m > 0.5 ? '#6EE7B7' : '#FCA5A5';
-          ctx.lineWidth = 1.5;
-          ctx.beginPath(); ctx.arc(wheelX, wheelY, wheelR, 0, Math.PI * 2); ctx.stroke();
-          const ang = phase * lerp(6.5, 1.2, m);
-          ctx.beginPath();
-          ctx.moveTo(wheelX - Math.cos(ang) * wheelR * 0.8, wheelY - Math.sin(ang) * wheelR * 0.8);
-          ctx.lineTo(wheelX + Math.cos(ang) * wheelR * 0.8, wheelY + Math.sin(ang) * wheelR * 0.8);
-          ctx.stroke();
-
-          // Live dollar bill digits
-          const txtX = wheelX + wheelR + 7;
-          ctx.font = '700 ' + (narrow ? '7.8px' : '8.8px') + ' "JetBrains Mono", monospace';
+          ctx.font = '700 ' + (narrow ? '7.8px' : '8.8px') + ' ' + UI_FONT;
           ctx.fillStyle = '#CBD5E1';
-          ctx.fillText(isEs ? 'RECIBO CASA 1,600 KWH' : 'HOME BILL (1,600 KWH)', txtX, meterY + 13, meterW - (txtX - meterX) - 5);
+          ctx.fillText(isEs ? 'RECIBO 1,600 KWH' : '1,600 KWH BILL', meterX + meterW * 0.5, meterY + 14);
 
-          ctx.font = '900 ' + (narrow ? '14px' : '17px') + ' "JetBrains Mono", monospace';
+          ctx.font = '900 ' + (narrow ? '13.5px' : '16px') + ' ' + UI_FONT;
           ctx.fillStyle = m > 0.5 ? '#34D399' : '#FCA5A5';
-          const suffix = m > 0.75 ? '/mo (-57%)' : '/mo';
-          ctx.fillText('~$' + liveBill + suffix, txtX, meterY + meterH - 8, meterW - (txtX - meterX) - 5);
+          ctx.fillText('~$' + liveBill + (m > 0.75 ? '/mo (-57%)' : '/mo'), meterX + meterW * 0.5, meterY + meterH - 9);
 
-          drawBadge(W, hX + hW * 0.5, groundY + 7,
-            m < 0.5
-              ? (isEs ? 'Hoy: ~$278/mes' : 'Today: ~$278/mo')
-              : (isEs ? '§304.002 $209 → $120/mes' : '§304.002 $209 → $120/mo'),
-            m < 0.5 ? 'rgba(127, 29, 29, 0.9)' : 'rgba(6, 78, 59, 0.92)',
-            m < 0.5 ? '#F87171' : '#34D399',
-            '#F8FAFC', 9);
+          ctx.font = '800 ' + (narrow ? '8px' : '9.2px') + ' ' + UI_FONT;
+          ctx.fillStyle = m > 0.5 ? '#6EE7B7' : '#FCA5A5';
+          ctx.fillText(m > 0.5 ? '$278 → $209 → $120' : 'Today: ~$278/mo', hX + hW * 0.5, groundY + 16);
+          ctx.textAlign = 'left';
         }
 
         // =====================================================================
@@ -13219,24 +13594,21 @@ ${message}`
         // =====================================================================
         function drawFreezeScene(W, H, m, isEs) {
           const narrow = W < 440;
-          const streetY = H * 0.57;
+          const streetY = H * 0.56;
 
-          // Pre-dawn 31°F winter freeze sky
           const sky = ctx.createLinearGradient(0, 0, 0, streetY);
           sky.addColorStop(0, '#040B16');
           sky.addColorStop(1, m > 0.5 ? '#0A2540' : '#0F172A');
           ctx.fillStyle = sky;
           ctx.fillRect(0, 0, W, streetY);
 
-          // Falling 31°F frost / ice crystals
           ctx.fillStyle = 'rgba(186, 230, 253, 0.75)';
-          for (let s = 0; s < 22; s++) {
+          for (let s = 0; s < 20; s++) {
             const sx = ((s * 61 + phase * 12 * (s % 2 === 0 ? 1 : -0.6)) % W + W) % W;
-            const sy = ((s * 29 + phase * 20) % (streetY - 12));
+            const sy = ((s * 29 + phase * 20) % (streetY - 10));
             ctx.beginPath(); ctx.arc(sx, sy, 1.5, 0, Math.PI * 2); ctx.fill();
           }
 
-          // Asphalt street divider band
           ctx.fillStyle = '#1E293B';
           ctx.fillRect(0, streetY, W, 11);
           ctx.strokeStyle = '#FACC15';
@@ -13245,29 +13617,26 @@ ${message}`
           ctx.beginPath(); ctx.moveTo(0, streetY + 5.5); ctx.lineTo(W, streetY + 5.5); ctx.stroke();
           ctx.setLineDash([]);
 
-          // Underground soil trench cutaway (streetY+11 .. H)
           const trench = ctx.createLinearGradient(0, streetY + 11, 0, H);
           trench.addColorStop(0, '#271A12');
           trench.addColorStop(1, '#120C08');
           ctx.fillStyle = trench;
           ctx.fillRect(0, streetY + 11, W, H - streetY - 11);
 
-          // ABOVE GROUND: MCHD Clinic & EMS (HUB-01) + Police/911/Fire HQ (HUB-02) + Fonroche Solar Streetlight
-          const cX = W * 0.07, cW = W * 0.27, cH = H * 0.27, cY = streetY - cH;
-          const pX = W * 0.39, pW = W * 0.27, pH = H * 0.24, pY = streetY - pH;
+          const cX = W * 0.07, cW = W * 0.28, cH = H * 0.30, cY = streetY - cH;
+          const pX = W * 0.40, pW = W * 0.28, pH = H * 0.27, pY = streetY - pH;
 
-          // Protective 48+ Hr Islanded LFP Microgrid Dome (16 TAC § 25.513) when m > 0.05!
           if (m > 0.05) {
             ctx.save();
             ctx.globalAlpha = m;
             const domeCx = (cX + pX + pW) * 0.5;
             const domeRx = (pX + pW - cX) * 0.58;
             const domeGrad = ctx.createRadialGradient(domeCx, streetY, 10, domeCx, streetY, domeRx);
-            domeGrad.addColorStop(0, 'rgba(16, 185, 129, 0.25)');
+            domeGrad.addColorStop(0, 'rgba(16, 185, 129, 0.26)');
             domeGrad.addColorStop(1, 'rgba(34, 211, 238, 0.06)');
             ctx.fillStyle = domeGrad;
             ctx.beginPath();
-            ctx.ellipse(domeCx, streetY, domeRx, H * 0.38, 0, Math.PI, 0);
+            ctx.ellipse(domeCx, streetY, domeRx, H * 0.42, 0, Math.PI, 0);
             ctx.fill();
             ctx.strokeStyle = '#34D399';
             ctx.lineWidth = 2;
@@ -13277,105 +13646,79 @@ ${message}`
             ctx.restore();
           }
 
-          // MCHD Clinic & EMS Building
           const blackoutFlicker = m > 0.45 ? 1.0 : (Math.sin(phase * 9) > 0.65 ? 0.35 : 0.08);
           rr(cX, cY, cW, cH, 4);
           ctx.fillStyle = '#0F172A'; ctx.fill();
           ctx.strokeStyle = m > 0.45 ? '#34D399' : '#475569'; ctx.lineWidth = 1.5; ctx.stroke();
 
-          // Glowing green/red medical cross
           const cxMid = cX + cW * 0.5;
           ctx.fillStyle = m > 0.45 ? '#10B981' : '#EF4444';
           ctx.fillRect(cxMid - 2, cY + 6, 4, 12);
           ctx.fillRect(cxMid - 6, cY + 10, 12, 4);
 
-          // Clinic windows
           ctx.fillStyle = m > 0.45 ? '#FEF08A' : ('rgba(251, 191, 36, ' + blackoutFlicker + ')');
           for (let i = 0; i < 3; i++) {
-            ctx.fillRect(cX + 7 + i * ((cW - 18) / 3), cY + 23, 9, 9);
+            ctx.fillRect(cX + 6 + i * ((cW - 16) / 3), cY + 23, 8, 9);
           }
-          ctx.font = '800 ' + (narrow ? '7.5px' : '8.8px') + ' "JetBrains Mono", monospace';
-          ctx.fillStyle = '#E2E8F0';
           ctx.textAlign = 'center';
+          ctx.font = '800 ' + (narrow ? '7.5px' : '8.8px') + ' ' + UI_FONT;
+          ctx.fillStyle = '#E2E8F0';
           ctx.fillText('MCHD / EMS', cxMid, cY + cH - 5);
 
-          // Police / 911 / Fire #1 HQ + Radio Tower
           rr(pX, pY, pW, pH, 4);
           ctx.fillStyle = '#0F172A'; ctx.fill();
           ctx.strokeStyle = m > 0.45 ? '#38BDF8' : '#475569'; ctx.stroke();
 
-          // 911 Radio Tower on roof
           const twX = pX + pW * 0.5;
           ctx.strokeStyle = m > 0.45 ? '#67E8F9' : '#64748B';
           ctx.lineWidth = 1.6;
           ctx.beginPath();
-          ctx.moveTo(twX - 5, pY); ctx.lineTo(twX, pY - 18); ctx.lineTo(twX + 5, pY);
+          ctx.moveTo(twX - 5, pY); ctx.lineTo(twX, pY - 16); ctx.lineTo(twX + 5, pY);
           ctx.stroke();
-          if (m > 0.45) {
-            const rWave = 4 + ((phase * 12) % 14);
-            ctx.strokeStyle = 'rgba(103, 232, 249, ' + (1 - rWave / 18).toFixed(2) + ')';
-            ctx.beginPath(); ctx.arc(twX, pY - 18, rWave, 0, Math.PI * 2); ctx.stroke();
-          }
+
           ctx.fillStyle = m > 0.45 ? '#FEF08A' : ('rgba(251, 191, 36, ' + blackoutFlicker + ')');
-          ctx.fillRect(pX + 8, pY + 12, 10, 9);
-          ctx.fillRect(pX + pW - 18, pY + 12, 10, 9);
+          ctx.fillRect(pX + 8, pY + 12, 9, 9);
+          ctx.fillRect(pX + pW - 17, pY + 12, 9, 9);
           ctx.fillStyle = '#E2E8F0';
           ctx.fillText('911 / FIRE #1', twX, pY + pH - 5);
-          ctx.textAlign = 'left';
 
-          // RIGHT ABOVE GROUND: Fonroche Off-Grid Solar Streetlight ($0 AEP Bill)
-          const lampX = W * 0.84;
+          // Fonroche Off-Grid Solar Streetlight
+          const lampX = W * 0.85;
           ctx.strokeStyle = '#94A3B8';
           ctx.lineWidth = 2.4;
           ctx.beginPath();
           ctx.moveTo(lampX, streetY);
-          ctx.lineTo(lampX, streetY - H * 0.28);
-          ctx.lineTo(lampX - 14, streetY - H * 0.28);
+          ctx.lineTo(lampX, streetY - H * 0.30);
+          ctx.lineTo(lampX - 14, streetY - H * 0.30);
           ctx.stroke();
-          // Top solar panel on pole
           ctx.strokeStyle = '#38BDF8';
           ctx.lineWidth = 3;
           ctx.beginPath();
-          ctx.moveTo(lampX - 8, streetY - H * 0.30);
-          ctx.lineTo(lampX + 8, streetY - H * 0.27);
+          ctx.moveTo(lampX - 8, streetY - H * 0.32);
+          ctx.lineTo(lampX + 8, streetY - H * 0.29);
           ctx.stroke();
 
           if (m > 0.35) {
-            // Warm golden off-grid streetlight cone!
-            const cone = ctx.createLinearGradient(0, streetY - H * 0.28, 0, streetY);
+            const cone = ctx.createLinearGradient(0, streetY - H * 0.30, 0, streetY);
             cone.addColorStop(0, 'rgba(253, 224, 71, 0.55)');
             cone.addColorStop(1, 'rgba(253, 224, 71, 0.03)');
             ctx.fillStyle = cone;
             ctx.beginPath();
-            ctx.moveTo(lampX - 14, streetY - H * 0.28);
+            ctx.moveTo(lampX - 14, streetY - H * 0.30);
             ctx.lineTo(lampX - 36, streetY);
             ctx.lineTo(lampX + 8, streetY);
             ctx.closePath();
             ctx.fill();
           }
 
-          drawBadge(W, W * 0.5, H * 0.035,
-            m < 0.5
-              ? (isEs ? '🥶 31°F • 0 MW SOLAR • 9H 44M/AÑO APAGÓN + DEUDA URI $2.1B' : '🥶 31°F • 0 MW SOLAR • 9H 44M/YR OUTAGE + $2.1B URI DEBT')
-              : (isEs ? '🛡️ CLÍNICA/EMS Y 911 EN ISLA LFP 48+ HRS + LUZ SOLAR FONROCHE' : '🛡️ 48+ HR MCHD/911 LFP ISLAND (§25.513) + FONROCHE SOLAR LIGHTS'),
-            m < 0.5 ? 'rgba(30, 58, 138, 0.92)' : 'rgba(6, 78, 59, 0.94)',
-            m < 0.5 ? '#60A5FA' : '#34D399',
-            '#F8FAFC', 9.2);
-
-          // UNDERGROUND CUTAWAY: Brittle Bursting Cast-Iron Pipe -> Heat-Fused 16" PE4710 DR-11 + Dual 2" Dig-Once Fiber!
-          const pipeY = streetY + (H - streetY) * 0.42;
+          // Underground Water Main & Dual 2" Dig-Once Fiber
+          const pipeY = streetY + (H - streetY) * 0.36;
           const pipeH = 13;
           const pLeft = W * 0.06, pRight = W * 0.94, pLen = pRight - pLeft;
 
-          // Base rusted cast-iron pipe
           rr(pLeft, pipeY, pLen, pipeH, 4);
-          ctx.fillStyle = '#57534E';
-          ctx.fill();
-          ctx.strokeStyle = '#A8A29E';
-          ctx.lineWidth = 1;
-          ctx.stroke();
+          ctx.fillStyle = '#57534E'; ctx.fill();
 
-          // Unshielded pipe crack & pressurized water geyser spraying up under street!
           if (m < 0.92) {
             ctx.save();
             ctx.globalAlpha = 1 - m;
@@ -13388,7 +13731,6 @@ ${message}`
             ctx.lineTo(brkX - 2, pipeY + pipeH);
             ctx.stroke();
 
-            // Spraying water leak droplets
             for (let j = 0; j < 14; j++) {
               const t = ((phase * 1.4 + j * 0.19) % 1);
               const spread = (j % 2 === 0 ? 1 : -1) * (4 + (j % 5) * 3.5) * t;
@@ -13399,18 +13741,12 @@ ${message}`
             ctx.restore();
           }
 
-          // Fused 16" PE4710 DR-11 Water Main + Gold Butt-Fusion Weld Rings + Dual 2" Orange Dig-Once Fiber!
           if (m > 0.02) {
             const fusedW = pLen * m;
             rr(pLeft, pipeY - 1, fusedW, pipeH + 2, 5);
-            const peGrad = ctx.createLinearGradient(0, pipeY, 0, pipeY + pipeH);
-            peGrad.addColorStop(0, '#0284C7');
-            peGrad.addColorStop(0.5, '#38BDF8');
-            peGrad.addColorStop(1, '#0369A1');
-            ctx.fillStyle = peGrad;
+            ctx.fillStyle = '#0284C7';
             ctx.fill();
 
-            // Gold butt-fusion weld rings
             [0.22, 0.50, 0.78].forEach(pos => {
               if (m >= pos) {
                 ctx.fillStyle = '#FBBF24';
@@ -13418,42 +13754,25 @@ ${message}`
               }
             });
 
-            // Smooth pressurized water chevrons inside PE4710 main
-            ctx.fillStyle = '#E0F2FE';
-            for (let f = 0; f < 6; f++) {
-              const fx = pLeft + 10 + (((phase * 38) + f * (pLen / 6)) % Math.max(20, fusedW - 18));
-              if (fx < pLeft + fusedW - 8) {
-                ctx.fillRect(fx, pipeY + 5, 7, 3);
-              }
-            }
-
-            // Dual 2" SDR-11 Bright-Orange Dig-Once Fiber Conduits right below water main!
-            const fibY = pipeY + pipeH + 5;
+            const fibY = pipeY + pipeH + 6;
             ctx.strokeStyle = '#F97316';
             ctx.lineWidth = 3.2;
             ctx.beginPath();
             ctx.moveTo(pLeft, fibY); ctx.lineTo(pLeft + fusedW, fibY);
             ctx.stroke();
-
-            // High-speed fiber light pulses
-            for (let fp = 0; fp < 4; fp++) {
-              const fpx = pLeft + (((phase * 65) + fp * (pLen / 4)) % Math.max(16, fusedW));
-              ctx.fillStyle = '#FEF08A';
-              ctx.beginPath(); ctx.arc(fpx, fibY, 2.3, 0, Math.PI * 2); ctx.fill();
-            }
           }
 
-          drawBadge(W, W * 0.5, H * 0.85,
-            m < 0.5
-              ? (isEs ? '💥 Rupturas Cantera / Chula Vista (Tubería Vieja)' : '💥 Bursting Brittle Mains (Cantera / Chula Vista Breaks)')
-              : (isEs ? '🛡️ PE4710 16" (-42.2% Sin Zanja • 0 Rupturas) + Fibra 2"' : '🛡️ 16" PE4710 (-42.2% Trenchless • 0 Bursts) + Dig-Once Fiber'),
-            m < 0.5 ? 'rgba(127, 29, 29, 0.92)' : 'rgba(7, 89, 133, 0.95)',
-            m < 0.5 ? '#F87171' : '#38BDF8',
-            '#F8FAFC', 9.2);
+          ctx.font = '800 ' + (narrow ? '8px' : '9.2px') + ' ' + UI_FONT;
+          ctx.fillStyle = m > 0.5 ? '#7DD3FC' : '#FCA5A5';
+          ctx.fillText(
+            m > 0.5 ? '16" PE4710 (-42.2%) + DUAL 2" FIBER' : 'BURSTING CAST-IRON WATER MAIN',
+            W * 0.5, H - 8
+          );
+          ctx.textAlign = 'left';
         }
 
         // =====================================================================
-        // SCENE 4: COMPLETE EAGLE PASS 3-TRACK SYSTEM FLOW BLUEPRINT
+        // SCENE 4: COMPLETE EAGLE PASS + 9-COUNTY MRGDC REGIONAL SHIELD
         // =====================================================================
         function drawCompleteShieldScene(W, H, isEs) {
           const narrow = W < 440;
@@ -13465,25 +13784,20 @@ ${message}`
 
           const cx = W * 0.5, cy = H * 0.50;
           const nodes = [
-            { x: W * 0.23, y: H * 0.24, clr: '#22D3EE',
-              tEn: '💧 WATER & CANALS', tEs: '💧 AGUA Y CANALES',
-              vEn: '+2,421 ac-ft/yr',   vEs: '+2,421 ac-ft/año',
-              sEn: '60-mil HDPE + Solar RO', sEs: 'HDPE 60-mil + RO Solar' },
-            { x: W * 0.77, y: H * 0.24, clr: '#34D399',
-              tEn: '⚡ 48H LIFELINES & 12CP', tEs: '⚡ 48H CLÍNICA/911 Y 12CP',
-              vEn: '80–100% Peak Cut',        vEs: '80–100% Recorte Pico',
-              sEn: '3.45 MW + 7.9 MWh LFP',   sEs: '3.45 MW + 7.9 MWh LFP' },
-            { x: W * 0.23, y: H * 0.78, clr: '#FB923C',
-              tEn: '🔧 PIPES & FIBER',  tEs: '🔧 TUBERÍA Y FIBRA',
-              vEn: '-42.2% Trenchless', vEs: '-42.2% Sin Zanja',
-              sEn: 'PE4710 + Dual 2" SDR-11', sEs: 'PE4710 + Fibra 2"' },
-            { x: W * 0.77, y: H * 0.78, clr: '#FBBF24',
-              tEn: '🏠 FAMILY WALLETS',       tEs: '🏠 BOLSILLO FAMILIAR',
-              vEn: '~$278 → ~$120/mo',        vEs: '~$278 → ~$120/mes',
-              sEn: '$1,149–$1,480 Loop 480',  sEs: 'Casas $1,149–$1,480' }
+            { x: W * 0.24, y: H * 0.23, clr: '#22D3EE',
+              tEn: 'WATER & CANALS', tEs: 'AGUA Y CANALES',
+              vEn: '+2,421 ac-ft/yr', vEs: '+2,421 ac-ft/año' },
+            { x: W * 0.76, y: H * 0.23, clr: '#34D399',
+              tEn: '48H 911 & 12CP',  tEs: '48H 911 Y 12CP',
+              vEn: '80–100% Peak Cut', vEs: '80–100% Recorte' },
+            { x: W * 0.24, y: H * 0.78, clr: '#FB923C',
+              tEn: 'PE4710 & FIBER',  tEs: 'PE4710 Y FIBRA',
+              vEn: '-42.2% Trenchless', vEs: '-42.2% Sin Zanja' },
+            { x: W * 0.76, y: H * 0.78, clr: '#FBBF24',
+              tEn: 'FAMILY WALLETS',  tEs: 'BOLSILLO FAMILIAR',
+              vEn: '~$278 → ~$120/mo', vEs: '~$278 → ~$120/mes' }
           ];
 
-          // Animated glowing flow arteries connecting Center Core <-> 4 Pillars
           nodes.forEach((nd, idx) => {
             ctx.strokeStyle = nd.clr;
             ctx.globalAlpha = 0.35;
@@ -13493,70 +13807,58 @@ ${message}`
 
             for (let k = 0; k < 3; k++) {
               const t = ((phase * 0.45 + k / 3 + idx * 0.17) % 1);
-              const px = lerp(cx, nd.x, t);
-              const py = lerp(cy, nd.y, t);
               ctx.fillStyle = nd.clr;
-              ctx.beginPath(); ctx.arc(px, py, 3.2, 0, Math.PI * 2); ctx.fill();
+              ctx.beginPath(); ctx.arc(lerp(cx, nd.x, t), lerp(cy, nd.y, t), 3.2, 0, Math.PI * 2); ctx.fill();
             }
 
-            const nw = Math.min(W * 0.44, 188);
-            const nh = Math.max(50, H * 0.23);
+            const nw = Math.min(W * 0.43, 176);
+            const nh = narrow ? 44 : 48;
             const nx = Math.max(6, Math.min(W - nw - 6, nd.x - nw * 0.5));
             const ny = nd.y - nh * 0.5;
             rr(nx, ny, nw, nh, 9);
-            ctx.fillStyle = 'rgba(15, 23, 42, 0.92)';
-            ctx.fill();
-            ctx.strokeStyle = nd.clr;
-            ctx.lineWidth = 1.5;
-            ctx.stroke();
+            ctx.fillStyle = 'rgba(15, 23, 42, 0.93)'; ctx.fill();
+            ctx.strokeStyle = nd.clr; ctx.lineWidth = 1.5; ctx.stroke();
 
             ctx.textAlign = 'center';
-            ctx.font = '800 ' + (narrow ? '8px' : '9.2px') + ' "JetBrains Mono", monospace';
+            ctx.font = '800 ' + (narrow ? '8px' : '9px') + ' ' + UI_FONT;
             ctx.fillStyle = nd.clr;
-            ctx.fillText(isEs ? nd.tEs : nd.tEn, nx + nw * 0.5, ny + 14, nw - 8);
-            ctx.font = '900 ' + (narrow ? '10.5px' : '12.5px') + ' "JetBrains Mono", monospace';
+            ctx.fillText(isEs ? nd.tEs : nd.tEn, nx + nw * 0.5, ny + 16);
+            ctx.font = '900 ' + (narrow ? '10px' : '11.5px') + ' ' + UI_FONT;
             ctx.fillStyle = '#F8FAFC';
-            ctx.fillText(isEs ? nd.vEs : nd.vEn, nx + nw * 0.5, ny + 30, nw - 8);
-            ctx.font = '700 ' + (narrow ? '7.8px' : '8.8px') + ' "JetBrains Mono", monospace';
-            ctx.fillStyle = '#CBD5E1';
-            ctx.fillText(isEs ? nd.sEs : nd.sEn, nx + nw * 0.5, ny + 43, nw - 8);
+            ctx.fillText(isEs ? nd.vEs : nd.vEn, nx + nw * 0.5, ny + 34);
             ctx.textAlign = 'left';
           });
 
-          // Central Eagle Pass Public Ledger Core Hub
-          const cw = Math.min(W * 0.62, 236), ch = 46;
-          rr(cx - cw * 0.5, cy - ch * 0.5, cw, ch, 23);
-          ctx.fillStyle = 'rgba(6, 78, 59, 0.96)';
-          ctx.fill();
-          ctx.strokeStyle = '#34D399';
-          ctx.lineWidth = 2;
-          ctx.stroke();
+          const cw = Math.min(W - 24, 226), ch = 44;
+          rr(cx - cw * 0.5, cy - ch * 0.5, cw, ch, 22);
+          ctx.fillStyle = 'rgba(6, 78, 59, 0.96)'; ctx.fill();
+          ctx.strokeStyle = '#34D399'; ctx.lineWidth = 2; ctx.stroke();
 
           ctx.textAlign = 'center';
-          ctx.font = '900 ' + (narrow ? '9px' : '10.5px') + ' "JetBrains Mono", monospace';
+          ctx.font = '900 ' + (narrow ? '9px' : '10.2px') + ' ' + UI_FONT;
           ctx.fillStyle = '#ECFDF5';
-          ctx.fillText(isEs ? '🛡️ EAGLE PASS + 9 CONDADOS MRGDC' : '🛡️ EAGLE PASS + 9-CO MRGDC CORE', cx, cy - 4, cw - 14);
-          ctx.font = '800 ' + (narrow ? '8px' : '9.2px') + ' "JetBrains Mono", monospace';
+          ctx.fillText(isEs ? 'EAGLE PASS + 9 CONDADOS MRGDC' : 'EAGLE PASS + 9-CO MRGDC CORE', cx, cy - 3);
+          ctx.font = '800 ' + (narrow ? '8px' : '9px') + ' ' + UI_FONT;
           ctx.fillStyle = '#6EE7B7';
-          ctx.fillText(isEs ? '$0 Alza Predial • $0 Bancos • 81.4–87% Becas' : '$0 Tax Hike • $0 Banks • 81.4–87% Grants/IRS', cx, cy + 11, cw - 14);
+          ctx.fillText(isEs ? '$0 Alza Predial • $0 Bancos' : '$0 Tax Hike • $0 Banks • 81–87% Grants', cx, cy + 12);
           ctx.textAlign = 'left';
         }
 
         function drawFrame() {
-          const rect = waveCanvas.parentElement.getBoundingClientRect();
-          const W = Math.max(280, rect.width);
-          const H = Math.max(220, rect.height);
-          if (waveCanvas.width === 0) resizeWaveCanvas();
+          const dims = syncCanvasDpr();
+          const W = dims.W, H = dims.H;
           ctx.clearRect(0, 0, W, H);
-          phase += 0.032;
+          phase += 0.030;
 
           const targetMorph = (activeCrisisMode === 'shield' || simShieldActive) ? 1.0 : 0.0;
-          simMorph += (targetMorph - simMorph) * 0.085;
+          simMorph += (targetMorph - simMorph) * 0.09;
           if (Math.abs(targetMorph - simMorph) < 0.002) simMorph = targetMorph;
 
           const isEs = (typeof state !== 'undefined' && state.lang === 'es');
 
-          if (activeCrisisMode === 'drought') {
+          if (activeCrisisMode === 'lifecycle') {
+            drawLifecycleScene(W, H, simMorph, isEs);
+          } else if (activeCrisisMode === 'drought') {
             drawDroughtScene(W, H, simMorph, isEs);
           } else if (activeCrisisMode === 'peak4cp') {
             drawPeakScene(W, H, simMorph, isEs);
