@@ -298,36 +298,60 @@
       pointer-events: none;
     }
 
-    /* Floating Frosted-Glass Pill Navbar */
+    /* Unified Slim Frosted-Glass Capsule Navbar (Zero Double-Decker Overlap on Mobile!) */
     .twf-floating-nav-wrap {
       position: sticky;
-      top: 10px;
+      top: 6px;
       z-index: 45;
-      padding: 0 12px;
-      margin-top: 8px;
+      padding: 0 8px;
+      margin-top: 6px;
     }
     .twf-floating-nav {
       max-width: 82rem;
       margin: 0 auto;
-      border-radius: 26px;
-      backdrop-filter: blur(22px) saturate(175%);
-      -webkit-backdrop-filter: blur(22px) saturate(175%);
-      transition: box-shadow 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
+      border-radius: 20px;
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      transition: box-shadow 0.22s ease, border-color 0.22s ease, background-color 0.22s ease;
     }
     html[data-theme="light"] .twf-floating-nav {
-      background: rgba(255, 255, 255, 0.80);
-      border: 1px solid rgba(203, 213, 225, 0.82);
+      background: rgba(255, 255, 255, 0.93);
+      border: 1px solid rgba(203, 213, 225, 0.9);
       box-shadow:
-        0 18px 42px -16px rgba(15, 23, 42, 0.10),
-        0 2px 10px -2px rgba(182, 137, 25, 0.08),
-        inset 0 1px 0 rgba(255, 255, 255, 0.96);
+        0 14px 32px -14px rgba(15, 23, 42, 0.12),
+        0 2px 8px -2px rgba(182, 137, 25, 0.08),
+        inset 0 1px 0 rgba(255, 255, 255, 0.98);
     }
     html[data-theme="dark"] .twf-floating-nav {
-      background: rgba(18, 24, 34, 0.78);
-      border: 1px solid rgba(229, 184, 66, 0.28);
+      background: rgba(14, 20, 30, 0.92);
+      border: 1px solid rgba(229, 184, 66, 0.34);
       box-shadow:
-        0 20px 46px -16px rgba(0, 0, 0, 0.65),
+        0 16px 38px -14px rgba(0, 0, 0, 0.72),
         inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+    #twf-sticky-subrail-row {
+      overflow: hidden;
+      max-height: 44px;
+      opacity: 1;
+      transition: max-height 0.22s ease, opacity 0.18s ease, padding 0.22s ease, border-color 0.22s ease;
+    }
+    @media (max-width: 767px) {
+      .twf-floating-nav-wrap.twf-nav-tucked #twf-sticky-subrail-row {
+        max-height: 0 !important;
+        opacity: 0 !important;
+        padding-top: 0 !important;
+        padding-bottom: 0 !important;
+        border-top-color: transparent !important;
+        pointer-events: none;
+      }
+    }
+    #twf-3-track-clarity-section,
+    #app-workspace,
+    #twf-civic-growth-hub,
+    #twf-verified-links-directory,
+    #bottom-concern-box,
+    [id^="unrolled-"] {
+      scroll-margin-top: 132px !important;
     }
 
     /* Sculptural De-Blockified Cards with Pointer-Tracking Specular Spotlight */
@@ -945,6 +969,23 @@
     #twf-orbital-viewport.twf-neon-holo-active.twf-tron-city-zoom #ep-holo-scanline-overlay {
       opacity: 1 !important;
     }
+    #twf-orbital-viewport {
+      scroll-margin-top: 148px;
+    }
+    @media (max-width: 640px) {
+      #twf-orbital-viewport {
+        min-height: 460px !important;
+      }
+      #ep-map-top-hud {
+        flex-wrap: nowrap !important;
+        overflow-x: auto !important;
+        padding-bottom: 2px;
+      }
+      #ep-map-top-hud > div {
+        flex-wrap: nowrap !important;
+        flex-shrink: 0;
+      }
+    }
     #ep-streetview-360-overlay {
       position: absolute;
       inset: 0;
@@ -954,6 +995,43 @@
       flex-direction: column;
       justify-content: space-between;
       overflow: hidden;
+    }
+    .sv-callout-pin {
+      position: absolute;
+      transform: translate(-50%, -100%);
+      pointer-events: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2.5px 8px;
+      border-radius: 999px;
+      background: rgba(3, 10, 24, 0.84);
+      border: 1px solid var(--pin-clr, #22D3EE);
+      color: #F8FAFC;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9.5px;
+      font-weight: 800;
+      white-space: nowrap;
+      box-shadow: 0 0 12px rgba(34, 211, 238, 0.45);
+      transition: opacity 0.12s ease;
+    }
+    .sv-callout-pin::after {
+      content: '';
+      position: absolute;
+      left: 50%;
+      bottom: -8px;
+      width: 1.5px;
+      height: 8px;
+      background: var(--pin-clr, #22D3EE);
+      transform: translateX(-50%);
+    }
+    .sv-callout-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--pin-clr, #22D3EE);
+      box-shadow: 0 0 6px var(--pin-clr, #22D3EE);
+      flex-shrink: 0;
     }
     #ep-streetview-360-overlay.twf-sv-open {
       display: flex;
@@ -1146,12 +1224,12 @@
     </div>
   </div>
 
-  <!-- Floating Frosted-Glass Capsule Navbar -->
-  <div class="twf-floating-nav-wrap">
-    <header class="twf-floating-nav px-3.5 sm:px-6">
-      <div class="flex items-center justify-between h-16 gap-3">
-        <button type="button" id="brand-home-btn" class="flex items-center gap-3 text-left focus:outline-none min-w-0 shrink-0 group">
-          <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl flex items-center justify-center shadow-md shrink-0 p-[2px] transition-transform duration-300 group-hover:scale-105" style="background: linear-gradient(135deg, #FFFFFF 0%, #E5C158 48%, #94A3B8 100%); border: 1px solid #C89B27;" aria-hidden="true">
+  <!-- Unified Slim Frosted-Glass Capsule Navbar -->
+  <div class="twf-floating-nav-wrap" id="twf-sticky-nav-wrap">
+    <header class="twf-floating-nav px-3 sm:px-5">
+      <div class="flex items-center justify-between h-12 sm:h-14 gap-2.5">
+        <button type="button" id="brand-home-btn" class="flex items-center gap-2.5 text-left focus:outline-none min-w-0 shrink-0 group">
+          <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-xl sm:rounded-2xl flex items-center justify-center shadow-md shrink-0 p-[2px] transition-transform duration-300 group-hover:scale-105" style="background: linear-gradient(135deg, #FFFFFF 0%, #E5C158 48%, #94A3B8 100%); border: 1px solid #C89B27;" aria-hidden="true">
             <svg viewBox="0 0 44 44" class="w-full h-full rounded-[14px]" fill="none" xmlns="http://www.w3.org/2000/svg">
               <defs>
                 <linearGradient id="twfSky" x1="22" y1="2" x2="22" y2="23" gradientUnits="userSpaceOnUse">
@@ -1218,23 +1296,22 @@
         </div>
       </div>
 
+      <!-- Integrated Single-Capsule Section Rail (Zero Bleed-Through Gap; Auto-Tucks on Mobile Down-Scroll) -->
+      <div id="twf-sticky-subrail-row" class="border-t twf-border py-1 flex items-center gap-1">
+        <button type="button" id="rail-scroll-left-btn" class="w-6 h-6 rounded-full shrink-0 flex items-center justify-center text-xs font-black twf-btn-ghost" aria-label="Scroll tabs left">‹</button>
+        <div id="twf-scrollable-tabs-rail" class="twf-scroll-rail flex-1" role="tablist" aria-label="Scrollable Webpage Sections"></div>
+        <button type="button" id="rail-scroll-right-btn" class="w-6 h-6 rounded-full shrink-0 flex items-center justify-center text-xs font-black twf-btn-ghost" aria-label="Scroll tabs right">›</button>
+      </div>
+
       <!-- Full ☰ Three-Line Topics & Sub-Topics Jump Drawer -->
-      <div id="mobile-drawer" class="hidden pb-5 pt-3 border-t twf-border max-h-[78vh] overflow-y-auto">
+      <div id="mobile-drawer" class="hidden pb-4 pt-3 border-t twf-border max-h-[76vh] overflow-y-auto">
         <div class="text-[11px] font-black uppercase tracking-wider twf-accent-label px-1 mb-2" id="drawer-header-hint">
           TAP ANY TOPIC OR SUB-TOPIC BELOW TO JUMP STRAIGHT TO THAT SECTION:
         </div>
         <div id="drawer-topics-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
       </div>
     </header>
-    <!-- v21.5 Sticky Touch-Scrollable Webpage Tab Bar (Works on Phone, Tablet & Desktop) -->
-    <div class="max-w-7xl w-full mx-auto px-2 sm:px-4 mt-1.5">
-      <div class="twf-card rounded-full px-2 py-1 shadow-sm flex items-center gap-1.5" style="border-color: var(--border);">
-        <button type="button" id="rail-scroll-left-btn" class="w-7 h-7 rounded-full shrink-0 flex items-center justify-center text-xs font-black twf-btn-ghost" aria-label="Scroll tabs left">‹</button>
-        <div id="twf-scrollable-tabs-rail" class="twf-scroll-rail flex-1" role="tablist" aria-label="Scrollable Webpage Sections"></div>
-        <button type="button" id="rail-scroll-right-btn" class="w-7 h-7 rounded-full shrink-0 flex items-center justify-center text-xs font-black twf-btn-ghost" aria-label="Scroll tabs right">›</button>
-      </div>
-    </div>
-    <div id="top-inline-nav-drawer" class="max-w-7xl w-full mx-auto px-2 sm:px-4 mt-2"></div>
+    <div id="top-inline-nav-drawer" class="max-w-7xl w-full mx-auto px-1 sm:px-4 mt-1.5"></div>
   </div>
 
   <!-- v12.0 AUDEMARS PIGUET UNBOXED OPEN-AIR HERO: FLOATING 3D EARTH → ZOOM TO RIO GRANDE AT EAGLE PASS -->
@@ -1258,36 +1335,63 @@
               Where Someone Starts in Life Shouldn’t Determine <span class="font-editorial italic font-bold twf-accent-label">How Far They Can Go.</span>
             </h2>
             <p class="text-xs sm:text-sm leading-relaxed twf-sub font-medium max-w-xl" id="faith-statement-el">
-              Every Idea and Blueprint Here Is a Gift From the Lord — Built Humbly to Give God Our Very Best Through Honest Engineering, Open Books, and Service to Every Neighbor under 100% Public-Treasury & Board Control.
+              Instead of out-of-state fee portals that only collect permit fees on existing properties, <strong>The Way Forward EP</strong> brings <strong>Houston’s proven $1.97B Regional Coalition Playbook</strong> first to <strong>MRGDC</strong> (pooling all 9 Middle Rio Grande counties) so Eagle Pass &amp; Maverick County partner at <strong>$0 upfront</strong> to grow our economy two ways: <strong>(1) keeping millions in family pockets</strong> (~$278 → ~$120/mo light bills &amp; $1,149–$1,480/mo starter homes) and <strong>(2) pulling $15.91M–$25.38M+ in outside grants &amp; Friday W-2 careers</strong> straight into our hometown ($0 tax-rate hike, $0 commercial banks).
             </p>
+          </div>
+
+          <!-- 4 Instant Plain-English At-a-Glance Strategy & Economic Proof Pills -->
+          <div class="grid grid-cols-2 gap-2 text-[11px] sm:text-xs" id="hero-4-kpi-grid">
+            <div class="twf-inset p-2.5 rounded-xl">
+              <div class="font-mono-tech text-[10px] font-black uppercase twf-accent-label" id="hkpi-1-top">STEP 1 • MRGDC FRONT DOOR</div>
+              <div class="font-extrabold text-sm sm:text-base text-amber-500 mt-0.5" id="hkpi-1-val">Houston 9-Co Playbook</div>
+              <div class="text-[10.5px] twf-muted" id="hkpi-1-sub">Ch. 791 regional scale unlocks $0-fee EP LOI</div>
+            </div>
+            <div class="twf-inset p-2.5 rounded-xl">
+              <div class="font-mono-tech text-[10px] font-black uppercase twf-accent-label" id="hkpi-2-top">ECONOMY WAY #1 • KEEP PAY</div>
+              <div class="font-extrabold text-sm sm:text-base text-emerald-500 mt-0.5" id="hkpi-2-val">~$278 → ~$120/Mo Light</div>
+              <div class="text-[10.5px] twf-muted" id="hkpi-2-sub">+$1,149–$1,480 homes (LLCs/STRs banned)</div>
+            </div>
+            <div class="twf-inset p-2.5 rounded-xl">
+              <div class="font-mono-tech text-[10px] font-black uppercase twf-accent-label" id="hkpi-3-top">ECONOMY WAY #2 • NEW CAPITAL</div>
+              <div class="font-extrabold text-sm sm:text-base mt-0.5" id="hkpi-3-val">$15.91M / $25.38M In</div>
+              <div class="text-[10.5px] twf-muted" id="hkpi-3-sub">11 hubs, $18–$45/hr W-2s &amp; 35% shop cap</div>
+            </div>
+            <div class="twf-inset p-2.5 rounded-xl">
+              <div class="font-mono-tech text-[10px] font-black uppercase twf-accent-label" id="hkpi-4-top">TAX HIKE &amp; WALL ST. BANKS</div>
+              <div class="font-extrabold text-sm sm:text-base text-emerald-500 mt-0.5" id="hkpi-4-val">$0 Hike • $0 Banks</div>
+              <div class="text-[10.5px] twf-muted" id="hkpi-4-sub">81.4%–87.0% grants/IRS + 0–2.5% state</div>
+            </div>
           </div>
 
           <!-- Unboxed Editorial Scripture Callout -->
           <div class="twf-open-quote space-y-1">
-            <p class="font-editorial italic text-base sm:text-lg font-bold twf-accent-label leading-snug" id="faith-scripture-el">
+            <p class="font-editorial italic text-sm sm:text-base font-bold twf-accent-label leading-snug" id="faith-scripture-el">
               “Whatever you do, work heartily, as for the Lord and not for men.” — Colossians 3:23 • Proverbs 16:3
             </p>
             <p class="text-[10px] sm:text-[11px] twf-muted font-semibold" id="faith-civic-note-el">
-              100% Open Public Records &amp; Equal Non-Sectarian Civic Service for Every Family
+              Every Idea Here Is a Gift From the Lord • 100% Open Public Treasury Custody &amp; Equal Civic Service
             </p>
           </div>
 
           <!-- Floating Tactile Pill Actions -->
-          <div class="flex flex-wrap items-center gap-2 pt-1">
-            <button type="button" id="top-founding-story-btn" class="px-4 py-2 text-xs twf-btn">
-              🌅 Why It Exists: Founding Story →
+          <div class="flex flex-wrap items-center gap-2 pt-0.5">
+            <a href="#twf-3-track-clarity-section" id="top-3track-jump-btn" class="px-4 py-2 text-xs twf-btn">
+              🚀 MRGDC Houston Plan + 2 Ways We Grow EP →
+            </a>
+            <button type="button" id="top-officials-brief-btn" class="px-3.5 py-2 text-xs twf-btn-ghost">
+              🏛 Mayor, Judge &amp; MRGDC ($0 LOI) →
             </button>
-            <button type="button" id="top-officials-brief-btn" class="px-4 py-2 text-xs twf-btn-ghost">
-              🏛 Mayor, Judge &amp; Boards (Exploratory LOI) →
-            </button>
-            <button type="button" id="top-daily-news-fix-btn" class="px-3.5 py-1.5 text-xs twf-btn-ghost">
-              📰 Daily News → How We Fix It
+            <button type="button" id="top-founding-story-btn" class="px-3.5 py-1.5 text-xs twf-btn-ghost">
+              🌅 <span class="hidden sm:inline">Why It Exists: </span>Founding Story →
             </button>
             <button type="button" id="top-rivers-farmers-btn" class="px-3.5 py-1.5 text-xs twf-btn-ghost">
-              💧 Saving Our Rivers &amp; Farmers →
+              💧 <span class="hidden sm:inline">Saving Our </span>Rivers &amp; Farmers →
             </button>
             <button type="button" id="top-vets-homes-btn" class="px-3.5 py-1.5 text-xs twf-btn-ghost">
               🏘 Veterans &amp; Lower Rent →
+            </button>
+            <button type="button" id="top-daily-news-fix-btn" class="px-3.5 py-1.5 text-xs twf-btn-ghost">
+              📰 Daily News<span class="hidden sm:inline"> → How We Fix It</span>
             </button>
           </div>
           <!-- v21.5 In-Place Expandable Quick-Tab Drawer (Opens right here, closes with 1 tap, zero downward scroll!) -->
@@ -1380,7 +1484,7 @@
             </div>
 
             <!-- Right-Side 3D Camera Controls: 1-Thumb Pan vs 3D Turn + 360° Compass + 3D Pitch -->
-            <div id="ep-3d-orbit-controls" class="absolute right-2.5 top-14 z-[25] flex flex-col items-end gap-1.5 pointer-events-none">
+            <div id="ep-3d-orbit-controls" class="absolute right-2.5 top-20 z-[25] flex flex-col items-end gap-1.5 pointer-events-none">
               <div class="inline-flex items-center p-1 twf-float-pill gap-1 pointer-events-auto">
                 <button type="button" id="ep-drag-pan-btn" class="px-2 py-0.5 text-[10px] font-mono-tech twf-hud-btn twf-hud-btn-active" title="1-finger drag pans globe/map; 2-finger twist turns 360°">
                   🖐 Pan
@@ -1420,52 +1524,69 @@
               🚶 STREET LEVEL REACHED • TAP TO STEP INTO 360° TRON STREET VIEW →
             </button>
 
-            <!-- v21.5 INTERACTIVE 360° FIRST-PERSON TRON LEGACY & DAYLIGHT STREET-LEVEL VIEW (ALL 14 PRIORITY SITES) -->
+            <!-- v21.5 WIDE-OPEN 360° TRON SILHOUETTE & AUTO-AIMING PIPE X-RAY VIEW (ALL 11 HUBS + DAMS) -->
             <div id="ep-streetview-360-overlay" aria-label="Interactive 360-Degree First-Person Street View">
               <canvas id="ep-streetview-canvas" class="absolute inset-0 w-full h-full block cursor-grab"></canvas>
 
-              <!-- Street View Top HUD + 14-Location Horizontal Selector Rail -->
-              <div class="relative z-10 p-2.5 space-y-2 pointer-events-none" style="background:linear-gradient(180deg,rgba(2,6,23,0.92) 0%,rgba(2,6,23,0.55) 75%,transparent 100%);">
-                <div class="flex flex-wrap items-center justify-between gap-2 pointer-events-auto">
-                  <div class="min-w-0">
-                    <div class="text-[10px] font-mono-tech font-black uppercase tracking-wider" style="color:#67E8F9;" id="sv-site-kicker">
-                      🚶 360° STREET VIEW • DRAG TO LOOK 360° • WALK CORRIDOR
+              <!-- Live 3D-to-2D Pointer Callout Pins Directly Over 3D Structures & Underground X-Ray Pipes -->
+              <div id="sv-3d-callout-layer" class="absolute inset-0 z-[8] pointer-events-none overflow-hidden"></div>
+
+              <!-- Ultra-Slim Top Bar: Title + 3 Vision Modes + Map Exit + 1-Line Swipeable Hub Rail -->
+              <div class="relative z-10 px-2.5 pt-2 pb-1 space-y-1.5 pointer-events-none" style="background:linear-gradient(180deg,rgba(2,6,23,0.88) 0%,rgba(2,6,23,0.38) 78%,transparent 100%);">
+                <div class="flex items-center justify-between gap-1.5 pointer-events-auto">
+                  <div class="min-w-0 flex-1">
+                    <div class="hidden sm:block text-[9.5px] font-mono-tech font-black uppercase tracking-wider truncate" style="color:#67E8F9;" id="sv-site-kicker">
+                      DRAG TO LOOK 360° • EACH HUB HAS ITS OWN 3D SILHOUETTE &amp; TRENCH X-RAY
                     </div>
-                    <div class="text-xs sm:text-sm font-black text-white truncate" id="sv-site-title">
-                      MCHD Public Clinic &amp; EMS (3406 / 3295 Bob Rogers Dr)
+                    <div class="text-[11.5px] sm:text-sm font-black text-white truncate" id="sv-site-title">
+                      HUB-01 • MCHD Clinic &amp; EMS (48h LFP)
                     </div>
                   </div>
-                  <div class="flex flex-wrap items-center gap-1.5">
-                    <button type="button" data-sv-vision="tron" class="twf-sv-pill twf-sv-pill-active">⚡ Tron Legacy 3D</button>
-                    <button type="button" data-sv-vision="day" class="twf-sv-pill">☀️ Daylight Street</button>
-                    <button type="button" data-sv-vision="xray" class="twf-sv-pill">🔍 Underground Pipe X-Ray</button>
-                    <a id="sv-real-gmaps-link" href="https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=28.7091,-100.4716" target="_blank" rel="noopener noreferrer" class="twf-sv-pill" style="border-color:#FBBF24;color:#FDE68A;text-decoration:none;">
-                      📍 Real Street Photo ↗
-                    </a>
-                    <button type="button" id="ep-close-streetview-btn" class="px-2.5 py-1 rounded-full text-[10px] font-mono-tech font-black cursor-pointer" style="background:#EF4444;color:#FFFFFF;">
-                      🌍 Back to 3D Earth
+                  <div class="flex items-center gap-1 shrink-0">
+                    <button type="button" data-sv-vision="tron" class="twf-sv-pill twf-sv-pill-active" style="padding:3px 8px;">⚡ <span class="hidden sm:inline">Tron Legacy </span>3D</button>
+                    <button type="button" data-sv-vision="xray" class="twf-sv-pill" style="padding:3px 8px;">🔍 <span class="hidden sm:inline">Underground </span>Pipe X-Ray</button>
+                    <button type="button" data-sv-vision="day" class="twf-sv-pill" style="padding:3px 8px;">☀️ Day<span class="hidden sm:inline">light Street</span></button>
+                    <button type="button" id="ep-close-streetview-btn" class="px-2 py-1 rounded-full text-[10px] font-mono-tech font-black cursor-pointer shrink-0" style="background:#EF4444;color:#FFFFFF;">
+                      🌍 <span class="hidden sm:inline">Back to 3D </span>Earth
                     </button>
                   </div>
                 </div>
 
-                <!-- Scrollable 14-Site Street View Bar -->
-                <div id="sv-site-rail" class="flex items-center gap-1.5 overflow-x-auto pb-1 pointer-events-auto" style="scrollbar-width:thin;"></div>
+                <!-- 1-Line Horizontal Swipeable Hub & Dam Selector Rail -->
+                <div id="sv-site-rail" class="flex items-center gap-1 overflow-x-auto pb-0.5 pointer-events-auto" style="scrollbar-width:none;"></div>
+
+                <!-- Non-Blocking 1-Line Visual Guide Pill So User Always Knows What Changed & Where to Look -->
+                <div id="sv-live-guide-pill" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-mono-tech font-bold truncate max-w-full" style="background:rgba(6,182,212,0.18);border:1px solid rgba(34,211,238,0.5);color:#A5F3FC;">
+                  🏗 3D Silhouette: 10 • County Lake &amp; Amphitheater — tap any Hub or 🔍 Pipe X-Ray!
+                </div>
               </div>
 
-              <!-- Street View Bottom Walk & 360° Orbit Controls + Engineering Spec Readout -->
-              <div class="relative z-10 p-2.5 flex flex-col sm:flex-row sm:items-end justify-between gap-2 pointer-events-none" style="background:linear-gradient(0deg,rgba(2,6,23,0.92) 0%,rgba(2,6,23,0.58) 72%,transparent 100%);">
-                <div class="rounded-xl px-3 py-2 border max-w-md pointer-events-auto" style="background:rgba(4,12,26,0.86);border-color:rgba(34,211,238,0.45);color:#E2E8F0;">
-                  <div class="text-[10px] font-mono-tech font-bold" style="color:#34D399;" id="sv-site-coords">28.7091°N, 100.4716°W • ELEVATED SOLAR + L3-HVR60 LFP</div>
+              <!-- Ultra-Slim Bottom Dock + Optional Collapsible Summary Drawer (Hidden by Default So Zero Obstruction!) -->
+              <div class="relative z-10 px-2.5 pb-2 pt-1 flex flex-col gap-1.5 pointer-events-none" style="background:linear-gradient(0deg,rgba(2,6,23,0.88) 0%,rgba(2,6,23,0.35) 75%,transparent 100%);">
+                <div id="sv-info-drawer" class="hidden rounded-xl px-3 py-2 border max-w-md pointer-events-auto" style="background:rgba(4,12,26,0.92);border-color:rgba(34,211,238,0.55);color:#E2E8F0;">
+                  <div class="flex items-center justify-between gap-2">
+                    <div class="text-[10px] font-mono-tech font-bold truncate" style="color:#34D399;" id="sv-site-coords">28.7091°N, 100.4716°W • MEDICAL 360°</div>
+                    <button type="button" id="sv-info-close-btn" class="text-xs font-black text-cyan-300 px-1 cursor-pointer" aria-label="Hide summary box">✕</button>
+                  </div>
                   <div class="text-[11px] leading-snug mt-0.5" id="sv-site-desc">
-                    Eye-level walk under 120-mph galvanized solar carports powering MCHD Clinic &amp; EMS bays for 48+ continuous blackout hours, with buried PE4710 water main &amp; dual SDR-11 fiber conduit under Bob Rogers Dr.
+                    Eye-level walk under 120-mph galvanized solar carports powering MCHD Clinic &amp; EMS bays for 48+ continuous blackout hours.
                   </div>
                 </div>
-                <div class="inline-flex flex-wrap items-center gap-1.5 pointer-events-auto">
-                  <button type="button" id="sv-walk-fwd-btn" class="twf-sv-pill">⬆ Walk Forward</button>
-                  <button type="button" id="sv-walk-back-btn" class="twf-sv-pill">⬇ Step Back</button>
-                  <button type="button" id="sv-look-left-btn" class="twf-sv-pill">⟲ Look Left</button>
-                  <button type="button" id="sv-look-right-btn" class="twf-sv-pill">⟳ Look Right</button>
-                  <button type="button" id="sv-autospin-btn" class="twf-sv-pill twf-sv-pill-active">🔄 360° Auto-Look</button>
+
+                <div class="flex items-center justify-between gap-1 overflow-x-auto pointer-events-auto" style="scrollbar-width:none;">
+                  <div class="inline-flex items-center gap-1 shrink-0">
+                    <button type="button" id="sv-walk-fwd-btn" class="twf-sv-pill" style="padding:3px 8px;" title="Walk Forward">⬆ Walk<span class="hidden sm:inline"> Forward</span></button>
+                    <button type="button" id="sv-walk-back-btn" class="twf-sv-pill" style="padding:3px 8px;" title="Step Back">⬇ <span class="hidden sm:inline">Step </span>Back</button>
+                    <button type="button" id="sv-look-left-btn" class="twf-sv-pill" style="padding:3px 8px;" title="Turn Left">⟲<span class="hidden sm:inline"> Look Left</span></button>
+                    <button type="button" id="sv-look-right-btn" class="twf-sv-pill" style="padding:3px 8px;" title="Turn Right">⟳<span class="hidden sm:inline"> Look Right</span></button>
+                    <button type="button" id="sv-autospin-btn" class="twf-sv-pill" style="padding:3px 8px;">🔄<span class="hidden sm:inline"> 360° Auto-Look</span></button>
+                  </div>
+                  <div class="inline-flex items-center gap-1 shrink-0">
+                    <button type="button" id="sv-toggle-info-btn" class="twf-sv-pill" style="padding:3px 8px;border-color:#34D399;color:#A7F3D0;">ℹ️ Info</button>
+                    <a id="sv-real-gmaps-link" href="https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=28.7091,-100.4716" target="_blank" rel="noopener noreferrer" class="twf-sv-pill" style="padding:3px 8px;border-color:#FBBF24;color:#FDE68A;text-decoration:none;">
+                      📍 Real <span class="hidden sm:inline">Street </span>Photo ↗
+                    </a>
+                  </div>
                 </div>
               </div>
             </div>
@@ -1514,9 +1635,10 @@
                     🔧 What Goes Here: 4.56M-gal Lake refill ($7,000), 60-mil HDPE feeder canal liner, 200 kW solar amphitheater &amp; 2.56-mi trail shade canopy + 600 kWh LFP battery funding 20-yr park upkeep, and fenced 100×100 equipment yard.
                   </div>
                 </div>
-                <div class="flex items-center gap-1.5 shrink-0">
+                <div class="flex flex-wrap items-center gap-1.5 shrink-0">
                   <button type="button" id="hero-hub-prev" class="w-8 h-8 flex items-center justify-center text-xs twf-btn-ghost" aria-label="Previous Hub">◀</button>
                   <button type="button" id="hero-hub-next" class="w-8 h-8 flex items-center justify-center text-xs twf-btn-ghost" aria-label="Next Hub">▶</button>
+                  <button type="button" id="hero-hub-3d-btn" class="px-3 py-2 text-xs font-mono-tech font-extrabold rounded-full cursor-pointer whitespace-nowrap" style="background:linear-gradient(135deg,#06B6D4,#2563EB);color:#FFFFFF;border:1px solid #67E8F9;">⚡ 3D / Pipe X-Ray</button>
                   <button type="button" id="hero-hub-open-btn" class="px-4 py-2 text-xs twf-btn whitespace-nowrap">
                     Inspect Hub →
                   </button>
@@ -1666,6 +1788,11 @@
         </div>
       </div>
     </div>
+  </section>
+
+  <!-- v21.5 MAIN ECONOMIC BASE: MRGDC HOUSTON PLAYBOOK + 2 WAYS WE GROW EAGLE PASS & 9-COUNTY ECONOMY -->
+  <section id="twf-3-track-clarity-section" class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-2 pb-4">
+    <div id="twf-3-track-clarity-inner" class="twf-card p-5 sm:p-7 space-y-5"></div>
   </section>
 
   <!-- Unified Aerodynamic 9-County & Live Telemetry Command Deck -->
@@ -1972,7 +2099,7 @@
       },
       activeLockId: 'lock-1',
       lockDrawerOpen: false,
-      pitchKey: '60s',
+      pitchKey: 'mrgdc_houston',
       dykIdx: 0,
       fcCat: 'all',
       fcIdx: 0,
@@ -3057,6 +3184,12 @@
 ];
 
     const BIO_PITCHES = {
+      'mrgdc_houston': {
+        labelEn: '🏛 MRGDC First: The Houston Regional Playbook',
+        labelEs: '🏛 Primero MRGDC: El Modelo Regional de Houston',
+        textEn: '“Chairman Cantú, MRGDC Directors, Mayor, Council, and County Judges across our 9 counties — look at who cities usually get pitched by: out-of-state software companies from Virginia like Neumo showing up to collect permit fees on Airbnb short-term rentals while young families in Eagle Pass can’t even find a starter home or pay a $278 electric bill! That doesn’t bring a single new dollar into our economy. From 2021 to 2023, I led crews on Houston’s $1.97 billion Northeast Water Purification Plant Expansion, and I saw firsthand how Houston actually unlocked billions without putting it on one city’s property-tax rate: the City of Houston teamed up with four neighboring Regional Water Authorities as one regional coalition and went straight to the Texas Water Development Board to pull subsidized state infrastructure capital at massive scale. That’s the exact Houston Playbook I’m bringing home to MRGDC first! Under Tex. Gov’t Code Ch. 791, MRGDC is our 9-county regional engine. When we unite Maverick, Val Verde, Uvalde, Dimmit, Zavala, La Salle, Real, Kinney, and Edwards Counties through MRGDC first, we open the door for Eagle Pass and every local board to partner with The Way Forward EP at $0 upfront and grow our economy TWO clear ways: Way #1 keeps millions in family pockets right now—dropping existing home light bills from ~$278/mo to ~$209/mo in 90 days via § 304.002 bulk aggregation and ~$120/mo (-57%) with non-bank 9.9 MW solar + battery pods, while unlocking $1,149–$1,480/mo Loop 480 starter homes that ban corporate LLC/STR takeovers. Way #2 pulls $15.91M–$25.38M+ in outside water, canal, school, 48-hour lifeline, and Dig-Once fiber grants straight into Friday W-2 paychecks ($18–$45/hr) and 35%-capped local shops—with $0 tax-rate hike, $0 commercial banks, and 100% Public Treasury custody!”',
+        textEs: '“Presidente Cantú, Directores de MRGDC, Alcalde, Cabildo y Jueces de nuestros 9 condados — miren con quién suelen asociarse los municipios hoy: empresas de software fuera del estado como Neumo (desde Virginia) que solo vienen a cobrar permisos sobre rentas cortas tipo Airbnb mientras nuestras familias jóvenes no encuentran casa propia ni pueden con recibos de luz de $278 al mes. Eso no trae ni un dólar nuevo a nuestra economía. Entre 2021 y 2023 lideré cuadrillas en la expansión de $1.97 mil millones de la Planta Potabilizadora NEWPP de Houston, y vi en persona cómo Houston destrabó miles de millones sin cargárselo a la tasa predial de una sola ciudad: Houston se unió con cuatro Autoridades Regionales de Agua vecinas como una sola coalición regional ante TWDB para bajar capital estatal subsidiado a gran escala. ¡Ese mismo Modelo Regional de Houston lo traigo primero a MRGDC! Bajo el Cap. 791, MRGDC une a nuestros 9 condados para abrir la puerta a que Eagle Pass y cada junta local se asocien con The Way Forward EP con $0 cuota previa y hagamos crecer la economía de DOS formas claras: Forma #1 deja millones en el bolsillo familiar—bajando recibos de luz de ~$278/mes a ~$209/mes en 90 días (§ 304.002) y a ~$120/mes (-57%) con módulos solares/baterías de 9.9 MW sin bancos, más casas iniciales en Loop 480 de $1,149–$1,480/mes prohibiendo acaparamiento LLC/STR. Forma #2 inyecta $15.91M–$25.38M+ en becas externas de agua, canales, escuelas, respaldo 48-hrs y fibra directo a sueldos locales W-2 ($18–$45/hr) y talleres locales con tope de 35%—sin alza predial y 100% en Tesorería Pública.”'
+      },
       'heart': {
         labelEn: 'The Founding Heart (Why It Exists)',
         labelEs: 'El Corazón Fundacional (Por Qué Existe)',
@@ -4736,10 +4869,24 @@
       }
       const faithStmt = document.getElementById('faith-statement-el');
       if (faithStmt) {
-        faithStmt.textContent = isEs
-          ? 'Cada Idea y Plano Aquí Es un Regalo del Señor — Construido con Humildad para Entregarle a Dios Nuestra Mejor Excelencia Mediante Ingeniería Honesta, Cuentas Claras y Servicio al Prójimo bajo 100% Control Público.'
-          : 'Every Idea and Blueprint Here Is a Gift From the Lord — Built Humbly to Give God Our Very Best Through Honest Engineering, Open Books, and Service to Every Neighbor under 100% Public-Treasury & Board Control.';
+        faithStmt.innerHTML = isEs
+          ? 'En lugar de portales foráneos que solo cobran cuotas sobre propiedades existentes, <strong>The Way Forward EP</strong> lleva primero a <strong>MRGDC</strong> el <strong>Modelo Regional de Houston ($1.97B)</strong> — uniendo a nuestros 9 condados — para que Eagle Pass y Maverick County se asocien a <strong>$0 costo inicial</strong> y muevan la economía por <strong>2 vías</strong>: <strong>(1) dejar millones en el bolsillo familiar</strong> (luz de ~$278 a ~$120/mes y casas de $1,149–$1,480/mes sin STRs) y <strong>(2) atraer $15.91M–$25.38M+ en becas externas y empleos W-2</strong> cada viernes ($0 alza predial, $0 bancos comerciales).'
+          : 'Instead of out-of-state fee portals that only collect permit fees on existing properties, <strong>The Way Forward EP</strong> brings <strong>Houston’s proven $1.97B Regional Coalition Playbook</strong> first to <strong>MRGDC</strong> (pooling all 9 Middle Rio Grande counties) so Eagle Pass &amp; Maverick County partner at <strong>$0 upfront</strong> to grow our economy two ways: <strong>(1) keeping millions in family pockets</strong> (~$278 → ~$120/mo light bills &amp; $1,149–$1,480/mo starter homes) and <strong>(2) pulling $15.91M–$25.38M+ in outside grants &amp; Friday W-2 careers</strong> straight into our hometown ($0 tax-rate hike, $0 commercial banks).';
       }
+      const setHeroTxt = (id, v) => { const e = document.getElementById(id); if (e) e.textContent = v; };
+      setHeroTxt('hkpi-1-top', isEs ? 'PASO 1 • PUERTA MRGDC' : 'STEP 1 • MRGDC FRONT DOOR');
+      setHeroTxt('hkpi-1-val', isEs ? 'Modelo Houston 9-Cond.' : 'Houston 9-Co Playbook');
+      setHeroTxt('hkpi-1-sub', isEs ? 'Escala regional Cap. 791 abre LOI $0 en EP' : 'Ch. 791 regional scale unlocks $0-fee EP LOI');
+      setHeroTxt('hkpi-2-top', isEs ? 'ECONOMÍA VÍA #1 • AHORRO' : 'ECONOMY WAY #1 • KEEP PAY');
+      setHeroTxt('hkpi-2-val', isEs ? 'Luz ~$278 → ~$120/Mes' : '~$278 → ~$120/Mo Light');
+      setHeroTxt('hkpi-2-sub', isEs ? '+Casas $1,149–$1,480 (prohibidos LLC/STR)' : '+$1,149–$1,480 homes (LLCs/STRs banned)');
+      setHeroTxt('hkpi-3-top', isEs ? 'ECONOMÍA VÍA #2 • CAPITAL' : 'ECONOMY WAY #2 • NEW CAPITAL');
+      setHeroTxt('hkpi-3-val', isEs ? '$15.91M / $25.38M Nuevos' : '$15.91M / $25.38M In');
+      setHeroTxt('hkpi-3-sub', isEs ? '11 centros, W-2 $18–$45/hr y tope 35%' : '11 hubs, $18–$45/hr W-2s & 35% shop cap');
+      setHeroTxt('hkpi-4-top', isEs ? 'ALZA PREDIAL Y BANCOS' : 'TAX HIKE & WALL ST. BANKS');
+      setHeroTxt('hkpi-4-val', isEs ? '$0 Alza • $0 Bancos' : '$0 Hike • $0 Banks');
+      setHeroTxt('hkpi-4-sub', isEs ? '81.4%–87.0% becas/IRS + 0–2.5% estatal' : '81.4%–87.0% grants/IRS + 0–2.5% state');
+      setHeroTxt('top-3track-jump-btn', isEs ? '🚀 Plan Houston en MRGDC + 2 Vías Económicas →' : '🚀 MRGDC Houston Plan + 2 Ways We Grow EP →');
       const faithVerse = document.getElementById('faith-scripture-el');
       if (faithVerse) {
         faithVerse.textContent = isEs
@@ -5639,12 +5786,12 @@
             fixEs: 'El 100% de las subvenciones gubernamentales permanece en cuentas oficiales de Tesorería Pública con auditoría CPA: tope ≤8% ingeniería PE/permisos/CPA/gestión; 50% materiales de EE.UU. (0% comisión ejecutiva); 14% talleres locales (máximo 35% anual por empresa); 28% nómina local W-2 cada viernes; más reserva pública de mantenimiento a 20 años.'
           },
           {
-            tag: 'PROBLEM 03 • NEARLY 200% (~3×) TEXAS GRID DEMAND SURGE',
-            tagEs: 'PROBLEMA 03 • AUMENTO DE CASI 200% (~3×) EN DEMANDA ELÉCTRICA',
-            headEn: '~$126.5K/Yr Modeled EPISD Peak-Stress Relief + 48+ Hr Lifeline Backup',
-            headEs: '~$126.5K/Año Alivio Escolar en Horas Pico + Respaldo Clínico/911 48+ Hrs',
-            fixEn: 'With ERCOT logging 433 large-load requests (~177 GW), Eagle Pass’s 3,107 annual sunshine hours and behind-the-meter LFP batteries act as Peak-Hour Grid-Stress Insurance—modeling ~$126.5K/yr in pre-audit school bill & demand shaving across SAC, C.C. Winn, and EPHS (campus bill relief only; gated on SECO UAR audit & AEP 80% ratchet check) while powering MCHD Public Clinic/EMS and Police/911 for 48+ continuous hours.',
-            fixEs: 'Ante las 433 cargas grandes registradas por ERCOT (~177 GW), las 3,107 horas anuales de sol de Eagle Pass y baterías LFP operan como Seguro en Horas Pico—modelando ~$126.5K/año de ahorro pre-auditoría en SAC, C.C. Winn y EPHS (solo ahorro escolar; sujeto a auditoría SECO) y respaldando Clínica Pública MCHD/EMS y 911 por 48+ horas continuas.'
+            tag: 'PROBLEM 03 • 177-GW GRID SURGE, NEW JAN. 6 12CP RULE & $278/MO HOME BILLS',
+            tagEs: 'PROBLEMA 03 • CARGA ERCOT 177 GW, NUEVA REGLA 12CP Y RECIBOS DE $278/MES',
+            headEn: 'EPISD 12CP Shield, 48-Hr Lifelines & Ring-Fenced ~$278 → ~$120/Mo Citizen Light-Bill Track',
+            headEs: 'Escudo Escolar 12CP, Respaldo 48-Hrs y Ruta Ciudadana ~$278 → ~$120/Mes en Recibos de Luz',
+            fixEn: 'Under PUCT’s new 12CP rule (Project 58000, eff. Jan. 6, 2027), our campus solar + LFP batteries shave ~$120.5K–$126.5K/yr off SAC, C.C. Winn & EPHS bills while backing up MCHD Clinic/EMS and Police/911 for 48+ blackout hours. Separately, our ring-fenced Phase 2B track lowers all ~18,000 existing homes’ bills from ~$278/mo to ~$209/mo in 90 days via § 304.002 Citizens’ Aggregation ($0 City debt) and ~$120/mo (-57%) via weatherization + non-bank 9.9 MW ADESR solar/LFP pods.',
+            fixEs: 'Bajo la nueva regla mensual 12CP de PUCT (vigente 6 ene. 2027), nuestros domos solares + baterías LFP recortan ~$120.5K–$126.5K/año en EPISD y respaldan Clínica MCHD/EMS y 911 por 48+ horas. En paralelo, la Fase 2B blindada baja los recibos de las ~18,000 casas actuales de ~$278/mes a ~$209/mes en 90 días vía Agregación Ciudadana § 304.002 ($0 deuda municipal) y a ~$120/mes (-57%) con climatización y módulos solares/LFP de 9.9 MW ADESR sin bancos.'
           },
           {
             tag: 'PROBLEM 04 • HIGHWAY SAFETY, WALKWAYS & BURSTING PIPES',
@@ -7738,6 +7885,7 @@
       updateCountyAndPulseDom();
       syncStaticSpanishDom();
       renderHeroHubInlineDrawer();
+      if (typeof renderCivicGrowthAndLinksSections === 'function') renderCivicGrowthAndLinksSections();
 
       const isEs = state.lang === 'es';
       const ws = document.getElementById('app-workspace');
@@ -7873,18 +8021,20 @@
     state.activeShareCardIdx = 0;
 
     const SCROLLABLE_RAIL_ITEMS = [
-      { id: 'rail_overview', tab: 'overview', sub: 'mission_bio', en: '🌅 1. Overview & Pitch', es: '🌅 1. Inicio y Propuesta' },
-      { id: 'rail_story', tab: 'overview', sub: 'founding_story', en: '❤️ 2. Founding Story', es: '❤️ 2. Historia Fundacional' },
-      { id: 'rail_live', tab: 'overview', sub: 'live_feed', en: '⚡ 3. Live 24/7 News', es: '⚡ 3. Noticias 24/7 en Vivo' },
-      { id: 'rail_9co', tab: 'hubs', sub: 'nine_counties', en: '🗺 4. All 9 County Tabs', es: '🗺 4. Los 9 Condados' },
-      { id: 'rail_dyk', tab: 'overview', sub: 'dyk', en: '💡 5. 14 Verified Facts', es: '💡 5. 14 Datos Oficiales' },
-      { id: 'rail_hubs', tab: 'hubs', sub: 'all_hubs', en: '🏗 6. All 11 Local Hubs', es: '🏗 6. Los 11 Proyectos' },
-      { id: 'rail_homes', tab: 'hubs', sub: 'vets_homes', en: '🏘 7. Homes & Keeping Youth', es: '🏘 7. Casas y Jóvenes' },
-      { id: 'rail_water', tab: 'hubs', sub: 'canals_ro', en: '💧 8. Canals & Rio Grande', es: '💧 8. Canales y Río Bravo' },
-      { id: 'rail_buckets', tab: 'funding', sub: 'buckets', en: '🛡 9. 5 Bank Buckets & $0 LOI', es: '🛡 9. 5 Cuentas y LOI $0' },
+      { id: 'rail_3tracks', anchor: 'twf-3-track-clarity-section', en: '🚀 1. MRGDC Houston Plan & 2 Economic Engines', es: '🚀 1. Plan Houston MRGDC y 2 Motores' },
+      { id: 'rail_overview', tab: 'overview', sub: 'mission_bio', en: '🌅 2. Overview & Pitches', es: '🌅 2. Inicio y Discursos' },
+      { id: 'rail_officials', tab: 'overview', sub: 'officials_brief', en: '🏛 3. Mayor, Judge & MRGDC ($0 LOI)', es: '🏛 3. Alcalde, Juez y MRGDC (LOI $0)' },
+      { id: 'rail_story', tab: 'overview', sub: 'founding_story', en: '❤️ 4. Founding Story', es: '❤️ 4. Historia Fundacional' },
+      { id: 'rail_live', tab: 'overview', sub: 'live_feed', en: '⚡ 5. Live 24/7 News', es: '⚡ 5. Noticias 24/7 en Vivo' },
+      { id: 'rail_dyk', tab: 'overview', sub: 'dyk', en: '💡 6. 14 Verified Facts', es: '💡 6. 14 Datos Oficiales' },
+      { id: 'rail_hubs', tab: 'hubs', sub: 'all_hubs', en: '🏗 7. All 11 Local Hubs', es: '🏗 7. Los 11 Proyectos' },
+      { id: 'rail_homes', tab: 'hubs', sub: 'vets_homes', en: '🏘 6. $1,149–$1,480 Homes (No STRs)', es: '🏘 6. Casas $1,149–$1,480 (Sin STRs)' },
+      { id: 'rail_water', tab: 'hubs', sub: 'canals_ro', en: '💧 7. Canals & Rio Grande', es: '💧 7. Canales y Río Bravo' },
+      { id: 'rail_9co', tab: 'hubs', sub: 'nine_counties', en: '🗺 8. All 9 MRGDC Counties', es: '🗺 8. Los 9 Condados MRGDC' },
+      { id: 'rail_buckets', tab: 'funding', sub: 'buckets', en: '🛡 9. Zero-Bank Math & 5 Buckets', es: '🛡 9. Cero Bancos y 5 Cuentas' },
       { id: 'rail_ledger', tab: 'ledger', sub: 'ledger_hubs', en: '📊 10. 72-Hr Open Ledger', es: '📊 10. Libro Abierto 72-Hrs' },
-      { id: 'rail_links', anchor: 'twf-verified-links-directory', en: '🔗 11. Official .gov Links', es: '🔗 11. Enlaces Oficiales .gov' },
-      { id: 'rail_grow', anchor: 'twf-civic-growth-hub', en: '🚀 12. Share & Grow', es: '🚀 12. Compartir y Crecer' }
+      { id: 'rail_grow', anchor: 'twf-civic-growth-hub', en: '⚡ 11. Cut Bills & Share', es: '⚡ 11. Bajar Luz y Compartir' },
+      { id: 'rail_links', anchor: 'twf-verified-links-directory', en: '🔗 12. 21 Official .gov Links', es: '🔗 12. 21 Enlaces .gov' }
     ];
 
     function getDykFallbackUrl(idx) {
@@ -7993,10 +8143,238 @@
       { catEn: 'DIG-ONCE BROADBAND', catEs: 'FIBRA Y CO-ZANJEO', titleEn: 'Texas Broadband Development Office BEAD Challenge Window (Through Jan. 28, 2027)', titleEs: 'Oficina de Banda Ancha de Texas BEAD (Ventana hasta 28 Ene 2027)', url: 'https://comptroller.texas.gov/programs/broadband/outreach/news.php' },
       { catEn: '70% WATER RELIEF', catEs: '70% AGUA POTABLE', titleEn: 'TWDB Drinking Water State Revolving Fund (Disadvantaged 70% Forgiveness)', titleEs: 'Fondo TWDB Agua Potable (70% Condonación Comunidades Desfavorecidas)', url: 'https://www.twdb.texas.gov/financial/programs/DWSRF/' },
       { catEn: 'USBR WATERSMART', catEs: 'USBR WATERSMART', titleEn: 'Bureau of Reclamation WaterSMART NOFO R26AS00017 (Open Through Sept. 8, 2027)', titleEs: 'Convocatoria Federal USBR WaterSMART R26AS00017 (Abierta al 8 Sep 2027)', url: 'https://www.grants.gov/search-results-detail/346815' },
-      { catEn: 'LIVE RIVER GAUGES', catEs: 'RÍOS EN VIVO USGS', titleEn: 'USGS Live Rio Grande & Nueces River Flow Telemetry', titleEs: 'Telemetría Hidrológica en Vivo USGS (Río Bravo y Nueces)', url: 'https://waterservices.usgs.gov/' }
+      { catEn: 'LIVE RIVER GAUGES', catEs: 'RÍOS EN VIVO USGS', titleEn: 'USGS Live Rio Grande & Nueces River Flow Telemetry', titleEs: 'Telemetría Hidrológica en Vivo USGS (Río Bravo y Nueces)', url: 'https://waterservices.usgs.gov/' },
+      { catEn: 'HOUSTON TWDB MODEL', catEs: 'MODELO HOUSTON TWDB', titleEn: 'TWDB / Houston $1.97B NEWPP 4-Authority Regional Water Coalition Precedent', titleEs: 'Precedente TWDB / Houston NEWPP ($1.97B en Coalición de 4 Autoridades Regionales)', url: 'https://texaswaternewsroom.org/videos/houston_plant_expansion.html' },
+      { catEn: 'MRGDC 9-COUNTY COG', catEs: 'MRGDC 9 CONDADOS', titleEn: 'Middle Rio Grande Development Council (TDA-Certified CDBG & EDA Regional Hub)', titleEs: 'Consejo de Desarrollo del Medio Río Bravo (MRGDC • Administración CDBG y EDA)', url: 'https://www.mrgdc.org/what-we-do' },
+      { catEn: '90-DAY BULK RATE', catEs: 'TARIFA GRUPAL 90 DÍAS', titleEn: 'Tex. Loc. Gov’t Code Ch. 304 (§ 304.002 Citizens’ Electric Aggregation Authority)', titleEs: 'Código Gobierno Local Texas Cap. 304 (§ 304.002 Agregación Ciudadana de Luz)', url: 'https://statutes.capitol.texas.gov/GetStatute.aspx?Code=LG&Value=304' },
+      { catEn: 'ERCOT ADESR PH 4', catEs: 'ERCOT ADESR FASE 4', titleEn: 'PUCT Project No. 53911: ERCOT ADER Phase 4 Community Battery Credits (Dec. 22, 2026)', titleEs: 'Proyecto PUCT 53911: Fase 4 Piloto ERCOT ADER / ADESR (22 Dic 2026)', url: 'https://interchange.puc.texas.gov/Documents/53911_129_1712700.PDF' },
+      { catEn: 'NEW 12CP PEAK RULE', catEs: 'NUEVA REGLA 12CP', titleEn: 'PUCT Project No. 58000 (16 TAC §§ 25.192–25.193: 12CP Transmission Rule Eff. Jan. 6, 2027)', titleEs: 'Proyecto PUCT 58000 (Nueva Regla Mensual 12CP Vigente 6 Ene 2027)', url: 'https://interchange.puc.texas.gov/search/filings/?ControlNumber=58000' }
     ];
 
+    function renderThreeTrackClaritySection() {
+      const el = document.getElementById('twf-3-track-clarity-inner');
+      if (!el) return;
+      const isEs = state.lang === 'es';
+      const activeTrack = state.selectedClarityTrack || 'all';
+
+      el.innerHTML = `
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-3 border-b twf-border pb-4">
+          <div class="space-y-1.5">
+            <div class="inline-flex flex-wrap items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-full text-[10.5px] font-black uppercase tracking-wider twf-badge">
+                ${isEs ? '🏛 LA BASE DEL PLAN • PRIMERO MRGDC (MODELO HOUSTON) → EAGLE PASS Y 9 CONDADOS' : '🏛 OUR MAIN ECONOMIC STRATEGY • FIRST STOP MRGDC (HOUSTON PLAYBOOK) → EAGLE PASS & 9 COUNTIES'}
+              </span>
+              <span class="text-[11px] font-mono-tech font-bold text-emerald-500">
+                ${isEs ? '$0 Cuota Previa • $0 Alza Predial • $0 Bancos Comerciales' : '$0 Upfront LOI • $0 Tax-Rate Hike • $0 Commercial Banks'}
+              </span>
+            </div>
+            <h2 class="text-xl sm:text-2xl font-black leading-tight">
+              ${isEs
+                ? '¿Con Quién Conviene Asociarse? Cómo Llevamos el Modelo Regional de Houston ($1.97B) a MRGDC Primero Para Traer Economía Real por 2 Vías'
+                : 'Who Should Eagle Pass Partner With? How We Bring Houston’s $1.97B Regional Playbook to MRGDC First & Grow Our Economy Two Ways'}
+            </h2>
+            <p class="text-xs sm:text-sm twf-sub max-w-4xl leading-relaxed">
+              ${isEs
+                ? 'Asociarse con portales externos de cobro (como el portal de Virginia Neumo / Avenu Insights para registrar rentas cortas STR/Airbnb) solo recauda cuotas sobre propiedades ya existentes mientras escasea la vivienda para familias locales. En cambio, asociarse a $0 costo inicial con The Way Forward EP — entrando primero por MRGDC (nuestro consejo regional de 9 condados certificado en CDBG/EDA) — abre dos motores económicos reales sin subir impuestos ni usar bancos comerciales.'
+                : 'Partnering with out-of-state fee portals (such as Virginia-based Neumo / Avenu Insights for Short-Term Rental permitting) only collects compliance fees on existing buildings while scarce homes turn into Airbnbs. Partnering at $0 upfront with hometown-built The Way Forward EP — starting first at MRGDC (our 9-county COG & TDA-certified CDBG/EDA grant hub) — unlocks two real economic engines with zero tax-rate hikes and zero Wall Street banks.'}
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-1.5 shrink-0">
+            <button type="button" data-clarity-filter="all" class="px-3 py-1.5 rounded-full text-xs font-extrabold ${activeTrack === 'all' ? 'twf-btn' : 'twf-btn-ghost'}">${isEs ? 'Ver Estrategia Completa' : 'Show Full Strategy'}</button>
+            <button type="button" data-clarity-filter="mrgdc" class="px-3 py-1.5 rounded-full text-xs font-extrabold ${activeTrack === 'mrgdc' ? 'twf-btn' : 'twf-btn-ghost'}">${isEs ? '1. Puerta MRGDC (Modelo Houston)' : '1. First Stop: MRGDC Houston Plan'}</button>
+            <button type="button" data-clarity-filter="way1" class="px-3 py-1.5 rounded-full text-xs font-extrabold ${activeTrack === 'way1' ? 'twf-btn' : 'twf-btn-ghost'}">${isEs ? '2. Vía #1: Bajar Luz y Casa' : '2. Economy Way #1: Keep Pay'}</button>
+            <button type="button" data-clarity-filter="way2" class="px-3 py-1.5 rounded-full text-xs font-extrabold ${activeTrack === 'way2' ? 'twf-btn' : 'twf-btn-ghost'}">${isEs ? '3. Vía #2: Capital y Empleos W-2' : '3. Economy Way #2: New Money & Jobs'}</button>
+          </div>
+        </div>
+
+        <!-- Side-by-Side Partnership Contrast Strip: Out-of-State Fee Vendor vs. Hometown MRGDC + Way Forward EP Partnership -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+          <div class="p-3.5 rounded-xl border" style="background:rgba(239,68,68,0.06);border-color:rgba(239,68,68,0.32);">
+            <div class="font-mono-tech text-[10px] font-black uppercase text-red-500">
+              ${isEs ? '❌ ASOCIACIONES EXTERNAS DE COBRO (EJ. PORTAL STR NEUMO / VIRGINIA)' : '❌ STATUS-QUO OUT-OF-STATE VENDOR PORTALS (E.G., NEUMO / AVENU VIRGINIA STR PORTAL)'}
+            </div>
+            <div class="font-bold mt-1">
+              ${isEs ? 'Extraen Cuotas Locales • Cero Dólares Nuevos • Menos Casas para Jóvenes' : 'Extracts Fees From Existing Properties • $0 New Outside Grants • Shrinks Local Family Housing'}
+            </div>
+            <p class="twf-sub mt-0.5 leading-relaxed">
+              ${isEs
+                ? 'Un software foráneo en Centreville, VA procesa permisos de rentas cortas (STR), pero no baja un solo recibo de luz de $278/mes, no sella un solo canal agrícola, no trae $1 de becas federales y deja que inversionistas conviertan casas familiares en rentas turísticas.'
+                : 'A Centreville, VA software vendor processes Short-Term Rental permits, yet brings $0 in outside infrastructure grants, cuts $0 off $278/mo family light bills, fixes zero broken pipes, and watches scarce starter homes turn into investor short-term rentals.'}
+            </p>
+          </div>
+          <div class="p-3.5 rounded-xl border" style="background:rgba(16,185,129,0.08);border-color:rgba(16,185,129,0.42);">
+            <div class="font-mono-tech text-[10px] font-black uppercase text-emerald-500">
+              ${isEs ? '✅ ASOCIACIÓN EAGLE PASS + MRGDC + THE WAY FORWARD EP (C.C. WINN ’17)' : '✅ EAGLE PASS + MRGDC PARTNERING WITH THE WAY FORWARD EP (C.C. WINN ’17 NATIVE)'}
+            </div>
+            <div class="font-bold mt-1">
+              ${isEs ? 'Inyecta $15.91M–$25.38M+ Externos • Baja Luz ~57% • Bloquea STRs en Casas Nuevas' : 'Pulls $15.91M–$25.38M+ Outside Capital Home • Cuts Light Bills ~57% • Bans LLC/STR Buyouts'}
+            </div>
+            <p class="twf-sub mt-0.5 leading-relaxed">
+              ${isEs
+                ? 'Empieza con $0 cuota previa (LOI Exploratoria DOC-01), une a los 9 condados vía MRGDC como hizo Houston en su planta de $1.97B, mantiene 100% del dinero en Tesorería Pública Oficial y protege las casas nuevas de Loop 480 exclusivamente para familias residentes (Cap. 373B).'
+                : 'Starts with a $0-upfront Exploratory LOI (DOC-01), unites all 9 MRGDC counties using Houston’s $1.97B regional coalition model, keeps 100% of grant funds in Official Public Treasury accounts, and locks Loop 480 starter homes 100% for resident families (Ch. 373B bans STRs/LLCs).'}
+            </p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 ${activeTrack === 'all' ? 'lg:grid-cols-3' : 'lg:grid-cols-1'} gap-4">
+          ${(activeTrack === 'all' || activeTrack === 'mrgdc') ? `
+          <div class="twf-inset p-4 sm:p-5 rounded-2xl flex flex-col justify-between space-y-3 border-t-4" style="border-top-color:#F59E0B;">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono-tech font-black uppercase" style="background:rgba(245,158,11,0.16);color:#D97706;border:1px solid rgba(245,158,11,0.45);">
+                  ${isEs ? 'PASO 1 (LA PUERTA) • PRIMERO VAMOS A MRGDC' : 'STEP 1 FRONT DOOR • FIRST GO TO MRGDC'}
+                </span>
+                <span class="text-xs font-mono-tech font-black twf-accent-label">9-County Ch. 791</span>
+              </div>
+              <h3 class="text-base sm:text-lg font-black leading-snug">
+                ${isEs ? 'Proponer en MRGDC el “Modelo Regional de Houston ($1.97B NEWPP)” Para Abrir The Way Forward EP' : 'Propose the “Houston $1.97B Regional Coalition Plan” at MRGDC First to Open The Way Forward EP'}
+              </h3>
+              <ul class="text-xs twf-sub space-y-1.5 leading-relaxed list-disc pl-4">
+                <li><strong>${isEs ? 'Lo Que Probó Houston (2021–2023):' : 'What Houston Proved Firsthand (2021–2023):'}</strong> ${isEs ? 'En la expansión de $1.97B de la planta potabilizadora NEWPP de Houston (donde nuestro Director lideró cuadrillas), Houston no cargó el costo solo: se unió con 4 Autoridades Regionales de Agua vecinas (NHCRWA, WHCRWA, NFBWA, CHCRWA) ante TWDB para destrabar financiamiento estatal subsidiado para ~5 millones de texanos.' : 'On Houston’s $1.97B Northeast Water Purification Plant Expansion (where our Director led field crews), Houston didn’t carry the cost alone — the City teamed up with 4 neighboring Regional Water Authorities (NHCRWA, WHCRWA, NFBWA, CHCRWA) at TWDB to unlock subsidized state water capital at massive regional scale.'}</li>
+                <li><strong>${isEs ? 'Por Qué Entramos Primero por MRGDC:' : 'Why MRGDC Is Our First Stop:'}</strong> ${isEs ? 'MRGDC (presidido desde el 24 de dic. de 2026 por el exjuez de Maverick Ramsey English Cantú, previo a la sesión regional del 19 de enero en Uvalde) ya es administrador certificado TDA CDBG, EDA y 911 para nuestros 9 condados.' : 'MRGDC (chaired as of Dec. 24, 2026 by former Maverick County Judge Ramsey English Cantú, ahead of the Jan. 19, 2027 Uvalde regional session) is already our TDA-certified CDBG, EDA, workforce & 911 regional council across all 9 counties.'}</li>
+                <li><strong>${isEs ? 'Cómo Abre la Puerta en Eagle Pass:' : 'How It Opens Eagle Pass Partnerships:'}</strong> ${isEs ? 'Con el respaldo regional Ch. 791 de MRGDC, la Ciudad de Eagle Pass, Maverick County, EPWWS, MCWCID #1, MCHD y EPISD firman la Carta Exploratoria DOC-01 ($0 costo, $0 deuda en Voto #1) con puntaje multi-condado ganador.' : 'Once MRGDC anchors the opt-in 9-county Ch. 791 coalition, Eagle Pass City Council, Maverick County, EPWWS, MCWCID #1, MCHD & EPISD can sign the $0 Exploratory LOI (DOC-01) with multi-county grant scoring power no single small city gets alone.'}</li>
+              </ul>
+            </div>
+            <div class="pt-1 flex flex-wrap gap-2">
+              <button type="button" data-clarity-pitch="mrgdc_houston" class="px-3.5 py-1.5 rounded-full text-xs font-black twf-btn">${isEs ? 'Leer Discurso MRGDC / Houston →' : 'Read MRGDC Houston Pitch →'}</button>
+              <button type="button" data-clarity-jump-tab="hubs" data-clarity-jump-sub="nine_counties" class="px-3 py-1.5 rounded-full text-xs font-bold twf-btn-ghost">${isEs ? 'Ver 9 Condados →' : '9-County Map →'}</button>
+            </div>
+          </div>` : ''}
+
+          ${(activeTrack === 'all' || activeTrack === 'way1') ? `
+          <div class="twf-inset p-4 sm:p-5 rounded-2xl flex flex-col justify-between space-y-3 border-t-4" style="border-top-color:#10B981;">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono-tech font-black uppercase" style="background:rgba(16,185,129,0.16);color:#059669;border:1px solid rgba(16,185,129,0.45);">
+                  ${isEs ? 'VÍA ECONÓMICA #1 • DEJAR MILLONES EN BOLSILLOS LOCALES' : 'ECONOMY WAY #1 • KEEP MILLIONS IN LOCAL POCKETS'}
+                </span>
+                <span class="text-xs font-mono-tech font-black text-emerald-500">~$1,896/Yr Saved</span>
+              </div>
+              <h3 class="text-base sm:text-lg font-black leading-snug">
+                ${isEs ? 'Bajar ~57% el Recibo de Luz (~$278 → ~$120/Mes) y Casas Iniciales a $1,149–$1,480/Mes Para Que la Quincena Se Gaste en Eagle Pass' : 'Cut Existing Home Light Bills ~57% (~$278 → ~$120/Mo) & Unlock $1,149–$1,480/Mo Homes So Paychecks Stay on Main Street'}
+              </h3>
+              <ul class="text-xs twf-sub space-y-1.5 leading-relaxed list-disc pl-4">
+                <li><strong>${isEs ? '1) Luz en las ~18,000 Casas Actuales (~$278 → ~$120/Mes):' : '1) All ~18,000 Existing Homes (~$278 → ~$120/Mo):'}</strong> ${isEs ? 'Paso 1 (90 días, $0 obra): Agregación Ciudadana § 304.002 negocia tarifa grupal ~7.2¢/kWh (~$209/mes). Paso 2: Climatización por cuadra recorta ~25% el cobro de cables AEP (~$158/mes). Paso 3: Módulos solares locales de 9.9 MW AC + baterías LFP de 20 MWh (30%–40% efectivo IRS § 6417 + NADBank/USDA RUS + créditos ERCOT ADER Fase 4, Proyecto 53911) bajan el recibo a ~$120/mes—dejando $9.5M–$34M/año circulando en comercios de Eagle Pass (frenando la caída de -3.79% en ventas de dic. 2026).' : 'Step 1 (90 days, $0 CapEx): § 304.002 Citizens’ Bulk Aggregation drops a 1,600 kWh bill from ~$278 to ~$209/mo. Step 2: Block weatherization trims AEP 5.69¢/kWh wire fees ~25% (~$158/mo). Step 3: Non-bank 9.9 MW AC solar + 20 MWh LFP pods (30%–40% IRS § 6417 cash + NADBank/USDA RUS + ERCOT ADER Phase 4 credits, Project 53911) cut bills to ~$120/mo—keeping $9.5M–$34M/yr inside Eagle Pass shops (reversing Dec. 2026’s -3.79% monthly sales-tax dip).'}</li>
+                <li><strong>${isEs ? '2) Casas Loop 480 Sin Caseros LLC ni Airbnbs (HUB-11):' : '2) Loop 480 Starter Homes — Zero LLCs or Airbnbs (HUB-11):'}</strong> ${isEs ? '70%–80% en becas pagan agua, drenaje y calles primero para 35 lotes Fase-1 (→ 150 → 614 en 9 condados) a $1,480/mes ($0 DPA) o $1,261/mes ($35K DPA = -23.1% vs renta $1,640), y $1,368 / $1,149/mes con techo solar (luz ~$3.77/mes). El Cap. 373B prohíbe STRs/LLCs para siempre.' : '70%–80% grants lay underground pipes & streets first so 35 Phase-1 (→ 150 → 614 regional) families pay $1,480/mo ($0 DPA) or $1,261/mo ($35K DPA = -23.1% vs $1,640 lease), or $1,368 / $1,149/mo w/ solar (~$3.77/mo light bill), with Ch. 373B banning investor STRs/LLCs forever.'}</li>
+              </ul>
+            </div>
+            <div class="pt-1 flex flex-wrap gap-2">
+              <button type="button" data-clarity-jump-tab="hubs" data-clarity-jump-sub="vets_homes" class="px-3.5 py-1.5 rounded-full text-xs font-black twf-btn">${isEs ? 'Calcular Pago de Casa →' : 'Home Payment Calculator →'}</button>
+              <a href="#twf-civic-growth-hub" class="px-3 py-1.5 rounded-full text-xs font-bold twf-btn-ghost">${isEs ? 'Compartir Plan de Luz →' : 'Share Light-Bill Plan →'}</a>
+            </div>
+          </div>` : ''}
+
+          ${(activeTrack === 'all' || activeTrack === 'way2') ? `
+          <div class="twf-inset p-4 sm:p-5 rounded-2xl flex flex-col justify-between space-y-3 border-t-4" style="border-top-color:#22D3EE;">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono-tech font-black uppercase" style="background:rgba(34,211,238,0.16);color:#0891B2;border:1px solid rgba(34,211,238,0.45);">
+                  ${isEs ? 'VÍA ECONÓMICA #2 • INYECTAR CAPITAL, AGUA Y EMPLEOS W-2' : 'ECONOMY WAY #2 • INJECT OUTSIDE CAPITAL & W-2 CAREERS'}
+                </span>
+                <span class="text-xs font-mono-tech font-black twf-accent-label">$15.91M / $25.38M</span>
+              </div>
+              <h3 class="text-base sm:text-lg font-black leading-snug">
+                ${isEs ? 'Traer $15.91M–$25.38M+ en Obra Pública, Sueldos W-2 de $18–$45/Hr, Talleres Locales (Tope 35%) y Corredor Comercial Loop 480' : 'Bring $15.91M–$25.38M+ in Outside Build Capital, $18–$45/Hr W-2 Careers, Local Shop Contracts & Commercial Corridors'}
+              </h3>
+              <ul class="text-xs twf-sub space-y-1.5 leading-relaxed list-disc pl-4">
+                <li><strong>${isEs ? '1) 28% Nómina Viernes W-2 + 14% Talleres Locales:' : '1) 28% Friday W-2 Payroll + 14% Local Shops (35% Cap):'}</strong> ${isEs ? 'Paga $18–$45/hr cada viernes + $420/mes de salud ICHRA y laboratorios CTE/O&M (HUB-03/04) para que nuestros jóvenes (+1,100 emigraron según el estudio municipal del 16 de dic.) se queden en Eagle Pass, repartiendo contratos entre talleres locales sin monopolios.' : 'Pays $18–$45/hr every Friday + $420/mo tax-free ICHRA health and builds hands-on CTE/O&M labs (HUB-03/04) so young adults (1,100+ lost per Dec. 16 City study) stay in Eagle Pass, splitting subcontracts across local shops (35% max cap per firm).'}</li>
+                <li><strong>${isEs ? '2) Agua Segura y Respaldo 48-Hrs Para Atraer Industria:' : '2) Water Security, 48-Hr Lifelines & Commercial Trunk:'}</strong> ${isEs ? 'Las empresas no invierten donde se va el agua o la luz: sellamos 15,000 pies de canales (HDPE 60-mil, 0% derechos quitados), renovamos tuberías con PE4710 DR-11 + fibra Dig-Once, respaldamos Clínica MCHD/EMS y 911 por 48+ hrs, ahorramos ~$120.5K–$126.5K/año en escuelas (12CP) y abrimos 3,200 pies de troncal comercial en Loop 480 (+$25.6M base fiscal).' : 'Employers expand where water, power & fiber don’t fail: lines 15,000 LF of canals (60-mil HDPE, 0% farm water taken), fuses PE4710 DR-11 mains + Dig-Once fiber, backs up MCHD Clinic/EMS & 911 for 48+ hrs, shaves ~$120.5K–$126.5K/yr off EPISD 12CP peaks, and lays 3,200 LF of Loop 480 commercial trunk (+$25.6M tax base).'}</li>
+              </ul>
+            </div>
+            <div class="pt-1 flex flex-wrap gap-2">
+              <button type="button" data-clarity-jump-tab="hubs" data-clarity-jump-sub="all_hubs" class="px-3.5 py-1.5 rounded-full text-xs font-black twf-btn">${isEs ? 'Inspeccionar los 11 Centros →' : 'Inspect All 11 Hubs →'}</button>
+              <button type="button" data-clarity-jump-tab="ledger" data-clarity-jump-sub="jobs_calc" class="px-3 py-1.5 rounded-full text-xs font-bold twf-btn-ghost">${isEs ? 'Calculadora Empleos W-2 →' : 'W-2 Jobs Calculator →'}</button>
+            </div>
+          </div>` : ''}
+        </div>
+
+        <!-- Live Dec. 26, 2026 Action Calendar & Open Grant Windows Strip (Including Jan. 19 MRGDC Uvalde Session!) -->
+        <div class="twf-inset p-3.5 sm:p-4 rounded-xl border twf-border">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <span class="text-[11px] font-mono-tech font-black uppercase twf-accent-label">
+              ${isEs ? '🗓 RUTA DE EJECUCIÓN INMEDIATA (MRGDC + VENTANAS ABIERTAS AL 26 DE DIC. DE 2026):' : '🗓 IMMEDIATE LAUNCH SEQUENCE (MRGDC FRONT DOOR + VERIFIED WINDOWS AS OF DEC. 26, 2026):'}
+            </span>
+            <span class="text-[11px] twf-muted font-semibold">
+              ${isEs ? 'Amistad 55.0% (1,071.55 pies) • Falcón 24.9% (263.34 pies) • Ventas EP Dic -3.79% ($648.6K)' : 'Amistad 55.0% (1,071.55 ft) • Falcon 24.9% (263.34 ft) • EP Dec Sales Tax -3.79% ($648.6K)'}
+            </span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-2 text-[11px]">
+            <a href="https://www.eaglepasstx.gov/CivicAlerts.aspx?AID=1427" target="_blank" rel="noopener" class="p-2 rounded-lg border twf-border block hover:border-amber-500 transition-colors" style="background:var(--surface);">
+              <div class="font-mono-tech font-black text-amber-500">JAN 5–6, 2027</div>
+              <div class="font-extrabold mt-0.5">${isEs ? 'TIP MPO + Regla 12CP' : 'EP MPO TIP + PUCT 12CP'}</div>
+              <div class="twf-muted text-[10.5px]">${isEs ? 'Cierra comentario MPO (5 ene) y entra 12CP (6 ene)' : 'MPO TIP comment Jan 5; PUCT #58000 12CP Jan 6'}</div>
+            </a>
+            <a href="https://www.txdot.gov/business/grants-and-funding/bicycle-pedestrian-local-federal-funding-programs.html" target="_blank" rel="noopener" class="p-2 rounded-lg border twf-border block hover:border-amber-500 transition-colors" style="background:var(--surface);">
+              <div class="font-mono-tech font-black text-emerald-500">JAN 8, 2027</div>
+              <div class="font-extrabold mt-0.5">${isEs ? 'Abre TxDOT TA 2027 (TA PATH)' : 'TxDOT 2027 TA Call Opens'}</div>
+              <div class="twf-muted text-[10.5px]">${isEs ? 'Sendero seguro e iluminación HUB-05 (89% EDCP)' : 'HUB-05 safe trail & solar lights (89% EDCP)'}</div>
+            </a>
+            <a href="https://themavericktimesnews.com/2026/12/24/ramsey-english-cantu-assumes-role-mrgdc-board-chairman/" target="_blank" rel="noopener" class="p-2 rounded-lg border twf-border block hover:border-amber-500 transition-colors" style="background:var(--surface);">
+              <div class="font-mono-tech font-black text-amber-500">JAN 19, 2027</div>
+              <div class="font-extrabold mt-0.5">${isEs ? 'Sesión Regional MRGDC (Uvalde)' : 'MRGDC 9-County Session'}</div>
+              <div class="twf-muted text-[10.5px]">${isEs ? 'Presentar Modelo Houston + Fibra Dig-Once' : 'Pitch Houston Ch. 791 Coalition + Dig-Once Brief'}</div>
+            </a>
+            <a href="https://comptroller.texas.gov/programs/broadband/outreach/news.php" target="_blank" rel="noopener" class="p-2 rounded-lg border twf-border block hover:border-amber-500 transition-colors" style="background:var(--surface);">
+              <div class="font-mono-tech font-black text-sky-500">JAN 28, 2027</div>
+              <div class="font-extrabold mt-0.5">${isEs ? 'Cierra Reto Fibra BDO BEAD' : 'Texas BDO BEAD Challenge'}</div>
+              <div class="twf-muted text-[10.5px]">${isEs ? 'Co-zanjeo Dig-Once en los 9 condados MRGDC' : '9-county MRGDC Dig-Once dual SDR-11 fiber'}</div>
+            </a>
+            <a href="https://www.twdb.texas.gov/financial/programs/awcg/index.asp" target="_blank" rel="noopener" class="p-2 rounded-lg border twf-border block hover:border-amber-500 transition-colors" style="background:var(--surface);">
+              <div class="font-mono-tech font-black text-amber-500">MAR 10, 2027</div>
+              <div class="font-extrabold mt-0.5">${isEs ? 'Beca TWDB $1.50M (0% Match)' : 'TWDB $1.50M Ag Water Due'}</div>
+              <div class="twf-muted text-[10.5px]">${isEs ? '0% contrapartida para canal Lago/MCWCID #1' : '0%-match canal lining for Lake/MCWCID #1'}</div>
+            </a>
+            <a href="https://www.grants.gov/search-results-detail/346815" target="_blank" rel="noopener" class="p-2 rounded-lg border twf-border block hover:border-amber-500 transition-colors" style="background:var(--surface);">
+              <div class="font-mono-tech font-black text-emerald-500">WRDA ’26 + SEP 8</div>
+              <div class="font-extrabold mt-0.5">${isEs ? 'SDWA § 1459F + WaterSMART' : 'WRDA § 1459F + WaterSMART'}</div>
+              <div class="twf-muted text-[10.5px]">${isEs ? '$45M/año resiliencia EPWWS + USBR R26AS00017' : 'H.R. 11424 $45M/yr water grants + USBR Sept 8'}</div>
+            </a>
+          </div>
+        </div>
+      `;
+
+      el.querySelectorAll('[data-clarity-filter]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.selectedClarityTrack = btn.getAttribute('data-clarity-filter') || 'all';
+          renderThreeTrackClaritySection();
+        });
+      });
+
+      el.querySelectorAll('[data-clarity-pitch]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const pk = btn.getAttribute('data-clarity-pitch') || 'mrgdc_houston';
+          state.activeHeroDrawerKey = null;
+          state.topNavDrawerOpen = false;
+          state.workspaceSubCollapsed = false;
+          state.mainTab = 'overview';
+          state.subTab.overview = 'mission_bio';
+          state.pitchKey = pk;
+          renderApp();
+          const ws = document.getElementById('app-workspace');
+          if (ws) ws.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      });
+
+      el.querySelectorAll('[data-clarity-jump-tab]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const t = btn.getAttribute('data-clarity-jump-tab');
+          const s = btn.getAttribute('data-clarity-jump-sub');
+          if (!t) return;
+          state.activeHeroDrawerKey = null;
+          state.topNavDrawerOpen = false;
+          state.workspaceSubCollapsed = false;
+          state.mainTab = t;
+          if (s) state.subTab[t] = s;
+          renderApp();
+          const ws = document.getElementById('app-workspace');
+          if (ws) ws.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      });
+    }
+
     function renderCivicGrowthAndLinksSections() {
+      renderThreeTrackClaritySection();
       const isEs = state.lang === 'es';
       const growthEl = document.getElementById('twf-civic-growth-inner');
       const linksEl = document.getElementById('twf-verified-links-inner');
@@ -8004,13 +8382,22 @@
       if (growthEl) {
         const lenses = {
           bills: {
-            btnEn: '⚡ Lower Power Bills', btnEs: '⚡ Bajar Recibos de Luz',
-            hEn: '1 in 3 Texas Families Pay $250+/Mo ($3,000/Yr) for Power — Here Is How Public Solar + Noon LFP Storage Helps',
-            hEs: '1 de Cada 3 Familias en Texas Paga $250+/Mes ($3,000/Año) de Luz — Así Ayudan los Domos Solares + Baterías LFP',
-            pEn: 'Instead of asking local taxpayers for a property-tax-rate hike, shaded steel solar carports + UL 9540A LFP batteries shave 3–7 PM utility demand peaks on EPISD campuses (~$126.5K/yr modeled pre-audit savings; campus bill relief only) and keep MCHD Public Clinic (3406 Bob Rogers), City EMS (3295 Bob Rogers), and Police/911 online for 48+ continuous hours during blackouts.',
-            pEs: 'Sin pedir alza en la tasa predial, los domos solares de acero + baterías LFP recortan los picos caros de 3 a 7 PM en planteles de EPISD (~$126.5K/año de ahorro modelado pre-auditoría; exclusivo para ahorro escolar) y mantienen Clínica MCHD, EMS y Policía/911 encendidos 48+ horas continuas en apagones.',
-            url: 'https://www.epbusinessjournal.com/2026/12/nearly-one-in-three-texas-households-charged-for-electricity-paid-250-or-more-monthly/',
-            urlLblEn: 'Read Dec. 16 Texas $250+/Mo Electric Study', urlLblEs: 'Leer Estudio Recibos $250+/Mes en Texas'
+            btnEn: '⚡ Lower Power Bills (~$278 → ~$120/Mo)', btnEs: '⚡ Bajar Recibos de Luz (~$278 → ~$120/Mes)',
+            hEn: '1 in 3 Texas Families Pay $250+/Mo for Power — Here Is How Economic Engine #1 Cuts Existing Home Bills ~57% (Zero Tax Debt, Zero Banks)',
+            hEs: '1 de Cada 3 Familias en Texas Paga $250+/Mes de Luz — Así Baja ~57% el Recibo en Casas Actuales (Cero Deuda Predial, Cero Bancos)',
+            pEn: '1) All ~18,000 Existing Eagle Pass Homes: Step 1 pools citizen buying power in 90 days via Tex. Loc. Gov’t Code § 304.002 Citizens’ Aggregation (~7.2¢ vs. 11.5¢/kWh REP rate, cutting a typical 1,600 kWh bill from ~$278/mo to ~$209/mo at $0 build cost); Step 2 cuts AEP 5.69¢/kWh wire charges ~25% via block weatherization (~$158/mo); Step 3 builds modular 9.9 MW AC distribution solar + 20 MWh LFP pods via 30%–40% IRS Direct Pay cash (§ 6417) + NADBank/USDA RUS revenue loans + ERCOT ADER Phase 4 peak credits (PUCT Project 53911) to drop bills to ~$120/mo (-57%, keeping ~$1,896/yr in each family’s pocket to spend on Main Street). 2) Loop 480 Starter Homes: optional rooftop solar + LFP drops net light bills to ~$3.77/mo. 3) EPISD & 48-Hr Lifelines: shaves ~$120.5K–$126.5K/yr off EPISD 12CP peaks and backs up MCHD Clinic, EMS & 911 for 48+ blackout hours.',
+            pEs: '1) Las ~18,000 Casas Actuales: el Paso 1 activa en 90 días la Agregación Eléctrica Ciudadana (§ 304.002, bajando un recibo típico de 1,600 kWh de ~$278/mes a ~$209/mes con $0 costo de obra); el Paso 2 reduce ~25% el consumo en cables de AEP con climatización (~$158/mes); y el Paso 3 instala módulos solares locales de 9.9 MW AC + baterías LFP de 20 MWh vía 30%–40% Pago Directo IRS (§ 6417) + préstamos NADBank/USDA RUS y créditos ERCOT ADER Fase 4 (Proyecto 53911) para bajar tu recibo a ~$120/mes (-57%, dejando ~$1,896/año en tu bolsillo). 2) Casas Loop 480: recibo neto de ~$3.77/mes con solar+batería. 3) Escuelas y Emergencias: ahorra ~$120.5K–$126.5K/año en picos 12CP de EPISD y respalda Clínica MCHD, EMS y 911 por 48+ horas.',
+            url: 'https://statutes.capitol.texas.gov/GetStatute.aspx?Code=LG&Value=304',
+            urlLblEn: 'Verify TX Citizens’ Electric Aggregation Law (§ 304.002)', urlLblEs: 'Verificar Ley de Agregación Ciudadana (§ 304.002)'
+          },
+          mrgdc: {
+            btnEn: '🏛 MRGDC Houston Plan vs. Fee Portals', btnEs: '🏛 Plan Houston en MRGDC vs. Portales Foráneos',
+            hEn: 'Why Partner With Out-of-State STR Fee Software When Eagle Pass & MRGDC Can Unlock $15.91M–$25.38M+ Using Houston’s Regional Playbook?',
+            hEs: '¿Por Qué Quedarnos Solo con Portales Foráneos de Cobro STR Cuando Eagle Pass y MRGDC Pueden Traer $15.91M–$25.38M+ con el Modelo de Houston?',
+            pEn: 'Out-of-state portals like Centreville, Virginia-based Neumo (Avenu Insights) only collect Short-Term Rental permit fees on existing properties while scarce homes leave the family market. By taking Houston’s proven $1.97B multi-authority TWDB coalition playbook FIRST to MRGDC (our 9-county COG chaired by Ramsey English Cantú), Eagle Pass and our 8 neighboring counties pool regional grant scoring power to pull outside water, energy, street, fiber, and starter-home capital home — banning corporate LLC/STR buyouts on Loop 480 under Ch. 373B and paying local Friday W-2 crews $18–$45/hr.',
+            pEs: 'Portales fuera del estado como Neumo (Avenu Insights, en Virginia) solo cobran permisos de rentas cortas STR sobre edificios existentes mientras faltan casas familiares. Al llevar primero a MRGDC (nuestro consejo de 9 condados presidido por Ramsey English Cantú) el modelo regional con el que Houston financió su planta de $1.97B ante TWDB, Eagle Pass y nuestros 8 condados vecinos unen fuerza regional para atraer capital externo real, prohibir acaparamiento LLC/STR en Loop 480 (Cap. 373B) y pagar sueldos locales W-2 de $18–$45/hr.',
+            url: 'https://texaswaternewsroom.org/videos/houston_plant_expansion.html',
+            urlLblEn: 'Verify Houston Multi-Authority TWDB Water Model', urlLblEs: 'Verificar Modelo Regional Houston + TWDB'
           },
           youth: {
             btnEn: '🏘 Keep Our Youth & Lower Housing Cost', btnEs: '🏘 Retener Jóvenes y Vivienda Accesible',
@@ -8042,6 +8429,12 @@
         };
 
         const shareCards = [
+          {
+            labelEn: '0. MRGDC Houston Plan + ~$120 Light Bills',
+            labelEs: '0. Plan Houston MRGDC + Luz a ~$120/Mes',
+            msgEn: 'Eagle Pass & 9-County neighbors — instead of out-of-state Virginia portals that just collect Airbnb/STR fees while young families get priced out, check out how an Eagle Pass native (C.C. Winn ’17, crew lead on Houston’s $1.97B water plant) is bringing Houston’s regional coalition playbook to MRGDC first to grow our economy 2 ways: cutting existing home light bills from ~$278 to ~$120/mo (-57%, zero banks) + pulling $15.91M–$25.38M in outside water, home & W-2 job grants ($0 tax-rate hike): https://thewayforwardep.org',
+            msgEs: 'Vecinos de Eagle Pass y los 9 condados — en lugar de portales de Virginia que solo cobran permisos Airbnb/STR mientras faltan casas y la luz sube a ~$278/mes, vean cómo un egresado de C.C. Winn ’17 (líder en la planta de agua de $1.97B de Houston) lleva el modelo regional de Houston primero a MRGDC para mover la economía por 2 vías: bajar recibos de luz a ~$120/mes (-57%, cero bancos) y atraer $15.91M–$25.38M en becas de agua, casas y empleos W-2 ($0 alza predial): https://thewayforwardep.org'
+          },
           {
             labelEn: '1. Youth & Starter Homes (WhatsApp / FB)',
             labelEs: '1. Jóvenes y Vivienda (WhatsApp / FB)',
@@ -8182,7 +8575,7 @@
           <div class="flex flex-wrap items-center justify-between gap-2 border-b twf-border pb-3">
             <div>
               <span class="px-2.5 py-1 rounded-full text-[11px] font-black uppercase twf-badge">
-                ${isEs ? '🔗 DIRECTORIO DE 16 FUENTES PRIMARIAS (.GOV, LEYES Y ESTUDIOS)' : '🔗 16 CLICKABLE PRIMARY .GOV, STATUTORY & LOCAL AUDIT LINKS'}
+                ${isEs ? '🔗 DIRECTORIO DE 21 FUENTES PRIMARIAS (.GOV, LEYES Y ESTUDIOS)' : '🔗 21 CLICKABLE PRIMARY .GOV, STATUTORY & LOCAL AUDIT LINKS'}
               </span>
               <h2 class="text-lg sm:text-2xl font-black mt-1.5">
                 ${isEs ? 'Cero Cuentos: Toca Cualquier Enlace Oficial para Verificar Cada Número' : 'Zero Guesswork: Click Any Official Government or Local Study Link to Verify Every Number'}
@@ -9406,6 +9799,10 @@ ${message}`
       syncHeroEditorialAndLens();
       updateMarkerVisibilityAndHighlights();
       const h = getActiveRealHub();
+      if (typeof window.__twfSyncStreetViewToHub === 'function' && window.__twfIsStreetViewOpen && window.__twfIsStreetViewOpen()) {
+        window.__twfSyncStreetViewToHub(hubId);
+        return;
+      }
       showCardForHub(h);
       if (glMap && shouldFly) {
         const targetZ = h.zoom || 15.6;
@@ -10433,68 +10830,103 @@ ${message}`
         ]
       };
 
-      // 14 Priority Sites (Shared by Floating 3D Hologram Pills AND 360° Interactive Street View!)
+      // All 11 Maverick County Hubs (1-to-1 Distinct 3D Silhouettes!) + Key Regional Dams & Centers
       const PRIORITY_SITES = [
-        { id: 'hl-mchd', lon: -100.4716, lat: 28.7091, minZ: 10.2, clr: '#34D399', hubId: 'HUB-02', archetype: 'medical',
-          en: '🏥 MCHD Clinic & EMS • 48h LFP', es: '🏥 Clínica MCHD y EMS • 48h LFP', zoom: 16.4,
-          descEn: 'Eye-level walk on Bob Rogers Dr under 120-mph galvanized solar carports + UL 9540A L3-HVR60 LFP vaults keeping MCHD Clinic & EMS bays live 48+ continuous blackout hours.',
-          descEs: 'Vista a nivel de calle en Bob Rogers Dr bajo domos solares de 120 mph y baterías LFP UL 9540A respaldando Clínica MCHD y EMS por 48+ horas continuas.' },
+        { id: 'hl-lake', lon: -100.4822, lat: 28.7070, minZ: 10.6, clr: '#22D3EE', hubId: 'HUB-10', archetype: 'lake',
+          camYaw: 0.06, camPitch: 0.03, camZ: 22,
+          en: '10 • County Lake & Amphitheater', es: '10 • Lago del Condado', zoom: 16.2,
+          descEn: 'HUB-10 ($1.85M): 4.56M-gal County Lake basin + fountain, winged 250 kW DC amphitheater solar canopy, 600 kWh LFP vaults, 60-mil feeder liner & 100×100 yard.',
+          descEs: 'HUB-10 ($1.85M): Cuenca del Lago del Condado (4.56M gal), domo solar de anfiteatro de 250 kW DC, baterías LFP de 600 kWh y patio 100×100.' },
+        { id: 'hl-mchd', lon: -100.4716, lat: 28.7091, minZ: 10.2, clr: '#34D399', hubId: 'HUB-01', archetype: 'medical',
+          camYaw: -0.18, camPitch: 0.05, camZ: 21,
+          en: '01 • MCHD Clinic & EMS (48h)', es: '01 • Clínica MCHD y EMS (48h)', zoom: 16.4,
+          descEn: 'HUB-01 ($1.60M): MCHD Public Clinic medical-cross wing, drive-thru EMS ambulance bays, 250 kW DC solar carport & 600 kWh islanded LFP vaults (48+ hrs).',
+          descEs: 'HUB-01 ($1.60M): Clínica MCHD con torre médica, bahía de ambulancias EMS, domo solar de 250 kW DC y 600 kWh LFP (48+ hrs).' },
         { id: 'hl-911', lon: -100.4975, lat: 28.7094, minZ: 11.0, clr: '#38BDF8', hubId: 'HUB-02', archetype: 'police',
-          en: '🚓 EP Police / 911 / Fire HQ', es: '🚓 Policía EP / 911 / Bomberos', zoom: 16.5,
-          descEn: 'Street-level view of Eagle Pass Police, 911 Dispatch & Fire command islanded on dedicated LFP cabinets under 16 TAC § 25.513.',
-          descEs: 'Vista de calle de Policía, 911 y Bomberos de Eagle Pass con respaldo LFP dedicado bajo 16 TAC § 25.513.' },
+          camYaw: -0.16, camPitch: 0.08, camZ: 22,
+          en: '02 • Police HQ, 911 & Fire #1', es: '02 • Policía, 911 y Bomberos #1', zoom: 16.5,
+          descEn: 'HUB-02 ($1.45M): 911 Dispatch lattice radio tower, 3-bay Fire Station #1 apparatus doors, Police HQ & 800 kWh islanded LFP backup under 16 TAC § 25.513.',
+          descEs: 'HUB-02 ($1.45M): Torre de radio 911, estación de Bomberos #1 de 3 bahías, Policía y 800 kWh LFP en modo isla.' },
         { id: 'hl-episd', lon: -100.4539, lat: 28.7145, minZ: 10.2, clr: '#FBBF24', hubId: 'HUB-03', archetype: 'school',
-          en: '🏫 C.C. Winn • SAC • EPHS (12CP)', es: '🏫 C.C. Winn • SAC • EPHS (12CP)', zoom: 16.2,
-          descEn: 'Walk beneath C.C. Winn High School & SAC Stadium elevated solar parking canopies shaving 80%–100% of year-round 12CP monthly demand peaks (PUCT Project 58000, eff. Jan. 6, 2027).',
-          descEs: 'Recorrido bajo los domos solares de C.C. Winn y estadio SAC recortando 80%–100% de los 12 picos mensuales 12CP (PUCT Proyecto 58000, vig. 6 ene 2027).' },
-        { id: 'hl-epwws', lon: -100.5034, lat: 28.6989, minZ: 10.6, clr: '#F87171', hubId: 'HUB-08', archetype: 'waterplant',
-          en: '💧 EPWWS & Pipe-Break X-Ray', es: '💧 EPWWS y Rayos-X Tubería PE4710', zoom: 16.4,
-          descEn: 'Tap Underground Pipe X-Ray to inspect heat-fused PE4710 DR-11 (320 PSI surge) mains replacing brittle pipes after Cantera Circle & Chula Vista breaks, plus brackish RO skids.',
-          descEs: 'Activa Rayos-X Subterráneo para ver la tubería termofusionada PE4710 DR-11 (320 PSI) y los módulos de ósmosis salobre.' },
-        { id: 'hl-lake', lon: -100.4822, lat: 28.7070, minZ: 10.8, clr: '#22D3EE', hubId: 'HUB-10', archetype: 'lake',
-          en: '🌊 County Lake Park (HUB-01)', es: '🌊 Lago del Condado (HUB-01)', zoom: 16.2,
-          descEn: 'Eye-level walk along Maverick County Lake’s 2.56-mi shaded trail, 200 kW amphitheater solar canopy, 60-mil HDPE feeder liner, and 4.56M-gal restored water basin.',
-          descEs: 'Vista a nivel del sendero de 2.56 millas del Lago del Condado, domo solar de 200 kW y geomembrana HDPE de 60 milésimas.' },
+          camYaw: 0.14, camPitch: 0.05, camZ: 24,
+          en: '03 • EPISD Stadium & Carports', es: '03 • Estadio SAC y Domos EPISD', zoom: 16.2,
+          descEn: 'HUB-03 ($2.65M): SAC Stadium field, bleachers & floodlight towers + C.C. Winn / EPHS 500 kW DC solar parking canopies & 1,100 kWh LFP shaving 12CP peaks.',
+          descEs: 'HUB-03 ($2.65M): Estadio SAC con gradas y torres de luz + domos solares de 500 kW DC y 1,100 kWh LFP recortando picos 12CP.' },
+        { id: 'hl-hub04', lon: -100.4615, lat: 28.7410, minZ: 10.8, clr: '#A78BFA', hubId: 'HUB-04', archetype: 'training',
+          camYaw: -0.10, camPitch: 0.04, camZ: 21,
+          en: '04 • North EP Training Lab', es: '04 • Laboratorio Norte (HUB-04)', zoom: 16.2,
+          descEn: 'HUB-04 ($1.95M): Overhead A-frame training gantry crane, HDPE pipe-fusion racks, 400 kW DC helical-pile solar pavilion & 800 kWh LFP switchgear lab.',
+          descEs: 'HUB-04 ($1.95M): Grúa pórtico de capacitación, racks de termofusión HDPE, pabellón solar de 400 kW DC y laboratorio eléctrico.' },
         { id: 'hl-bridges', lon: -100.5112, lat: 28.7090, minZ: 10.0, clr: '#FB923C', hubId: 'HUB-05', archetype: 'bridge',
-          en: '🌉 Int’l Bridges & Rio Grande', es: '🌉 Puentes Int’l y Río Bravo', zoom: 16.0,
-          descEn: 'Stand at International Bridge I & Fort Duncan trail overlooking the low Rio Grande channel, river gage telemetry, and ADA pedestrian shade/bollard corridor.',
-          descEs: 'Vista desde el Puente Internacional I y Fort Duncan observando el nivel crítico del Río Bravo y el corredor peatonal ADA.' },
-        { id: 'hl-lewis', lon: -100.4590, lat: 28.7320, minZ: 11.4, clr: '#FDE047', hubId: 'HUB-05', archetype: 'streetlight',
-          en: '🌙 Lewis Farm Solar Streetlights', es: '🌙 Luminarias Solares Lewis Farm', zoom: 16.5,
-          descEn: 'Night/Tron residential street walk showing off-grid TxCDBG solar-battery LED poles lighting dark corners and eliminating nighttime wildlife blind spots.',
-          descEs: 'Recorrido vecinal mostrando postes LED solares autónomos (TxCDBG) iluminando calles oscuras en Lewis Farm Estates.' },
-        { id: 'hl-patsy', lon: -100.4555, lat: 28.6875, minZ: 11.2, clr: '#A78BFA', hubId: 'HUB-11', archetype: 'corridor',
-          en: '🛣 Patsy Winn • Fire Sta #4', es: '🛣 Patsy Winn • Est. Bomberos #4', zoom: 16.2,
-          descEn: 'Walk the 1.7-mi Patsy Winn Blvd extension to FM 1021 past the Fire Station No. 4 site with buried Schedule-B dual 2-in SDR-11 Dig-Once broadband conduit.',
-          descEs: 'Recorrido por la extensión de 1.7 millas de Patsy Winn Blvd hacia FM 1021 con ducto subterráneo Schedule-B de fibra óptica.' },
+          camYaw: 0.0, camPitch: 0.06, camZ: 25,
+          en: '05 • Int’l Bridges, Trail & Pump', es: '05 • Puentes, Sendero y Bombeo', zoom: 16.0,
+          descEn: 'HUB-05 ($2.45M): International Bridge truss span over the Rio Grande, 3.5-mi Fonroche solar-lit ADA trail to Bob Rogers Dr & 400 kW DC / 900 kWh water-pump backup.',
+          descEs: 'HUB-05 ($2.45M): Puente Internacional sobre el Río Bravo, sendero ADA de 3.5 mi con luz solar Fonroche y respaldo de bombeo.' },
         { id: 'hl-canal', lon: -100.5180, lat: 28.7820, minZ: 9.6, clr: '#FACC15', hubId: 'HUB-06', archetype: 'canal',
-          en: '🌾 MCWCID #1 HDPE Canal', es: '🌾 Canal MCWCID #1 HDPE', zoom: 15.8,
-          descEn: 'Stand directly on the MCWCID No. 1 irrigation berm seeing 60-mil textured HDPE geomembrane stop 29.2% dirt seepage (+2,421 ac-ft/yr saved, 0% farmland taken).',
-          descEs: 'Vista sobre el bordo del canal MCWCID #1 con geomembrana HDPE de 60-mil que frena el 29.2% de pérdida en tierra (+2,421 ac-ft/año).' },
-        { id: 'hl-hub11', lon: -100.4468, lat: 28.6828, minZ: 11.2, clr: '#10B981', hubId: 'HUB-11', archetype: 'homes',
-          en: '🏡 Loop 480 Workforce Homes', es: '🏡 Viviendas Loop 480 (HUB-11)', zoom: 16.5,
-          descEn: 'Walk the Phase-1 35-lot Loop 480 cul-de-sac: cool-roof starter homes ($1,261–$1,480/mo PITI+utilities) locked for owner-occupants under Ch. 373B (zero investor LLCs).',
-          descEs: 'Recorrido por las primeras 35 viviendas en Loop 480 ($1,261–$1,480/mes total) protegidas bajo Cap. 373B sin LLCs inversionistas.' },
+          camYaw: 0.22, camPitch: -0.04, camZ: 20,
+          en: '06 • El Indio 60-Mil Canal', es: '06 • Canal El Indio 60-Mil', zoom: 15.8,
+          descEn: 'HUB-06 ($2.15M): Trapezoidal MCWCID #1 gravity canal lined with 8,000 LF Solmax 60-mil HDPE, steel sluice headgate, 5,200 LF FM 2644 main & 350 kW DC solar.',
+          descEs: 'HUB-06 ($2.15M): Canal trapezoidal MCWCID #1 con geomembrana HDPE 60-mil, compuerta de acero y tubería FM 2644.' },
+        { id: 'hl-quemado', lon: -100.6225, lat: 28.9478, minZ: 9.8, clr: '#38BDF8', hubId: 'HUB-07', archetype: 'quemado',
+          camYaw: -0.14, camPitch: 0.06, camZ: 23,
+          en: '07 • Quemado Tower & Canal', es: '07 • Torre y Canal Quemado', zoom: 15.8,
+          descEn: 'HUB-07 ($2.38M): Quemado PWS TX1620003 potable standpipe tower, zero-export booster pump skid, 7,600 LF DR-11 main & 7,000 LF 60-mil canal liner.',
+          descEs: 'HUB-07 ($2.38M): Torre de agua potable de Quemado, estación de bombeo, 7,600 pies de tubería DR-11 y canal 60-mil.' },
+        { id: 'hl-epwws', lon: -100.4480, lat: 28.6515, minZ: 10.6, clr: '#F87171', hubId: 'HUB-08', archetype: 'ro_colonia',
+          camYaw: -0.12, camPitch: 0.03, camZ: 21,
+          en: '08 • Rosita Brackish Solar RO', es: '08 • Ósmosis Solar Rosita Valley', zoom: 16.3,
+          descEn: 'HUB-08 ($1.15M): 10,000 GPD containerized brackish-well RO membrane skid, deep wellhead, shaded drinking-water kiosk & lined TCEQ evaporation pond.',
+          descEs: 'HUB-08 ($1.15M): Planta contenedorizada de ósmosis inversa (10,000 GPD), pozo salobre, kiosco de agua potable y estanque.' },
+        { id: 'hl-seco', lon: -100.4835, lat: 28.7550, minZ: 10.8, clr: '#FB7185', hubId: 'HUB-09', archetype: 'ro_colonia',
+          camYaw: 0.14, camPitch: 0.03, camZ: 21,
+          en: '09 • Seco Mines Brackish RO', es: '09 • Ósmosis Solar Seco Mines', zoom: 16.3,
+          descEn: 'HUB-09 ($1.15M): Seco Mines CDP (83.07% poverty) 10,000 GPD solar/UV brackish-well RO skid, 500 kWh LFP microgrid & daytime cooling/charging kiosk.',
+          descEs: 'HUB-09 ($1.15M): Ósmosis solar de 10,000 GPD en Seco Mines (83.07% pobreza), 500 kWh LFP y kiosco de enfriamiento.' },
+        { id: 'hl-hub11', lon: -100.4468, lat: 28.6828, minZ: 10.8, clr: '#10B981', hubId: 'HUB-11', archetype: 'homes',
+          camYaw: 0.0, camPitch: 0.02, camZ: 22,
+          en: '11 • Loop 480 Solar Homes', es: '11 • Viviendas Solares Loop 480', zoom: 16.5,
+          descEn: 'HUB-11 ($6.40M): Gable-roof starter homes ($1,261–$1,480/mo PITI+util; ~$3.77/mo light bill w/ rooftop solar+LFP) + 3,200 LF Loop 480 commercial trunk.',
+          descEs: 'HUB-11 ($6.40M): 35 viviendas con techo a dos aguas, paneles solares y troncal comercial de 3,200 pies en Loop 480.' },
+        { id: 'hl-waterplant', lon: -100.5034, lat: 28.6989, minZ: 10.6, clr: '#0EA5E9', hubId: 'HUB-05', archetype: 'waterplant',
+          camYaw: -0.22, camPitch: 0.10, camZ: 24,
+          en: '💧 EPWWS Water Tower & X-Ray', es: '💧 Torre EPWWS y Rayos-X', zoom: 16.4,
+          descEn: 'EPWWS 30m spherical water tower, circular clarifier basins & heat-fused PE4710 DR-11 water main trench replacing brittle cast-iron pipes.',
+          descEs: 'Torre esférica EPWWS de 30m, tanques clarificadores y zanja con tubería termofusionada PE4710 DR-11.' },
         { id: 'hl-amistad', lon: -101.0560, lat: 29.4494, minZ: 5.2, clr: '#FB923C', hubId: null, archetype: 'dam',
-          en: '🚨 Amistad Dam (-45.5 ft Low)', es: '🚨 Presa Amistad (-45.5 pies)', zoom: 13.6,
-          descEn: 'Stand on Amistad Dam overlooking the 45.52-ft white limestone drought ring (1,071.48 ft today; hit 1,046.96 ft all-time low Jul ’24 & 1,047.17 ft Jun 2 ’26).',
-          descEs: 'Vista desde la cortina de Presa Amistad mostrando la caída de 45.52 pies (tocó 1,046.96 pies en jul ’24 y 1,047.17 en jun ’26).' },
+          camYaw: 0.18, camPitch: -0.06, camZ: 24,
+          en: '🚨 Amistad Dam (55.0% • -45.5 ft)', es: '🚨 Presa Amistad (55.0%)', zoom: 13.6,
+          descEn: 'Amistad International Dam spillway gates & -45.5 ft red drought high-water ring above the 55.0% reservoir pool.',
+          descEs: 'Cortina y compuertas de Presa Amistad mostrando la caída de 45.5 pies sobre el nivel del 55.0%.' },
         { id: 'hl-falcon', lon: -99.1670, lat: 26.5590, minZ: 5.2, clr: '#EF4444', hubId: null, archetype: 'dam',
-          en: '🏜 Falcon Dam (24.9% • -38 ft)', es: '🏜 Presa Falcón (24.9% • -38 pies)', zoom: 13.4,
-          descEn: 'Eye-level view at Falcon International Dam at 24.9% capacity (-38 ft low; sank to 13.1% combined in Feb 2026) showing why every upstream gallon counts.',
-          descEs: 'Vista en Presa Falcón al 24.9% de capacidad (-38 pies; cayó a 13.1% en feb 2026).' },
-        { id: 'hl-dimmit', lon: -99.8624, lat: 28.5236, minZ: 7.0, clr: '#22D3EE', hubId: null, archetype: 'waterplant',
-          en: '🏥 Dimmit Hosp & Pena Tower', es: '🏥 Hospital Dimmit y Torre Pena', zoom: 15.8,
-          descEn: 'Carrizo Springs 3D street view featuring Dimmit Regional Hospital emergency microgrid canopy & the 30-meter Pena Street Elevated Water Tower.',
-          descEs: 'Vista 3D en Carrizo Springs del Hospital Regional Dimmit y la Torre de Agua de Calle Pena.' },
-        { id: 'hl-uvalde', lon: -99.7862, lat: 29.2097, minZ: 7.0, clr: '#38BDF8', hubId: null, archetype: 'corridor',
-          en: '📡 Uvalde MRGDC 9-Co Hub', es: '📡 Centro MRGDC Uvalde', zoom: 15.2,
-          descEn: 'Regional broadband & workforce coordination hub in Uvalde connecting Eagle Pass along US-57/US-90 with Schedule-B Dig-Once dark conduit.',
-          descEs: 'Centro regional MRGDC en Uvalde conectando los 9 condados con fibra óptica Dig-Once.' },
-        { id: 'hl-delrio', lon: -100.8958, lat: 29.3627, minZ: 7.0, clr: '#34D399', hubId: null, archetype: 'corridor',
-          en: '⚡ Del Rio / Val Verde Feeder', es: '⚡ Alimentador Del Rio / Val Verde', zoom: 14.8,
-          descEn: 'Del Rio & Val Verde County regional border corridor connecting upstream Amistad telemetry and US-277 resilience infrastructure to Eagle Pass.',
-          descEs: 'Corredor regional de Del Rio y Val Verde conectando la telemetría de Presa Amistad y la carretera US-277 hacia Eagle Pass.' }
+          camYaw: 0.18, camPitch: -0.08, camZ: 24,
+          en: '🏜 Falcon Dam (24.9% • -37.9 ft)', es: '🏜 Presa Falcón (24.9%)', zoom: 13.4,
+          descEn: 'Falcon International Dam at 24.9% capacity (-37.86 ft below conservation pool), underscoring why canal lining & off-river RO matter.',
+          descEs: 'Presa Internacional Falcón al 24.9% de capacidad (-37.86 pies bajo nivel de conservación).' },
+        { id: 'hl-lewis', lon: -100.4590, lat: 28.7320, minZ: 12.2, clr: '#FDE047', hubId: 'HUB-05', archetype: 'bridge',
+          camYaw: 0.05, camPitch: 0.04, camZ: 22,
+          en: '🌙 Lewis Farm Solar Lights', es: '🌙 Luminarias Lewis Farm', zoom: 16.4,
+          descEn: 'Off-grid Fonroche Power365 solar streetlights & Crystal Stud pathway bollards ($0 trenching, $0 AEP monthly bill).',
+          descEs: 'Luminarias solares autónomas Fonroche Power365 ($0 zanjeo, $0 recibo mensual AEP).' },
+        { id: 'hl-patsy', lon: -100.4555, lat: 28.6875, minZ: 12.2, clr: '#A78BFA', hubId: 'HUB-11', archetype: 'homes',
+          camYaw: -0.08, camPitch: 0.03, camZ: 22,
+          en: '🛣 Patsy Winn & Loop 480 Spine', es: '🛣 Patsy Winn y Loop 480', zoom: 16.3,
+          descEn: 'Patsy Winn Blvd / Loop 480 corridor tying Dig-Once dual 2" SDR-11 fiber conduit & PE4710 water trunk into 35 starter-home lots.',
+          descEs: 'Corredor Patsy Winn / Loop 480 con fibra Dig-Once y troncal de agua PE4710 hacia 35 viviendas iniciales.' },
+        { id: 'hl-uvalde', lon: -99.7862, lat: 29.2097, minZ: 7.2, clr: '#38BDF8', hubId: null, archetype: 'training',
+          camYaw: -0.10, camPitch: 0.04, camZ: 21,
+          en: '🏛 Uvalde MRGDC 9-County Hub', es: '🏛 Sede Regional MRGDC Uvalde', zoom: 15.2,
+          descEn: 'MRGDC 9-County Coalition Front Door (Uvalde): hosting the Houston Regional Playbook Ch. 791 interlocal water, energy & Dig-Once fiber alliance.',
+          descEs: 'Puerta Regional MRGDC de 9 Condados (Uvalde): alianza interlocal Cap. 791 bajo el Modelo Regional de Houston.' },
+        { id: 'hl-dimmit', lon: -99.8624, lat: 28.5236, minZ: 7.5, clr: '#22D3EE', hubId: null, archetype: 'medical',
+          camYaw: -0.16, camPitch: 0.05, camZ: 21,
+          en: '🏥 Dimmit Regional Medical & Water', es: '🏥 Hospital Regional Dimmit', zoom: 15.4,
+          descEn: 'Carrizo Springs / Dimmit County opt-in Ch. 791 regional medical 48-hr microgrid & municipal water-tower resilience node.',
+          descEs: 'Nodo regional opcional Cap. 791 en Carrizo Springs / Dimmit para respaldo médico 48-hrs y agua municipal.' },
+        { id: 'hl-delrio', lon: -100.8958, lat: 29.3627, minZ: 7.5, clr: '#34D399', hubId: null, archetype: 'waterplant',
+          camYaw: -0.18, camPitch: 0.08, camZ: 23,
+          en: '⚡ Del Rio (Val Verde) MRGDC Partner', es: '⚡ Del Rio (Val Verde) Socio MRGDC', zoom: 15.0,
+          descEn: 'Del Rio / Val Verde County MRGDC coalition partner node for spring/water resilience & <10 MW distribution solar + LFP peak relief.',
+          descEs: 'Socio regional MRGDC en Del Rio / Val Verde para resiliencia hídrica y alivio eléctrico local.' }
       ];
 
       const CRISIS_DATA = {
@@ -10847,16 +11279,48 @@ ${message}`
       }
 
       // -----------------------------------------------------------------------
-      // INTERACTIVE 360° FIRST-PERSON THREE.JS STREET VIEW ENGINE (ALL 14 SITES)
+      // INTERACTIVE 360° FIRST-PERSON THREE.JS STREET VIEW ENGINE (11 UNIQUE SILHOUETTES + AUTO-AIM X-RAY)
       // -----------------------------------------------------------------------
       let svOpen = false;
-      let svActiveSiteId = 'hl-mchd';
+      let svActiveSiteId = 'hl-lake';
       let svVisionMode = 'tron'; // 'tron' | 'day' | 'xray'
-      let svAutoSpin = true;
+      let svAutoSpin = false;    // Default false so camera locks onto the hub's focal landmark instead of wandering!
       let svRenderer = null, svScene = null, svCamera = null, svDynamicGroup = null;
       let svPulseMeshes = [];
-      let svYaw = 0, svPitch = 0.04, svWalkZ = 18;
+      let svCalloutAnchors = []; // { pos: THREE.Vector3, en: string, es: string, clr: string }
+      let svYaw = 0.06, svPitch = 0.03, svWalkZ = 22, svCamY = 1.75;
+      let svTargetYaw = 0.06, svTargetPitch = 0.03, svTargetZ = 22, svTargetCamY = 1.75;
+      let svTweenFrames = 0;
       let svDragging = false, svLastX = 0, svLastY = 0;
+
+      function nudgeViewportBelowStickyNav() {
+        const vp = document.getElementById('twf-orbital-viewport');
+        if (!vp) return;
+        const r = vp.getBoundingClientRect();
+        if (r.top < 136 || r.top > window.innerHeight * 0.55) {
+          const targetY = window.scrollY + r.top - 142;
+          window.scrollTo({ top: Math.max(0, targetY), behavior: 'smooth' });
+        }
+      }
+
+      function aimCameraForSiteAndMode(site) {
+        if (svVisionMode === 'xray') {
+          svAutoSpin = false;
+          const ab = document.getElementById('sv-autospin-btn');
+          if (ab) ab.classList.remove('twf-sv-pill-active');
+          svTargetYaw = 0.0;
+          svTargetPitch = -0.38;
+          svTargetZ = 14.5;
+          svTargetCamY = 2.35;
+          svTweenFrames = 26;
+        } else {
+          svTargetYaw = typeof site.camYaw === 'number' ? site.camYaw : 0.0;
+          svTargetPitch = typeof site.camPitch === 'number' ? site.camPitch : 0.04;
+          svTargetZ = typeof site.camZ === 'number' ? site.camZ : 22;
+          svTargetCamY = 1.75;
+          svTweenFrames = 24;
+        }
+      }
 
       function populateStreetViewSiteRail() {
         const rail = document.getElementById('sv-site-rail');
@@ -10864,17 +11328,27 @@ ${message}`
         const isEs = (typeof state !== 'undefined' && state.lang === 'es');
         rail.innerHTML = PRIORITY_SITES.map(s => (
           '<button type="button" data-sv-site="' + s.id + '" class="twf-sv-pill' +
-          (s.id === svActiveSiteId ? ' twf-sv-pill-active' : '') + '">' +
+          (s.id === svActiveSiteId ? ' twf-sv-pill-active' : '') + '" style="padding:3px 9px;">' +
           (isEs ? s.es : s.en) + '</button>'
         )).join('');
         rail.querySelectorAll('[data-sv-site]').forEach(b => {
           b.addEventListener('click', () => {
-            svActiveSiteId = b.getAttribute('data-sv-site') || 'hl-mchd';
-            svWalkZ = 18;
+            svActiveSiteId = b.getAttribute('data-sv-site') || 'hl-lake';
+            const picked = PRIORITY_SITES.find(s => s.id === svActiveSiteId) || PRIORITY_SITES[0];
+            if (picked.hubId && typeof activeMapHubId !== 'undefined') {
+              activeMapHubId = picked.hubId;
+              if (typeof state !== 'undefined') state.selectedHubId = picked.hubId;
+              if (typeof syncHeroEditorialAndLens === 'function') syncHeroEditorialAndLens();
+            }
+            aimCameraForSiteAndMode(picked);
             rebuildStreetView3DScene();
             populateStreetViewSiteRail();
           });
         });
+        const actBtn = rail.querySelector('.twf-sv-pill-active');
+        if (actBtn && actBtn.scrollIntoView) {
+          try { actBtn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' }); } catch (e) {}
+        }
       }
 
       function initStreetViewThreeOnce() {
@@ -10884,16 +11358,18 @@ ${message}`
         svRenderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true });
         svRenderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
         svScene = new THREE.Scene();
-        svCamera = new THREE.PerspectiveCamera(68, 16 / 9, 0.2, 420);
+        svCamera = new THREE.PerspectiveCamera(66, 16 / 9, 0.2, 420);
         svDynamicGroup = new THREE.Group();
         svScene.add(svDynamicGroup);
 
-        // 360° Drag-to-Look Gesture
         canvas.addEventListener('pointerdown', (e) => {
           svDragging = true;
           svAutoSpin = false;
+          svTweenFrames = 0;
           const ab = document.getElementById('sv-autospin-btn');
           if (ab) ab.classList.remove('twf-sv-pill-active');
+          const drw = document.getElementById('sv-info-drawer');
+          if (drw) drw.classList.add('hidden');
           svLastX = e.clientX;
           svLastY = e.clientY;
           try { canvas.setPointerCapture(e.pointerId); } catch (err) {}
@@ -10905,7 +11381,7 @@ ${message}`
           svLastX = e.clientX;
           svLastY = e.clientY;
           svYaw -= dx * 0.0055;
-          svPitch = Math.max(-0.58, Math.min(0.75, svPitch + dy * 0.0045));
+          svPitch = Math.max(-0.72, Math.min(0.75, svPitch + dy * 0.0045));
         });
         const stopDrag = () => { svDragging = false; };
         canvas.addEventListener('pointerup', stopDrag);
@@ -10919,7 +11395,7 @@ ${message}`
         if (!svRenderer || !svCamera) return;
         const ov = document.getElementById('ep-streetview-360-overlay');
         if (!ov || !svOpen) return;
-        const w = Math.max(320, ov.clientWidth);
+        const w = Math.max(300, ov.clientWidth);
         const h = Math.max(240, ov.clientHeight);
         svRenderer.setSize(w, h, false);
         svCamera.aspect = w / h;
@@ -10944,6 +11420,59 @@ ${message}`
         return mesh;
       }
 
+      function addWireCyl(grp, rt, rb, h, segs, x, y, z, fillHex, edgeHex, opacity, rotX, rotZ) {
+        const geo = new THREE.CylinderGeometry(rt, rb, h, segs);
+        const mat = new THREE.MeshPhongMaterial({ color: fillHex, transparent: opacity < 1, opacity: opacity });
+        const m = new THREE.Mesh(geo, mat);
+        if (rotX) m.rotation.x = rotX;
+        if (rotZ) m.rotation.z = rotZ;
+        m.position.set(x, y, z);
+        grp.add(m);
+        const line = new THREE.LineSegments(new THREE.EdgesGeometry(geo), new THREE.LineBasicMaterial({ color: edgeHex }));
+        if (rotX) line.rotation.x = rotX;
+        if (rotZ) line.rotation.z = rotZ;
+        line.position.set(x, y, z);
+        grp.add(line);
+        return m;
+      }
+
+      function registerCallout(x, y, z, en, es, clr) {
+        if (!window.THREE) return;
+        svCalloutAnchors.push({ pos: new THREE.Vector3(x, y, z), en: en, es: es, clr: clr || '#22D3EE' });
+      }
+
+      function syncCalloutPinsDOM() {
+        const layer = document.getElementById('sv-3d-callout-layer');
+        if (!layer) return;
+        const isEs = (typeof state !== 'undefined' && state.lang === 'es');
+        layer.innerHTML = svCalloutAnchors.map((a, idx) => (
+          '<div class="sv-callout-pin" id="sv-pin-' + idx + '" style="--pin-clr:' + a.clr + ';opacity:0;">' +
+          '<span class="sv-callout-dot"></span><span>' + (isEs ? a.es : a.en) + '</span></div>'
+        )).join('');
+      }
+
+      function updateProjectedCalloutPins() {
+        const ov = document.getElementById('ep-streetview-360-overlay');
+        if (!ov || !svCamera || !svCalloutAnchors.length) return;
+        const w = ov.clientWidth;
+        const h = ov.clientHeight;
+        for (let i = 0; i < svCalloutAnchors.length; i++) {
+          const el = document.getElementById('sv-pin-' + i);
+          if (!el) continue;
+          const v = svCalloutAnchors[i].pos.clone().project(svCamera);
+          // Visible only when in front of camera (v.z < 1) and inside safe middle window (away from top/bottom bars)
+          if (v.z > 0.995 || v.x < -0.88 || v.x > 0.88 || v.y < -0.76 || v.y > 0.74) {
+            el.style.opacity = '0';
+          } else {
+            const px = (v.x * 0.5 + 0.5) * w;
+            const py = (-v.y * 0.5 + 0.5) * h;
+            el.style.left = Math.round(px) + 'px';
+            el.style.top = Math.round(py) + 'px';
+            el.style.opacity = '1';
+          }
+        }
+      }
+
       function rebuildStreetView3DScene() {
         initStreetViewThreeOnce();
         if (!svScene || !svDynamicGroup || !window.THREE) return;
@@ -10951,19 +11480,37 @@ ${message}`
           svDynamicGroup.remove(svDynamicGroup.children[0]);
         }
         svPulseMeshes = [];
+        svCalloutAnchors = [];
 
         const site = PRIORITY_SITES.find(s => s.id === svActiveSiteId) || PRIORITY_SITES[0];
         const isEs = (typeof state !== 'undefined' && state.lang === 'es');
         const isDay = svVisionMode === 'day';
         const isXray = svVisionMode === 'xray';
 
-        // Update HUD text & Real Google Street View link
         const tEl = document.getElementById('sv-site-title');
         const cEl = document.getElementById('sv-site-coords');
         const dEl = document.getElementById('sv-site-desc');
         const gLink = document.getElementById('sv-real-gmaps-link');
-        if (tEl) tEl.textContent = isEs ? site.es : site.en;
-        if (cEl) cEl.textContent = site.lat.toFixed(4) + '°N, ' + Math.abs(site.lon).toFixed(4) + '°W • ' + site.archetype.toUpperCase() + ' 360°';
+        const guideEl = document.getElementById('sv-live-guide-pill');
+        if (tEl) tEl.textContent = (isXray ? (isEs ? '🔍 RAYOS-X: ' : '🔍 PIPE X-RAY: ') : '') + (isEs ? site.es : site.en);
+        if (guideEl) {
+          if (isXray) {
+            guideEl.style.background = 'rgba(16,185,129,0.22)';
+            guideEl.style.borderColor = '#34D399';
+            guideEl.style.color = '#A7F3D0';
+            guideEl.textContent = isEs
+              ? '👇 RAYOS-X ACTIVO: Cámara apuntando a la zanja abierta — Tubería de agua 16" PE4710 (azul) + Fibra Dig-Once (naranja)'
+              : '👇 PIPE X-RAY ACTIVE: Camera aimed into open street trench — 16" PE4710 water main (cyan) + dual 2" Dig-Once fiber (orange)';
+          } else {
+            guideEl.style.background = 'rgba(6,182,212,0.18)';
+            guideEl.style.borderColor = 'rgba(34,211,238,0.5)';
+            guideEl.style.color = '#A5F3FC';
+            guideEl.textContent = isEs
+              ? ('🏗 Silueta 3D: ' + site.es + ' — arrastra 360° o toca 🔍 Pipe X-Ray para ver tuberías')
+              : ('🏗 3D Silhouette: ' + site.en + ' — drag 360° or tap 🔍 Pipe X-Ray to inspect underground trench');
+          }
+        }
+        if (cEl) cEl.textContent = site.lat.toFixed(4) + '°N, ' + Math.abs(site.lon).toFixed(4) + '°W • ' + site.archetype.toUpperCase() + (isXray ? ' TRENCH X-RAY' : ' 360°');
         if (dEl) dEl.textContent = isEs ? site.descEs : site.descEn;
         if (gLink) gLink.href = 'https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=' + site.lat.toFixed(5) + ',' + site.lon.toFixed(5);
 
@@ -10971,25 +11518,20 @@ ${message}`
           b.classList.toggle('twf-sv-pill-active', b.getAttribute('data-sv-vision') === svVisionMode);
         });
 
-        // Sky & Lighting
-        const skyHex = isDay ? 0x38bdf8 : 0x030816;
+        const skyHex = isDay ? 0x38bdf8 : (isXray ? 0x020617 : 0x030816);
         svScene.background = new THREE.Color(skyHex);
-        svScene.fog = new THREE.FogExp2(skyHex, isDay ? 0.0045 : 0.0075);
+        svScene.fog = new THREE.FogExp2(skyHex, isDay ? 0.0042 : 0.0068);
 
-        const amb = new THREE.AmbientLight(isDay ? 0xffffff : 0x67e8f9, isDay ? 0.82 : 0.55);
-        svDynamicGroup.add(amb);
-        const dir = new THREE.DirectionalLight(isDay ? 0xfffbeb : 0x22d3ee, isDay ? 1.05 : 0.95);
-        dir.position.set(25, 48, 22);
+        svDynamicGroup.add(new THREE.AmbientLight(isDay ? 0xffffff : 0x67e8f9, isDay ? 0.85 : 0.64));
+        const dir = new THREE.DirectionalLight(isDay ? 0xfffbeb : 0x22d3ee, isDay ? 1.05 : 1.0);
+        dir.position.set(24, 50, 26);
         svDynamicGroup.add(dir);
 
-        // Ground Plane + Tron Grid + Street Asphalt (translucent in X-Ray mode to reveal buried PE4710 pipe & SDR-11 fiber!)
-        const gndGeo = new THREE.PlaneGeometry(240, 240);
-        const gndMat = new THREE.MeshPhongMaterial({
-          color: isDay ? 0x1e293b : 0x050d1d,
-          transparent: isXray,
-          opacity: isXray ? 0.28 : 1.0
-        });
-        const gnd = new THREE.Mesh(gndGeo, gndMat);
+        // Ground & Roadway (peeled back to glass transparency in Underground Pipe X-Ray mode!)
+        const gnd = new THREE.Mesh(
+          new THREE.PlaneGeometry(240, 240),
+          new THREE.MeshPhongMaterial({ color: isDay ? 0x1e293b : 0x050d1d, transparent: isXray, opacity: isXray ? 0.16 : 1.0 })
+        );
         gnd.rotation.x = -Math.PI / 2;
         gnd.position.y = -0.04;
         svDynamicGroup.add(gnd);
@@ -10998,175 +11540,429 @@ ${message}`
         gridHelper.position.y = 0.01;
         svDynamicGroup.add(gridHelper);
 
-        // Main Street Roadway (-6m to +6m X, running -90m to +90m Z)
-        const roadGeo = new THREE.PlaneGeometry(11, 190);
-        const roadMat = new THREE.MeshPhongMaterial({
-          color: isDay ? 0x334155 : 0x081428,
-          transparent: isXray,
-          opacity: isXray ? 0.24 : 0.96
-        });
-        const road = new THREE.Mesh(roadGeo, roadMat);
+        const road = new THREE.Mesh(
+          new THREE.PlaneGeometry(11, 190),
+          new THREE.MeshPhongMaterial({ color: isDay ? 0x334155 : 0x081428, transparent: isXray, opacity: isXray ? 0.14 : 0.96 })
+        );
         road.rotation.x = -Math.PI / 2;
         road.position.y = 0.02;
         svDynamicGroup.add(road);
 
-        // Glowing Center & Curb Lane Lines
-        [-5.3, 0, 5.3].forEach((lx, idx) => {
-          const lGeo = new THREE.BoxGeometry(idx === 1 ? 0.16 : 0.12, 0.03, 180);
-          const lMat = new THREE.MeshBasicMaterial({ color: idx === 1 ? 0xfbbf24 : 0x22d3ee });
-          const lm = new THREE.Mesh(lGeo, lMat);
+        [-5.3, 0, 5.3].forEach((lx, idxL) => {
+          const lm = new THREE.Mesh(
+            new THREE.BoxGeometry(idxL === 1 ? 0.16 : 0.12, 0.03, 180),
+            new THREE.MeshBasicMaterial({ color: idxL === 1 ? 0xfbbf24 : 0x22d3ee, transparent: isXray, opacity: isXray ? 0.45 : 1.0 })
+          );
           lm.position.set(lx, 0.04, 0);
           svDynamicGroup.add(lm);
         });
 
-        // Underground Trench Infrastructure (Visible cleanly in Underground Pipe X-Ray mode & faintly in Tron mode!)
+        // ---------------------------------------------------------------------
+        // HIGH-CONTRAST UNDERGROUND CUTAWAY TRENCH (Spotlighted in Pipe X-Ray!)
+        // ---------------------------------------------------------------------
         if (isXray || !isDay) {
-          const pipeY = -1.35;
-          // Heat-Fused PE4710 DR-11 Water Main (Blue-striped black/cyan HDPE)
-          const pipeGeo = new THREE.CylinderGeometry(0.34, 0.34, 170, 18);
-          const pipeMat = new THREE.MeshPhongMaterial({ color: 0x0284c7, emissive: 0x0369a1 });
-          const pipe = new THREE.Mesh(pipeGeo, pipeMat);
+          const pipeY = isXray ? -1.45 : -1.55;
+          if (isXray) {
+            // Glowing Excavated Cutaway Pit Walls & Depth Ribs right at z = -8..+12 in front of camera (z=14.5)!
+            addWireBox(svDynamicGroup, 6.4, 2.3, 34, -0.4, -1.2, 2, 0x041022, 0x22d3ee, 0.28);
+            for (let rz = -12; rz <= 14; rz += 4) {
+              addWireBox(svDynamicGroup, 6.4, 0.06, 0.06, -0.4, -2.3, rz, 0x0ea5e9, 0x38bdf8, 0.85);
+            }
+            // Yellow 18-inch Subsurface Caution Tape Ribbon
+            const tape = new THREE.Mesh(
+              new THREE.BoxGeometry(0.42, 0.03, 44),
+              new THREE.MeshBasicMaterial({ color: 0xfacc15 })
+            );
+            tape.position.set(-1.5, -0.55, 0);
+            svDynamicGroup.add(tape);
+            // Concrete Pull-Vault Manhole Box for Schedule-B Broadband
+            addWireBox(svDynamicGroup, 1.5, 1.35, 1.7, 1.35, -1.25, 3.5, 0x1e293b, 0xf97316, 0.92);
+          }
+
+          // Bold 16-inch Heat-Fused PE4710 DR-11 Water Main + Gold Butt-Fusion Weld Rings
+          const mainR = isXray ? 0.46 : 0.30;
+          const pipe = new THREE.Mesh(
+            new THREE.CylinderGeometry(mainR, mainR, 170, 20),
+            new THREE.MeshPhongMaterial({ color: 0x0284c7, emissive: isXray ? 0x0ea5e9 : 0x0369a1, shininess: 95 })
+          );
           pipe.rotation.x = Math.PI / 2;
-          pipe.position.set(-2.4, pipeY, 0);
+          pipe.position.set(-1.55, pipeY, 0);
           svDynamicGroup.add(pipe);
 
-          // Dual 2-inch Schedule-B SDR-11 Orange Dig-Once Broadband Conduits
-          [-1.35, -1.05].forEach(cx => {
-            const fGeo = new THREE.CylinderGeometry(0.11, 0.11, 170, 12);
-            const fMat = new THREE.MeshPhongMaterial({ color: 0xf97316, emissive: 0xc2410c });
-            const fm = new THREE.Mesh(fGeo, fMat);
+          if (isXray) {
+            for (let wz = -16; wz <= 16; wz += 4) {
+              const ring = new THREE.Mesh(
+                new THREE.CylinderGeometry(mainR + 0.07, mainR + 0.07, 0.14, 18),
+                new THREE.MeshBasicMaterial({ color: 0xfbbf24 })
+              );
+              ring.rotation.x = Math.PI / 2;
+              ring.position.set(-1.55, pipeY, wz);
+              svDynamicGroup.add(ring);
+            }
+          }
+
+          // Dual 2-inch Schedule-B SDR-11 Bright-Orange Dig-Once Fiber Conduits
+          [0.95, 1.45].forEach(cx => {
+            const fm = new THREE.Mesh(
+              new THREE.CylinderGeometry(isXray ? 0.17 : 0.11, isXray ? 0.17 : 0.11, 170, 14),
+              new THREE.MeshPhongMaterial({ color: 0xf97316, emissive: isXray ? 0xea580c : 0x9a3412 })
+            );
             fm.rotation.x = Math.PI / 2;
-            fm.position.set(cx, pipeY + 0.25, 0);
+            fm.position.set(cx, pipeY + 0.22, 0);
             svDynamicGroup.add(fm);
           });
+
+          if (isXray) {
+            registerCallout(-1.55, pipeY + 0.52, 4.0, '16" PE4710 DR-11 Fused Water Main (320 PSI)', 'Tubería PE4710 DR-11 Termofusionada (320 PSI)', '#38BDF8');
+            registerCallout(1.25, pipeY + 0.45, 6.8, 'Dual 2" SDR-11 Dig-Once Fiber + Vault', 'Doble Ducto Fibra 2" SDR-11 + Registro', '#FB923C');
+            registerCallout(-1.5, -0.45, 9.2, '18" Warning Tape (-4.5 ft Trench)', 'Cinta Preventiva (-4.5 pies)', '#FACC15');
+          }
         }
 
-        // Animated Light-Cycle Energy / Water Packets Streaming Down the Corridor!
-        for (let p = 0; p < 14; p++) {
-          const pGeo = new THREE.BoxGeometry(0.28, 0.18, 2.6);
-          const pClr = site.archetype === 'dam' || site.archetype === 'canal' ? 0x38bdf8 : 0x22d3ee;
-          const pMat = new THREE.MeshBasicMaterial({ color: pClr });
-          const pm = new THREE.Mesh(pGeo, pMat);
-          pm.position.set(p % 2 === 0 ? -2.6 : 2.6, isXray ? -1.1 : 0.16, -70 + p * 10);
+        // Animated Flowing Water / Power Pulses
+        for (let p = 0; p < 16; p++) {
+          const pm = new THREE.Mesh(
+            new THREE.BoxGeometry(isXray ? 0.36 : 0.28, isXray ? 0.28 : 0.18, 2.5),
+            new THREE.MeshBasicMaterial({ color: p % 2 === 0 ? 0x67e8f9 : 0xfbbf24 })
+          );
+          pm.position.set(
+            isXray ? (p % 2 === 0 ? -1.55 : 1.2) : (p % 2 === 0 ? -2.5 : 2.5),
+            isXray ? (p % 2 === 0 ? -1.45 : -1.23) : 0.16,
+            -64 + p * 8.5
+          );
           svDynamicGroup.add(pm);
-          svPulseMeshes.push({ mesh: pm, speed: p % 2 === 0 ? 0.32 : -0.32 });
+          svPulseMeshes.push({ mesh: pm, speed: p % 2 === 0 ? 0.34 : -0.34 });
         }
 
-        // Site-Specific 3D Architecture Around You at Human Eye Level (y = 1.7m)
+        // ---------------------------------------------------------------------
+        // 11 DISTINCT 3D ARCHITECTURAL SILHOUETTES (Faded to 25% Ghost in X-Ray)
+        // ---------------------------------------------------------------------
+        const bAlpha = isXray ? 0.22 : 0.90;
         const bFill = isDay ? 0x1e3a5f : 0x07182e;
-        const bEdge = 0x22d3ee;
+        const arch = site.archetype;
 
-        if (site.archetype === 'dam') {
-          // Massive Dam Concrete Crest + 45.5-ft White Bathtub Drought Ring + Low Water Basin
-          addWireBox(svDynamicGroup, 14, 18, 170, -13, -6, 0, isDay ? 0x94a3b8 : 0x0f172a, 0xf97316, 0.94);
-          // Drought high-water mark stripe vs current low water plane
-          const ring = new THREE.Mesh(new THREE.BoxGeometry(0.3, 1.2, 170), new THREE.MeshBasicMaterial({ color: 0xef4444 }));
-          ring.position.set(-5.8, 2.4, 0);
+        if (arch === 'lake') {
+          // HUB-10: Shimmering County Lake Water Basin + Fountain Jet + Stepped Amphitheater + Winged Solar Canopy + 100x100 Corral
+          const lake = new THREE.Mesh(
+            new THREE.PlaneGeometry(58, 120),
+            new THREE.MeshPhongMaterial({ color: 0x0284c7, emissive: isDay ? 0x000000 : 0x083344, transparent: true, opacity: isXray ? 0.2 : 0.85 })
+          );
+          lake.rotation.x = -Math.PI / 2;
+          lake.position.set(28, 0.12, -12);
+          svDynamicGroup.add(lake);
+          // Central Vertical Lake Fountain Plume
+          addWireCyl(svDynamicGroup, 0.2, 1.3, 9.5, 14, 21, 4.8, -10, 0x67e8f9, 0xa5f3fc, isXray ? 0.2 : 0.75, 0, 0);
+          // Stepped Amphitheater Tiers + Winged V-Cantilever 250 kW Solar Canopy
+          [0, 1, 2].forEach(st => {
+            addWireBox(svDynamicGroup, 12 - st * 2.2, 0.85, 22 - st * 2, -12, 0.45 + st * 0.85, -8, bFill, 0x22d3ee, bAlpha);
+          });
+          const wingL = addWireBox(svDynamicGroup, 15, 0.28, 24, -12, 6.4, -8, 0x082f49, 0xfacc15, bAlpha);
+          wingL.rotation.z = -0.14;
+          [-20, -8, 4].forEach(cz => addWireBox(svDynamicGroup, 0.45, 6.3, 0.45, -8.5, 3.15, cz, 0x94a3b8, 0x22d3ee, bAlpha));
+          // 100x100 Fenced Yard + LFP Vaults
+          addWireBox(svDynamicGroup, 11, 2.2, 14, -14, 1.1, 16, 0x064e3b, 0x34d399, bAlpha * 0.55);
+          if (!isXray) {
+            registerCallout(-11, 7.3, -6, '250 kW Amphitheater Solar Canopy', 'Domo Solar Anfiteatro 250 kW', '#FACC15');
+            registerCallout(19, 8.8, -10, 'County Lake Basin (4.56M Gal)', 'Lago del Condado (4.56M Gal)', '#22D3EE');
+          }
+        } else if (arch === 'medical') {
+          // HUB-01: MCHD Multi-Wing Clinic + Glowing Medical Cross Tower + Drive-Thru Ambulance Canopy + 2 Wireframe Ambulances + LFP
+          addWireBox(svDynamicGroup, 18, 10.5, 30, -17, 5.25, -10, bFill, 0x34d399, bAlpha);
+          addWireBox(svDynamicGroup, 7, 15.5, 7, -11.5, 7.75, -6, 0x064e3b, 0x6ee7b7, bAlpha);
+          // Glowing 3D Medical Cross on Tower Face
+          addWireBox(svDynamicGroup, 1.1, 3.8, 0.5, -7.7, 12.2, -6, 0x10b981, 0xffffff, 0.98);
+          addWireBox(svDynamicGroup, 3.6, 1.1, 0.5, -7.7, 12.2, -6, 0x10b981, 0xffffff, 0.98);
+          // Drive-Thru EMS Porte-Cochere + Two 3D EMS Ambulances
+          addWireBox(svDynamicGroup, 7.5, 0.35, 13, -7.2, 4.4, 2, 0x0f172a, 0x34d399, bAlpha);
+          [-0.5, 5.5].forEach(az => {
+            addWireBox(svDynamicGroup, 2.3, 2.3, 4.4, -6.8, 1.25, az, 0xf8fafc, 0x34d399, bAlpha);
+            addWireBox(svDynamicGroup, 1.4, 0.28, 0.5, -6.8, 2.55, az - 1.2, 0xef4444, 0xfca5a5, 0.98);
+          });
+          // Right-Side Solar Carport + 11 LFP Vaults
+          const medCan = addWireBox(svDynamicGroup, 10, 0.25, 28, 12.5, 4.8, -6, 0x082f49, 0xfacc15, bAlpha);
+          medCan.rotation.z = 0.09;
+          [-16, -6, 4].forEach(pz => addWireBox(svDynamicGroup, 0.35, 4.7, 0.35, 9.0, 2.35, pz, 0x94a3b8, 0x22d3ee, bAlpha));
+          [-10, -5, 0, 5].forEach(bz => addWireBox(svDynamicGroup, 1.8, 2.3, 2.2, 8.2, 1.15, bz, 0x064e3b, 0x34d399, bAlpha));
+          if (!isXray) {
+            registerCallout(-8.5, 14.5, -6, 'MCHD Clinic & EMS (48h Islanded)', 'Clínica MCHD y EMS (48h Isla)', '#34D399');
+            registerCallout(8.5, 3.2, 0, '600 kWh L3-HVR60 LFP Vaults', '600 kWh Baterías LFP UL 9540A', '#FACC15');
+          }
+        } else if (arch === 'police') {
+          // HUB-02: Fortified Police/911 HQ + Towering 26m Tapered Lattice 911 Radio Tower + 3 Red Fire Engine Apparatus Bays + Fire Truck
+          addWireBox(svDynamicGroup, 19, 8.5, 28, -17, 4.25, -8, bFill, 0x38bdf8, bAlpha);
+          // 3 Red Glowing Fire Apparatus Bay Doors + Wireframe Fire Engine Emerging
+          [-15, -9, -3].forEach(fz => addWireBox(svDynamicGroup, 0.4, 4.2, 4.2, -7.3, 2.1, fz, 0x7f1d1d, 0xf87171, bAlpha));
+          addWireBox(svDynamicGroup, 2.5, 2.8, 6.8, -4.5, 1.45, -3, 0xdc2626, 0xfef08a, bAlpha);
+          // 26m 3D Tapered 911 Lattice Radio & Microwave Tower!
+          addWireCyl(svDynamicGroup, 0.45, 2.4, 24, 4, -12, 12, -16, 0x0ea5e9, 0x67e8f9, isXray ? 0.25 : 0.45, 0, 0);
+          const beacon = new THREE.Mesh(new THREE.SphereGeometry(0.75, 12, 12), new THREE.MeshBasicMaterial({ color: 0xef4444 }));
+          beacon.position.set(-12, 24.6, -16);
+          svDynamicGroup.add(beacon);
+          // Right-Side Islanded 800 kWh LFP Microgrid
+          addWireBox(svDynamicGroup, 9.5, 0.25, 24, 12, 4.7, -6, 0x082f49, 0x38bdf8, bAlpha);
+          [-11, -6, -1, 4].forEach(bz => addWireBox(svDynamicGroup, 1.9, 2.4, 2.4, 8.2, 1.2, bz, 0x064e3b, 0x34d399, bAlpha));
+          if (!isXray) {
+            registerCallout(-12, 22.5, -16, '911 Dispatch Radio Tower', 'Torre de Radio Despacho 911', '#38BDF8');
+            registerCallout(-5.0, 4.2, -3, 'Fire Station #1 Bays + 800 kWh LFP', 'Estación Bomberos #1 + 800 kWh LFP', '#F87171');
+          }
+        } else if (arch === 'school') {
+          // HUB-03: SAC Stadium Field, Goalposts, Stepped Bleachers & 4 Tall Stadium Light Towers + Double Solar Carports & School Buses
+          const turf = new THREE.Mesh(
+            new THREE.PlaneGeometry(24, 54),
+            new THREE.MeshPhongMaterial({ color: 0x065f46, transparent: true, opacity: isXray ? 0.18 : 0.85 })
+          );
+          turf.rotation.x = -Math.PI / 2;
+          turf.position.set(22, 0.08, -12);
+          svDynamicGroup.add(turf);
+          // Stadium Goalpost (H-shape) + Bleachers + Tall Floodlight Standards
+          addWireBox(svDynamicGroup, 4.6, 0.2, 0.2, 22, 3.4, -36, 0xfacc15, 0xfef08a, bAlpha);
+          addWireBox(svDynamicGroup, 0.2, 4.2, 0.2, 19.7, 5.4, -36, 0xfacc15, 0xfef08a, bAlpha);
+          addWireBox(svDynamicGroup, 0.2, 4.2, 0.2, 24.3, 5.4, -36, 0xfacc15, 0xfef08a, bAlpha);
+          [0, 1, 2].forEach(bl => addWireBox(svDynamicGroup, 2.2, 1.4 + bl * 1.4, 40, 8.2 + bl * 2.1, 0.7 + bl * 0.7, -12, bFill, 0xfbbf24, bAlpha));
+          [-30, 6].forEach(lz => {
+            addWireBox(svDynamicGroup, 0.35, 19, 0.35, 9.5, 9.5, lz, 0x94a3b8, 0xfde047, bAlpha);
+            addWireBox(svDynamicGroup, 3.4, 1.3, 0.5, 9.5, 19.2, lz, 0xfef08a, 0xffffff, 0.96);
+          });
+          // Left Side: Double Solar Parking Canopy + Yellow School Buses + 20 LFP Vaults
+          const schCan = addWireBox(svDynamicGroup, 13, 0.28, 38, -13.5, 5.1, -8, 0x082f49, 0xfacc15, bAlpha);
+          schCan.rotation.z = -0.07;
+          [-2, 8].forEach(bz => addWireBox(svDynamicGroup, 2.5, 2.9, 8.2, -12, 1.5, bz, 0xeab308, 0xfef08a, bAlpha));
+          if (!isXray) {
+            registerCallout(13, 16.5, -12, 'SAC Stadium & Floodlights', 'Estadio SAC EPISD', '#FBBF24');
+            registerCallout(-13, 6.2, -4, '500 kW Carports + 1,100 kWh 12CP LFP', 'Domos 500 kW + 1,100 kWh LFP (12CP)', '#34D399');
+          }
+        } else if (arch === 'training') {
+          // HUB-04: North EP Industrial A-Frame Gantry Crane + Stacked HDPE Pipe-Fusion Racks + Helical-Pile Canopy + Switchgear Lab
+          // A-Frame Overhead Steel Gantry Crane straddling training bay
+          [-9, 3].forEach(gz => {
+            addWireBox(svDynamicGroup, 0.45, 9.5, 0.45, -15, 4.75, gz, 0xf59e0b, 0xfef08a, bAlpha);
+            addWireBox(svDynamicGroup, 0.45, 9.5, 0.45, -7, 4.75, gz, 0xf59e0b, 0xfef08a, bAlpha);
+            addWireBox(svDynamicGroup, 9.0, 0.55, 0.55, -11, 9.5, gz, 0xf59e0b, 0xfef08a, bAlpha);
+          });
+          addWireBox(svDynamicGroup, 0.6, 0.6, 13.5, -11, 9.5, -3, 0x38bdf8, 0xa5f3fc, bAlpha);
+          // Stacked Cyan HDPE Pipe Racks for Butt-Fusion Certification
+          [0, 1, 2].forEach(pr => {
+            addWireCyl(svDynamicGroup, 0.36, 0.36, 11, 14, -11 + (pr - 1) * 0.85, 0.6 + (pr % 2) * 0.65, -3, 0x0284c7, 0x67e8f9, bAlpha, Math.PI / 2, 0);
+          });
+          // Right-Side Helical-Pile Solar Pavilion + 800 kWh LFP Switchgear Bays
+          addWireBox(svDynamicGroup, 11, 0.28, 26, 12.5, 5.2, -6, 0x082f49, 0xa78bfa, bAlpha);
+          [-14, -6, 2].forEach(pz => addWireCyl(svDynamicGroup, 0.24, 0.16, 5.2, 10, 12.5, 2.6, pz, 0x94a3b8, 0xa78bfa, bAlpha, 0, 0));
+          [-9, -4, 1].forEach(bz => addWireBox(svDynamicGroup, 1.9, 2.4, 2.4, 8.2, 1.2, bz, 0x1e1b4b, 0xa78bfa, bAlpha));
+          if (!isXray) {
+            registerCallout(-11, 10.4, -3, 'Pipe-Fusion & OSHA Gantry Yard', 'Patio Termofusión HDPE y Grúa', '#A78BFA');
+            registerCallout(12, 6.0, -6, '400 kW Helical Canopy + 800 kWh Lab', 'Pabellón 400 kW + Lab 800 kWh', '#38BDF8');
+          }
+        } else if (arch === 'bridge') {
+          // HUB-05: Elevated Multi-Span International Bridge & Steel Truss Arch Spanning Over Rio Grande + Fonroche Solar Trail + Booster Pump
+          const river = new THREE.Mesh(
+            new THREE.PlaneGeometry(220, 34),
+            new THREE.MeshPhongMaterial({ color: 0x0369a1, emissive: isDay ? 0x000000 : 0x082f49, transparent: true, opacity: isXray ? 0.2 : 0.84 })
+          );
+          river.rotation.x = -Math.PI / 2;
+          river.position.set(0, -1.6, -24);
+          svDynamicGroup.add(river);
+          // Elevated Bridge Deck + Concrete River Piers + Overhead Neon Steel Arch Truss!
+          addWireBox(svDynamicGroup, 94, 0.85, 10, 0, 7.2, -24, 0x1e293b, 0xfb923c, bAlpha);
+          [-32, -16, 0, 16, 32].forEach(px => {
+            addWireBox(svDynamicGroup, 2.2, 9.0, 3.2, px, 2.7, -24, 0x475569, 0xfdba74, bAlpha);
+            addWireBox(svDynamicGroup, 0.35, 6.5, 0.35, px, 10.5, -19.3, 0xf97316, 0xfef08a, bAlpha);
+          });
+          addWireBox(svDynamicGroup, 66, 0.45, 0.45, 0, 13.7, -19.3, 0xf97316, 0xfef08a, bAlpha);
+          // Foreground ADA Shared-Use Trail + Fonroche Solar Poles + Glowing Crystal Stud Bollards + Booster Pump House
+          for (let tz = -12; tz <= 14; tz += 6.5) {
+            addWireBox(svDynamicGroup, 0.2, 5.4, 0.2, -6.8, 2.7, tz, 0x64748b, 0xfde047, bAlpha);
+            addWireBox(svDynamicGroup, 1.3, 0.14, 0.9, -6.4, 5.5, tz, 0x0284c7, 0xfef08a, bAlpha);
+            const stud = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.14, 0.28), new THREE.MeshBasicMaterial({ color: 0x34d399 }));
+            stud.position.set(-5.7, 0.1, tz);
+            svDynamicGroup.add(stud);
+          }
+          addWireBox(svDynamicGroup, 7.5, 4.8, 9.5, 12.5, 2.4, 2, bFill, 0x22d3ee, bAlpha);
+          if (!isXray) {
+            registerCallout(0, 14.5, -21, 'Int’l Bridge Span & Low Rio Grande', 'Puente Internacional y Río Bravo', '#FB923C');
+            registerCallout(-6.4, 6.2, 1, '3.5-Mi Fonroche Solar ADA Trail', 'Sendero ADA 3.5 Mi con Luz Solar', '#FDE047');
+          }
+        } else if (arch === 'canal') {
+          // HUB-06: Trapezoidal Sloped 60-Mil HDPE Canal + Steel Vertical Sluice Headgate + Berm Solar Tracker
+          const slopeL = addWireBox(svDynamicGroup, 4.8, 0.2, 165, 8.2, 1.1, 0, 0x0f172a, 0x22d3ee, bAlpha);
+          slopeL.rotation.z = -0.52;
+          const slopeR = addWireBox(svDynamicGroup, 4.8, 0.2, 165, 19.8, 1.1, 0, 0x0f172a, 0x22d3ee, bAlpha);
+          slopeR.rotation.z = 0.52;
+          const cWater = new THREE.Mesh(
+            new THREE.PlaneGeometry(8.6, 165),
+            new THREE.MeshPhongMaterial({ color: 0x06b6d4, emissive: isDay ? 0x000000 : 0x0e7490, transparent: true, opacity: isXray ? 0.25 : 0.9 })
+          );
+          cWater.rotation.x = -Math.PI / 2;
+          cWater.position.set(14, 0.35, 0);
+          svDynamicGroup.add(cWater);
+          // Steel Automated Double-Sluice Headgate Portal Across Canal at z = -8!
+          addWireBox(svDynamicGroup, 0.6, 6.8, 0.6, 8.5, 3.4, -8, 0xfacc15, 0xfef08a, bAlpha);
+          addWireBox(svDynamicGroup, 0.6, 6.8, 0.6, 19.5, 3.4, -8, 0xfacc15, 0xfef08a, bAlpha);
+          addWireBox(svDynamicGroup, 12.2, 0.7, 0.8, 14.0, 6.8, -8, 0xfacc15, 0xfef08a, bAlpha);
+          addWireBox(svDynamicGroup, 8.4, 3.2, 0.25, 14.0, 2.1, -8, 0x334155, 0x38bdf8, bAlpha);
+          // Left Side Single-Axis Tracker + Pump Microgrid
+          for (let sz = -24; sz <= 12; sz += 12) {
+            const trk = addWireBox(svDynamicGroup, 6.5, 0.22, 9.5, -11.5, 3.4, sz, 0x082f49, 0xfacc15, bAlpha);
+            trk.rotation.z = 0.26;
+            addWireBox(svDynamicGroup, 0.3, 3.2, 0.3, -11.5, 1.6, sz, 0x94a3b8, 0x22d3ee, bAlpha);
+          }
+          if (!isXray) {
+            registerCallout(14, 7.7, -8, 'Automated Sluice Gate & 60-Mil HDPE Liner', 'Compuerta y Geomembrana HDPE 60-Mil', '#FACC15');
+            registerCallout(-11.5, 4.6, -6, '350 kW Pump Microgrid (0% Farmland Lost)', 'Microred Bombeo 350 kW', '#22D3EE');
+          }
+        } else if (arch === 'quemado') {
+          // HUB-07: Quemado Tall Cylindrical Potable Standpipe Water Tower + Booster Pump House + Lined Canal Lateral
+          addWireCyl(svDynamicGroup, 3.6, 3.8, 21, 18, -13, 10.5, -14, 0x0284c7, 0x67e8f9, bAlpha, 0, 0);
+          addWireCyl(svDynamicGroup, 0.2, 3.9, 3.2, 18, -13, 22.6, -14, 0x0ea5e9, 0xfef08a, bAlpha, 0, 0);
+          addWireBox(svDynamicGroup, 8.5, 4.6, 11, -12.5, 2.3, 2, bFill, 0x38bdf8, bAlpha);
+          // Right-Side Lined Quemado Lateral Canal + Check Weir
+          const qWater = new THREE.Mesh(
+            new THREE.PlaneGeometry(7.2, 150),
+            new THREE.MeshPhongMaterial({ color: 0x06b6d4, emissive: isDay ? 0x000000 : 0x083344, transparent: true, opacity: isXray ? 0.22 : 0.88 })
+          );
+          qWater.rotation.x = -Math.PI / 2;
+          qWater.position.set(13, 0.25, 0);
+          svDynamicGroup.add(qWater);
+          addWireBox(svDynamicGroup, 8.6, 3.6, 0.5, 13, 1.8, -6, 0x475569, 0xfacc15, bAlpha);
+          if (!isXray) {
+            registerCallout(-13, 23.2, -14, 'Quemado PWS TX1620003 Potable Standpipe', 'Tanque Agua Potable Quemado', '#38BDF8');
+            registerCallout(13, 4.3, -6, '7,000 LF 60-Mil Canal Liner & Weir', '7,000 Pies Canal HDPE 60-Mil', '#FACC15');
+          }
+        } else if (arch === 'ro_colonia') {
+          // HUB-08 & HUB-09: Containerized 10,000 GPD Brackish RO Skid (Visible Membrane Tubes!) + Deep Wellhead Derrick + Tap Kiosk + Lined Brine Pond
+          addWireBox(svDynamicGroup, 8.5, 4.2, 14, -12, 2.1, -6, 0x0f172a, 0xf87171, bAlpha);
+          // 4 Horizontal Stainless RO Membrane Pressure Vessels Visible on Skid Face
+          [1.3, 2.1, 2.9, 3.5].forEach(vy => {
+            addWireCyl(svDynamicGroup, 0.26, 0.26, 10.5, 12, -7.5, vy, -6, 0xe2e8f0, 0x38bdf8, bAlpha, Math.PI / 2, 0);
+          });
+          // Deep Brackish Wellhead A-Frame Riser + Community Shaded Drinking-Water & Cooling Kiosk
+          addWireCyl(svDynamicGroup, 0.35, 0.55, 6.5, 10, -13, 3.25, -18, 0x0284c7, 0x67e8f9, bAlpha, 0, 0);
+          addWireBox(svDynamicGroup, 5.6, 0.25, 6.4, -9.5, 3.6, 6.5, 0x064e3b, 0x34d399, bAlpha);
+          addWireBox(svDynamicGroup, 2.4, 2.2, 2.4, -9.5, 1.1, 6.5, 0x0284c7, 0xa5f3fc, bAlpha);
+          // Right-Side Dual-Cell Bermed 30 TAC § 217.203(d)(4) Lined Evaporation Pond + Solar Canopy
+          addWireBox(svDynamicGroup, 18, 1.1, 26, 16, 0.55, -8, 0x1e293b, 0xfb7185, bAlpha * 0.65);
+          const brine = new THREE.Mesh(
+            new THREE.PlaneGeometry(15.5, 23.5),
+            new THREE.MeshPhongMaterial({ color: 0x0e7490, transparent: true, opacity: isXray ? 0.2 : 0.82 })
+          );
+          brine.rotation.x = -Math.PI / 2;
+          brine.position.set(16, 0.72, -8);
+          svDynamicGroup.add(brine);
+          addWireBox(svDynamicGroup, 8.5, 0.24, 14, 12, 4.5, 10, 0x082f49, 0xfacc15, bAlpha);
+          if (!isXray) {
+            registerCallout(-8.5, 4.9, -6, '10,000 GPD Brackish-Well RO Membrane Skid', 'Planta Ósmosis Salobre 10,000 GPD', '#F87171');
+            registerCallout(-9.5, 4.3, 6.5, 'Potable Water & Daytime Cooling Kiosk', 'Kiosco Agua Potable y Enfriamiento', '#34D399');
+            registerCallout(15, 2.0, -8, 'Lined TCEQ Brine Pond (§ 217.203)', 'Estanque Evaporación Revestido TCEQ', '#38BDF8');
+          }
+        } else if (arch === 'homes') {
+          // HUB-11: Loop 480 Pitched-Gable Roof Workforce Homes + Rooftop Solar Panels + Home LFP Battery Packs
+          [-18, -2, 14].forEach(hz => {
+            [-13.5, 13.5].forEach(hx => {
+              addWireBox(svDynamicGroup, 8.6, 3.4, 10.2, hx, 1.7, hz, isDay ? 0xe2e8f0 : 0x0a2239, 0x10b981, bAlpha);
+              // Pitched Triangular Gable Roof Slopes + Glowing Cyan Rooftop Solar Array!
+              const rL = addWireBox(svDynamicGroup, 5.2, 0.22, 10.8, hx - 2.1, 4.35, hz, 0x1e293b, 0x34d399, bAlpha);
+              rL.rotation.z = 0.38;
+              const rR = addWireBox(svDynamicGroup, 5.2, 0.22, 10.8, hx + 2.1, 4.35, hz, 0x1e293b, 0x34d399, bAlpha);
+              rR.rotation.z = -0.38;
+              const pv = addWireBox(svDynamicGroup, 4.2, 0.14, 7.6, hx + (hx < 0 ? 1.9 : -1.9), 4.55, hz, 0x0284c7, 0xfacc15, 0.96);
+              pv.rotation.z = hx < 0 ? -0.38 : 0.38;
+              // Side-Wall LFP Home Battery Pack
+              addWireBox(svDynamicGroup, 0.45, 1.35, 0.95, hx + (hx < 0 ? 4.5 : -4.5), 1.4, hz + 2.2, 0x064e3b, 0x34d399, 0.96);
+            });
+          });
+          if (!isXray) {
+            registerCallout(-11.5, 5.8, -2, '35 Open-Lottery Homes ($1,261–$1,480/mo)', '35 Viviendas Lotería Abierta ($1,261–$1,480)', '#10B981');
+            registerCallout(11.5, 5.5, -2, 'Rooftop Solar + LFP (~$3.77/mo Light Bill)', 'Solar en Techo + LFP (~$3.77/mes Luz)', '#FACC15');
+          }
+        } else if (arch === 'waterplant') {
+          // EPWWS: Centered 30m Spherical Elevated Water Tower + Twin Circular Clarifier Basins + High-Service Pump Hall
+          addWireCyl(svDynamicGroup, 1.8, 2.8, 17, 16, -13, 8.5, -18, 0x0ea5e9, 0x67e8f9, bAlpha * 0.7, 0, 0);
+          const sphere = new THREE.Mesh(
+            new THREE.SphereGeometry(5.8, 20, 16),
+            new THREE.MeshPhongMaterial({ color: 0x0284c7, emissive: isDay ? 0x000000 : 0x0c4a6e, wireframe: !isDay })
+          );
+          sphere.position.set(-13, 20.5, -18);
+          svDynamicGroup.add(sphere);
+          // Twin Circular Clarifier Settling Tanks
+          [-6, 8].forEach(cz => addWireCyl(svDynamicGroup, 5.2, 5.2, 2.4, 22, 14, 1.2, cz, 0x083344, 0x22d3ee, bAlpha, 0, 0));
+          addWireBox(svDynamicGroup, 10, 5.5, 14, -14, 2.75, 4, bFill, 0x38bdf8, bAlpha);
+          if (!isXray) {
+            registerCallout(-13, 25.5, -18, 'EPWWS 30m Elevated Water Tower', 'Torre Esférica EPWWS 30m', '#38BDF8');
+            registerCallout(14, 3.2, -6, 'Clarifier Basins & Booster Pumps', 'Clarificadores y Bombas EPWWS', '#22D3EE');
+          }
+        } else if (arch === 'dam') {
+          // Amistad / Falcon Dam: Towering Sloped Concrete Gravity Wall + Spillway Tainter Gates + Stark Red Drought Ring
+          addWireBox(svDynamicGroup, 14, 20, 160, -13, -4, 0, isDay ? 0x94a3b8 : 0x0f172a, 0xf97316, bAlpha);
+          [-24, -12, 0, 12].forEach(gz => addWireBox(svDynamicGroup, 3.2, 5.5, 2.2, -5.8, 6.5, gz, 0x334155, 0xfacc15, bAlpha));
+          const ring = new THREE.Mesh(new THREE.BoxGeometry(0.35, 1.1, 160), new THREE.MeshBasicMaterial({ color: 0xef4444 }));
+          ring.position.set(-5.7, 3.2, 0);
           svDynamicGroup.add(ring);
-          const lowWater = new THREE.Mesh(
-            new THREE.PlaneGeometry(85, 170),
+          const lowPool = new THREE.Mesh(
+            new THREE.PlaneGeometry(90, 160),
             new THREE.MeshPhongMaterial({ color: 0x0284c7, transparent: true, opacity: 0.78 })
           );
-          lowWater.rotation.x = -Math.PI / 2;
-          lowWater.position.set(48, -6.5, 0);
-          svDynamicGroup.add(lowWater);
-        } else if (site.archetype === 'canal') {
-          // 60-Mil Textured HDPE Lined Trapezoidal Canal Next to Berm + Elevated Canal Solar Frames
-          const water = new THREE.Mesh(
-            new THREE.PlaneGeometry(10, 175),
-            new THREE.MeshPhongMaterial({ color: 0x06b6d4, emissive: isDay ? 0x000000 : 0x083344 })
-          );
-          water.rotation.x = -Math.PI / 2;
-          water.position.set(12, 0.15, 0);
-          svDynamicGroup.add(water);
-          for (let z = -60; z <= 60; z += 15) {
-            addWireBox(svDynamicGroup, 11.5, 0.22, 6.5, 12, 4.4, z, 0x0f172a, 0x38bdf8, 0.92);
-            addWireBox(svDynamicGroup, 0.25, 4.4, 0.25, 6.6, 2.2, z, 0x64748b, 0x22d3ee, 1);
-            addWireBox(svDynamicGroup, 0.25, 4.4, 0.25, 17.4, 2.2, z, 0x64748b, 0x22d3ee, 1);
+          lowPool.rotation.x = -Math.PI / 2;
+          lowPool.position.set(46, -5.8, 0);
+          svDynamicGroup.add(lowPool);
+          if (!isXray) {
+            registerCallout(-5.7, 4.4, -6, 'Full-Pool Line (-45.5 ft / -37.9 ft Deficit)', 'Marca Nivel Máximo (Déficit Sequía)', '#EF4444');
+            registerCallout(22, -4.5, -8, 'Current Depleted Reservoir Pool', 'Nivel Actual Abatido de la Presa', '#38BDF8');
           }
-        } else if (site.archetype === 'homes') {
-          // HUB-11 Phase-1 Starter Homes on Both Sides of Loop 480 Cul-de-Sac
-          for (let z = -55; z <= 55; z += 18) {
-            [-15, 15].forEach(hx => {
-              addWireBox(svDynamicGroup, 9.5, 4.2, 11, hx, 2.1, z, isDay ? 0xe2e8f0 : 0x0a2239, 0x10b981, 0.92);
-              addWireBox(svDynamicGroup, 10.2, 0.35, 11.6, hx, 4.35, z, 0x06b6d4, 0x67e8f9, 0.9);
-            });
-          }
-        } else {
-          // Civic / Clinic / School / Bridge / Water-Plant Street Corridor:
-          // Left Side: Main Campus / Hospital / School / Plant Volumes + Optional Water Tower
-          addWireBox(svDynamicGroup, 18, 11, 36, -19, 5.5, -10, bFill, bEdge, 0.88);
-          addWireBox(svDynamicGroup, 15, 8.5, 28, -18, 4.25, 32, bFill, 0x38bdf8, 0.86);
-          if (site.archetype === 'waterplant') {
-            // 28m Elevated Water Tower Sphere + Pedestal
-            const ped = new THREE.Mesh(new THREE.CylinderGeometry(1.6, 2.4, 18, 16), new THREE.MeshPhongMaterial({ color: 0x0ea5e9, wireframe: !isDay }));
-            ped.position.set(-22, 9, -38);
-            svDynamicGroup.add(ped);
-            const tank = new THREE.Mesh(new THREE.SphereGeometry(5.4, 20, 16), new THREE.MeshPhongMaterial({ color: 0x22d3ee, emissive: isDay ? 0x000000 : 0x083344 }));
-            tank.position.set(-22, 20, -38);
-            svDynamicGroup.add(tank);
-          }
-
-          // Right Side: Elevated 120-mph Galvanized Steel Solar Carports + UL 9540A L3-HVR60 LFP Battery Vaults!
-          for (let z = -48; z <= 48; z += 16) {
-            // Steel columns
-            addWireBox(svDynamicGroup, 0.32, 4.3, 0.32, 9.5, 2.15, z, 0x94a3b8, 0x22d3ee, 1);
-            addWireBox(svDynamicGroup, 0.32, 4.9, 0.32, 16.5, 2.45, z, 0x94a3b8, 0x22d3ee, 1);
-            // Tilted 620W Bifacial Solar Canopy Deck
-            const deck = addWireBox(svDynamicGroup, 9.2, 0.22, 13.5, 13.0, 4.6, z, isDay ? 0x1e3a8a : 0x082f49, 0xfacc15, 0.92);
-            deck.rotation.z = 0.08;
-          }
-          // Green/Emerald UL 9540A L3-HVR60 LFP Battery Cabinets
-          [-8, -3, 2].forEach(bz => {
-            addWireBox(svDynamicGroup, 1.8, 2.3, 2.4, 8.2, 1.15, bz, 0x064e3b, 0x34d399, 0.95);
-          });
         }
 
-        // Solar LED Streetlights Along Sidewalk (Highlighted on Lewis Farm Estates & All Corridors!)
-        for (let z = -60; z <= 60; z += 20) {
-          addWireBox(svDynamicGroup, 0.18, 6.2, 0.18, -6.4, 3.1, z, 0x64748b, 0xfde047, 1);
-          const lamp = new THREE.Mesh(new THREE.SphereGeometry(0.32, 10, 10), new THREE.MeshBasicMaterial({ color: 0xfef08a }));
-          lamp.position.set(-5.8, 6.2, z);
-          svDynamicGroup.add(lamp);
-        }
-
+        syncCalloutPinsDOM();
         resizeStreetViewCanvas();
       }
 
       function animateStreetViewLoop() {
         if (svOpen && svRenderer && svScene && svCamera) {
-          if (svAutoSpin && !svDragging) {
-            svYaw += 0.0032;
+          if (svTweenFrames > 0 && !svDragging) {
+            svYaw += (svTargetYaw - svYaw) * 0.18;
+            svPitch += (svTargetPitch - svPitch) * 0.18;
+            svWalkZ += (svTargetZ - svWalkZ) * 0.18;
+            svCamY += (svTargetCamY - svCamY) * 0.18;
+            svTweenFrames--;
+          } else if (svAutoSpin && !svDragging) {
+            svYaw += 0.0028;
           }
           svPulseMeshes.forEach(p => {
             p.mesh.position.z += p.speed;
-            if (p.mesh.position.z > 80) p.mesh.position.z = -80;
-            if (p.mesh.position.z < -80) p.mesh.position.z = 80;
+            if (p.mesh.position.z > 76) p.mesh.position.z = -76;
+            if (p.mesh.position.z < -76) p.mesh.position.z = 76;
           });
-          svCamera.position.set(0, 1.72, svWalkZ);
+          svCamera.position.set(0, svCamY, svWalkZ);
           const lookX = Math.sin(svYaw) * Math.cos(svPitch) * 20;
-          const lookY = 1.72 + Math.sin(svPitch) * 20;
+          const lookY = svCamY + Math.sin(svPitch) * 20;
           const lookZ = svWalkZ - Math.cos(svYaw) * Math.cos(svPitch) * 20;
           svCamera.lookAt(lookX, lookY, lookZ);
           svRenderer.render(svScene, svCamera);
+          updateProjectedCalloutPins();
         }
         requestAnimationFrame(animateStreetViewLoop);
       }
 
-      function openStreetView360(siteId) {
+      function findSiteForHubId(hubId) {
+        return PRIORITY_SITES.find(s => s.hubId === hubId) || PRIORITY_SITES[0];
+      }
+
+      function openStreetView360(siteId, forceVision) {
         dismissEarthUnderlayNow();
         if (siteId) {
           svActiveSiteId = siteId;
+        } else if (typeof activeMapHubId !== 'undefined' && activeMapHubId) {
+          svActiveSiteId = findSiteForHubId(activeMapHubId).id;
         } else {
           svActiveSiteId = nearestSiteToCenter().id;
         }
+        if (forceVision) svVisionMode = forceVision;
         const ov = document.getElementById('ep-streetview-360-overlay');
         if (!ov) return;
         svOpen = true;
-        svWalkZ = 18;
+        const site = PRIORITY_SITES.find(s => s.id === svActiveSiteId) || PRIORITY_SITES[0];
+        aimCameraForSiteAndMode(site);
         ov.classList.add('twf-sv-open');
         populateStreetViewSiteRail();
         rebuildStreetView3DScene();
+        nudgeViewportBelowStickyNav();
       }
 
       function closeStreetView360() {
@@ -11175,14 +11971,32 @@ ${message}`
         if (ov) ov.classList.remove('twf-sv-open');
       }
 
+      // Expose two-way hooks so the 11 Hub pills below ('five-simple-zones-bar') & '⚡ 3D / Pipe X-Ray' button control Street View live!
+      window.__twfIsStreetViewOpen = () => svOpen;
+      window.__twfSyncStreetViewToHub = (hubId) => {
+        const matched = findSiteForHubId(hubId);
+        svActiveSiteId = matched.id;
+        aimCameraForSiteAndMode(matched);
+        populateStreetViewSiteRail();
+        rebuildStreetView3DScene();
+        nudgeViewportBelowStickyNav();
+      };
+
       // Wire Street View Triggers & Controls
       const openSvBtn = document.getElementById('ep-open-streetview-btn');
       if (openSvBtn) openSvBtn.addEventListener('click', () => openStreetView360(null));
+      const hero3dBtn = document.getElementById('hero-hub-3d-btn');
+      if (hero3dBtn) {
+        hero3dBtn.addEventListener('click', () => {
+          const hid = typeof activeMapHubId !== 'undefined' ? activeMapHubId : 'HUB-10';
+          openStreetView360(findSiteForHubId(hid).id);
+        });
+      }
       const cardSvBtn = document.getElementById('ep-card-streetview-btn');
       if (cardSvBtn) {
         cardSvBtn.addEventListener('click', () => {
-          const match = PRIORITY_SITES.find(s => s.hubId === (typeof activeMapHubId !== 'undefined' ? activeMapHubId : 'HUB-02'));
-          openStreetView360(match ? match.id : null);
+          const match = findSiteForHubId(typeof activeMapHubId !== 'undefined' ? activeMapHubId : 'HUB-01');
+          openStreetView360(match.id);
         });
       }
       const threshPill = document.getElementById('ep-street-threshold-pill');
@@ -11190,10 +12004,23 @@ ${message}`
       const closeSvBtn = document.getElementById('ep-close-streetview-btn');
       if (closeSvBtn) closeSvBtn.addEventListener('click', closeStreetView360);
 
+      const infoToggleBtn = document.getElementById('sv-toggle-info-btn');
+      const infoDrawer = document.getElementById('sv-info-drawer');
+      const infoCloseBtn = document.getElementById('sv-info-close-btn');
+      if (infoToggleBtn && infoDrawer) {
+        infoToggleBtn.addEventListener('click', () => infoDrawer.classList.toggle('hidden'));
+      }
+      if (infoCloseBtn && infoDrawer) {
+        infoCloseBtn.addEventListener('click', () => infoDrawer.classList.add('hidden'));
+      }
+
       document.querySelectorAll('[data-sv-vision]').forEach(b => {
         b.addEventListener('click', () => {
           svVisionMode = b.getAttribute('data-sv-vision') || 'tron';
+          const site = PRIORITY_SITES.find(s => s.id === svActiveSiteId) || PRIORITY_SITES[0];
+          aimCameraForSiteAndMode(site);
           rebuildStreetView3DScene();
+          nudgeViewportBelowStickyNav();
         });
       });
 
@@ -11203,12 +12030,13 @@ ${message}`
       const rightBtn = document.getElementById('sv-look-right-btn');
       const spinBtn = document.getElementById('sv-autospin-btn');
 
-      if (fwdBtn) fwdBtn.addEventListener('click', () => { svWalkZ = Math.max(-55, svWalkZ - 6); });
-      if (backBtn) backBtn.addEventListener('click', () => { svWalkZ = Math.min(60, svWalkZ + 6); });
-      if (leftBtn) leftBtn.addEventListener('click', () => { svAutoSpin = false; svYaw += 0.35; if (spinBtn) spinBtn.classList.remove('twf-sv-pill-active'); });
-      if (rightBtn) rightBtn.addEventListener('click', () => { svAutoSpin = false; svYaw -= 0.35; if (spinBtn) spinBtn.classList.remove('twf-sv-pill-active'); });
+      if (fwdBtn) fwdBtn.addEventListener('click', () => { svTweenFrames = 0; svWalkZ = Math.max(-50, svWalkZ - 5.5); });
+      if (backBtn) backBtn.addEventListener('click', () => { svTweenFrames = 0; svWalkZ = Math.min(55, svWalkZ + 5.5); });
+      if (leftBtn) leftBtn.addEventListener('click', () => { svTweenFrames = 0; svAutoSpin = false; svYaw += 0.35; if (spinBtn) spinBtn.classList.remove('twf-sv-pill-active'); });
+      if (rightBtn) rightBtn.addEventListener('click', () => { svTweenFrames = 0; svAutoSpin = false; svYaw -= 0.35; if (spinBtn) spinBtn.classList.remove('twf-sv-pill-active'); });
       if (spinBtn) {
         spinBtn.addEventListener('click', () => {
+          svTweenFrames = 0;
           svAutoSpin = !svAutoSpin;
           spinBtn.classList.toggle('twf-sv-pill-active', svAutoSpin);
         });
@@ -11573,23 +12401,27 @@ ${message}`
         });
       }
 
-      // Add All 15 Floating Neon Hologram Landmark Pills onto Leaflet Stage (Tap 1 = Zoom to Rooftop, Tap 2 = Enter 360° Street View!)
+      // All 14 Floating Neon Hologram Landmark Pills Synced 1-to-1 With All 11 Hubs & Regional Dams!
       const LF_SITES = [
-        { id: 'hl-mchd', lat: 28.7091, lon: -100.4716, minZ: 11.5, clr: '#34D399', hubId: 'HUB-02', en: '🏥 MCHD Clinic & EMS • 360°', es: '🏥 Clínica MCHD y EMS • 360°' },
-        { id: 'hl-911', lat: 28.7094, lon: -100.4975, minZ: 12.2, clr: '#38BDF8', hubId: 'HUB-02', en: '🚓 EP Police / 911 / Fire • 360°', es: '🚓 Policía EP / 911 • 360°' },
-        { id: 'hl-episd', lat: 28.7145, lon: -100.4539, minZ: 11.5, clr: '#FBBF24', hubId: 'HUB-03', en: '🏫 C.C. Winn • SAC • EPHS • 360°', es: '🏫 C.C. Winn • SAC • EPHS • 360°' },
-        { id: 'hl-epwws', lat: 28.6989, lon: -100.5034, minZ: 11.8, clr: '#F87171', hubId: 'HUB-08', en: '💧 EPWWS Pipe X-Ray • 360°', es: '💧 EPWWS Rayos-X • 360°' },
-        { id: 'hl-lake', lat: 28.7070, lon: -100.4822, minZ: 12.0, clr: '#22D3EE', hubId: 'HUB-10', en: '🌊 County Lake (HUB-01) • 360°', es: '🌊 Lago del Condado • 360°' },
-        { id: 'hl-bridges', lat: 28.7090, lon: -100.5112, minZ: 11.2, clr: '#FB923C', hubId: 'HUB-05', en: '🌉 Int’l Bridges & River • 360°', es: '🌉 Puentes Int’l y Río • 360°' },
-        { id: 'hl-lewis', lat: 28.7320, lon: -100.4590, minZ: 12.5, clr: '#FDE047', hubId: 'HUB-05', en: '🌙 Lewis Farm Solar Lights • 360°', es: '🌙 Luminarias Lewis Farm • 360°' },
-        { id: 'hl-patsy', lat: 28.6875, lon: -100.4555, minZ: 12.2, clr: '#A78BFA', hubId: 'HUB-11', en: '🛣 Patsy Winn • Fire Sta #4 • 360°', es: '🛣 Patsy Winn • Bomberos #4 • 360°' },
-        { id: 'hl-canal', lat: 28.7820, lon: -100.5180, minZ: 10.5, clr: '#FACC15', hubId: 'HUB-06', en: '🌾 MCWCID #1 HDPE Canal • 360°', es: '🌾 Canal MCWCID #1 • 360°' },
-        { id: 'hl-hub11', lat: 28.6828, lon: -100.4468, minZ: 12.2, clr: '#10B981', hubId: 'HUB-11', en: '🏡 Loop 480 Homes • 360°', es: '🏡 Viviendas Loop 480 • 360°' },
-        { id: 'hl-amistad', lat: 29.4494, lon: -101.0560, minZ: 6.2, clr: '#FB923C', hubId: null, en: '🚨 Amistad Dam (-45.5 ft) • 360°', es: '🚨 Presa Amistad (-45.5 pies) • 360°' },
+        { id: 'hl-lake', lat: 28.7070, lon: -100.4822, minZ: 11.6, clr: '#22D3EE', hubId: 'HUB-10', en: '🌊 10 • County Lake & Canopy • 360°', es: '🌊 10 • Lago del Condado • 360°' },
+        { id: 'hl-mchd', lat: 28.7091, lon: -100.4716, minZ: 11.4, clr: '#34D399', hubId: 'HUB-01', en: '🏥 01 • MCHD Clinic & EMS • 360°', es: '🏥 01 • Clínica MCHD y EMS • 360°' },
+        { id: 'hl-911', lat: 28.7094, lon: -100.4975, minZ: 12.0, clr: '#38BDF8', hubId: 'HUB-02', en: '🚓 02 • Police / 911 / Fire #1 • 360°', es: '🚓 02 • Policía / 911 / Bomberos • 360°' },
+        { id: 'hl-episd', lat: 28.7145, lon: -100.4539, minZ: 11.4, clr: '#FBBF24', hubId: 'HUB-03', en: '🏫 03 • EPISD Stadium & Solar • 360°', es: '🏫 03 • Estadio SAC y EPISD • 360°' },
+        { id: 'hl-hub04', lat: 28.7410, lon: -100.4615, minZ: 11.6, clr: '#A78BFA', hubId: 'HUB-04', en: '🏗 04 • US 277 N Training Lab • 360°', es: '🏗 04 • Lab Norte US 277 • 360°' },
+        { id: 'hl-bridges', lat: 28.7090, lon: -100.5112, minZ: 11.2, clr: '#FB923C', hubId: 'HUB-05', en: '🌉 05 • Int’l Bridges & Trail • 360°', es: '🌉 05 • Puentes y Sendero • 360°' },
+        { id: 'hl-canal', lat: 28.7820, lon: -100.5180, minZ: 10.4, clr: '#FACC15', hubId: 'HUB-06', en: '🌾 06 • El Indio 60-Mil Canal • 360°', es: '🌾 06 • Canal El Indio 60-Mil • 360°' },
+        { id: 'hl-quemado', lat: 28.9478, lon: -100.6225, minZ: 10.4, clr: '#38BDF8', hubId: 'HUB-07', en: '🗼 07 • Quemado Tower & Canal • 360°', es: '🗼 07 • Torre y Canal Quemado • 360°' },
+        { id: 'hl-epwws', lat: 28.6515, lon: -100.4480, minZ: 11.2, clr: '#F87171', hubId: 'HUB-08', en: '💧 08 • Rosita Brackish Solar RO • 360°', es: '💧 08 • RO Solar Rosita Valley • 360°' },
+        { id: 'hl-seco', lat: 28.7550, lon: -100.4835, minZ: 11.4, clr: '#FB7185', hubId: 'HUB-09', en: '💧 09 • Seco Mines Brackish RO • 360°', es: '💧 09 • RO Solar Seco Mines • 360°' },
+        { id: 'hl-hub11', lat: 28.6828, lon: -100.4468, minZ: 11.6, clr: '#10B981', hubId: 'HUB-11', en: '🏡 11 • Loop 480 Solar Homes • 360°', es: '🏡 11 • Viviendas Loop 480 • 360°' },
+        { id: 'hl-waterplant', lat: 28.6989, lon: -100.5034, minZ: 11.8, clr: '#0EA5E9', hubId: 'HUB-05', en: '🔍 EPWWS Tower & Pipe X-Ray • 360°', es: '🔍 Torre EPWWS y Rayos-X • 360°' },
+        { id: 'hl-amistad', lat: 29.4494, lon: -101.0560, minZ: 6.2, clr: '#FB923C', hubId: null, en: '🚨 Amistad Dam (55.0%) • 360°', es: '🚨 Presa Amistad (55.0%) • 360°' },
         { id: 'hl-falcon', lat: 26.5590, lon: -99.1670, minZ: 6.2, clr: '#EF4444', hubId: null, en: '🏜 Falcon Dam (24.9%) • 360°', es: '🏜 Presa Falcón (24.9%) • 360°' },
-        { id: 'hl-dimmit', lat: 28.5236, lon: -99.8624, minZ: 7.5, clr: '#22D3EE', hubId: null, en: '🏥 Dimmit Hosp & Pena Tower • 360°', es: '🏥 Hosp Dimmit y Torre Pena • 360°' },
-        { id: 'hl-uvalde', lat: 29.2097, lon: -99.7862, minZ: 7.5, clr: '#38BDF8', hubId: null, en: '📡 Uvalde MRGDC Hub • 360°', es: '📡 Centro MRGDC Uvalde • 360°' },
-        { id: 'hl-delrio', lat: 29.3627, lon: -100.8958, minZ: 7.5, clr: '#34D399', hubId: null, en: '⚡ Del Rio Feeder • 360°', es: '⚡ Alimentador Del Rio • 360°' }
+        { id: 'hl-lewis', lat: 28.7320, lon: -100.4590, minZ: 12.5, clr: '#FDE047', hubId: 'HUB-05', en: '🌙 Lewis Farm Solar Lights • 360°', es: '🌙 Luminarias Lewis Farm • 360°' },
+        { id: 'hl-patsy', lat: 28.6875, lon: -100.4555, minZ: 12.2, clr: '#A78BFA', hubId: 'HUB-11', en: '🛣 Patsy Winn & Loop 480 • 360°', es: '🛣 Patsy Winn y Loop 480 • 360°' },
+        { id: 'hl-uvalde', lat: 29.2097, lon: -99.7862, minZ: 7.5, clr: '#38BDF8', hubId: null, en: '🏛 Uvalde MRGDC 9-Co Hub • 360°', es: '🏛 Sede MRGDC Uvalde • 360°' },
+        { id: 'hl-dimmit', lat: 28.5236, lon: -99.8624, minZ: 7.5, clr: '#22D3EE', hubId: null, en: '🏥 Dimmit Regional Hub • 360°', es: '🏥 Centro Regional Dimmit • 360°' },
+        { id: 'hl-delrio', lat: 29.3627, lon: -100.8958, minZ: 7.5, clr: '#34D399', hubId: null, en: '⚡ Del Rio MRGDC Partner • 360°', es: '⚡ Socio MRGDC Del Rio • 360°' }
       ];
 
       LF_SITES.forEach(cfg => {
@@ -12006,6 +12838,27 @@ ${message}`
       requestAnimationFrame(renderTronCityProjectionFrame);
     })();
 
-  </script>
+  
+    // Mobile Sticky Nav Smart Auto-Tuck (Zero Obstruction While Reading or Viewing 3D Map!)
+    (function initMobileNavAutoTuck() {
+      let lastY = window.scrollY || 0;
+      const navWrap = document.getElementById('twf-sticky-nav-wrap');
+      if (!navWrap) return;
+      window.addEventListener('scroll', () => {
+        const y = window.scrollY || 0;
+        const drawer = document.getElementById('mobile-drawer');
+        const drawerOpen = drawer && !drawer.classList.contains('hidden');
+        if (window.innerWidth >= 768 || y < 150 || drawerOpen) {
+          navWrap.classList.remove('twf-nav-tucked');
+        } else if (y > lastY + 10) {
+          navWrap.classList.add('twf-nav-tucked');
+        } else if (y < lastY - 8) {
+          navWrap.classList.remove('twf-nav-tucked');
+        }
+        lastY = y;
+      }, { passive: true });
+    })();
+
+</script>
 </body>
 </html>
