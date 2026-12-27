@@ -48,7 +48,7 @@
     .app { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     .hazard-bar {
       height: 4px;
-      background: linear-gradient(90deg, #94a3b8 0%, #d4af37 35%, #fef08a 50%, #d4af37 65%, #94a3b8 100%);
+      background: linear-gradient(90deg, #94a3b8 0%, #0284c7 35%, #38bdf8 50%, #0284c7 65%, #94a3b8 100%);
       flex-shrink: 0;
     }
     header {
@@ -351,7 +351,7 @@
 
     const EP_HUBS = [
       { id: 'HUB-01', num: '01', nameEn: 'MCHD Public Clinic & City EMS Lifeline', nameEs: 'Clínica Pública MCHD y EMS Municipal', lat: 28.7136, lng: -100.4563, capExM: 1.60, tier: 'Tier-1', landEn: '3406 Bob Rogers Dr (MCHD Clinic) & 3295 Bob Rogers Dr (City ICT/EMS public lots)', scopeEn: '250 kW DC / 200 kW AC solar carports + 600 kWh LFP (11 cabinets) + 48h §25.513 island backup.' },
-      { id: 'HUB-02', num: '02', nameEn: 'Police HQ, 911 Dispatch & Central Fire #1', nameEs: 'Policía, 911 y Bomberos Estación #1', lat: 28.7078, lng: -100.5009, capExM: 1.65, tier: 'Tier-1', landEn: '100–110 S. Monroe St (City Hall/Police) & 580 Quarry St (Fire #1 parking lots)', scopeEn: '250 kW DC / 200 kW AC solar carports + 800 kWh LFP (14 cabinets) keeping 911 & Fire live 48+ hrs.' },
+      { id: 'HUB-02', num: '02', nameEn: 'Police HQ, 911 Dispatch & Fire HQ (489 S. Monroe)', nameEs: 'Policía, 911 y Bomberos HQ (489 S. Monroe)', lat: 28.7008, lng: -100.5008, capExM: 1.65, tier: 'Tier-1', landEn: '489 S. Monroe St (Public Safety HQ: Police Suite A & Fire HQ Suite B) & 590 Quarry St (Fire #1 lots)', scopeEn: '250 kW DC / 200 kW AC solar carports + 800 kWh LFP (14 cabinets) keeping 911 & Fire live 48+ hrs.' },
       { id: 'HUB-03', num: '03', nameEn: 'EPISD Bill-Relief Carports & CTE Lab', nameEs: 'Domos Solares EPISD (SAC, Winn, EPHS) y CTE', lat: 28.7080, lng: -100.4360, capExM: 2.65, tier: 'Tier-1', landEn: '5021 E. US 277 (SAC), 265 N. Foster Maldonado (C.C. Winn) & 2020 2nd St (EPHS parking)', scopeEn: '500 kW DC / 400 kW AC carports + 1,100 kWh LFP (20 cabinets) + CTE lab; shaves year-round 12CP peaks.' },
       { id: 'HUB-04', num: '04', nameEn: 'North US 277 Beacons & Crew Training Lab', nameEs: 'Balizas US 277 Norte y Centro de Oficios', lat: 28.7560, lng: -100.4780, capExM: 1.95, tier: 'Tier-2', landEn: 'North Loop 480 × US 277 North non-ALP public buffer pad', scopeEn: '400 kW DC / 320 kW AC canopy + 800 kWh LFP + PE4710 pipe-fusion & electrical training yard (contingent grant).' },
       { id: 'HUB-05', num: '05', nameEn: '3.5-Mi Bridges-to-Clinic Solar Trail & Booster', nameEs: 'Sendero Solar 3.5 Mi Puentes–Clínica y Bombeo', lat: 28.7056, lng: -100.5115, capExM: 2.45, tier: 'Tier-1', landEn: 'Bridges I/II → Bob Rogers sidewalk ROW + 1100 Eidson Rd municipal yard (outside $4.8M PW cap)', scopeEn: '3.5-mi ADA trail (Jan 8 TxDOT TA $1.25M; 89% EDCP) + 18,480 LF Dig-Once conduit ($212.5K) + 400 kW/900 kWh pump backup.' },
@@ -359,17 +359,17 @@
       { id: 'HUB-07', num: '07', nameEn: 'Quemado Canal Shade Liner & PWS Main', nameEs: 'Canal Sombreado Quemado y Red Potable', lat: 28.9480, lng: -100.6240, capExM: 2.38, tier: 'Tier-1/2', landEn: 'MCWCID #1 Quemado single-bank canal berm & US 277 N / Precinct 4 ROW (PIF #16789)', scopeEn: '7,000 LF 60-mil HDPE liner + 7,600 LF PE4710 main & Dig-Once ($87.4K) + 250 kW/500 kWh booster.' },
       { id: 'HUB-08', num: '08', nameEn: 'Rosita Valley Brackish Solar RO & Cooling Pad', nameEs: 'Agua Solar RO y Clima Diurno Rosita Valley', lat: 28.6285, lng: -100.4150, capExM: 1.15, tier: 'Tier-1', landEn: '40×60 ft County Precinct public utility pad off FM 1021 South', scopeEn: '10,000 GPD brackish-well RO skid (0% Rio Grande draw) + 150 kW DC / 500 kWh LFP daytime cooling & medical charging.' },
       { id: 'HUB-09', num: '09', nameEn: 'Seco Mines Brackish Solar RO & Streetlights', nameEs: 'Agua Solar RO e Iluminación Seco Mines', lat: 28.7506, lng: -100.5020, capExM: 1.15, tier: 'Tier-1', landEn: '40×60 ft County North public pad in 83.07% poverty colonia census tract', scopeEn: '10,000 GPD brackish RO skid (0% river draw) + 150 kW DC / 500 kWh LFP daytime cooling/medical outlets.' },
-      { id: 'HUB-10', num: '10', nameEn: 'Maverick County Lake Rescue & 100×100 Yard', nameEs: 'Rescate Lago del Condado y Corral 100×100', lat: 28.7070, lng: -100.4822, capExM: 1.85, tier: 'Tier-1', landEn: 'Maverick County Lake public parking lot, feeder lateral & back maintenance corner', scopeEn: '4.56M-gal refill ($7K water order), 4,200 LF 60-mil feeder liner, 250 kW canopy + 600 kWh LFP funding 20-yr park upkeep.' },
+      { id: 'HUB-10', num: '10', nameEn: 'Maverick County Lake Rescue & 100×100 Yard', nameEs: 'Rescate Lago del Condado y Corral 100×100', lat: 28.7068, lng: -100.4795, capExM: 1.85, tier: 'Tier-1', landEn: 'Maverick County Lake public parking lot, feeder lateral & back maintenance corner', scopeEn: '4.56M-gal refill ($7K water order), 4,200 LF 60-mil feeder liner, 250 kW canopy + 600 kWh LFP funding 20-yr park upkeep.' },
       { id: 'HUB-11', num: '11', nameEn: 'Loop 480 Starter-Home Utility Spine (35 Lots)', nameEs: 'Espina de Servicios Loop 480 (35 Casas)', lat: 28.6890, lng: -100.4540, capExM: 6.40, tier: 'Tier-1/2', landEn: 'Single contiguous 9–12 gross-acre residential tract near EPWWS trunk (17-ac Mini Ind. Park excluded)', scopeEn: '3,200 LF comm. trunk (gated EDA) + 1,300 LF street/taps + 4,500 LF Dig-Once ($51.8K) for 35 Ch. 373B homes ($1,149–$1,480/mo).' }
     ];
 
     const LOOP_6 = [
-      { n: '① Canal & Lake Seal', es: '① Sellado de Canales', subEn: '15,000 LF 60-mil HDPE saves +2,421 AF/yr; lifts Falcon (24.9%) & Amistad (55.0%) buffer', subEs: '15,000 pies HDPE 60-mil salvan +2,421 AF/año sin tocar tierras agrícolas', focus: [28.7070, -100.4822, 13] },
+      { n: '① Canal & Lake Seal', es: '① Sellado de Canales', subEn: '15,000 LF 60-mil HDPE saves +2,421 AF/yr; lifts Falcon (24.9%) & Amistad (55.0%) buffer', subEs: '15,000 pies HDPE 60-mil salvan +2,421 AF/año sin tocar tierras agrícolas', focus: [28.7068, -100.4795, 13] },
       { n: '② Public Solar Roofs', es: '② Domos Solares Públicos', subEn: '3.45 MW DC carports + ring-fenced 9.9 MW ADESR pods (<10 MW skips 4-yr ERCOT queue)', subEs: '3.45 MW DC en estacionamientos públicos + módulos 9.9 MW sin fila ERCOT', focus: [28.7080, -100.4360, 14] },
       { n: '③ Brackish RO & PE4710', es: '③ Agua RO y PE4710 + Fibra', subEn: '0% river draw RO + fused PE4710 (-42.2%) + $11.50/LF Dig-Once dual 2" fiber conduit', subEs: '0% agua extra del río + tubería PE4710 (-42.2%) + fibra $11.50/pie', focus: [28.7506, -100.5020, 14] },
       { n: '④ 48h LFP & 12CP Cut', es: '④ Baterías LFP 48h y 12CP', subEn: '137× UL 9540A LFP cabinets (7.9 MWh): 48h MCHD/911 (§25.513) + 80–100% 12CP peak cut', subEs: '48+ hrs en Clínica/911 (§25.513) y recorte anual de 12 picos mensuales (12CP)', focus: [28.7136, -100.4563, 15] },
       { n: '⑤ Bills ~$120 & Homes', es: '⑤ Luz ~$120 y Casas CLT', subEn: '§304.002 cuts bills ~$278→~$209→~$120/mo; Loop 480 Ch. 373B homes $1,149–$1,480/mo', subEs: '§304.002 baja luz ~$278→~$209→~$120; casas Cap. 373B $1,149–$1,480/mes', focus: [28.6890, -100.4540, 14] },
-      { n: '⑥ 5-Bucket Treasury', es: '⑥ Tesorería Pública Ch. 791', subEn: '81.4–87.0% Gate-2 grants/§6417 (71.4% w/ TBPP ln) + 0–2.5% state loans; entity-isolated Ch. 791 ledgers & 72h GPS proof', subEs: '81.4–87% becas/§6417 + préstamos 0–2.5%; cuentas Ch. 791 aisladas y GPS 72h', focus: [28.7078, -100.5009, 15] }
+      { n: '⑥ 5-Bucket Treasury', es: '⑥ Tesorería Pública Ch. 791', subEn: '81.4–87.0% Gate-2 grants/§6417 (71.4% w/ TBPP ln) + 0–2.5% state loans; entity-isolated Ch. 791 ledgers & 72h GPS proof', subEs: '81.4–87% becas/§6417 + préstamos 0–2.5%; cuentas Ch. 791 aisladas y GPS 72h', focus: [28.7008, -100.5008, 15] }
     ];
 
     const map = L.map('map', { zoomControl: true }).setView([29.12, -100.05], 8);
@@ -417,7 +417,7 @@
           .addTo(grpLines);
       });
 
-      L.polyline([[28.7056,-100.5115],[28.7078,-100.5009],[28.7070,-100.4822],[28.7136,-100.4563]], { color: '#38bdf8', weight: 4, opacity: 0.95 })
+      L.polyline([[28.7056,-100.5115],[28.7008,-100.5008],[28.7068,-100.4795],[28.7136,-100.4563]], { color: '#38bdf8', weight: 4, opacity: 0.95 })
         .bindPopup('<h3>HUB-05: 3.5-Mile Bridges-to-Bob Rogers Solar Trail &amp; Dig-Once Conduit</h3><p>TxDOT 2027 TA (opens Jan 8, 2027; $1.25M) + Maverick 89% EDCP + 18,480 LF dual 2" SDR-11 fiber conduit ($212.5K Schedule-B).</p>')
         .addTo(grpEp);
 

@@ -114,9 +114,9 @@
         #94A3B8 0%,
         #E2E8F0 18%,
         #FFFFFF 34%,
-        #D4AF37 50%,
+        #0284C7 50%,
         #FFF9DB 62%,
-        #D4AF37 76%,
+        #0284C7 76%,
         #E2E8F0 90%,
         #94A3B8 100%
       );
@@ -128,7 +128,7 @@
         90deg,
         #64748B 0%,
         #CBD5E1 20%,
-        #E5B842 50%,
+        #38BDF8 50%,
         #CBD5E1 80%,
         #64748B 100%
       );
@@ -718,7 +718,7 @@
       backdrop-filter: blur(6px);
     }
     .maplibregl-ctrl-attrib a {
-      color: #FDE047 !important;
+      color: #38BDF8 !important;
     }
     /* Crisp Upright 3D Globe Billboard Pins for All 11 Hubs + 3 EPISD Anchor Campuses (SAC, C.C. Winn, EPHS) */
     .twf-gl-marker-wrap {
@@ -746,8 +746,8 @@
     }
     .twf-episd-subpin:hover, .twf-episd-subpin-active {
       background: #065F46;
-      border-color: #FDE047;
-      color: #FEF08A;
+      border-color: #38BDF8;
+      color: #BAE6FD;
       transform: translateY(-18px) scale(1.07);
     }
     .twf-orbital-ep-beacon {
@@ -886,7 +886,7 @@
       font-family: "Plus Jakarta Sans", sans-serif !important;
     }
     .leaflet-container a.leaflet-popup-close-button {
-      color: #FDE68A !important;
+      color: #7DD3FC !important;
       font-weight: 800;
       padding: 6px 8px 0 0 !important;
     }
@@ -1011,13 +1011,7 @@
         min-height: 460px !important;
       }
       #ep-map-top-hud {
-        flex-wrap: nowrap !important;
-        overflow-x: auto !important;
-        padding-bottom: 2px;
-      }
-      #ep-map-top-hud > div {
-        flex-wrap: nowrap !important;
-        flex-shrink: 0;
+        gap: 4px !important;
       }
     }
     #ep-streetview-360-overlay {
@@ -1224,6 +1218,30 @@
       color: #67E8F9 !important;
     }
 
+
+    /* === v21.5 TOUCH-SCROLLABLE 2-ROW MAP HUD RAILS (100% IPHONE SAFARI SWIPEABLE) === */
+    .ep-hud-scroll-strip {
+      display: flex !important;
+      flex-wrap: nowrap !important;
+      align-items: center;
+      gap: 4px;
+      overflow-x: auto !important;
+      overflow-y: hidden !important;
+      -webkit-overflow-scrolling: touch;
+      touch-action: pan-x !important;
+      overscroll-behavior-x: contain;
+      scrollbar-width: none;
+      ms-overflow-style: none;
+      max-width: 100%;
+      pointer-events: auto !important;
+    }
+    .ep-hud-scroll-strip::-webkit-scrollbar {
+      display: none;
+    }
+    .ep-hud-scroll-strip > button {
+      flex: 0 0 auto !important;
+      white-space: nowrap !important;
+    }
   </style>
 </head>
 
@@ -1268,7 +1286,7 @@
                 <linearGradient id="twfSky" x1="22" y1="2" x2="22" y2="23" gradientUnits="userSpaceOnUse">
                   <stop offset="0%" stop-color="#0F172A"/>
                   <stop offset="65%" stop-color="#1E293B"/>
-                  <stop offset="100%" stop-color="#3B2F14"/>
+                  <stop offset="100%" stop-color="#0C4A6E"/>
                 </linearGradient>
                 <linearGradient id="twfGround" x1="22" y1="22" x2="22" y2="42" gradientUnits="userSpaceOnUse">
                   <stop offset="0%" stop-color="#111827"/>
@@ -1276,8 +1294,8 @@
                 </linearGradient>
                 <linearGradient id="twfSun" x1="22" y1="11" x2="22" y2="23" gradientUnits="userSpaceOnUse">
                   <stop offset="0%" stop-color="#FFFBEB"/>
-                  <stop offset="55%" stop-color="#F5D061"/>
-                  <stop offset="100%" stop-color="#C89B27"/>
+                  <stop offset="55%" stop-color="#38BDF8"/>
+                  <stop offset="100%" stop-color="#0369A1"/>
                 </linearGradient>
                 <linearGradient id="twfRoad" x1="22" y1="22" x2="22" y2="42" gradientUnits="userSpaceOnUse">
                   <stop offset="0%" stop-color="#475569"/>
@@ -1286,9 +1304,9 @@
               </defs>
               <rect x="0" y="0" width="44" height="22.5" fill="url(#twfSky)"/>
               <rect x="0" y="22.5" width="44" height="21.5" fill="url(#twfGround)"/>
-              <line x1="22" y1="4.2" x2="22" y2="11.5" stroke="#FEF08A" stroke-width="1.6" stroke-linecap="round" stroke-opacity="0.92"/>
-              <line x1="11.5" y1="8.2" x2="15.8" y2="13.5" stroke="#FDE68A" stroke-width="1.35" stroke-linecap="round" stroke-opacity="0.78"/>
-              <line x1="32.5" y1="8.2" x2="28.2" y2="13.5" stroke="#FDE68A" stroke-width="1.35" stroke-linecap="round" stroke-opacity="0.78"/>
+              <line x1="22" y1="4.2" x2="22" y2="11.5" stroke="#BAE6FD" stroke-width="1.6" stroke-linecap="round" stroke-opacity="0.92"/>
+              <line x1="11.5" y1="8.2" x2="15.8" y2="13.5" stroke="#7DD3FC" stroke-width="1.35" stroke-linecap="round" stroke-opacity="0.78"/>
+              <line x1="32.5" y1="8.2" x2="28.2" y2="13.5" stroke="#7DD3FC" stroke-width="1.35" stroke-linecap="round" stroke-opacity="0.78"/>
               <line x1="5.5" y1="15.5" x2="12.2" y2="18.2" stroke="#E2E8F0" stroke-width="1.15" stroke-linecap="round" stroke-opacity="0.62"/>
               <line x1="38.5" y1="15.5" x2="31.8" y2="18.2" stroke="#E2E8F0" stroke-width="1.15" stroke-linecap="round" stroke-opacity="0.62"/>
               <path d="M13.5 22.5 A8.5 8.5 0 0 1 30.5 22.5 Z" fill="url(#twfSun)"/>
@@ -1296,9 +1314,9 @@
               <polygon points="19.8,22.5 24.2,22.5 38.5,44 5.5,44" fill="url(#twfRoad)"/>
               <line x1="19.8" y1="22.5" x2="5.5" y2="44" stroke="#F1F5F9" stroke-width="1.75" stroke-linecap="round"/>
               <line x1="24.2" y1="22.5" x2="38.5" y2="44" stroke="#F1F5F9" stroke-width="1.75" stroke-linecap="round"/>
-              <line x1="22" y1="24.5" x2="22" y2="27.5" stroke="#FDE68A" stroke-width="1.35" stroke-linecap="round"/>
-              <line x1="22" y1="30.2" x2="22" y2="34.4" stroke="#F5D061" stroke-width="1.75" stroke-linecap="round"/>
-              <line x1="22" y1="37.4" x2="22" y2="42.5" stroke="#E5B842" stroke-width="2.15" stroke-linecap="round"/>
+              <line x1="22" y1="24.5" x2="22" y2="27.5" stroke="#7DD3FC" stroke-width="1.35" stroke-linecap="round"/>
+              <line x1="22" y1="30.2" x2="22" y2="34.4" stroke="#38BDF8" stroke-width="1.75" stroke-linecap="round"/>
+              <line x1="22" y1="37.4" x2="22" y2="42.5" stroke="#38BDF8" stroke-width="2.15" stroke-linecap="round"/>
             </svg>
           </div>
           <div class="min-w-0">
@@ -1477,16 +1495,22 @@
               <canvas id="ep-tron-projection-canvas" aria-hidden="true"></canvas>
             </div>
 
-            <!-- Top HUD: Regional & EPISD School Quick-Camera Presets + Satellite/Topo Switcher -->
-            <div id="ep-map-top-hud" class="absolute top-2.5 left-2.5 right-2.5 z-[25] flex flex-wrap items-center justify-between gap-1.5 pointer-events-none">
-              <div class="inline-flex flex-wrap items-center gap-1 p-1 twf-float-pill pointer-events-auto">
-                <button type="button" data-ep-cam="all" class="ep-cam-btn px-2 py-0.5 text-[10px] font-mono-tech font-extrabold twf-hud-btn twf-hud-btn-active">All 11 Hubs</button>
-                <button type="button" data-ep-cam="schools" class="ep-cam-btn px-2 py-0.5 text-[10px] font-mono-tech font-extrabold twf-hud-btn">🏫 EPISD Schools</button>
-                <button type="button" data-ep-cam="city" class="ep-cam-btn px-2 py-0.5 text-[10px] font-mono-tech twf-hud-btn">City, Lake &amp; Loop 480</button>
-                <button type="button" data-ep-cam="quemado" class="ep-cam-btn px-2 py-0.5 text-[10px] font-mono-tech twf-hud-btn">Quemado North</button>
-                <button type="button" data-ep-cam="south" class="ep-cam-btn px-2 py-0.5 text-[10px] font-mono-tech twf-hud-btn">Rosita &amp; El Indio</button>
+            <!-- Top HUD: 2 Clean Swipeable Horizontal Rails (Row 1: Area & Hub Targets w/ ‹ › Arrows; Row 2: 3D View Tools) -->
+            <div id="ep-map-top-hud" class="absolute top-2 left-2 right-2 z-[25] flex flex-col gap-1.5 pointer-events-none">
+              <div class="flex items-center gap-1 p-1 twf-float-pill pointer-events-auto max-w-full">
+                <button type="button" id="ep-cam-rail-left" class="w-5 h-5 shrink-0 flex items-center justify-center text-xs font-mono-tech font-black twf-btn-ghost cursor-pointer" aria-label="Scroll map presets left">‹</button>
+                <div id="ep-cam-presets-rail" class="ep-hud-scroll-strip flex-1">
+                  <button type="button" data-ep-cam="all" class="ep-cam-btn px-2 py-0.5 text-[10px] font-mono-tech font-extrabold twf-hud-btn twf-hud-btn-active">All 11 Hubs</button>
+                  <button type="button" data-ep-cam="lake" class="ep-cam-btn px-2 py-0.5 text-[10px] font-mono-tech font-extrabold twf-hud-btn">🌊 County Lake</button>
+                  <button type="button" data-ep-cam="police" class="ep-cam-btn px-2 py-0.5 text-[10px] font-mono-tech font-extrabold twf-hud-btn">🚓 Police &amp; Fire HQ</button>
+                  <button type="button" data-ep-cam="schools" class="ep-cam-btn px-2 py-0.5 text-[10px] font-mono-tech font-extrabold twf-hud-btn">🏫 EPISD Schools</button>
+                  <button type="button" data-ep-cam="city" class="ep-cam-btn px-2 py-0.5 text-[10px] font-mono-tech font-extrabold twf-hud-btn">City, Lake &amp; Loop 480</button>
+                  <button type="button" data-ep-cam="quemado" class="ep-cam-btn px-2 py-0.5 text-[10px] font-mono-tech font-extrabold twf-hud-btn">Quemado North</button>
+                  <button type="button" data-ep-cam="south" class="ep-cam-btn px-2 py-0.5 text-[10px] font-mono-tech font-extrabold twf-hud-btn">Rosita &amp; El Indio</button>
+                </div>
+                <button type="button" id="ep-cam-rail-right" class="w-5 h-5 shrink-0 flex items-center justify-center text-xs font-mono-tech font-black twf-btn-ghost cursor-pointer" aria-label="Scroll map presets right">›</button>
               </div>
-              <div class="flex items-center gap-1 max-w-full overflow-x-auto no-scrollbar pointer-events-auto pb-0.5">
+              <div id="ep-view-tools-rail" class="ep-hud-scroll-strip pb-0.5">
                 <button type="button" id="ep-quick-dive-btn" class="hidden px-2 py-0.5 text-[10px] font-mono-tech font-extrabold twf-btn shadow-md cursor-pointer whitespace-nowrap shrink-0" style="background:linear-gradient(135deg,#F59E0B,#EA580C);color:#050B16;">
                   🚀 Zoom to Eagle Pass
                 </button>
@@ -1514,22 +1538,22 @@
               </div>
             </div>
             <!-- Holographic 3D Cinema Mode Callout Banner -->
-            <div id="ep-cinema-hud-banner" class="hidden absolute bottom-3 left-3 right-3 z-[28] p-3 rounded-xl border pointer-events-auto shadow-xl" style="background: rgba(9, 15, 28, 0.88); border-color: #F0B429; backdrop-filter: blur(10px); color: #F8FAFC;">
+            <div id="ep-cinema-hud-banner" class="hidden absolute bottom-3 left-3 right-3 z-[28] p-3 rounded-xl border pointer-events-auto shadow-xl" style="background: rgba(9, 15, 28, 0.88); border-color: #0284C7; backdrop-filter: blur(10px); color: #F8FAFC;">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <div class="min-w-0 flex-1">
-                  <div id="ep-cinema-kicker" class="text-[10px] font-mono-tech font-black uppercase tracking-wider" style="color: #FDE047;"></div>
+                  <div id="ep-cinema-kicker" class="text-[10px] font-mono-tech font-black uppercase tracking-wider" style="color: #38BDF8;"></div>
                   <div id="ep-cinema-title" class="text-xs sm:text-sm font-black truncate mt-0.5"></div>
                   <div id="ep-cinema-sub" class="text-[11px] opacity-85 truncate mt-0.5"></div>
                 </div>
                 <div class="flex items-center gap-1.5 shrink-0">
-                  <button type="button" id="ep-cinema-next-btn" class="px-2.5 py-1 rounded-full text-[10px] font-black" style="background: #F0B429; color: #0B1220;">⏭ Next</button>
+                  <button type="button" id="ep-cinema-next-btn" class="px-2.5 py-1 rounded-full text-[10px] font-black" style="background: #0284C7; color: #0B1220;">⏭ Next</button>
                   <button type="button" id="ep-cinema-stop-btn" class="px-2.5 py-1 rounded-full text-[10px] font-extrabold border border-slate-500 text-white">⏹ Exit</button>
                 </div>
               </div>
             </div>
 
             <!-- Right-Side 3D Camera Controls: 1-Thumb Pan vs 3D Turn + 360° Compass + 3D Pitch -->
-            <div id="ep-3d-orbit-controls" class="absolute right-2.5 top-[78px] z-[24] flex flex-col items-end gap-1.5 pointer-events-none">
+            <div id="ep-3d-orbit-controls" class="absolute right-2.5 top-[90px] z-[24] flex flex-col items-end gap-1.5 pointer-events-none">
               <div class="inline-flex items-center p-1 twf-float-pill gap-1 pointer-events-auto">
                 <button type="button" id="ep-drag-pan-btn" class="px-2 py-0.5 text-[10px] font-mono-tech twf-hud-btn twf-hud-btn-active" title="1-finger drag pans globe/map; 2-finger twist turns 360°">
                   🖐 Pan
@@ -1549,10 +1573,10 @@
             </div>
 
             <!-- Un-Skewed Frosted-Glass Floating Hub & School Inspection Card -->
-            <div id="ep-3d-hub-card" class="hidden absolute left-2.5 bottom-11 z-[28] max-w-[300px] p-3 rounded-2xl pointer-events-auto" style="background:rgba(15,23,42,0.92);border:1px solid rgba(229,184,66,0.75);backdrop-filter:blur(14px);color:#F8FAFC;box-shadow:0 18px 40px -10px rgba(0,0,0,0.75);">
+            <div id="ep-3d-hub-card" class="hidden absolute left-2.5 bottom-11 z-[28] max-w-[300px] p-3 rounded-2xl pointer-events-auto" style="background:rgba(15,23,42,0.92);border:1px solid rgba(56,189,248,0.75);backdrop-filter:blur(14px);color:#F8FAFC;box-shadow:0 18px 40px -10px rgba(0,0,0,0.75);">
               <div class="flex items-start justify-between gap-2">
-                <div id="ep-card-kicker" class="font-mono-tech text-[10px] font-extrabold text-amber-300">HUB-03 • $2.65M</div>
-                <button type="button" id="ep-card-close-btn" class="text-amber-300 font-black text-xs leading-none px-1 cursor-pointer" aria-label="Close Hub Card">✕</button>
+                <div id="ep-card-kicker" class="font-mono-tech text-[10px] font-extrabold text-sky-300">HUB-03 • $2.65M</div>
+                <button type="button" id="ep-card-close-btn" class="text-sky-300 font-black text-xs leading-none px-1 cursor-pointer" aria-label="Close Hub Card">✕</button>
               </div>
               <div id="ep-card-title" class="text-xs font-extrabold mt-0.5 text-white">EPISD Solar Trio (SAC, C.C. Winn &amp; EPHS)</div>
               <div id="ep-card-row" class="text-[10.5px] text-sky-300 font-semibold mt-1 leading-snug"></div>
@@ -1628,7 +1652,7 @@
                   </div>
                   <div class="inline-flex items-center gap-1 shrink-0">
                     <button type="button" id="sv-toggle-info-btn" class="twf-sv-pill" style="padding:3px 8px;border-color:#34D399;color:#A7F3D0;">ℹ️ Info</button>
-                    <a id="sv-real-gmaps-link" href="https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=28.7091,-100.4716" target="_blank" rel="noopener noreferrer" class="twf-sv-pill" style="padding:3px 8px;border-color:#FBBF24;color:#FDE68A;text-decoration:none;">
+                    <a id="sv-real-gmaps-link" href="https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=28.7091,-100.4716" target="_blank" rel="noopener noreferrer" class="twf-sv-pill" style="padding:3px 8px;border-color:#FBBF24;color:#7DD3FC;text-decoration:none;">
                       📍 Real <span class="hidden sm:inline">Street </span>Photo ↗
                     </a>
                   </div>
@@ -1656,7 +1680,7 @@
                 📍 TAP ANY HUB PIN OR BUTTON BELOW TO SEE “WHAT GOES HERE” ON PUBLIC ROW / BUFFER LAND:
               </span>
               <span class="font-mono-tech twf-muted tabular-nums" id="webgl-cad-coords">
-                28.7070°N • 100.4822°W
+                28.7068°N • 100.4795°W
               </span>
             </div>
 
@@ -2174,7 +2198,7 @@
 
     const state = {
       lang: 'en',
-      theme: (() => { try { return localStorage.getItem('twf_theme_v97') || 'light'; } catch (e) { return 'light'; } })(),
+      theme: (() => { try { return localStorage.getItem('twf_theme_office_v22') || 'light'; } catch (e) { return 'light'; } })(),
       desktopForced: false,
       mainTab: INITIAL_TAB,
       subTab: {
@@ -2333,16 +2357,16 @@
     id: "HUB-02",
     track: "Phase 1",
     group: "Lifelines & EPISD",
-    nameEn: "Police HQ, 911 Dispatch & Central Fire Critical Lifeline Backup Hub",
-    nameEs: "Centro de Respaldo de Emergencia para Comandancia de Policía, 911 y Bomberos Central",
-    zoneEn: "Downtown First-Responder Core",
-    zoneEs: "Centro de Respuesta de Emergencia",
+    nameEn: "Police HQ, 911 Dispatch & Fire HQ Critical Lifeline Backup Hub",
+    nameEs: "Centro de Respaldo de Emergencia para Comandancia de Policía, 911 y Bomberos (489 S. Monroe)",
+    zoneEn: "489 S. Monroe Public Safety HQ & 590 Quarry Fire #1",
+    zoneEs: "Sede Seguridad Pública 489 S. Monroe y Bomberos #1 (590 Quarry)",
     capExM: 1.65, solarDcKw: 250, solarAcKw: 200, solarKw: 200, bessKwh: 800,
     pctBadgeEn: "30% Battery Credit + State Lifeline Tier",
     pctBadgeEs: "30% Crédito Batería + Respaldo Estatal",
     directPayPct: "30% Federal Battery Credit + State Backup Program",
-    plainEn: "Shades patrol and fire vehicles over existing downtown parking lots while keeping 911 emergency radios, Police HQ, Fire Station 1 bay doors, and low-water crossing sensors online for 48+ continuous hours when severe weather knocks out grid lines (emergency-only TBPP operation per 16 TAC § 25.513).",
-    plainEs: "Da sombra solar a patrullas y camiones de bomberos sobre estacionamientos oficiales mientras mantiene activos por 48+ horas continuas los radios del 911, Comandancia de Policía, puertas de Bomberos y alertas de inundación durante apagones (operación exclusiva de emergencia TBPP según 16 TAC § 25.513).",
+    plainEn: "Shades patrol and fire fleet parking lots at Eagle Pass Public Safety HQ (489 S. Monroe St — Suite A Police Dept HQ & 911 Dispatch, Suite B Fire Dept HQ) and Station #1 (590 Quarry St) while keeping 911 emergency radios, dispatch servers, fire-bay doors, and low-water crossing sensors online for 48+ continuous hours in blackouts (emergency-only TBPP operation per 16 TAC § 25.513).",
+    plainEs: "Da sombra solar a patrullas y unidades en la Sede de Seguridad Pública (489 S. Monroe St — Suite A Policía y 911, Suite B Bomberos HQ) y Estación #1 (590 Quarry St) mientras mantiene activos por 48+ horas continuas radios del 911, servidores y puertas de emergencia durante apagones (operación exclusiva de emergencia TBPP según 16 TAC § 25.513).",
     techEn: "Reserved in Official Technical & Legal Briefing Packet."
   },
   {
@@ -3411,7 +3435,7 @@
               <text x="320" y="88" text-anchor="middle" fill="#38BDF8" font-family="sans-serif" font-size="14" font-weight="bold">5,600 FT PH-1 UNDERGROUND SKELETAL SPINE (70%–80% FUNDED FIRST)</text>
               <text x="320" y="114" text-anchor="middle" fill="#F8FAFC" font-family="sans-serif" font-size="13">DR-11 Water Main • Sewer Trunk • Storm Drain • Paved Street &amp; Sidewalks</text>
               <text x="320" y="138" text-anchor="middle" fill="#A7F3D0" font-family="sans-serif" font-size="12.5" font-weight="bold">Removes $38K–$45K/Lot Hookup Burden Before Homebuilding Starts</text>
-              <rect x="36" y="176" width="274" height="142" rx="10" fill="#0D1E3A" stroke="#F0B429" stroke-width="2.5"/>
+              <rect x="36" y="176" width="274" height="142" rx="10" fill="#0D1E3A" stroke="#0284C7" stroke-width="2.5"/>
               <text x="173" y="208" text-anchor="middle" fill="#FCD34D" font-family="sans-serif" font-size="14" font-weight="bold">OPEN-LOTTERY HOMES (35 PH-1)</text>
               <text x="173" y="234" text-anchor="middle" fill="#F8FAFC" font-family="sans-serif" font-size="12.5">0%-Down / Discounted State Loans</text>
               <text x="173" y="258" text-anchor="middle" fill="#E2E8F0" font-family="sans-serif" font-size="12.5">Zero-Lien ADA Ramps &amp; Roll-In Baths</text>
@@ -3424,7 +3448,7 @@
               <rect x="36" y="336" width="568" height="108" rx="10" fill="#14261C" stroke="#22C55E" stroke-width="2.5"/>
               <text x="320" y="368" text-anchor="middle" fill="#22C55E" font-family="sans-serif" font-size="15" font-weight="bold">PH-1 TAX BASE: +$5.78M HOMES (~$62K/YR NET; +$25.6M / ~$430K/YR W/ COMM.)</text>
               <text x="320" y="395" text-anchor="middle" fill="#F8FAFC" font-family="sans-serif" font-size="13">New Finished Lots Pay Into City Services &amp; City, County & ISD Tax Roll</text>
-              <text x="320" y="420" text-anchor="middle" fill="#FACC15" font-family="sans-serif" font-size="12" font-weight="bold">Requests No Property-Tax-Rate Hike (Bond Counsel Sets Loan Security)</text>
+              <text x="320" y="420" text-anchor="middle" fill="#38BDF8" font-family="sans-serif" font-size="12" font-weight="bold">Requests No Property-Tax-Rate Hike (Bond Counsel Sets Loan Security)</text>
             </svg>`
           : `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480">
               <rect width="640" height="480" fill="#231E1C"/>
@@ -3450,12 +3474,12 @@
               <ellipse cx="320" cy="175" rx="264" ry="114" fill="none" stroke="#22C55E" stroke-width="2.5" stroke-dasharray="10 6"/>
               <text x="320" y="168" text-anchor="middle" fill="#F8FAFC" font-family="sans-serif" font-size="18" font-weight="bold">REFILLED MAVERICK CO. LAKE</text>
               <text x="320" y="194" text-anchor="middle" fill="#A7F3D0" font-family="sans-serif" font-size="13.5" font-weight="bold">4.56M Gal ($7K Fill) + 60-Mil HDPE Sealed Canal</text>
-              <rect x="34" y="312" width="276" height="132" rx="10" fill="#0D1E3A" stroke="#F0B429" stroke-width="2.5"/>
+              <rect x="34" y="312" width="276" height="132" rx="10" fill="#0D1E3A" stroke="#0284C7" stroke-width="2.5"/>
               <text x="172" y="346" text-anchor="middle" fill="#FCD34D" font-family="sans-serif" font-size="14" font-weight="bold">250 kW DC / 200 kW AC CANOPY</text>
               <text x="172" y="374" text-anchor="middle" fill="#F8FAFC" font-family="sans-serif" font-size="13.5">Shaded Amphitheater &amp; 2.56-Mi Loop</text>
               <text x="172" y="404" text-anchor="middle" fill="#22C55E" font-family="sans-serif" font-size="13" font-weight="bold">#5 PURPLE PAYS 20-YR UPKEEP</text>
               <rect x="330" y="312" width="276" height="132" rx="10" fill="#0D1E3A" stroke="#38BDF8" stroke-width="2.5"/>
-              <text x="468" y="346" text-anchor="middle" fill="#FACC15" font-family="sans-serif" font-size="15" font-weight="bold">100×100 FT LOCKED YARD</text>
+              <text x="468" y="346" text-anchor="middle" fill="#38BDF8" font-family="sans-serif" font-size="15" font-weight="bold">100×100 FT LOCKED YARD</text>
               <text x="468" y="374" text-anchor="middle" fill="#E2E8F0" font-family="sans-serif" font-size="13.5">40-Ft Tool Crib • GPS Asset Tags</text>
               <text x="468" y="404" text-anchor="middle" fill="#22C55E" font-family="sans-serif" font-size="13" font-weight="bold">30% Battery Credit + 70%–80% Tier</text>
             </svg>`
@@ -3475,7 +3499,7 @@
       }
 
       const bg = isAfter ? '#071124' : '#1E2430';
-      const accent = isAfter ? '#F0B429' : '#64748B';
+      const accent = isAfter ? '#0284C7' : '#64748B';
       const status = isAfter ? 'WITH UPGRADE: SOLAR CANOPY + 48+ HR LFP' : 'BEFORE: EXPOSED SITE • 0-HR BACKUP';
       const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480">
         <rect width="640" height="480" fill="${bg}"/>
@@ -3484,7 +3508,7 @@
         <text x="320" y="98" fill="${isAfter ? '#FCD34D' : '#CBD5E1'}" font-family="sans-serif" font-size="15" font-weight="bold" text-anchor="middle">${status}</text>
         <rect x="48" y="135" width="544" height="275" rx="10" fill="#0D1E3A" stroke="#254478" stroke-width="2"/>
         ${isAfter ? `
-          <rect x="78" y="175" width="290" height="24" rx="5" fill="#F0B429"/>
+          <rect x="78" y="175" width="290" height="24" rx="5" fill="#0284C7"/>
           <line x1="125" y1="199" x2="125" y2="360" stroke="#CBD5E1" stroke-width="7"/>
           <line x1="223" y1="199" x2="223" y2="360" stroke="#CBD5E1" stroke-width="7"/>
           <line x1="320" y1="199" x2="320" y2="360" stroke="#CBD5E1" stroke-width="7"/>
@@ -4974,7 +4998,7 @@
     function updateChrome() {
       const isEs = state.lang === 'es';
       document.documentElement.setAttribute('data-theme', state.theme);
-      try { localStorage.setItem('twf_theme_v97', state.theme); } catch (e) {}
+      try { localStorage.setItem('twf_theme_office_v22', state.theme); } catch (e) {}
 
       const vpMeta = document.getElementById('app-viewport');
       if (state.desktopForced) {
@@ -5684,7 +5708,7 @@
           mid: [isEs ? '2. SELLAMOS Y DAMOS SOMBRA' : '2. SEAL & SHADE CANALS', isEs ? '+82% más agua llega al campo' : '+82% more water flows through', isEs ? 'Y limpiamos agua de pozo con sol' : 'Plus solar cleans deep well water'],
           out1: [isEs ? '3. AGRICULTORES: 0% Tierra Perdida' : '3. FARMERS: Keep 100% Land & Water', '#22C55E'],
           out2: [isEs ? '3. LAGO DEL CONDADO: Lleno y Público' : '3. COUNTY LAKE: Full & Stays Public', '#38BDF8'],
-          out3: [isEs ? '3. COLONIAS: Agua Limpia para Beber' : '3. FAMILIES: Clean Drinking Water', state.theme === 'dark' ? '#FACC15' : '#C89B27'],
+          out3: [isEs ? '3. COLONIAS: Agua Limpia para Beber' : '3. FAMILIES: Clean Drinking Water', state.theme === 'dark' ? '#38BDF8' : '#0369A1'],
           capEn: 'In Simple Words: We line leaky dirt canals so water stops soaking into the ground, refill Maverick County Lake, and clean deep salty well water with solar power so neighborhoods get drinking water without draining our river.',
           capEs: 'En Palabras Simples: Sellamos los canales de tierra para que el agua deje de perderse, rellenamos el Lago del Condado y purificamos agua de pozos profundos con energía solar para dar agua potable sin vaciar nuestro río.'
         },
@@ -5693,7 +5717,7 @@
           src2: [isEs ? '1. CERO FILA ELÉCTRICA' : '1. NO UTILITY DELAY', isEs ? 'La luz se usa ahí mismo' : 'Power stays right on site'],
           mid: [isEs ? '2. BATERÍAS FRÍAS Y SEGURAS' : '2. SAFE COOL BATTERIES', isEs ? 'Guardan energía gratis del sol' : 'Stores free sun power all day', isEs ? 'Sin químicos peligrosos' : 'Fire-safe & elevated above floods'],
           out1: [isEs ? '3. HOSPITAL Y ESCUELAS: -35% Luz' : '3. HOSPITALS & SCHOOLS: -35% Bills', '#22C55E'],
-          out2: [isEs ? '3. SOMBRA Y MENOS LUZ EN EPISD' : '3. SHADED PARKING & LOWER SCHOOL BILLS', state.theme === 'dark' ? '#F3D06B' : '#B68919'],
+          out2: [isEs ? '3. SOMBRA Y MENOS LUZ EN EPISD' : '3. SHADED PARKING & LOWER SCHOOL BILLS', state.theme === 'dark' ? '#38BDF8' : '#0369A1'],
           out3: [isEs ? '3. BOMBAS DE AGUA: Sin Apagones' : '3. WATER PUMPS: Steady Pressure', '#38BDF8'],
           capEn: 'In Simple Words: Solar shade roofs over parking lots and canals make free power from the sun all day, charging safe batteries and cutting monthly school, hospital, and water-pump light bills by 30% to 40%.',
           capEs: 'En Palabras Simples: Los techos solares sobre estacionamientos y canales producen electricidad gratis todo el día, cargando baterías seguras y bajando entre 30% y 40% los recibos de luz de escuelas y hospitales.'
@@ -5703,8 +5727,8 @@
           src2: [isEs ? '1. SE CAE LA LUZ EN LA CIUDAD ✕' : '1. CITY POWER GOES OUT ✕', isEs ? 'Tormenta apaga los postes' : 'Storm knocks out power lines'],
           mid: [isEs ? '2. PRENDE EN 30 SEGUNDOS' : '2. TURNS ON IN 30 SECONDS', isEs ? '3+ días seguidos de electricidad' : '3+ full days of backup power', isEs ? 'Elevado 3 pies sobre inundaciones' : 'Raised 3 ft above flood water'],
           out1: [isEs ? '3. CIRUGÍAS EN HOSPITAL SIGUEN' : '3. HOSPITAL SURGERIES STAY ON', '#22C55E'],
-          out2: [isEs ? '3. 911, POLICÍA Y BOMBEROS ACTIVOS' : '3. 911, POLICE & FIRE STAY ON', state.theme === 'dark' ? '#F3D06B' : '#B68919'],
-          out3: [isEs ? '3. HELIPUERTOS MÉDICOS PRENDIDOS' : '3. RURAL HELICOPTER PADS STAY LIT', state.theme === 'dark' ? '#FACC15' : '#C89B27'],
+          out2: [isEs ? '3. 911, POLICÍA Y BOMBEROS ACTIVOS' : '3. 911, POLICE & FIRE STAY ON', state.theme === 'dark' ? '#38BDF8' : '#0369A1'],
+          out3: [isEs ? '3. HELIPUERTOS MÉDICOS PRENDIDOS' : '3. RURAL HELICOPTER PADS STAY LIT', state.theme === 'dark' ? '#38BDF8' : '#0369A1'],
           capEn: 'In Simple Words: If a bad storm knocks out power lines, our flood-raised batteries kick on in 30 seconds so hospital surgeries, 911 dispatch, water pressure, and emergency helicopter pads keep running for 3+ full days.',
           capEs: 'En Palabras Simples: Si una tormenta tumba la luz, nuestras baterías elevadas contra inundaciones entran en 30 segundos para que cirugías, 911, agua potable y helipuertos médicos sigan funcionando por más de 3 días.'
         },
@@ -5712,7 +5736,7 @@
           src1: [isEs ? '1. FONDOS DE AFUERA' : '1. OUTSIDE DIRECT PAY', isEs ? '30% base § 6417 LFP + subvenciones' : '30% base § 6417 LFP & competitive grants'],
           src2: [isEs ? '1. SIN ALZA PREDIAL' : '1. NO TAX-RATE HIKE SOUGHT', isEs ? 'Asesor de bonos + Voto #2' : 'Bond-counsel gate + Vote #2'],
           mid: [isEs ? '2. 5 CUENTAS CON CANDADO' : '2. 5 LOCKED BANK ACCOUNTS', isEs ? '$0 pasa por manos personales' : '$0 touches personal hands', isEs ? 'Foto GPS y recibo en 72 horas' : 'GPS photo + receipt in 72 hours'],
-          out1: [isEs ? '3. 64% MATERIAL Y TALLERES (MÁX 35%)' : '3. 64% GEAR & LOCAL SHOPS (35% CAP)', state.theme === 'dark' ? '#F3D06B' : '#B68919'],
+          out1: [isEs ? '3. 64% MATERIAL Y TALLERES (MÁX 35%)' : '3. 64% GEAR & LOCAL SHOPS (35% CAP)', state.theme === 'dark' ? '#38BDF8' : '#0369A1'],
           out2: [isEs ? '3. 28% PAGO CADA VIERNES + SALUD' : '3. 28% FRIDAY LOCAL PAY + HEALTH', '#22C55E'],
           out3: [isEs ? '3. 20 AÑOS DE MANTENIMIENTO PAGADO' : '3. 20 YEARS OF UPKEEP PAID AHEAD', '#A855F7'],
           capEn: 'In Simple Words: Outside federal direct-pay checks go straight into 5 locked bank accounts, paying local workers every Friday, splitting jobs across 3 to 5+ local shops (35% max per company), and paying 20 years of upkeep inside Public Host accounts (Vote #2 & Art. XI §§ 5–7 review).',
@@ -5722,7 +5746,7 @@
           src1: [isEs ? '1. ESPINA URBANA (70–80%)' : '1. SKELETAL BONES (70–80%)', isEs ? 'Agua, drenaje y calles primero' : 'Water, sewer & roads laid first'],
           src2: [isEs ? '1. PAGO DIRECTO LFP 30%' : '1. 30% BASE LFP § 6417', isEs ? 'Bono residencial § 48E(h)' : '§ 48E(h) residential bill bonus'],
           mid: [isEs ? '2. QUITA $40K/LOTE + LUZ BAJA' : '2. CUTS $40K/LOT + CHEAP POWER', isEs ? '35 lotes Fase-1 EP (tope 140)' : '35 EP Ph-1 lots (140 5-yr cap)', isEs ? 'Plusvalía justa Cap. 373B' : 'Ch. 373B resale cap + VLB loans'],
-          out1: [isEs ? '3. VETERANOS: 0% Enganche + ADA' : '3. VETERANS: 0%-Down & ADA Homes', state.theme === 'dark' ? '#F3D06B' : '#B68919'],
+          out1: [isEs ? '3. VETERANOS: 0% Enganche + ADA' : '3. VETERANS: 0%-Down & ADA Homes', state.theme === 'dark' ? '#38BDF8' : '#0369A1'],
           out2: [isEs ? '3. 35 LOTES: $1,261/Mes c/ DPA' : '3. 35 LOTS: $1,261/Mo T1 w/ DPA', '#22C55E'],
           out3: [isEs ? '3. CIUDAD: +$0.62M Neto 10-Años F1' : '3. CITY: +$0.62M 10-Yr Ph-1 Net Tax', '#38BDF8'],
           capEn: 'In Simple Words: Just like a body needs bones and veins first, we use 70%–80% infrastructure funds to lay underground water, sewer, drainage, and streets FIRST, plus 30% base § 6417 LFP storage Direct Pay, funding 35 Eagle Pass Phase-1 open-lottery lots (140-lot unfunded 5-yr cap) and lowering homeownership PITI + utilities to $1,480/mo Tier-1 Grid ($0 DPA) or $1,261/mo w/ $35K DPA ($1,368/$1,149 only if uncommitted Tier-2 HUB-11 microgrid is funded: -$272/mo vs. new lease / -$36/mo vs. HUD FMR vs. $1,404 HUD FY27 3BR FMR; -$491/mo vs. $1,640 new lease).',
@@ -5736,8 +5760,8 @@
       const svgBgCls = isDarkSvg ? 'bg-[#0F131A]' : 'bg-[#F8FAFC]';
       const nodeFill = isDarkSvg ? '#1A2230' : '#FFFFFF';
       const midFill = isDarkSvg ? '#171D27' : '#FDF8E6';
-      const midStroke = isDarkSvg ? '#E5B842' : '#C89B27';
-      const midHead = isDarkSvg ? '#F3D06B' : '#7C5600';
+      const midStroke = isDarkSvg ? '#38BDF8' : '#0369A1';
+      const midHead = isDarkSvg ? '#38BDF8' : '#0F2942';
       const txtMain = isDarkSvg ? '#FFFFFF' : '#111827';
       const blueTone = isDarkSvg ? '#38BDF8' : '#0369A1';
       const greenTone = isDarkSvg ? '#22C55E' : '#047857';
@@ -7817,6 +7841,9 @@
       // Map HUD camera buttons, Pan/3D Turn, Lock Eagle Pass & Legend
       const camLabels = {
         all: isEs ? 'Los 11 Centros' : 'All 11 Hubs',
+        all: isEs ? 'Los 11 Centros' : 'All 11 Hubs',
+        lake: isEs ? '🌊 Lago del Condado' : '🌊 County Lake',
+        police: isEs ? '🚓 Policía y Bomberos HQ' : '🚓 Police & Fire HQ',
         schools: isEs ? '🏫 Escuelas EPISD' : '🏫 EPISD Schools',
         city: isEs ? 'Ciudad, Lago y Loop 480' : 'City, Lake & Loop 480',
         quemado: isEs ? 'Quemado Norte' : 'Quemado North',
@@ -8362,8 +8389,8 @@
         councilSpecEs: '$1.60M Núcleo Nivel-1 • Solo medidores públicos MCHD/Ciudad ($0 medidores privados UHS) • PUCT TBPP 16 TAC § 25.513 (48+ hrs 3 fuentes, beca $500/kW + préstamo 1–5 años) • Conmutación estática <4–15 ms + ATS UL 1008.'
       },
       'HUB-02': {
-        whereEn: 'Eagle Pass Police HQ & 911 Dispatch (100–110 S. Monroe St) + Central Fire Station #1 (580 Quarry St)',
-        whereEs: 'Comandancia de Policía y Despacho 911 (100–110 S. Monroe St) + Estación Central de Bomberos #1 (580 Quarry St)',
+        whereEn: 'Eagle Pass Public Safety HQ: Police Dept Suite A & Fire HQ Suite B (489 S. Monroe St) + Fire Station #1 (590 Quarry St)',
+        whereEs: 'Sede de Seguridad Pública: Policía Suite A y Bomberos HQ Suite B (489 S. Monroe St) + Bomberos Estación #1 (590 Quarry St)',
         whatBuiltEn: 'Puts shaded solar carports (250 kW DC / 200 kW AC) over patrol and fire parking lots plus 14 flood-raised battery cabinets (800 kWh usable) and backup generator tie-in so 911 phones, police radios, fire-bay doors, and low-water crossing flood sensors never go dark for 48+ hours during hurricanes or winter freezes.',
         whatBuiltEs: 'Instala techos solares (250 kW DC / 200 kW AC) sobre estacionamientos de patrullas y bomberos más 14 gabinetes de batería (800 kWh) y respaldo a gas para que teléfonos del 911, radios policiales, puertas de bomberos y sensores de inundación operen 48+ horas sin fallar.',
         councilSpecEn: '$1.65M Tier-1 Core • PUCT TBPP 16 TAC § 25.513 (48+ hr island backup, $500/kW grant + 1–5 yr loan) • Air-gapped U.S. SCADA compliant with Lone Star Infrastructure Protection Act (Ch. 113 / § 39.360 S.B. 2368).',
@@ -9915,13 +9942,13 @@ ${message}`
         shortNum: '10',
         pillEn: '10 • County Lake',
         pillEs: '10 • Lago del Condado',
-        lat: 28.7070,
-        lon: -100.4822,
-        zoom: 16,
+        lat: 28.7068,
+        lon: -100.4795,
+        zoom: 15.8,
         capexM: 1.85,
         specEn: 'Requests No Tax-Rate Hike • 0% Private Land • 100% Public',
         specEs: 'No Solicita Alza Predial • 0% Tierra Privada • 100% Público',
-        spotEn: 'Maverick County Lake Public Park Lot & Feeder Lateral (28.7070°N, 100.4822°W)',
+        spotEn: 'Maverick County Lake Basin, Park Lot & Feeder Lateral (28.7068°N, 100.4795°W)',
         spotEs: 'Estacionamiento Público del Lago del Condado y Canal Alimentador',
         rowEn: 'Elevated Solar Carports Over Existing County Lake Public Parking + MCWCID #1 Feeder Easement (0% private land)',
         rowEs: 'Domos solares elevados sobre estacionamiento público existente del Lago y canal alimentador (0% terreno privado)',
@@ -9949,18 +9976,18 @@ ${message}`
       {
         id: 'HUB-02',
         shortNum: '02',
-        pillEn: '02 • Police, 911 & Fire',
-        pillEs: '02 • Policía, 911 y Bomberos',
-        lat: 28.7078,
-        lon: -100.5009,
-        zoom: 16,
+        pillEn: '02 • Police, 911 & Fire HQ',
+        pillEs: '02 • Policía, 911 y Bomberos HQ',
+        lat: 28.7008,
+        lon: -100.5008,
+        zoom: 16.2,
         capexM: 1.65,
         specEn: 'Requests No Tax-Rate Hike • 0% Private Land • 100% Public',
         specEs: 'No Solicita Alza Predial • 0% Tierra Privada • 100% Público',
-        spotEn: '100–110 S. Monroe St (City Hall & Police HQ) + 580 Quarry St (Central Fire Station #1)',
-        spotEs: '100–110 S. Monroe St (Presidencia y Policía) + 580 Quarry St (Bomberos Estación Central #1)',
-        rowEn: 'Elevated Solar Carports Over Existing Patrol & Fire Fleet Parking Lots at 100–110 S. Monroe St & 580 Quarry St (ties straight into building meters)',
-        rowEs: 'Domos solares elevados sobre estacionamientos oficiales existentes en 100–110 S. Monroe St y 580 Quarry St',
+        spotEn: '489 S. Monroe St (Eagle Pass Public Safety HQ: Police Suite A & Fire HQ Suite B) + 590 Quarry St (Fire Station #1)',
+        spotEs: '489 S. Monroe St (Sede Seguridad Pública: Policía Suite A y Bomberos HQ Suite B) + 590 Quarry St (Bomberos #1)',
+        rowEn: 'Elevated Solar Carports Over Existing Patrol & Fire Fleet Parking Lots at 489 S. Monroe St & 590 Quarry St (ties straight into public safety meters)',
+        rowEs: 'Domos solares elevados sobre estacionamientos oficiales en 489 S. Monroe St y 590 Quarry St',
         whatEn: 'Elevated solar carport canopies shading patrol/fire vehicles + LFP battery bank keeping 911 dispatch radios, apparatus bay doors, and command servers running 48+ continuous hours in any blackout (emergency-only TBPP operation per 16 TAC § 25.513; no normal-time bill savings claimed).',
         whatEs: 'Domos solares sobre unidades de patrulla/bomberos + banco LFP que mantiene radios 911 y puertas de emergencia operando 48+ horas continuas en apagones (operación exclusiva de emergencia TBPP según 16 TAC § 25.513).'
       },
@@ -10232,7 +10259,7 @@ ${message}`
             type: 'LineString',
             coordinates: [
               [-100.6420, 28.9850], [-100.6240, 28.9480], [-100.5480, 28.8420], [-100.5010, 28.7580],
-              [-100.4822, 28.7070], [-100.4247, 28.6572], [-100.3650, 28.5820], [-100.3112, 28.5119]
+              [-100.4795, 28.7068], [-100.4247, 28.6572], [-100.3650, 28.5820], [-100.3112, 28.5119]
             ]
           }
         },
@@ -10242,7 +10269,7 @@ ${message}`
           geometry: {
             type: 'LineString',
             coordinates: [
-              [-100.5105, 28.6980], [-100.5115, 28.7056], [-100.5009, 28.7078],
+              [-100.5105, 28.6980], [-100.5115, 28.7056], [-100.5008, 28.7008],
               [-100.5015, 28.7092], [-100.4815, 28.7112], [-100.4563, 28.7136]
             ]
           }
@@ -10259,7 +10286,7 @@ ${message}`
         },
         {
           type: 'Feature',
-          properties: { id: 'HUB-11', color: '#FACC15', wOrbit: 0, wCounty: 8, wStreet: 11, opOrbit: 0, coreOrbit: 0, opCoreOrbit: 0 },
+          properties: { id: 'HUB-11', color: '#38BDF8', wOrbit: 0, wCounty: 8, wStreet: 11, opOrbit: 0, coreOrbit: 0, opCoreOrbit: 0 },
           geometry: {
             type: 'LineString',
             coordinates: [
@@ -10398,13 +10425,13 @@ ${message}`
       }
       showCardForHub(h);
       if (glMap && shouldFly) {
-        const targetZ = h.zoom || 15.6;
+        const targetZ = h.zoom || 15.8;
         glMap.flyTo({
           center: [h.lon, h.lat],
           zoom: targetZ,
-          pitch: preferredStreetPitch,
-          bearing: h.id === 'HUB-03' ? -14 : glMap.getBearing(),
-          duration: 1250,
+          pitch: Math.min(48, preferredStreetPitch),
+          bearing: h.id === 'HUB-03' ? -14 : 0,
+          duration: 1200,
           essential: true
         });
       }
@@ -10659,24 +10686,55 @@ ${message}`
         });
       }
 
-      // Regional & EPISD School Quick-Camera Presets
+      // Protect Top HUD Swipe Rails From Map Canvas Drag Hijacking on iPhone + Wire ‹ / › Buttons
+      const topHudEl = document.getElementById('ep-map-top-hud');
+      const camRailEl = document.getElementById('ep-cam-presets-rail');
+      const camLeftBtn = document.getElementById('ep-cam-rail-left');
+      const camRightBtn = document.getElementById('ep-cam-rail-right');
+      if (topHudEl) {
+        ['touchstart', 'touchmove', 'touchend', 'wheel'].forEach(evtName => {
+          topHudEl.addEventListener(evtName, (ev) => { ev.stopPropagation(); }, { passive: true });
+        });
+      }
+      if (camLeftBtn && camRailEl) {
+        camLeftBtn.addEventListener('click', (ev) => {
+          ev.stopPropagation();
+          camRailEl.scrollBy({ left: -170, behavior: 'smooth' });
+        });
+      }
+      if (camRightBtn && camRailEl) {
+        camRightBtn.addEventListener('click', (ev) => {
+          ev.stopPropagation();
+          camRailEl.scrollBy({ left: 170, behavior: 'smooth' });
+        });
+      }
+
+      // Regional, County Lake, Police/Fire HQ & EPISD Quick-Camera Presets
       document.querySelectorAll('.ep-cam-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           document.querySelectorAll('.ep-cam-btn').forEach(b => b.classList.remove('twf-hud-btn-active'));
           btn.classList.add('twf-hud-btn-active');
+          try { btn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' }); } catch (e) {}
           orbitalAutoSpin = false;
           const mode = btn.getAttribute('data-ep-cam');
           if (!glMap) return;
           if (mode === 'all') {
             glMap.flyTo({ center: [-100.465, 28.725], zoom: 10.2, pitch: 38, bearing: 0, duration: 1150, essential: true });
+          } else if (mode === 'lake') {
+            selectRealHubDirectly('HUB-10', true);
+          } else if (mode === 'police') {
+            selectRealHubDirectly('HUB-02', true);
           } else if (mode === 'schools') {
             activeMapHubId = 'HUB-03';
             state.selectedHubId = 'HUB-03';
             syncHeroEditorialAndLens();
             showCardForHub(getActiveRealHub());
-            glMap.flyTo({ center: [-100.4585, 28.7115], zoom: 13.45, pitch: 50, bearing: -14, duration: 1200, essential: true });
+            glMap.flyTo({ center: [-100.4585, 28.7115], zoom: 13.45, pitch: 46, bearing: -10, duration: 1200, essential: true });
           } else if (mode === 'city') {
-            glMap.flyTo({ center: [-100.474, 28.709], zoom: 13.3, pitch: 48, bearing: -8, duration: 1150, essential: true });
+            activeMapHubId = 'HUB-10';
+            state.selectedHubId = 'HUB-10';
+            syncHeroEditorialAndLens();
+            glMap.flyTo({ center: [-100.4795, 28.7068], zoom: 14.3, pitch: 42, bearing: 0, duration: 1150, essential: true });
           } else if (mode === 'quemado') {
             selectRealHubDirectly('HUB-07', true);
           } else if (mode === 'south') {
@@ -11405,9 +11463,9 @@ ${message}`
     let cinemaTourTimer = null;
     let cinemaStopIdx = 0;
     const CINEMA_TOUR_STOPS = [
-      { hubId: 'HUB-10', lon: -100.4822, lat: 28.7070, zoom: 15.8, pitch: 58, bearing: -24, tagEn: 'MAVERICK CO. // STOP 01 OF 14', tagEs: 'MAVERICK // PARADA 01 DE 14', titleEn: 'Maverick County Lake & Veterans Wall Plaza (HUB-10)', titleEs: 'Lago del Condado y Muro de Héroes (HUB-10)', subEn: '4.56M-gal Lake refill + 60-mil feeder liner + 200 kW solar canopy & plaza security lighting', subEs: 'Relleno 4.56M gal + canal revestido + domo solar 200 kW e iluminación' },
+      { hubId: 'HUB-10', lon: -100.4795, lat: 28.7068, zoom: 15.8, pitch: 58, bearing: -24, tagEn: 'MAVERICK CO. // STOP 01 OF 14', tagEs: 'MAVERICK // PARADA 01 DE 14', titleEn: 'Maverick County Lake & Veterans Wall Plaza (HUB-10)', titleEs: 'Lago del Condado y Muro de Héroes (HUB-10)', subEn: '4.56M-gal Lake refill + 60-mil feeder liner + 200 kW solar canopy & plaza security lighting', subEs: 'Relleno 4.56M gal + canal revestido + domo solar 200 kW e iluminación' },
       { hubId: 'HUB-01', lon: -100.4776, lat: 28.7161, zoom: 16.0, pitch: 60, bearing: 28, tagEn: 'MAVERICK CO. // STOP 02 OF 14', tagEs: 'MAVERICK // PARADA 02 DE 14', titleEn: 'MCHD Specialty Clinic (3406 Bob Rogers) & City EMS (3295 Bob Rogers)', titleEs: 'Clínica MCHD y EMS Municipal en Bob Rogers (HUB-01)', subEn: '48+ continuous-hour critical lifeline backup under PUCT 16 TAC § 25.513', subEs: 'Respaldo médico crítico 48+ horas continuas bajo PUCT 16 TAC § 25.513' },
-      { hubId: 'HUB-02', lon: -100.4988, lat: 28.7091, zoom: 16.0, pitch: 58, bearing: -35, tagEn: 'MAVERICK CO. // STOP 03 OF 14', tagEs: 'MAVERICK // PARADA 03 DE 14', titleEn: 'Eagle Pass Police HQ, 911 Dispatch & Central Fire (HUB-02)', titleEs: 'Policía de Eagle Pass, Despacho 911 y Bomberos (HUB-02)', subEn: '200 kW AC + 800 kWh UL 9540A LFP islandable 48+ hr first-responder microgrid', subEs: 'Microrred 200 kW AC + 800 kWh LFP para emergencias 48+ hrs' },
+      { hubId: 'HUB-02', lon: -100.5008, lat: 28.7008, zoom: 16.0, pitch: 58, bearing: -35, tagEn: 'MAVERICK CO. // STOP 03 OF 14', tagEs: 'MAVERICK // PARADA 03 DE 14', titleEn: 'Eagle Pass Police HQ, 911 Dispatch & Central Fire (HUB-02)', titleEs: 'Policía de Eagle Pass, Despacho 911 y Bomberos (HUB-02)', subEn: '200 kW AC + 800 kWh UL 9540A LFP islandable 48+ hr first-responder microgrid', subEs: 'Microrred 200 kW AC + 800 kWh LFP para emergencias 48+ hrs' },
       { hubId: 'HUB-03', lon: -100.4745, lat: 28.7285, zoom: 15.6, pitch: 56, bearing: 18, tagEn: 'MAVERICK CO. // STOP 04 OF 14', tagEs: 'MAVERICK // PARADA 04 DE 14', titleEn: 'EPISD Shaded Solar Carports: SAC, C.C. Winn & EPHS (HUB-03)', titleEs: 'Domos Solares Escolares EPISD: SAC, C.C. Winn y EPHS (HUB-03)', subEn: '~$126.5K/yr modeled peak-demand bill relief (strictly campus bill relief only)', subEs: '~$126.5K/año ahorro eléctrico modelado (exclusivo para ahorro escolar)' },
       { hubId: 'HUB-05', lon: -100.4895, lat: 28.7115, zoom: 15.4, pitch: 58, bearing: 42, tagEn: 'MAVERICK CO. // STOP 05 OF 14', tagEs: 'MAVERICK // PARADA 05 DE 14', titleEn: 'Bridges-to-Bob Rogers 3.5-Mi Safe Trail & Water Booster (HUB-05)', titleEs: 'Corredor Seguro Puentes–Bob Rogers 3.5 Mi y Bombeo (HUB-05)', subEn: 'Jan. 8, 2027 TxDOT TA ADA spine + 70%-forgiveness DWSRF water main renewal', subEs: 'Corredor ADA TxDOT TA (8 Ene) + renovación de agua 70% condonación' },
       { hubId: 'HUB-11', lon: -100.4530, lat: 28.7220, zoom: 15.4, pitch: 58, bearing: -18, tagEn: 'MAVERICK CO. // STOP 06 OF 14', tagEs: 'MAVERICK // PARADA 06 DE 14', titleEn: 'Loop 480 Phase-1 35 Open-Lottery Starter-Home Spine (HUB-11)', titleEs: 'Corredor Loop 480 Fase-1: 35 Lotes Iniciales (HUB-11)', subEn: '$1,480/mo ($0 DPA) to $1,261/mo ($35K DPA) vs. $1,640 rent — retaining local youth', subEs: '$1,480/mes a $1,261/mes vs. $1,640 renta — reteniendo jóvenes en casa' },
@@ -11512,8 +11570,8 @@ ${message}`
       }
 
       const HOLO_MODE_PALETTE = {
-        drought: { river: '#F97316', riverGlow: '#EF4444', grid: '#22D3EE', canal: '#FACC15', bldg: '#0EA5E9', canopy: '#38BDF8' },
-        peak4cp: { river: '#06B6D4', riverGlow: '#0284C7', grid: '#F59E0B', canal: '#FB7185', bldg: '#F59E0B', canopy: '#FDE047' },
+        drought: { river: '#F97316', riverGlow: '#EF4444', grid: '#22D3EE', canal: '#38BDF8', bldg: '#0EA5E9', canopy: '#38BDF8' },
+        peak4cp: { river: '#06B6D4', riverGlow: '#0284C7', grid: '#F59E0B', canal: '#FB7185', bldg: '#F59E0B', canopy: '#38BDF8' },
         freeze:  { river: '#38BDF8', riverGlow: '#0EA5E9', grid: '#A855F7', canal: '#60A5FA', bldg: '#818CF8', canopy: '#38BDF8' },
         shield:  { river: '#10B981', riverGlow: '#059669', grid: '#22D3EE', canal: '#34D399', bldg: '#10B981', canopy: '#22D3EE' }
       };
@@ -11562,7 +11620,7 @@ ${message}`
         feats.push(makeBoxPoly(-100.4716, 28.7091, 0.0015, 0.0011, 15, 0, '#059669', 'MCHD Public Clinic Campus'));
         feats.push(makeBoxPoly(-100.4734, 28.7085, 0.0010, 0.0008, 12, 0, '#10B981', 'Maverick EMS Dispatch'));
         feats.push(makeBoxPoly(-100.4698, 28.7092, 0.0014, 0.0009, 6.2, 4.2, '#34D399', 'MCHD Elevated Solar Carport Wing'));
-        feats.push(makeBoxPoly(-100.4709, 28.7100, 0.0005, 0.0004, 4.5, 0, '#FACC15', 'UL 9540A L3-HVR60 LFP Microgrid Vault'));
+        feats.push(makeBoxPoly(-100.4709, 28.7100, 0.0005, 0.0004, 4.5, 0, '#38BDF8', 'UL 9540A L3-HVR60 LFP Microgrid Vault'));
 
         // 4. Eagle Pass Police / 911 / Fire HQ + Patsy Winn Fire Station No. 4
         feats.push(makeBoxPoly(-100.4975, 28.7094, 0.0012, 0.0009, 16, 0, '#0284C7', 'EP Police / 911 / Fire HQ'));
@@ -11571,14 +11629,14 @@ ${message}`
 
         // 5. EPISD HUB-03 Trio: C.C. Winn High School, Student Activity Center (SAC) Stadium & Eagle Pass High School
         feats.push(makeBoxPoly(-100.4539, 28.7145, 0.0022, 0.0015, 16, 0, '#D97706', 'C.C. Winn High School'));
-        feats.push(makeBoxPoly(-100.4514, 28.7146, 0.0018, 0.0013, 6.0, 4.2, '#FDE047', 'C.C. Winn 12CP Solar Carport Array'));
+        feats.push(makeBoxPoly(-100.4514, 28.7146, 0.0018, 0.0013, 6.0, 4.2, '#38BDF8', 'C.C. Winn 12CP Solar Carport Array'));
         feats.push(makeBoxPoly(-100.4592, 28.7186, 0.0024, 0.0018, 23, 0, '#F59E0B', 'EPISD Student Activity Center (SAC) Stadium'));
-        feats.push(makeBoxPoly(-100.4566, 28.7186, 0.0018, 0.0014, 6.0, 4.2, '#FDE047', 'SAC Stadium Solar Canopy'));
+        feats.push(makeBoxPoly(-100.4566, 28.7186, 0.0018, 0.0014, 6.0, 4.2, '#38BDF8', 'SAC Stadium Solar Canopy'));
         feats.push(makeBoxPoly(-100.4648, 28.7042, 0.0022, 0.0015, 16, 0, '#D97706', 'Eagle Pass High School (EPHS)'));
-        feats.push(makeBoxPoly(-100.4624, 28.7042, 0.0017, 0.0012, 6.0, 4.2, '#FDE047', 'EPHS Solar Carport Array'));
+        feats.push(makeBoxPoly(-100.4624, 28.7042, 0.0017, 0.0012, 6.0, 4.2, '#38BDF8', 'EPHS Solar Carport Array'));
 
         // 6. Maverick County Lake (HUB-01/10) Amphitheater Canopy & 100x100 Yard + EPWWS Water Plant & Towers
-        feats.push(makeBoxPoly(-100.4822, 28.7070, 0.0016, 0.0011, 7.5, 4.5, '#22D3EE', 'County Lake Solar Amphitheater Canopy'));
+        feats.push(makeBoxPoly(-100.4795, 28.7068, 0.0016, 0.0011, 7.5, 4.5, '#22D3EE', 'County Lake Solar Amphitheater Canopy'));
         feats.push(makeBoxPoly(-100.4804, 28.7064, 0.0007, 0.0007, 6.5, 0, '#0EA5E9', 'County Lake 100x100 Equipment Yard'));
         feats.push(makeBoxPoly(-100.5034, 28.6989, 0.0017, 0.0013, 15, 0, '#0284C7', 'EPWWS Water Treatment Plant & RO Skid Pad'));
         feats.push(makeBoxPoly(-100.5015, 28.6992, 0.00055, 0.00055, 31, 0, '#67E8F9', 'EPWWS Elevated Water Tower'));
@@ -11638,7 +11696,7 @@ ${message}`
               type: 'LineString',
               coordinates: [
                 [-100.6240, 28.9410], [-100.5620, 28.8460], [-100.5180, 28.7820],
-                [-100.4822, 28.7070], [-100.4480, 28.6520], [-100.3180, 28.5160]
+                [-100.4795, 28.7068], [-100.4480, 28.6520], [-100.3180, 28.5160]
               ]
             }
           },
@@ -11671,7 +11729,7 @@ ${message}`
             geometry: {
               type: 'LineString',
               coordinates: [
-                [-100.5062, 28.7009], [-100.4822, 28.7070], [-100.4716, 28.7091],
+                [-100.5062, 28.7009], [-100.4795, 28.7068], [-100.4716, 28.7091],
                 [-100.4592, 28.7186], [-100.4539, 28.7145], [-100.4485, 28.6980],
                 [-100.4555, 28.6875], [-100.4465, 28.6825], [-100.5034, 28.6989], [-100.5062, 28.7009]
               ]
@@ -11694,7 +11752,7 @@ ${message}`
 
       // All 11 Maverick County Hubs (1-to-1 Distinct 3D Silhouettes!) + Key Regional Dams & Centers
       const PRIORITY_SITES = [
-        { id: 'hl-lake', lon: -100.4822, lat: 28.7070, minZ: 10.6, clr: '#22D3EE', hubId: 'HUB-10', archetype: 'lake',
+        { id: 'hl-lake', lon: -100.4795, lat: 28.7068, minZ: 10.6, clr: '#22D3EE', hubId: 'HUB-10', archetype: 'lake',
           camYaw: 0.06, camPitch: 0.03, camZ: 22,
           en: '10 • County Lake & Amphitheater', es: '10 • Lago del Condado', zoom: 16.2,
           descEn: 'HUB-10 ($1.85M): 4.56M-gal County Lake basin + fountain, winged 250 kW DC amphitheater solar canopy, 600 kWh LFP vaults, 60-mil feeder liner & 100×100 yard.',
@@ -11704,7 +11762,7 @@ ${message}`
           en: '01 • MCHD Clinic & EMS (48h)', es: '01 • Clínica MCHD y EMS (48h)', zoom: 16.4,
           descEn: 'HUB-01 ($1.60M): MCHD Public Clinic medical-cross wing, drive-thru EMS ambulance bays, 250 kW DC solar carport & 600 kWh islanded LFP vaults (48+ hrs).',
           descEs: 'HUB-01 ($1.60M): Clínica MCHD con torre médica, bahía de ambulancias EMS, domo solar de 250 kW DC y 600 kWh LFP (48+ hrs).' },
-        { id: 'hl-911', lon: -100.4975, lat: 28.7094, minZ: 11.0, clr: '#38BDF8', hubId: 'HUB-02', archetype: 'police',
+        { id: 'hl-911', lon: -100.5008, lat: 28.7008, minZ: 11.0, clr: '#38BDF8', hubId: 'HUB-02', archetype: 'police',
           camYaw: -0.16, camPitch: 0.08, camZ: 22,
           en: '02 • Police HQ, 911 & Fire #1', es: '02 • Policía, 911 y Bomberos #1', zoom: 16.5,
           descEn: 'HUB-02 ($1.65M): 911 Dispatch lattice radio tower, 3-bay Fire Station #1 apparatus doors, Police HQ & 800 kWh islanded LFP backup under 16 TAC § 25.513.',
@@ -11724,7 +11782,7 @@ ${message}`
           en: '05 • Int’l Bridges, Trail & Pump', es: '05 • Puentes, Sendero y Bombeo', zoom: 16.0,
           descEn: 'HUB-05 ($2.45M): International Bridge truss span over the Rio Grande, 3.5-mi Fonroche solar-lit ADA trail to Bob Rogers Dr & 400 kW DC / 900 kWh water-pump backup.',
           descEs: 'HUB-05 ($2.45M): Puente Internacional sobre el Río Bravo, sendero ADA de 3.5 mi con luz solar Fonroche y respaldo de bombeo.' },
-        { id: 'hl-canal', lon: -100.5180, lat: 28.7820, minZ: 9.6, clr: '#FACC15', hubId: 'HUB-06', archetype: 'canal',
+        { id: 'hl-canal', lon: -100.5180, lat: 28.7820, minZ: 9.6, clr: '#38BDF8', hubId: 'HUB-06', archetype: 'canal',
           camYaw: 0.22, camPitch: -0.04, camZ: 20,
           en: '06 • El Indio 60-Mil Canal', es: '06 • Canal El Indio 60-Mil', zoom: 15.8,
           descEn: 'HUB-06 ($2.15M): Trapezoidal MCWCID #1 gravity canal lined with 3,800 LF Solmax 60-mil HDPE (15,000 LF total w/ 4,200 LF HUB-10 & 7,000 LF HUB-07), steel sluice headgate, 5,200 LF FM 2644 main & 350 kW DC solar.',
@@ -11764,7 +11822,7 @@ ${message}`
           en: '🏜 Falcon Dam (24.9% • -37.9 ft)', es: '🏜 Presa Falcón (24.9%)', zoom: 13.4,
           descEn: 'Falcon International Dam at 24.9% capacity (-37.86 ft below conservation pool), underscoring why canal lining & off-river RO matter.',
           descEs: 'Presa Internacional Falcón al 24.9% de capacidad (-37.86 pies bajo nivel de conservación).' },
-        { id: 'hl-lewis', lon: -100.4590, lat: 28.7320, minZ: 12.2, clr: '#FDE047', hubId: 'HUB-05', archetype: 'bridge',
+        { id: 'hl-lewis', lon: -100.4590, lat: 28.7320, minZ: 12.2, clr: '#38BDF8', hubId: 'HUB-05', archetype: 'bridge',
           camYaw: 0.05, camPitch: 0.04, camZ: 22,
           en: '🌙 Lewis Farm Solar Lights', es: '🌙 Luminarias Lewis Farm', zoom: 16.4,
           descEn: 'Off-grid Fonroche Power365 solar streetlights & Crystal Stud pathway bollards ($0 trenching, $0 AEP monthly bill).',
@@ -12025,7 +12083,7 @@ ${message}`
           filter: ['==', ['get', 'kind'], 'canal'],
           layout: { 'line-cap': 'round', 'line-join': 'round' },
           paint: {
-            'line-color': '#FACC15',
+            'line-color': '#38BDF8',
             'line-width': ['interpolate', ['linear'], ['zoom'], 7, 2.0, 12, 3.8, 17, 5.8],
             'line-opacity': 0.96,
             'line-dasharray': [2, 2]
@@ -12478,7 +12536,7 @@ ${message}`
           if (isXray) {
             registerCallout(-1.55, pipeY + 0.52, 4.0, '16" PE4710 DR-11 Fused Water Main (320 PSI)', 'Tubería PE4710 DR-11 Termofusionada (320 PSI)', '#38BDF8');
             registerCallout(1.25, pipeY + 0.45, 6.8, 'Dual 2" SDR-11 Dig-Once Fiber + Vault', 'Doble Ducto Fibra 2" SDR-11 + Registro', '#FB923C');
-            registerCallout(-1.5, -0.45, 9.2, '18" Warning Tape (-4.5 ft Trench)', 'Cinta Preventiva (-4.5 pies)', '#FACC15');
+            registerCallout(-1.5, -0.45, 9.2, '18" Warning Tape (-4.5 ft Trench)', 'Cinta Preventiva (-4.5 pies)', '#38BDF8');
           }
         }
 
@@ -12525,7 +12583,7 @@ ${message}`
           // 100x100 Fenced Yard + LFP Vaults
           addWireBox(svDynamicGroup, 11, 2.2, 14, -14, 1.1, 16, 0x064e3b, 0x34d399, bAlpha * 0.55);
           if (!isXray) {
-            registerCallout(-11, 7.3, -6, '250 kW Amphitheater Solar Canopy', 'Domo Solar Anfiteatro 250 kW', '#FACC15');
+            registerCallout(-11, 7.3, -6, '250 kW Amphitheater Solar Canopy', 'Domo Solar Anfiteatro 250 kW', '#38BDF8');
             registerCallout(19, 8.8, -10, 'County Lake Basin (4.56M Gal)', 'Lago del Condado (4.56M Gal)', '#22D3EE');
           }
         } else if (arch === 'medical') {
@@ -12548,7 +12606,7 @@ ${message}`
           [-10, -5, 0, 5].forEach(bz => addWireBox(svDynamicGroup, 1.8, 2.3, 2.2, 8.2, 1.15, bz, 0x064e3b, 0x34d399, bAlpha));
           if (!isXray) {
             registerCallout(-8.5, 14.5, -6, 'MCHD Clinic & EMS (48h Islanded)', 'Clínica MCHD y EMS (48h Isla)', '#34D399');
-            registerCallout(8.5, 3.2, 0, '600 kWh L3-HVR60 LFP Vaults', '600 kWh Baterías LFP UL 9540A', '#FACC15');
+            registerCallout(8.5, 3.2, 0, '600 kWh L3-HVR60 LFP Vaults', '600 kWh Baterías LFP UL 9540A', '#38BDF8');
           }
         } else if (arch === 'police') {
           // HUB-02: Fortified Police/911 HQ + Towering 26m Tapered Lattice 911 Radio Tower + 3 Red Fire Engine Apparatus Bays + Fire Truck
@@ -12642,7 +12700,7 @@ ${message}`
           addWireBox(svDynamicGroup, 7.5, 4.8, 9.5, 12.5, 2.4, 2, bFill, 0x22d3ee, bAlpha);
           if (!isXray) {
             registerCallout(0, 14.5, -21, 'Int’l Bridge Span & Low Rio Grande', 'Puente Internacional y Río Bravo', '#FB923C');
-            registerCallout(-6.4, 6.2, 1, '3.5-Mi Fonroche Solar ADA Trail', 'Sendero ADA 3.5 Mi con Luz Solar', '#FDE047');
+            registerCallout(-6.4, 6.2, 1, '3.5-Mi Fonroche Solar ADA Trail', 'Sendero ADA 3.5 Mi con Luz Solar', '#38BDF8');
           }
         } else if (arch === 'canal') {
           // HUB-06: Trapezoidal Sloped 60-Mil HDPE Canal + Steel Vertical Sluice Headgate + Berm Solar Tracker
@@ -12669,7 +12727,7 @@ ${message}`
             addWireBox(svDynamicGroup, 0.3, 3.2, 0.3, -11.5, 1.6, sz, 0x94a3b8, 0x22d3ee, bAlpha);
           }
           if (!isXray) {
-            registerCallout(14, 7.7, -8, 'Automated Sluice Gate & 60-Mil HDPE Liner', 'Compuerta y Geomembrana HDPE 60-Mil', '#FACC15');
+            registerCallout(14, 7.7, -8, 'Automated Sluice Gate & 60-Mil HDPE Liner', 'Compuerta y Geomembrana HDPE 60-Mil', '#38BDF8');
             registerCallout(-11.5, 4.6, -6, '350 kW Pump Microgrid (0% Farmland Lost)', 'Microred Bombeo 350 kW', '#22D3EE');
           }
         } else if (arch === 'quemado') {
@@ -12688,7 +12746,7 @@ ${message}`
           addWireBox(svDynamicGroup, 8.6, 3.6, 0.5, 13, 1.8, -6, 0x475569, 0xfacc15, bAlpha);
           if (!isXray) {
             registerCallout(-13, 23.2, -14, 'Quemado PWS TX1620003 Potable Standpipe', 'Tanque Agua Potable Quemado', '#38BDF8');
-            registerCallout(13, 4.3, -6, '7,000 LF 60-Mil Canal Liner & Weir', '7,000 Pies Canal HDPE 60-Mil', '#FACC15');
+            registerCallout(13, 4.3, -6, '7,000 LF 60-Mil Canal Liner & Weir', '7,000 Pies Canal HDPE 60-Mil', '#38BDF8');
           }
         } else if (arch === 'ro_colonia') {
           // HUB-08 & HUB-09: Containerized 10,000 GPD Brackish RO Skid (Visible Membrane Tubes!) + Deep Wellhead Derrick + Tap Kiosk + Lined Brine Pond
@@ -12734,7 +12792,7 @@ ${message}`
           });
           if (!isXray) {
             registerCallout(-11.5, 5.8, -2, '35 Open-Lottery Homes ($1,261–$1,480/mo)', '35 Viviendas Lotería Abierta ($1,261–$1,480)', '#10B981');
-            registerCallout(11.5, 5.5, -2, 'Rooftop Solar + LFP (~$3.77/mo Light Bill)', 'Solar en Techo + LFP (~$3.77/mes Luz)', '#FACC15');
+            registerCallout(11.5, 5.5, -2, 'Rooftop Solar + LFP (~$3.77/mo Light Bill)', 'Solar en Techo + LFP (~$3.77/mes Luz)', '#38BDF8');
           }
         } else if (arch === 'waterplant') {
           // EPWWS: Centered 30m Spherical Elevated Water Tower + Twin Circular Clarifier Basins + High-Service Pump Hall
@@ -13513,7 +13571,7 @@ ${message}`
               const B = pts[(segIdx + 1) % 6];
               const px = lerp(A.x, B.x, segT);
               const py = lerp(A.y, B.y, segT);
-              const clr = segIdx < 2 ? '#38BDF8' : (segIdx < 4 ? '#FDE047' : '#34D399');
+              const clr = segIdx < 2 ? '#38BDF8' : (segIdx < 4 ? '#38BDF8' : '#34D399');
               ctx.fillStyle = clr;
               ctx.beginPath();
               ctx.arc(px, py, narrow ? 3.2 : 3.8, 0, Math.PI * 2);
@@ -13598,7 +13656,7 @@ ${message}`
             rr(bx, by, nw, nh, 9);
             ctx.fillStyle = isSel ? 'rgba(6, 78, 59, 0.96)' : 'rgba(15, 23, 42, 0.94)';
             ctx.fill();
-            ctx.strokeStyle = m > 0.5 ? (isSel ? '#FACC15' : st.clr) : '#64748B';
+            ctx.strokeStyle = m > 0.5 ? (isSel ? '#38BDF8' : st.clr) : '#64748B';
             ctx.lineWidth = isSel ? 2.0 : 1.4;
             ctx.stroke();
 
@@ -13641,7 +13699,7 @@ ${message}`
           sunGlow.addColorStop(1, 'rgba(251, 146, 60, 0)');
           ctx.fillStyle = sunGlow;
           ctx.beginPath(); ctx.arc(sunX, sunY, sunR * 2.4, 0, Math.PI * 2); ctx.fill();
-          ctx.fillStyle = '#FDE047';
+          ctx.fillStyle = '#38BDF8';
           ctx.beginPath(); ctx.arc(sunX, sunY, sunR * 0.72, 0, Math.PI * 2); ctx.fill();
 
           // LEFT ZONE: Amistad & Falcon Reservoir Columns (with live Protected Buffer lift when m > 0!)
@@ -13934,7 +13992,7 @@ ${message}`
 
           for (let wx = 0; wx < 3; wx++) {
             for (let wy = 0; wy < 2; wy++) {
-              ctx.fillStyle = m > 0.5 ? '#BAE6FD' : '#FDE047';
+              ctx.fillStyle = m > 0.5 ? '#BAE6FD' : '#38BDF8';
               ctx.fillRect(sX + 7 + wx * ((sW * 0.66 - 18) / 3), sY + 16 + wy * 16, 9, 9);
             }
           }
@@ -13986,7 +14044,7 @@ ${message}`
           rr(hX, houseY, houseW, houseH, 4);
           ctx.fill(); ctx.stroke();
 
-          ctx.fillStyle = '#FDE68A';
+          ctx.fillStyle = '#7DD3FC';
           ctx.fillRect(hX + 8, houseY + 12, 10, 10);
           ctx.fillRect(hX + houseW - 18, houseY + 12, 10, 10);
 
@@ -14051,7 +14109,7 @@ ${message}`
 
           ctx.fillStyle = '#1E293B';
           ctx.fillRect(0, streetY, W, 11);
-          ctx.strokeStyle = '#FACC15';
+          ctx.strokeStyle = '#38BDF8';
           ctx.setLineDash([7, 6]);
           ctx.lineWidth = 1.4;
           ctx.beginPath(); ctx.moveTo(0, streetY + 5.5); ctx.lineTo(W, streetY + 5.5); ctx.stroke();
@@ -14096,7 +14154,7 @@ ${message}`
           ctx.fillRect(cxMid - 2, cY + 6, 4, 12);
           ctx.fillRect(cxMid - 6, cY + 10, 12, 4);
 
-          ctx.fillStyle = m > 0.45 ? '#FEF08A' : ('rgba(251, 191, 36, ' + blackoutFlicker + ')');
+          ctx.fillStyle = m > 0.45 ? '#BAE6FD' : ('rgba(251, 191, 36, ' + blackoutFlicker + ')');
           for (let i = 0; i < 3; i++) {
             ctx.fillRect(cX + 6 + i * ((cW - 16) / 3), cY + 23, 8, 9);
           }
@@ -14116,7 +14174,7 @@ ${message}`
           ctx.moveTo(twX - 5, pY); ctx.lineTo(twX, pY - 16); ctx.lineTo(twX + 5, pY);
           ctx.stroke();
 
-          ctx.fillStyle = m > 0.45 ? '#FEF08A' : ('rgba(251, 191, 36, ' + blackoutFlicker + ')');
+          ctx.fillStyle = m > 0.45 ? '#BAE6FD' : ('rgba(251, 191, 36, ' + blackoutFlicker + ')');
           ctx.fillRect(pX + 8, pY + 12, 9, 9);
           ctx.fillRect(pX + pW - 17, pY + 12, 9, 9);
           ctx.fillStyle = '#E2E8F0';
@@ -14472,13 +14530,13 @@ ${message}`
 
       // All 14 Floating Neon Hologram Landmark Pills Synced 1-to-1 With All 11 Hubs & Regional Dams!
       const LF_SITES = [
-        { id: 'hl-lake', lat: 28.7070, lon: -100.4822, minZ: 11.6, clr: '#22D3EE', hubId: 'HUB-10', en: '🌊 10 • County Lake & Canopy • 360°', es: '🌊 10 • Lago del Condado • 360°' },
+        { id: 'hl-lake', lat: 28.7068, lon: -100.4795, minZ: 11.6, clr: '#22D3EE', hubId: 'HUB-10', en: '🌊 10 • County Lake & Canopy • 360°', es: '🌊 10 • Lago del Condado • 360°' },
         { id: 'hl-mchd', lat: 28.7091, lon: -100.4716, minZ: 11.4, clr: '#34D399', hubId: 'HUB-01', en: '🏥 01 • MCHD Clinic & EMS • 360°', es: '🏥 01 • Clínica MCHD y EMS • 360°' },
-        { id: 'hl-911', lat: 28.7094, lon: -100.4975, minZ: 12.0, clr: '#38BDF8', hubId: 'HUB-02', en: '🚓 02 • Police / 911 / Fire #1 • 360°', es: '🚓 02 • Policía / 911 / Bomberos • 360°' },
+        { id: 'hl-911', lat: 28.7008, lon: -100.5008, minZ: 12.0, clr: '#38BDF8', hubId: 'HUB-02', en: '🚓 02 • Police / 911 / Fire #1 • 360°', es: '🚓 02 • Policía / 911 / Bomberos • 360°' },
         { id: 'hl-episd', lat: 28.7145, lon: -100.4539, minZ: 11.4, clr: '#FBBF24', hubId: 'HUB-03', en: '🏫 03 • EPISD Stadium & Solar • 360°', es: '🏫 03 • Estadio SAC y EPISD • 360°' },
         { id: 'hl-hub04', lat: 28.7410, lon: -100.4615, minZ: 11.6, clr: '#A78BFA', hubId: 'HUB-04', en: '🏗 04 • US 277 N Training Lab • 360°', es: '🏗 04 • Lab Norte US 277 • 360°' },
         { id: 'hl-bridges', lat: 28.7090, lon: -100.5112, minZ: 11.2, clr: '#FB923C', hubId: 'HUB-05', en: '🌉 05 • Int’l Bridges & Trail • 360°', es: '🌉 05 • Puentes y Sendero • 360°' },
-        { id: 'hl-canal', lat: 28.7820, lon: -100.5180, minZ: 10.4, clr: '#FACC15', hubId: 'HUB-06', en: '🌾 06 • El Indio 60-Mil Canal • 360°', es: '🌾 06 • Canal El Indio 60-Mil • 360°' },
+        { id: 'hl-canal', lat: 28.7820, lon: -100.5180, minZ: 10.4, clr: '#38BDF8', hubId: 'HUB-06', en: '🌾 06 • El Indio 60-Mil Canal • 360°', es: '🌾 06 • Canal El Indio 60-Mil • 360°' },
         { id: 'hl-quemado', lat: 28.9478, lon: -100.6225, minZ: 10.4, clr: '#38BDF8', hubId: 'HUB-07', en: '🗼 07 • Quemado Tower & Canal • 360°', es: '🗼 07 • Torre y Canal Quemado • 360°' },
         { id: 'hl-epwws', lat: 28.6515, lon: -100.4480, minZ: 11.2, clr: '#F87171', hubId: 'HUB-08', en: '💧 08 • Rosita Brackish Solar RO • 360°', es: '💧 08 • RO Solar Rosita Valley • 360°' },
         { id: 'hl-seco', lat: 28.7550, lon: -100.4835, minZ: 11.4, clr: '#FB7185', hubId: 'HUB-09', en: '💧 09 • Seco Mines Brackish RO • 360°', es: '💧 09 • RO Solar Seco Mines • 360°' },
@@ -14486,7 +14544,7 @@ ${message}`
         { id: 'hl-waterplant', lat: 28.6989, lon: -100.5034, minZ: 11.8, clr: '#0EA5E9', hubId: 'HUB-05', en: '🔍 EPWWS Tower & Pipe X-Ray • 360°', es: '🔍 Torre EPWWS y Rayos-X • 360°' },
         { id: 'hl-amistad', lat: 29.4494, lon: -101.0560, minZ: 6.2, clr: '#FB923C', hubId: null, en: '🚨 Amistad Dam (55.0%) • 360°', es: '🚨 Presa Amistad (55.0%) • 360°' },
         { id: 'hl-falcon', lat: 26.5590, lon: -99.1670, minZ: 6.2, clr: '#EF4444', hubId: null, en: '🏜 Falcon Dam (24.9%) • 360°', es: '🏜 Presa Falcón (24.9%) • 360°' },
-        { id: 'hl-lewis', lat: 28.7320, lon: -100.4590, minZ: 12.5, clr: '#FDE047', hubId: 'HUB-05', en: '🌙 Lewis Farm Solar Lights • 360°', es: '🌙 Luminarias Lewis Farm • 360°' },
+        { id: 'hl-lewis', lat: 28.7320, lon: -100.4590, minZ: 12.5, clr: '#38BDF8', hubId: 'HUB-05', en: '🌙 Lewis Farm Solar Lights • 360°', es: '🌙 Luminarias Lewis Farm • 360°' },
         { id: 'hl-patsy', lat: 28.6875, lon: -100.4555, minZ: 12.2, clr: '#A78BFA', hubId: 'HUB-11', en: '🛣 Patsy Winn & Loop 480 • 360°', es: '🛣 Patsy Winn y Loop 480 • 360°' },
         { id: 'hl-uvalde', lat: 29.2097, lon: -99.7862, minZ: 7.5, clr: '#38BDF8', hubId: null, en: '🏛 Uvalde MRGDC 9-Co Hub • 360°', es: '🏛 Sede MRGDC Uvalde • 360°' },
         { id: 'hl-dimmit', lat: 28.5236, lon: -99.8624, minZ: 7.5, clr: '#22D3EE', hubId: null, en: '🏥 Dimmit Regional Hub • 360°', es: '🏥 Centro Regional Dimmit • 360°' },
@@ -14646,8 +14704,10 @@ ${message}`
         btn.addEventListener('click', () => {
           const mode = btn.getAttribute('data-ep-cam');
           if (mode === 'all') enterCityFromOrbit(28.720, -100.472, 12.0);
+          else if (mode === 'lake') enterCityFromOrbit(28.7068, -100.4795, 15.8);
+          else if (mode === 'police') enterCityFromOrbit(28.7008, -100.5008, 16.2);
           else if (mode === 'schools') enterCityFromOrbit(28.713, -100.458, 14.7);
-          else if (mode === 'city') enterCityFromOrbit(28.708, -100.485, 14.5);
+          else if (mode === 'city') enterCityFromOrbit(28.7068, -100.4795, 14.3);
           else if (mode === 'quemado') enterCityFromOrbit(28.947, -100.624, 14.4);
           else if (mode === 'south') enterCityFromOrbit(28.545, -100.340, 12.2);
         });
@@ -14732,17 +14792,17 @@ ${message}`
         // MCHD Clinic, EMS & Hovering Solar Carport + LFP Vault
         { lat: 28.7091, lon: -100.4716, w: 0.0015, d: 0.0011, h: 17, base: 0, clr: '#10B981' },
         { lat: 28.7085, lon: -100.4734, w: 0.0010, d: 0.0008, h: 14, base: 0, clr: '#34D399' },
-        { lat: 28.7092, lon: -100.4698, w: 0.0014, d: 0.0009, h: 8, base: 4.5, clr: '#FACC15' },
+        { lat: 28.7092, lon: -100.4698, w: 0.0014, d: 0.0009, h: 8, base: 4.5, clr: '#38BDF8' },
         // Police / 911 / Fire + Patsy Winn Fire Sta #4
-        { lat: 28.7094, lon: -100.4975, w: 0.0012, d: 0.0009, h: 18, base: 0, clr: '#38BDF8' },
+        { lat: 28.7008, lon: -100.5008, w: 0.0012, d: 0.0009, h: 18, base: 0, clr: '#38BDF8' },
         { lat: 28.6875, lon: -100.4555, w: 0.0013, d: 0.0010, h: 16, base: 0, clr: '#A78BFA' },
         // C.C. Winn, SAC Stadium & EPHS + Solar Canopies
         { lat: 28.7145, lon: -100.4539, w: 0.0022, d: 0.0015, h: 18, base: 0, clr: '#F59E0B' },
-        { lat: 28.7146, lon: -100.4514, w: 0.0018, d: 0.0013, h: 8, base: 4.5, clr: '#FDE047' },
+        { lat: 28.7146, lon: -100.4514, w: 0.0018, d: 0.0013, h: 8, base: 4.5, clr: '#38BDF8' },
         { lat: 28.7186, lon: -100.4592, w: 0.0024, d: 0.0018, h: 26, base: 0, clr: '#FB923C' },
         { lat: 28.7042, lon: -100.4648, w: 0.0022, d: 0.0015, h: 18, base: 0, clr: '#F59E0B' },
         // County Lake Canopy, EPWWS Plant & 32m Water Tower
-        { lat: 28.7070, lon: -100.4822, w: 0.0016, d: 0.0011, h: 10, base: 4.5, clr: '#22D3EE' },
+        { lat: 28.7068, lon: -100.4795, w: 0.0016, d: 0.0011, h: 10, base: 4.5, clr: '#22D3EE' },
         { lat: 28.6989, lon: -100.5034, w: 0.0017, d: 0.0013, h: 16, base: 0, clr: '#0EA5E9' },
         { lat: 28.6992, lon: -100.5015, w: 0.0006, d: 0.0006, h: 34, base: 0, clr: '#67E8F9' },
         // Dimmit Regional Hospital & Pena Water Tower
@@ -14773,13 +14833,13 @@ ${message}`
         // Rio Grande Channel
         { kind: 'river', pts: [[29.4494,-101.0560],[29.3350,-100.9150],[29.0850,-100.7320],[28.9480,-100.6350],[28.7850,-100.5340],[28.7090,-100.5112],[28.6750,-100.4980],[28.5120,-100.3250],[28.1200,-100.0100],[27.5020,-99.5150],[26.5590,-99.1670]] },
         // MCWCID #1 Main Canal
-        { kind: 'canal', pts: [[28.9410,-100.6240],[28.8460,-100.5620],[28.7820,-100.5180],[28.7070,-100.4822],[28.6520,-100.4480],[28.5160,-100.3180]] },
+        { kind: 'canal', pts: [[28.9410,-100.6240],[28.8460,-100.5620],[28.7820,-100.5180],[28.7068,-100.4795],[28.6520,-100.4480],[28.5160,-100.3180]] },
         // Main St + US-57 Spine
         { kind: 'grid', pts: [[28.7091,-100.5125],[28.7089,-100.4992],[28.7090,-100.4822],[28.7095,-100.4648],[28.7110,-100.4420],[28.6770,-99.8250],[28.5236,-99.8624]] },
         // US-277 + El Indio Hwy Spine
         { kind: 'grid', pts: [[28.9410,-100.6240],[28.7480,-100.5010],[28.7220,-100.4885],[28.7085,-100.4860],[28.6920,-100.4780],[28.6770,-100.4430],[28.5160,-100.3180]] },
         // Loop 480 + Bob Rogers + Patsy Winn + C.C. Winn Ring
-        { kind: 'grid', pts: [[28.7009,-100.5062],[28.7070,-100.4822],[28.7091,-100.4716],[28.7186,-100.4592],[28.7145,-100.4539],[28.6980,-100.4485],[28.6875,-100.4555],[28.6825,-100.4465],[28.6989,-100.5034],[28.7009,-100.5062]] },
+        { kind: 'grid', pts: [[28.7009,-100.5062],[28.7068,-100.4795],[28.7091,-100.4716],[28.7186,-100.4592],[28.7145,-100.4539],[28.6980,-100.4485],[28.6875,-100.4555],[28.6825,-100.4465],[28.6989,-100.5034],[28.7009,-100.5062]] },
         // 9-County Regional Mesh
         { kind: 'grid', pts: [[29.3627,-100.8958],[29.3120,-100.4150],[29.2097,-99.7862],[28.6770,-99.8250],[28.5236,-99.8624],[28.4360,-99.2350],[29.2097,-99.7862],[29.7260,-99.7300],[30.0150,-100.2050]] }
       ];
@@ -14830,7 +14890,7 @@ ${message}`
           // 2. Glowing Neon Light-Cycle Arteries & Animated Flowing Packets
           const riverClr = activeModeKey === 'shield' ? '#10B981' : (activeModeKey === 'freeze' ? '#38BDF8' : '#F97316');
           const gridClr = activeModeKey === 'peak4cp' ? '#F59E0B' : (activeModeKey === 'freeze' ? '#A855F7' : '#22D3EE');
-          const canalClr = activeModeKey === 'shield' ? '#34D399' : '#FACC15';
+          const canalClr = activeModeKey === 'shield' ? '#34D399' : '#38BDF8';
 
           TRON_CORRIDORS.forEach(cor => {
             const clr = cor.kind === 'river' ? riverClr : (cor.kind === 'canal' ? canalClr : gridClr);
