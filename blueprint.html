@@ -690,9 +690,10 @@
     }
     /* === v21.5 STATE-OF-THE-ART SINGLE-CANVAS WEBGL 3D GLOBE-TO-STREET ENGINE (MAPLIBRE GL v5.1.0) === */
     #twf-orbital-viewport {
-      height: 455px;
+      height: 515px;
       width: 100%;
-      border-radius: 28px;
+      border-radius: 26px;
+      transition: height 0.32s cubic-bezier(0.22, 1, 0.36, 1);
       overflow: hidden;
       position: relative;
       isolation: isolate;
@@ -827,12 +828,53 @@
     .twf-hub-pin:hover {
       transform: scale(1.16);
     }
+    @media (min-width: 1024px) {
+      #twf-orbital-viewport {
+        height: 565px;
+      }
+    }
+    #twf-orbital-viewport.twf-map-expanded {
+      height: 80vh !important;
+      min-height: 580px !important;
+    }
+    .twf-hub-pin-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 2px 3px;
+      border-radius: 999px;
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .twf-hub-pin-chip.twf-show-lbl {
+      background: rgba(10, 18, 32, 0.88);
+      border: 1.5px solid rgba(229, 184, 66, 0.88);
+      padding: 2px 9px 2px 3px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.65);
+      backdrop-filter: blur(6px);
+    }
+    .twf-hub-pin-lbl {
+      display: none;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 11px;
+      font-weight: 800;
+      color: #FFFFFF;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.95);
+    }
+    .twf-hub-pin-chip.twf-show-lbl .twf-hub-pin-lbl {
+      display: inline;
+    }
+    .twf-hub-pin-chip:hover {
+      transform: scale(1.08);
+      z-index: 920 !important;
+    }
     .twf-hub-pin-active {
       background: linear-gradient(135deg, #FFFBEB 0%, #F5D061 48%, #D4A72C 100%) !important;
       color: #0F172A !important;
       border: 2.5px solid #FFFFFF !important;
-      box-shadow: 0 0 0 6px rgba(232, 199, 102, 0.38), 0 8px 20px rgba(0, 0, 0, 0.6) !important;
-      transform: scale(1.22);
+      box-shadow: 0 0 0 5px rgba(232, 199, 102, 0.42), 0 8px 20px rgba(0, 0, 0, 0.65) !important;
+      transform: scale(1.12);
       z-index: 900 !important;
     }
     .leaflet-popup-content-wrapper {
@@ -1142,10 +1184,17 @@
     }
 
   
-    /* === v21.5 ZERO-WORKER UNIVERSAL 3D EARTH -> TRON LEGACY SATELLITE CITY -> 360 STREET VIEW === */
+    /* === CLEAN 3D SATELLITE EARTH & FULL-BRIGHTNESS REAL SATELLITE / STREET MAP (ZERO NEON OVERLAY) === */
+    #ep-maplibre-gl {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 15;
+    }
     #earth-3d-stage {
-      z-index: 16 !important;
-      pointer-events: auto !important;
+      z-index: 16;
+      pointer-events: auto;
       background: radial-gradient(circle at 50% 48%, #071936 0%, #030816 74%);
       transition: opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1), transform 0.52s cubic-bezier(0.22, 1, 0.36, 1);
     }
@@ -1155,30 +1204,22 @@
       transform: scale(1.42);
     }
     #ep-real-map-stage {
-      z-index: 14 !important;
-      background: #030816;
+      z-index: 14;
+      background: #0B172A;
       overflow: hidden;
     }
     #ep-leaflet-map {
       width: 100%;
       height: 100%;
-      background: #030816 !important;
+      background: #0B172A !important;
     }
-    #twf-orbital-viewport.twf-neon-holo-active #ep-leaflet-map .leaflet-tile-pane {
-      filter: brightness(0.46) contrast(1.48) saturate(1.38) hue-rotate(-10deg);
-      transition: filter 0.35s ease;
+    #ep-leaflet-map .leaflet-tile-pane {
+      filter: none !important;
     }
-    #twf-orbital-viewport:not(.twf-neon-holo-active) #ep-leaflet-map .leaflet-tile-pane {
-      filter: none;
-      transition: filter 0.35s ease;
-    }
-    #ep-tron-projection-canvas {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      z-index: 450;
-      pointer-events: none;
+    #ep-holo-scanline-overlay,
+    #ep-tron-projection-canvas,
+    .ep-holo-landmark-wrap {
+      display: none !important;
     }
     .leaflet-control-attribution {
       background: rgba(8, 15, 30, 0.72) !important;
@@ -1335,7 +1376,7 @@
               Where Someone Starts in Life Shouldn’t Determine <span class="font-editorial italic font-bold twf-accent-label">How Far They Can Go.</span>
             </h2>
             <p class="text-xs sm:text-sm leading-relaxed twf-sub font-medium max-w-xl" id="faith-statement-el">
-              Instead of out-of-state fee portals that only collect permit fees on existing properties, <strong>The Way Forward EP</strong> brings <strong>Houston’s proven $1.97B Regional Coalition Playbook</strong> first to <strong>MRGDC</strong> (pooling all 9 Middle Rio Grande counties) so Eagle Pass &amp; Maverick County partner at <strong>$0 upfront</strong> to grow our economy two ways: <strong>(1) keeping millions in family pockets</strong> (~$278 → ~$120/mo light bills &amp; $1,149–$1,480/mo starter homes) and <strong>(2) pulling $15.91M–$25.38M+ in outside grants &amp; Friday W-2 careers</strong> straight into our hometown ($0 tax-rate hike, $0 commercial banks).
+              <strong>The Way Forward EP</strong> pairs <strong>Eagle Pass, Maverick County, and all 9 MRGDC counties</strong> using <strong>Houston’s proven $1.97B Regional Coalition Playbook</strong> — starting at <strong>$0 upfront</strong> to rescue our Rio Grande &amp; canal water, renew bursting pipes underground, back up clinics &amp; 911 for 48+ hours, and grow our economy two ways: <strong>(1) keeping millions in family pockets</strong> (~$278 → ~$120/mo light bills &amp; $1,149–$1,480/mo starter homes) and <strong>(2) pulling $15.91M–$25.38M+ in outside grants &amp; Friday W-2 careers</strong> home ($0 tax-rate hike, $0 commercial banks).
             </p>
           </div>
 
@@ -1349,7 +1390,7 @@
             <div class="twf-inset p-2.5 rounded-xl">
               <div class="font-mono-tech text-[10px] font-black uppercase twf-accent-label" id="hkpi-2-top">ECONOMY WAY #1 • KEEP PAY</div>
               <div class="font-extrabold text-sm sm:text-base text-emerald-500 mt-0.5" id="hkpi-2-val">~$278 → ~$120/Mo Light</div>
-              <div class="text-[10.5px] twf-muted" id="hkpi-2-sub">+$1,149–$1,480 homes (LLCs/STRs banned)</div>
+              <div class="text-[10.5px] twf-muted" id="hkpi-2-sub">+$1,149–$1,480 resident-owned homes</div>
             </div>
             <div class="twf-inset p-2.5 rounded-xl">
               <div class="font-mono-tech text-[10px] font-black uppercase twf-accent-label" id="hkpi-3-top">ECONOMY WAY #2 • NEW CAPITAL</div>
@@ -1451,13 +1492,13 @@
                 <button type="button" data-ep-cam="south" class="ep-cam-btn px-2 py-0.5 text-[10px] font-mono-tech twf-hud-btn">Rosita &amp; El Indio</button>
               </div>
               <div class="inline-flex items-center gap-1.5 pointer-events-auto">
-                <button type="button" id="ep-quick-dive-btn" class="px-2.5 py-1 text-[10px] font-mono-tech font-extrabold twf-btn shadow-md cursor-pointer" style="background:linear-gradient(135deg,#F59E0B,#EA580C);color:#050B16;">
+                <button type="button" id="ep-quick-dive-btn" class="hidden px-2.5 py-1 text-[10px] font-mono-tech font-extrabold twf-btn shadow-md cursor-pointer" style="background:linear-gradient(135deg,#F59E0B,#EA580C);color:#050B16;">
                   🚀 Zoom to Eagle Pass
                 </button>
-                <button type="button" id="ep-neon-holo-btn" class="px-2.5 py-1 text-[10px] font-mono-tech font-extrabold twf-float-pill twf-holo-btn-on shadow-md cursor-pointer">
+                <button type="button" id="ep-neon-holo-btn" class="hidden px-2.5 py-1 text-[10px] font-mono-tech font-extrabold twf-float-pill shadow-md cursor-pointer">
                   ⚡ Neon Hologram: ON (Tron 3D)
                 </button>
-                <button type="button" id="ep-open-streetview-btn" class="px-2.5 py-1 text-[10px] font-mono-tech font-extrabold twf-float-pill shadow-md cursor-pointer" style="background:rgba(6,182,212,0.22);border:1px solid #22D3EE;color:#ECFEFF;">
+                <button type="button" id="ep-open-streetview-btn" class="hidden px-2.5 py-1 text-[10px] font-mono-tech font-extrabold twf-float-pill shadow-md cursor-pointer" style="background:rgba(6,182,212,0.22);border:1px solid #22D3EE;color:#ECFEFF;">
                   🚶 360° Street View
                 </button>
                 <button type="button" id="ep-cinema-tour-btn" class="px-2.5 py-1 text-[10px] font-mono-tech font-extrabold twf-btn shadow-md">
@@ -1465,6 +1506,9 @@
                 </button>
                 <button type="button" id="ep-basemap-toggle-btn" class="px-2.5 py-1 text-[10px] font-mono-tech font-extrabold twf-float-pill pointer-events-auto">
                   🗺 Switch to Street/Topo
+                </button>
+                <button type="button" id="ep-expand-map-btn" class="px-2.5 py-1 text-[10px] font-mono-tech font-extrabold twf-float-pill pointer-events-auto cursor-pointer" title="Expand 3D Earth &amp; Satellite Map for easy viewing">
+                  ⛶ Larger View
                 </button>
               </div>
             </div>
@@ -1484,7 +1528,7 @@
             </div>
 
             <!-- Right-Side 3D Camera Controls: 1-Thumb Pan vs 3D Turn + 360° Compass + 3D Pitch -->
-            <div id="ep-3d-orbit-controls" class="absolute right-2.5 top-20 z-[25] flex flex-col items-end gap-1.5 pointer-events-none">
+            <div id="ep-3d-orbit-controls" class="absolute right-2.5 top-12 z-[25] flex flex-col items-end gap-1.5 pointer-events-none">
               <div class="inline-flex items-center p-1 twf-float-pill gap-1 pointer-events-auto">
                 <button type="button" id="ep-drag-pan-btn" class="px-2 py-0.5 text-[10px] font-mono-tech twf-hud-btn twf-hud-btn-active" title="1-finger drag pans globe/map; 2-finger twist turns 360°">
                   🖐 Pan
@@ -1513,7 +1557,7 @@
               <div id="ep-card-row" class="text-[10.5px] text-sky-300 font-semibold mt-1 leading-snug"></div>
               <div id="ep-card-what" class="text-[10.5px] text-slate-200 mt-1 leading-snug"></div>
               <div class="mt-2 pt-2 border-t border-slate-700/70 flex flex-wrap items-center gap-1.5">
-                <button type="button" id="ep-card-streetview-btn" class="px-2.5 py-1 rounded-full text-[10px] font-mono-tech font-extrabold cursor-pointer" style="background:linear-gradient(135deg,#06B6D4,#10B981);color:#03101C;">
+                <button type="button" id="ep-card-streetview-btn" class="hidden px-2.5 py-1 rounded-full text-[10px] font-mono-tech font-extrabold cursor-pointer" style="background:linear-gradient(135deg,#06B6D4,#10B981);color:#03101C;">
                   🚶 Enter 360° Street View →
                 </button>
               </div>
@@ -1638,7 +1682,7 @@
                 <div class="flex flex-wrap items-center gap-1.5 shrink-0">
                   <button type="button" id="hero-hub-prev" class="w-8 h-8 flex items-center justify-center text-xs twf-btn-ghost" aria-label="Previous Hub">◀</button>
                   <button type="button" id="hero-hub-next" class="w-8 h-8 flex items-center justify-center text-xs twf-btn-ghost" aria-label="Next Hub">▶</button>
-                  <button type="button" id="hero-hub-3d-btn" class="px-3 py-2 text-xs font-mono-tech font-extrabold rounded-full cursor-pointer whitespace-nowrap" style="background:linear-gradient(135deg,#06B6D4,#2563EB);color:#FFFFFF;border:1px solid #67E8F9;">⚡ 3D / Pipe X-Ray</button>
+                  <button type="button" id="hero-hub-3d-btn" class="hidden px-3 py-2 text-xs font-mono-tech font-extrabold rounded-full cursor-pointer whitespace-nowrap" style="background:linear-gradient(135deg,#06B6D4,#2563EB);color:#FFFFFF;border:1px solid #67E8F9;">⚡ 3D / Pipe X-Ray</button>
                   <button type="button" id="hero-hub-open-btn" class="px-4 py-2 text-xs twf-btn whitespace-nowrap">
                     Inspect Hub →
                   </button>
@@ -1658,7 +1702,7 @@
           <div class="space-y-1">
             <div class="inline-flex flex-wrap items-center gap-2">
               <span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono-tech font-black uppercase tracking-wider" style="background: rgba(34, 211, 238, 0.16); color: #67E8F9; border: 1px solid rgba(34, 211, 238, 0.45);" id="twf-crisis-eyebrow">
-                ⚡ LIVE 3D HOLOGRAM TELEMETRY • ERCOT / EIA-861 / TWDB / NWS VERIFIED
+                📊 VERIFIED WATER &amp; GRID DATA • ERCOT / EIA-861 / TWDB / NWS
               </span>
               <span class="text-[11px] font-mono-tech" style="color: #94A3B8;" id="twf-crisis-live-badge">
                 NWS Dec 26–Jan 1: 31°F–35°F Lows • 0% Rain All 7 Days
@@ -3083,6 +3127,39 @@
     titleEs: "Estudio Ajusta Meta 2050 a 60K–70K Mientras NADBank y EPA Prueban 72.7% en Becas Fronterizas ($13.75M)",
     bodyEn: "On Dec. 16, 2026, Eagle Pass’s Comprehensive Plan consultants revised the 2050 city + ETJ projection to 60,000–70,000 (down from 87,000), tracked 1,100+ young adults leaving for San Antonio and Austin (~4,300 → 3,186), and flagged 85–190 new households/yr plus >2× colonia growth—meaning local taxpayers cannot carry oversized bond debt alone. One day earlier (Dec. 15), NADBank and U.S. EPA awarded $13.75M ($10.0M grant [72.7%] + $3.75M loan [27.3%]) to 239 Texas border households in Tornillo, proving our ~70% grant / ~30% low-interest stack in real life.",
     bodyEs: "El 16 de dic. de 2026, el estudio del Plan Integral ajustó la proyección 2050 de Eagle Pass + ETJ a 60,000–70,000 habitantes (desde 87,000), documentó +1,100 jóvenes emigrando a San Antonio y Austin (~4,300 → 3,186) y señaló demanda de 85–190 hogares/año con colonias creciendo >2×—confirmando que no debemos cargar deuda excesiva al contribuyente local. Un día antes (15 dic.), NADBank y EPA otorgaron $13.75M (72.7% beca / 27.3% préstamo) en Tornillo, TX, comprobando nuestra fórmula ~70%/30%."
+  },
+  {
+    badgeEn: "CITYWIDE HOME LIGHT-BILL RELIEF", badgeEs: "REBAJA DE LUZ EN CASAS ACTUALES",
+    stat: "~$278 → ~$120/Mo (-57%)", statEs: "~$278 → ~$120/Mes (-57%)",
+    sourceUrl: "https://statutes.capitol.texas.gov/GetStatute.aspx?Code=LG&Value=304",
+    sourceLabelEn: "Verify TX Citizens’ Aggregation Law (§ 304.002)",
+    sourceLabelEs: "Verificar Ley de Agregación Ciudadana (§ 304.002)",
+    titleEn: "Texas Law (§ 304.002) + Non-Bank 9.9 MW ADESR Solar Pods Can Cut Existing Home Electric Bills ~57% With $0 City Debt",
+    titleEs: "La Ley de Texas (§ 304.002) + Módulos Solares ADESR de 9.9 MW Sin Bancos Bajan ~57% el Recibo de Luz con $0 Deuda Municipal",
+    bodyEn: "Under AEP Texas Central’s verified residential tariff ($3.24/mo meter + 5.6898¢/kWh delivery) plus ~11.5¢/kWh retail energy, a 1,600 kWh Eagle Pass home pays ~$278/mo. Our ring-fenced Phase 2B track lowers bills in 3 steps with zero municipal debt and zero commercial banks: (1) 90-day Citizens’ Electric Aggregation under Tex. Loc. Gov’t Code § 304.002 (~7.2¢ bulk REP rate → ~$209/mo at $0 build cost); (2) block weatherization cutting grid pull ~25% (→ ~$158/mo); and (3) <10 MW (9.9 MW AC) distribution solar + 20 MWh LFP pods funded by 30%–40% IRS § 6417 cash + NADBank/USDA RUS revenue loans + ERCOT ADER Phase 4 peak credits (PUCT Project 53911, Dec. 22, 2026) → ~$120/mo (saving ~$1,896/yr per household).",
+    bodyEs: "Con la tarifa residencial verificada de AEP Texas Central ($3.24/mes + 5.6898¢/kWh) más ~11.5¢/kWh de comercializadora, una casa de 1,600 kWh paga ~$278/mes. Nuestra Fase 2B blindada baja el recibo en 3 pasos sin deuda municipal ni bancos comerciales: (1) Agregación Ciudadana en 90 días bajo § 304.002 (~7.2¢ tarifa grupal → ~$209/mes con $0 obra); (2) climatización reduciendo ~25% el consumo en cables AEP (→ ~$158/mes); y (3) módulos solares locales de 9.9 MW AC + baterías LFP de 20 MWh financiados con 30%–40% Pago Directo IRS § 6417 + NADBank/USDA RUS y créditos ERCOT ADER Fase 4 (Proyecto 53911) → ~$120/mes (~$1,896/año de ahorro)."
+  },
+  {
+    badgeEn: "NEW JAN. 6, 2027 PUCT 12CP RULE", badgeEs: "NUEVA REGLA PUCT 12CP (6 ENE 2027)",
+    stat: "12 Monthly Peaks (12CP)", statEs: "12 Picos Mensuales (12CP)",
+    sourceUrl: "https://interchange.puc.texas.gov/search/filings/?ControlNumber=58000",
+    sourceLabelEn: "Open PUCT Project No. 58000 (16 TAC § 25.192)",
+    sourceLabelEs: "Abrir Proyecto PUCT 58000 (Regla 12CP)",
+    titleEn: "PUCT’s New 12CP Rule (Effective Jan. 6, 2027) Makes Noon-Charged LFP Batteries Pay Off All 12 Months of the Year",
+    titleEs: "La Nueva Regla 12CP de PUCT (Vigente 6 Ene. 2027) Hace Rentables las Baterías LFP los 12 Meses del Año",
+    bodyEn: "Adopted Dec. 17, 2026 in PUCT Project No. 58000 (effective Jan. 6, 2027), ERCOT wholesale transmission cost allocation shifts from 4 summer afternoons (4CP) to 12 monthly 30-minute peaks (12CP, Oct. 1–Sept. 30). Because winter 6–9 AM freezes and spring/fall heat spikes now count alongside August afternoons, our behind-the-meter solar canopies + liquid-cooled LFP batteries on non-TBPP campuses (HUB-03 EPISD, ~$120.5K–$126.5K/yr modeled relief) and municipal water boosters shield local budgets year-round.",
+    bodyEs: "Adoptada el 17 de dic. de 2026 en el Proyecto PUCT 58000 (vigente el 6 de ene. de 2027), la asignación de transmisión en ERCOT cambia de 4 picos de verano (4CP) a 12 picos mensuales de 30 minutos (12CP, oct–sep). Como ahora cuentan las heladas de 6–9 AM en invierno además del calor de verano, nuestros domos solares + baterías LFP en planteles escolares (HUB-03 EPISD, ~$120.5K–$126.5K/año) y bombeo de agua protegen el presupuesto todo el año."
+  },
+  {
+    badgeEn: "HOUSTON $1.97B REGIONAL PLAYBOOK", badgeEs: "MODELO REGIONAL HOUSTON $1.97B",
+    stat: "9-Co MRGDC + WRDA ’26", statEs: "9 Condados MRGDC + WRDA",
+    sourceUrl: "https://texaswaternewsroom.org/videos/houston_plant_expansion.html",
+    sourceLabelEn: "Verify Houston 4-Authority TWDB Water Coalition",
+    sourceLabelEs: "Verificar Coalición Regional Houston + TWDB",
+    titleEn: "Houston Built Its $1.97B Water Plant Through a Multi-Authority TWDB Coalition — And Eagle Pass + MRGDC Can Run the Same Play",
+    titleEs: "Houston Financió su Planta de Agua de $1.97B en Coalición Regional ante TWDB — Eagle Pass y MRGDC Pueden Aplicar la Misma Fórmula",
+    bodyEn: "Houston didn’t put its $1.97B Northeast Water Purification Plant Expansion on one city’s property-tax rate: it united with 4 neighboring Regional Water Authorities (NHCRWA, WHCRWA, NFBWA, CHCRWA) at TWDB. Forming an opt-in Tex. Gov’t Code Ch. 791 alliance across Eagle Pass, Maverick County, and our 8 neighboring MRGDC counties unlocks regional scoring scale for TWDB’s 0.0% DWSRF / 70% DAC water pools, TWDB’s March 10, 2027 $1.50M 0%-match Ag Water RFA, TxDOT’s Jan. 8, 2027 TA call (89% EDCP), and WRDA 2026’s (H.R. 11424) new $45M/yr SDWA § 1459F water resilience grants.",
+    bodyEs: "Houston no cargó su planta NEWPP de $1.97B a una sola tasa predial: formó coalición con 4 Autoridades Regionales de Agua vecinas ante TWDB. Unir a Eagle Pass, Maverick County y los 8 condados vecinos de MRGDC bajo el Cap. 791 multiplica el puntaje regional para fondos TWDB 0.0% DWSRF / 70% DAC, la beca agrícola TWDB de $1.50M (cierra 10 mar. 2027, 0% match), TxDOT TA (8 ene. 2027, 89% EDCP) y las nuevas becas de agua WRDA 2026 SDWA § 1459F ($45M/año)."
   }
 ];
 
@@ -3097,7 +3174,11 @@
       { id: 'fc8', cat: 'proof', catEn: 'Worst-Case Proof', catEs: 'Prueba de Crisis', qEn: 'Are the 4 Emergency Standby Shields active right now?', qEs: '¿Están encendidos ahora mismo los 4 Escudos de Emergencia?', aEn: 'No, all 4 stay strictly 0/4 OFF during normal construction and engage automatically ONLY if a crisis threshold hits (land match cut >12%, grid queue >12 mo, tariffs >+20%, or direct-pay check lag >12 mo).', aEs: 'No, permanecen 0/4 APAGADOS en operación normal y solo entran automáticamente si ocurre una crisis (avalúo >12%, fila eléctrica >12 meses, aranceles >+20% o demora >12 meses).' },
       { id: 'fc9', cat: 'money', catEn: 'Veterans & Rent', catEs: 'Veteranos y Renta', qEn: 'How do HUB-11 and the 9-county Main Utility Corridor bring down starter-home costs while following IRS rules?', qEs: '¿Cómo logran el HUB-11 y la Espina Urbana bajar el costo mensual cumpliendo al 100% con el IRS?', aEn: 'We never touch expired credits (§ 45L ended June 30, 2026). Instead, Phase 1 builds 4,500 LF of Eagle Pass trunk water, sewer, drainage, and streets first via 70%–80% infrastructure grants—bringing funded Tier-1 Standard Grid ownership PITI + utilities on 35 open-lottery ≤80% AMI lots to $1,480/mo ($0 DPA = -9.8% vs. $1,640 new lease) or $1,261/mo w/ $35K HOME/TSAHC DPA (-23.1% vs. $1,640 new lease & -$143/mo [-10.2%] below $1,404 HUD FY27 3BR FMR; $1,368/$1,149 applies only if uncommitted Tier-2 HUB-11 microgrid is separately funded).', aEs: 'Excluimos créditos vencidos (§ 45L terminó el 30 jun 2026). La Fase 1 construye primero 4,500 pies de agua, drenaje y calles en Eagle Pass con 70%–80% en becas—bajando el pago PITI + servicios en Red Nivel-1 para 35 lotes por sorteo abierto a $1,480/mes sin DPA (-9.8% vs. $1,640 renta nueva) o $1,261/mes con $35K DPA (-23.1% vs. renta nueva y -$143/mes [-10.2%] bajo $1,404 HUD FY27 3BR FMR; $1,368/$1,149 solo si se financia por separado la microred Nivel-2).' },
       { id: 'fc10', cat: 'proof', catEn: 'Grid & Peak Math', catEs: 'Red y Horas Pico', qEn: 'Why stay connected to AEP’s grid instead of disconnecting 100% off-grid with oversized panels?', qEs: '¿Por qué seguir conectados a la red de AEP en lugar de desconectarnos 100% con más paneles?', aEn: 'Because disconnecting 100% off-grid forces you to buy 4×–5× more panels and batteries just to survive one rare 5-day winter cloud streak! Staying grid-tied gives Eagle Pass the best of both worlds: on ~265+ sunny days (3,107 sunshine hrs/yr), we “freeze the Yeti cooler at noon” and run off LFP batteries from 3–7 PM to shave commercial peak-demand ratchets (AEP Texas Central’s 80% 11-month >10 kW rule, while residential TDU base meter fees are only $3.24/mo), use the grid as backup during cloudy weeks, and still island Clinic/EMS & 911 for 48+ continuous hours if the grid goes dark.', aEs: 'Porque desconectarse al 100% obliga a gastar 4×–5× más en paneles y baterías solo para aguantar una rara semana nublada de invierno. Seguir conectados da lo mejor de ambos mundos: en ~265+ días soleados (3,107 hrs de sol/año), “congelamos la hielera Yeti al mediodía” y usamos baterías LFP de 3 a 7 PM para recortar el arrastre comercial del 80% por 11 meses de AEP (>10 kW; mientras la base fija residencial TDU es de solo $3.24/mes), usamos la red en semanas nubladas y aislamos Clínica/EMS y 911 por 48+ hrs continuas en apagones.' },
-      { id: 'fc11', cat: 'money', catEn: 'Eagle Pass First', catEs: 'Eagle Pass Primero', qEn: 'How does Eagle Pass’s border relief advantage make us the proving ground bigger Texas cities copy?', qEs: '¿Cómo convierte nuestra ventaja fronteriza a Eagle Pass en el modelo que otras ciudades copiarán?', aEn: 'Usually border towns feel like they get infrastructure last. Here the rules work in Eagle Pass’s favor: wealthy metro cities don’t qualify for 70% disadvantaged state water forgiveness, 89% TxDOT match-relief tiers, or border colonia pools—they have to pay full sticker price out of local taxes. Pairing those border relief tiers with 3,107 sunshine hours/yr and 30% § 6417 battery Direct Pay lets Eagle Pass prove out peak-hour grid relief and 48+ hr lifelines FIRST, publishing an open-ledger blueprint other cities can buy on their own dime later.', aEs: 'Casi siempre la frontera siente que recibe infraestructura al último. Aquí las reglas juegan a favor de Eagle Pass: las metrópolis ricas no califican al 70% de condonación estatal en agua ni al 89% en créditos viales TxDOT—tienen que pagarlo todo con sus impuestos. Al unir esos niveles fronterizos con 3,107 horas de sol/año y 30% de Pago Directo LFP, Eagle Pass demuestra PRIMERO el alivio en horas pico y respaldo de 48+ hrs, dejando un modelo público que otras ciudades comprarán después.' }
+      { id: 'fc11', cat: 'money', catEn: 'Eagle Pass First', catEs: 'Eagle Pass Primero', qEn: 'How does Eagle Pass’s border relief advantage make us the proving ground bigger Texas cities copy?', qEs: '¿Cómo convierte nuestra ventaja fronteriza a Eagle Pass en el modelo que otras ciudades copiarán?', aEn: 'Usually border towns feel like they get infrastructure last. Here the rules work in Eagle Pass’s favor: wealthy metro cities don’t qualify for 70% disadvantaged state water forgiveness, 89% TxDOT match-relief tiers, or border colonia pools—they have to pay full sticker price out of local taxes. Pairing those border relief tiers with 3,107 sunshine hours/yr and 30% § 6417 battery Direct Pay lets Eagle Pass prove out peak-hour grid relief and 48+ hr lifelines FIRST, publishing an open-ledger blueprint other cities can buy on their own dime later.', aEs: 'Casi siempre la frontera siente que recibe infraestructura al último. Aquí las reglas juegan a favor de Eagle Pass: las metrópolis ricas no califican al 70% de condonación estatal en agua ni al 89% en créditos viales TxDOT—tienen que pagarlo todo con sus impuestos. Al unir esos niveles fronterizos con 3,107 horas de sol/año y 30% de Pago Directo LFP, Eagle Pass demuestra PRIMERO el alivio en horas pico y respaldo de 48+ hrs, dejando un modelo público que otras ciudades comprarán después.' },
+      { id: 'fc12', cat: 'money', catEn: 'Cut Home Light Bills', catEs: 'Bajar Recibos de Luz', qEn: 'How do we cut existing Eagle Pass families’ ~$278/mo electric bills by ~57% (~$120/mo) with $0 City debt and $0 commercial banks?', qEs: '¿Cómo bajamos ~57% el recibo de luz de las casas actuales (~$278 → ~$120/mes) con $0 deuda municipal y $0 bancos comerciales?', aEn: 'In 3 ring-fenced steps: (1) In 90 days at $0 build cost, City Citizens’ Electric Aggregation (Tex. Loc. Gov’t Code § 304.002) negotiates a ~7.2¢/kWh bulk licensed REP rate, dropping a typical 1,600 kWh home bill from ~$278/mo to ~$209/mo; (2) block weatherization trims grid pull ~25% off AEP’s 5.69¢/kWh wires (~$158/mo); and (3) modular 9.9 MW AC distribution solar + 20 MWh LFP pods—skipping ERCOT’s 4-yr >=10 MW queue and funded via 30%–40% IRS § 6417 cash + NADBank/USDA RUS revenue loans + ERCOT ADER Phase 4 credits (Project 53911)—bring bills down to ~$120/mo (~$1,896/yr saved).', aEs: 'En 3 pasos sin deuda municipal: (1) En 90 días y $0 obra, la Agregación Ciudadana (§ 304.002) negocia tarifa grupal ~7.2¢/kWh (~$278 → ~$209/mes en casa de 1,600 kWh); (2) climatización recorta ~25% el consumo en cables AEP (~$158/mes); y (3) módulos solares locales de 9.9 MW AC + baterías LFP de 20 MWh—financiados con 30%–40% Pago Directo IRS § 6417 + préstamos NADBank/USDA RUS y créditos ERCOT ADER Fase 4—bajan el recibo a ~$120/mes (~$1,896/año ahorrados).' },
+      { id: 'fc13', cat: 'money', catEn: 'Houston Model & Economy', catEs: 'Modelo Houston y Economía', qEn: 'How do the MRGDC “Houston Regional Playbook” and our 2 Economic Engines relieve both City/County officials and local families?', qEs: '¿Cómo alivian el “Modelo Regional de Houston” en MRGDC y nuestros 2 Motores Económicos tanto al Municipio/Condado como a las familias?', aEn: 'Teaming Eagle Pass and Maverick County with our 8 neighboring MRGDC counties under Tex. Gov’t Code Ch. 791 replicates how Houston funded its $1.97B water plant expansion across 4 regional water authorities at TWDB. Engine #1 keeps $9.5M–$34M/yr in family pockets (~$120/mo light bills + $1,149–$1,480/mo resident-owned Loop 480 homes, boosting Main Street sales tax), while Engine #2 relieves tight municipal budgets by pulling 81.4%–87.0% outside grants/IRS cash + 0%–2.5% state loans into $15.91M–$25.38M of water, lifeline, and commercial trunk infrastructure plus $18–$45/hr Friday W-2 jobs.', aEs: 'Unir a Eagle Pass y Maverick County con los 8 condados vecinos de MRGDC bajo el Cap. 791 replica cómo Houston financió su planta de agua de $1.97B con 4 autoridades regionales ante TWDB. El Motor #1 deja $9.5M–$34M/año en bolsillos familiares (luz a ~$120/mes y casas Loop 480 de $1,149–$1,480/mes), mientras el Motor #2 quita carga al presupuesto municipal atrayendo 81.4%–87.0% en becas/IRS + préstamos estatales de 0%–2.5% para $15.91M–$25.38M en obra pública y empleos W-2 ($18–$45/hr).' },
+      { id: 'fc14', cat: 'water', catEn: 'Lake & Water', catEs: 'Lago y Agua', qEn: 'With Amistad 45.5 ft low (55.0%) and Falcon at 24.9%, how do we save farm and city water without taking 1 inch of farmland or water rights?', qEs: 'Con Amistad 45.5 pies abajo (55.0%) y Falcón al 24.9%, ¿cómo salvamos agua agrícola y urbana sin tocar 1 pulgada de cultivo ni derechos de agua?', aEn: 'Three connected shields: (1) 15,000 LF of Solmax 60-mil HDPE canal liner inside porous MCWCID #1 laterals stops ~29.2% mud seepage (2,421 ac-ft/yr NADBank benchmark) while leaving a 16-ft cleanout lane and 100% of grower deeds/water rights untouched in writing; (2) trenchless PE4710 DR-11 pipe renewal fixes leaking city mains underground for ~42.2% less cost; and (3) two 10,000 GPD solar brackish-well RO stations serve Rosita Valley & Seco Mines with 0% extra Rio Grande draw.', aEs: 'Tres escudos conectados: (1) 15,000 pies de geomembrana HDPE Solmax de 60 milésimas en canales MCWCID #1 frenan ~29.2% de infiltración dejando libre el carril de limpieza de 16 pies y 100% intactos por escrito los derechos y tierras agrícolas; (2) tubería PE4710 DR-11 sin zanja repara fugas urbanas costando ~42.2% menos; y (3) dos plantas solares RO de 10,000 GPD dan agua potable en Rosita y Seco Mines con 0% extracción adicional del Río Bravo.' },
+      { id: 'fc15', cat: 'proof', catEn: 'Grid & Peak Math', catEs: 'Red y Horas Pico', qEn: 'What changed on Jan. 6, 2027 with PUCT’s new 12CP rule (Project 58000), and how are emergency hubs kept 100% compliant?', qEs: '¿Qué cambió el 6 de enero de 2027 con la regla 12CP de PUCT (Proyecto 58000) y cómo cumplen al 100% los centros de emergencia?', aEn: 'PUCT Project No. 58000 replaced summer-only 4CP transmission billing with 12 monthly 30-minute peaks (12CP) year-round, making daily LFP peak shaving across non-TBPP campuses (HUB-03 EPISD, ~$120.5K–$126.5K/yr modeled savings) and water boosters pay off in both winter freezes and summer heat—while strictly keeping TBPP lifeline hubs (HUB-01 MCHD Clinic/EMS & HUB-02 Police/911/Fire) in permanent emergency island mode under 16 TAC § 25.513 (48+ continuous blackout hours, zero market export, zero diesel).', aEs: 'El Proyecto PUCT 58000 reemplazó los 4 picos de verano (4CP) por 12 picos mensuales (12CP) todo el año, haciendo que el recorte diario con baterías LFP en escuelas (HUB-03 EPISD, ~$120.5K–$126.5K/año) y bombeo rinda en invierno y verano—mientras mantiene los centros críticos TBPP (HUB-01 Clínica/EMS y HUB-02 Policía/911) en modo isla exclusivo de emergencia bajo 16 TAC § 25.513 (48+ hrs continuas, cero exportación y cero diésel).' }
     ];
 
     const OBJECTIONS_6 = [
@@ -3185,10 +3266,10 @@
 
     const BIO_PITCHES = {
       'mrgdc_houston': {
-        labelEn: '🏛 MRGDC First: The Houston Regional Playbook',
-        labelEs: '🏛 Primero MRGDC: El Modelo Regional de Houston',
-        textEn: '“Chairman Cantú, MRGDC Directors, Mayor, Council, and County Judges across our 9 counties — look at who cities usually get pitched by: out-of-state software companies from Virginia like Neumo showing up to collect permit fees on Airbnb short-term rentals while young families in Eagle Pass can’t even find a starter home or pay a $278 electric bill! That doesn’t bring a single new dollar into our economy. From 2021 to 2023, I led crews on Houston’s $1.97 billion Northeast Water Purification Plant Expansion, and I saw firsthand how Houston actually unlocked billions without putting it on one city’s property-tax rate: the City of Houston teamed up with four neighboring Regional Water Authorities as one regional coalition and went straight to the Texas Water Development Board to pull subsidized state infrastructure capital at massive scale. That’s the exact Houston Playbook I’m bringing home to MRGDC first! Under Tex. Gov’t Code Ch. 791, MRGDC is our 9-county regional engine. When we unite Maverick, Val Verde, Uvalde, Dimmit, Zavala, La Salle, Real, Kinney, and Edwards Counties through MRGDC first, we open the door for Eagle Pass and every local board to partner with The Way Forward EP at $0 upfront and grow our economy TWO clear ways: Way #1 keeps millions in family pockets right now—dropping existing home light bills from ~$278/mo to ~$209/mo in 90 days via § 304.002 bulk aggregation and ~$120/mo (-57%) with non-bank 9.9 MW solar + battery pods, while unlocking $1,149–$1,480/mo Loop 480 starter homes that ban corporate LLC/STR takeovers. Way #2 pulls $15.91M–$25.38M+ in outside water, canal, school, 48-hour lifeline, and Dig-Once fiber grants straight into Friday W-2 paychecks ($18–$45/hr) and 35%-capped local shops—with $0 tax-rate hike, $0 commercial banks, and 100% Public Treasury custody!”',
-        textEs: '“Presidente Cantú, Directores de MRGDC, Alcalde, Cabildo y Jueces de nuestros 9 condados — miren con quién suelen asociarse los municipios hoy: empresas de software fuera del estado como Neumo (desde Virginia) que solo vienen a cobrar permisos sobre rentas cortas tipo Airbnb mientras nuestras familias jóvenes no encuentran casa propia ni pueden con recibos de luz de $278 al mes. Eso no trae ni un dólar nuevo a nuestra economía. Entre 2021 y 2023 lideré cuadrillas en la expansión de $1.97 mil millones de la Planta Potabilizadora NEWPP de Houston, y vi en persona cómo Houston destrabó miles de millones sin cargárselo a la tasa predial de una sola ciudad: Houston se unió con cuatro Autoridades Regionales de Agua vecinas como una sola coalición regional ante TWDB para bajar capital estatal subsidiado a gran escala. ¡Ese mismo Modelo Regional de Houston lo traigo primero a MRGDC! Bajo el Cap. 791, MRGDC une a nuestros 9 condados para abrir la puerta a que Eagle Pass y cada junta local se asocien con The Way Forward EP con $0 cuota previa y hagamos crecer la economía de DOS formas claras: Forma #1 deja millones en el bolsillo familiar—bajando recibos de luz de ~$278/mes a ~$209/mes en 90 días (§ 304.002) y a ~$120/mes (-57%) con módulos solares/baterías de 9.9 MW sin bancos, más casas iniciales en Loop 480 de $1,149–$1,480/mes prohibiendo acaparamiento LLC/STR. Forma #2 inyecta $15.91M–$25.38M+ en becas externas de agua, canales, escuelas, respaldo 48-hrs y fibra directo a sueldos locales W-2 ($18–$45/hr) y talleres locales con tope de 35%—sin alza predial y 100% en Tesorería Pública.”'
+        labelEn: '🏛 Eagle Pass + MRGDC: Houston Regional Playbook',
+        labelEs: '🏛 Eagle Pass + MRGDC: Modelo Regional de Houston',
+        textEn: '“Mayor, Council, County Judge, Board Members, and MRGDC Leaders across all 9 counties — right now our communities face tight budgets, Amistad sitting 45.5 feet low, 29% dirt-canal water loss, bursting neighborhood water mains, $278 monthly summer and winter electric bills, and young adults leaving for San Antonio or Austin to find careers and starter homes. From 2021 to 2023, I led field crews on Houston’s $1.97 billion Northeast Water Purification Plant Expansion, and I saw firsthand how big metros build generational water and utility systems without putting the burden on one city’s tax rate: the City of Houston teamed up with four neighboring Regional Water Authorities as one regional coalition and went straight to the Texas Water Development Board to unlock subsidized state infrastructure capital at massive scale. That is the exact regional playbook we can run right here—whether starting with Eagle Pass and Maverick County first or teaming up across all 9 MRGDC counties under Tex. Gov’t Code Ch. 791! Our 2-page Exploratory LOI (DOC-01) asks for $0 upfront cash, $0 debt on Vote #1, and $0 property-tax-rate hike, unlocking TWO real economic engines: Engine #1 keeps millions in family and school pockets—dropping existing home light bills from ~$278/mo toward ~$209/mo in 90 days (§ 304.002 bulk aggregation) and ~$120/mo (-57%) with non-bank 9.9 MW solar + battery pods, while unlocking $1,149–$1,480/mo Loop 480 starter homes reserved 100% for resident families. Engine #2 pulls $15.91M–$25.38M+ in outside water, canal-lining, 48-hour lifeline, solar streetlight, and Dig-Once fiber grants straight into Friday W-2 paychecks ($18–$45/hr) and 35%-capped local shops—with 100% Official Public Treasury custody!”',
+        textEs: '“Alcalde, Cabildo, Juez del Condado, Juntas Directivas y Líderes de MRGDC en nuestros 9 condados — hoy enfrentamos presupuestos ajustados, la presa Amistad 45.5 pies abajo, 29% de pérdida de agua en canales de tierra, tuberías reventándose, recibos de luz de $278 al mes y jóvenes emigrando por falta de vivienda inicial y carreras técnicas. Entre 2021 y 2023 lideré cuadrillas en la expansión de $1.97 mil millones de la Planta Potabilizadora NEWPP de Houston, y vi en persona cómo las grandes regiones construyen sin cargarlo a la tasa predial de una sola ciudad: Houston se unió con cuatro Autoridades Regionales de Agua vecinas como una sola coalición ante TWDB para atraer capital estatal subsidiado a gran escala. ¡Ese mismo modelo regional podemos aplicarlo aquí, empezando en Eagle Pass y Maverick County y uniendo fuerza con los 9 condados de MRGDC bajo el Cap. 791! Nuestra Carta Exploratoria de 2 páginas (DOC-01) pide $0 efectivo inicial, $0 deuda en el Voto #1 y $0 alza predial, activando DOS motores económicos reales: el Motor #1 deja millones en el bolsillo familiar y escolar—bajando recibos de luz de ~$278/mes a ~$209/mes en 90 días (§ 304.002) y a ~$120/mes (-57%) con módulos solares/baterías de 9.9 MW sin bancos, más casas iniciales en Loop 480 de $1,149–$1,480/mes para familias residentes. El Motor #2 inyecta $15.91M–$25.38M+ en becas externas de agua, canales, respaldo 48-hrs, luminarias solares y fibra directo a sueldos locales W-2 ($18–$45/hr) y talleres locales con tope de 35%—100% en Tesorería Pública Oficial.”'
       },
       'heart': {
         labelEn: 'The Founding Heart (Why It Exists)',
@@ -3533,14 +3614,14 @@
         navEn: 'Overview & Pitch', navEs: 'Inicio y Pitch',
         titleEn: 'What We Are Building for Eagle Pass — In Plain Words',
         titleEs: 'Lo Que Estamos Construyendo para Eagle Pass — En Palabras Claras',
-        descEn: 'Click any sub-topic below to see how an Eagle Pass native built this blueprint, read 4 plain-talk Eagle Pass analogies, browse 14 verified local facts with clickable .gov links, flip through 11 Q&A flash cards, or test every major skeptic claim.',
-        descEs: 'Toca cualquier subtema abajo para ver cómo un hijo de Eagle Pass diseñó esta propuesta, leer 4 comparaciones claras, explorar 14 datos verificados con enlaces oficiales de nuestra frontera, voltear 11 tarjetas rápidas o revisar cada prueba legal.',
+        descEn: 'Click any sub-topic below to see how an Eagle Pass native built this blueprint, read 4 plain-talk Eagle Pass analogies, browse 17 verified local facts with clickable .gov links, flip through 15 Q&A flash cards, or test every major skeptic claim.',
+        descEs: 'Toca cualquier subtema abajo para ver cómo un hijo de Eagle Pass diseñó esta propuesta, leer 4 comparaciones claras, explorar 17 datos verificados con enlaces oficiales de nuestra frontera, voltear 15 tarjetas rápidas o revisar cada prueba legal.',
         subs: [
           { id: 'mission_bio', en: 'Proposal, Status & Bio', es: 'Propuesta, Estatus y Bio', ovEn: 'What The Way Forward EP — The Promise Land proposes across 6 connected foundations, plain-truth financial status ($25.38M target vs. $0 awarded today), 4 everyday Eagle Pass analogies, and field-proven leadership.', ovEs: 'Qué propone The Way Forward EP — The Promise Land en 6 pilares conectados, estatus financiero transparente (meta de $25.38M vs. $0 otorgados hoy), 4 comparaciones cotidianas y liderazgo nacido en Eagle Pass.' },
           { id: 'founding_story', en: 'Why It Exists (Founding Story)', es: 'Por Qué Existe (Historia)', ovEn: 'The human heart behind The Way Forward: walking to work as a teen in Eagle Pass, realizing what my parents—Mom and Dad—quietly carried, finding faith in “the Way,” and building so where someone starts doesn’t limit how far they go.', ovEs: 'El corazón detrás de The Way Forward: caminar al trabajo de adolescente en Eagle Pass, comprender lo que mis padres—mi mamá y mi papá—cargaron en silencio, la fe en “el Camino” y abrir puertas para la siguiente generación.' },
           { id: 'officials_brief', en: 'For Mayor, Judge & Boards (Exploratory LOI)', es: 'Para Alcalde, Juez y Juntas (LOI $0)', ovEn: 'Direct executive briefing for Eagle Pass City Council, Maverick County Commissioners Court, and MCWCID #1: $0 exploratory LOI (Vote #2 + bond-counsel gate), 6 live headaches addressed, and documented mega-project credentials.', ovEs: 'Resumen ejecutivo para Alcalde, Cabildo, Juez del Condado y Distrito de Agua: LOI exploratoria de $0 (candado Voto #2 + asesor de bonos), 6 problemas locales atendidos y currículum comprobado en mega-obras.' },
-          { id: 'dyk', en: 'Did You Know? (14 Facts)', es: '¿Sabías Que? (14 Datos)', ovEn: 'Twelve verified Eagle Pass & Texas facts—including our 1929 gravity canals’ June 2026 $91K TWDB win, the “Noon Yeti Cooler” grid-tie rule, 3,107 sunshine hrs/yr, ERCOT’s 177-GW RFI, and -9.8% to -23.1% Tier-1 starter-home costs.', ovEs: 'Doce datos verificados de Eagle Pass y Texas—incluyendo los canales de 1929 y su beca TWDB de $91K en jun. 2026, la regla del “Yeti al Mediodía”, 3,107 hrs de sol, ERCOT 177 GW y vivienda Fase-1 (-9.8% a -23.1%).' },
-          { id: 'flashcards', en: 'Flip Flash Cards (11)', es: 'Tarjetas Rápidas (11)', ovEn: 'Tap the big card to flip between 11 everyday Eagle Pass questions—including why staying grid-tied beats going off-grid and why Eagle Pass gets to go FIRST in Texas—and the exact proof on the back.', ovEs: 'Toca la tarjeta para voltear entre 11 preguntas cotidianas en Eagle Pass—incluyendo por qué seguir conectados a la red supera desconectarse y por qué Eagle Pass va PRIMERO en Texas—con respaldo legal.' },
+          { id: 'dyk', en: 'Did You Know? (17 Facts)', es: '¿Sabías Que? (17 Datos)', ovEn: 'Twelve verified Eagle Pass & Texas facts—including our 1929 gravity canals’ June 2026 $91K TWDB win, the “Noon Yeti Cooler” grid-tie rule, 3,107 sunshine hrs/yr, ERCOT’s 177-GW RFI, and -9.8% to -23.1% Tier-1 starter-home costs.', ovEs: 'Doce datos verificados de Eagle Pass y Texas—incluyendo los canales de 1929 y su beca TWDB de $91K en jun. 2026, la regla del “Yeti al Mediodía”, 3,107 hrs de sol, ERCOT 177 GW y vivienda Fase-1 (-9.8% a -23.1%).' },
+          { id: 'flashcards', en: 'Flip Flash Cards (15)', es: 'Tarjetas Rápidas (15)', ovEn: 'Tap the big card to flip between 11 everyday Eagle Pass questions—including why staying grid-tied beats going off-grid and why Eagle Pass gets to go FIRST in Texas—and the exact proof on the back.', ovEs: 'Toca la tarjeta para voltear entre 11 preguntas cotidianas en Eagle Pass—incluyendo por qué seguir conectados a la red supera desconectarse y por qué Eagle Pass va PRIMERO en Texas—con respaldo legal.' },
           { id: 'objections', en: '“Not Possible” Proofs (10)', es: '“Dirán Que No Se Puede” (10)', ovEn: 'Press each doubt people usually raise in Eagle Pass to see the hard statute, Public-Treasury lock, and field engineering that answers it.', ovEs: 'Presiona cada duda común para ver la ley exacta, el candado en Tesorería Pública y la ingeniería de campo que la responde.' },
           { id: 'photos', en: 'Before & After Sites (7)', es: 'Fotos Antes y Después (7)', ovEn: 'Drag the construction slider left and right across real Eagle Pass, El Indio, and Quemado facilities.', ovEs: 'Arrastra la barra naranja/amarilla sobre los sitios reales de Eagle Pass, El Indio y Quemado.' },
           { id: 'live_feed', en: 'Live Regional News & Alerts', es: 'Noticias y Avisos Regionales', ovEn: 'Updates automatically every day: pulls live regional headlines, City/County/Water public meeting notices, ERCOT grid alerts, and NOAA/USGS river conditions across Eagle Pass and all 9 counties.', ovEs: 'Actualización diaria automática: consulta titulares regionales en vivo, avisos públicos municipales, alertas eléctricas de ERCOT y niveles oficiales NOAA/USGS en los 9 condados.' }
@@ -4870,8 +4951,8 @@
       const faithStmt = document.getElementById('faith-statement-el');
       if (faithStmt) {
         faithStmt.innerHTML = isEs
-          ? 'En lugar de portales foráneos que solo cobran cuotas sobre propiedades existentes, <strong>The Way Forward EP</strong> lleva primero a <strong>MRGDC</strong> el <strong>Modelo Regional de Houston ($1.97B)</strong> — uniendo a nuestros 9 condados — para que Eagle Pass y Maverick County se asocien a <strong>$0 costo inicial</strong> y muevan la economía por <strong>2 vías</strong>: <strong>(1) dejar millones en el bolsillo familiar</strong> (luz de ~$278 a ~$120/mes y casas de $1,149–$1,480/mes sin STRs) y <strong>(2) atraer $15.91M–$25.38M+ en becas externas y empleos W-2</strong> cada viernes ($0 alza predial, $0 bancos comerciales).'
-          : 'Instead of out-of-state fee portals that only collect permit fees on existing properties, <strong>The Way Forward EP</strong> brings <strong>Houston’s proven $1.97B Regional Coalition Playbook</strong> first to <strong>MRGDC</strong> (pooling all 9 Middle Rio Grande counties) so Eagle Pass &amp; Maverick County partner at <strong>$0 upfront</strong> to grow our economy two ways: <strong>(1) keeping millions in family pockets</strong> (~$278 → ~$120/mo light bills &amp; $1,149–$1,480/mo starter homes) and <strong>(2) pulling $15.91M–$25.38M+ in outside grants &amp; Friday W-2 careers</strong> straight into our hometown ($0 tax-rate hike, $0 commercial banks).';
+          ? '<strong>The Way Forward EP</strong> une a <strong>Eagle Pass, Maverick County y los 9 condados de MRGDC</strong> aplicando el <strong>Modelo Regional de Houston ($1.97B)</strong> — empezando con <strong>$0 costo inicial</strong> para salvar nuestra agua y canales, renovar tuberías sin romper calles, respaldar clínica/EMS y 911 por 48+ hrs, y mover la economía por <strong>2 vías</strong>: <strong>(1) dejar millones en el bolsillo familiar</strong> (luz de ~$278 a ~$120/mes y casas de $1,149–$1,480/mes para residentes) y <strong>(2) atraer $15.91M–$25.38M+ en becas externas y empleos W-2</strong> ($0 alza predial, $0 bancos comerciales).'
+          : '<strong>The Way Forward EP</strong> pairs <strong>Eagle Pass, Maverick County, and all 9 MRGDC counties</strong> using <strong>Houston’s proven $1.97B Regional Coalition Playbook</strong> — starting at <strong>$0 upfront</strong> to rescue our Rio Grande &amp; canal water, renew bursting pipes underground, back up clinics &amp; 911 for 48+ hours, and grow our economy two ways: <strong>(1) keeping millions in family pockets</strong> (~$278 → ~$120/mo light bills &amp; $1,149–$1,480/mo starter homes) and <strong>(2) pulling $15.91M–$25.38M+ in outside grants &amp; Friday W-2 careers</strong> home ($0 tax-rate hike, $0 commercial banks).';
       }
       const setHeroTxt = (id, v) => { const e = document.getElementById(id); if (e) e.textContent = v; };
       setHeroTxt('hkpi-1-top', isEs ? 'PASO 1 • PUERTA MRGDC' : 'STEP 1 • MRGDC FRONT DOOR');
@@ -4879,7 +4960,7 @@
       setHeroTxt('hkpi-1-sub', isEs ? 'Escala regional Cap. 791 abre LOI $0 en EP' : 'Ch. 791 regional scale unlocks $0-fee EP LOI');
       setHeroTxt('hkpi-2-top', isEs ? 'ECONOMÍA VÍA #1 • AHORRO' : 'ECONOMY WAY #1 • KEEP PAY');
       setHeroTxt('hkpi-2-val', isEs ? 'Luz ~$278 → ~$120/Mes' : '~$278 → ~$120/Mo Light');
-      setHeroTxt('hkpi-2-sub', isEs ? '+Casas $1,149–$1,480 (prohibidos LLC/STR)' : '+$1,149–$1,480 homes (LLCs/STRs banned)');
+      setHeroTxt('hkpi-2-sub', isEs ? '+Casas $1,149–$1,480 para familias locales' : '+$1,149–$1,480 resident-owned homes');
       setHeroTxt('hkpi-3-top', isEs ? 'ECONOMÍA VÍA #2 • CAPITAL' : 'ECONOMY WAY #2 • NEW CAPITAL');
       setHeroTxt('hkpi-3-val', isEs ? '$15.91M / $25.38M Nuevos' : '$15.91M / $25.38M In');
       setHeroTxt('hkpi-3-sub', isEs ? '11 centros, W-2 $18–$45/hr y tope 35%' : '11 hubs, $18–$45/hr W-2s & 35% shop cap');
@@ -6376,7 +6457,7 @@
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div class="flex flex-wrap gap-1.5">
                 ${[
-                  { id: 'all', en: 'All Cards (9)', es: 'Todas (9)' },
+                  { id: 'all', en: `All Cards (${FLASH_CARDS.length})`, es: `Todas (${FLASH_CARDS.length})` },
                   { id: 'money', en: 'Money & Direct Pay', es: 'Dinero y Pago Directo' },
                   { id: 'water', en: 'Lake & Clean Water', es: 'Lago y Agua' },
                   { id: 'jobs', en: 'Jobs & Health', es: 'Empleo y Salud' },
@@ -8026,15 +8107,16 @@
       { id: 'rail_officials', tab: 'overview', sub: 'officials_brief', en: '🏛 3. Mayor, Judge & MRGDC ($0 LOI)', es: '🏛 3. Alcalde, Juez y MRGDC (LOI $0)' },
       { id: 'rail_story', tab: 'overview', sub: 'founding_story', en: '❤️ 4. Founding Story', es: '❤️ 4. Historia Fundacional' },
       { id: 'rail_live', tab: 'overview', sub: 'live_feed', en: '⚡ 5. Live 24/7 News', es: '⚡ 5. Noticias 24/7 en Vivo' },
-      { id: 'rail_dyk', tab: 'overview', sub: 'dyk', en: '💡 6. 14 Verified Facts', es: '💡 6. 14 Datos Oficiales' },
-      { id: 'rail_hubs', tab: 'hubs', sub: 'all_hubs', en: '🏗 7. All 11 Local Hubs', es: '🏗 7. Los 11 Proyectos' },
-      { id: 'rail_homes', tab: 'hubs', sub: 'vets_homes', en: '🏘 6. $1,149–$1,480 Homes (No STRs)', es: '🏘 6. Casas $1,149–$1,480 (Sin STRs)' },
-      { id: 'rail_water', tab: 'hubs', sub: 'canals_ro', en: '💧 7. Canals & Rio Grande', es: '💧 7. Canales y Río Bravo' },
-      { id: 'rail_9co', tab: 'hubs', sub: 'nine_counties', en: '🗺 8. All 9 MRGDC Counties', es: '🗺 8. Los 9 Condados MRGDC' },
-      { id: 'rail_buckets', tab: 'funding', sub: 'buckets', en: '🛡 9. Zero-Bank Math & 5 Buckets', es: '🛡 9. Cero Bancos y 5 Cuentas' },
-      { id: 'rail_ledger', tab: 'ledger', sub: 'ledger_hubs', en: '📊 10. 72-Hr Open Ledger', es: '📊 10. Libro Abierto 72-Hrs' },
-      { id: 'rail_grow', anchor: 'twf-civic-growth-hub', en: '⚡ 11. Cut Bills & Share', es: '⚡ 11. Bajar Luz y Compartir' },
-      { id: 'rail_links', anchor: 'twf-verified-links-directory', en: '🔗 12. 21 Official .gov Links', es: '🔗 12. 21 Enlaces .gov' }
+      { id: 'rail_dyk', tab: 'overview', sub: 'dyk', en: '💡 6. 17 “Did You Know?” Facts', es: '💡 6. 17 Datos “¿Sabías Que?”' },
+      { id: 'rail_flashcards', tab: 'overview', sub: 'flashcards', en: '🃏 7. Flip 15 Flash Cards', es: '🃏 7. 15 Tarjetas Rápidas' },
+      { id: 'rail_hubs', tab: 'hubs', sub: 'all_hubs', en: '🏗 8. All 11 Local Hubs', es: '🏗 8. Los 11 Proyectos' },
+      { id: 'rail_homes', tab: 'hubs', sub: 'vets_homes', en: '🏘 9. $1,149–$1,480 Starter Homes', es: '🏘 9. Casas $1,149–$1,480' },
+      { id: 'rail_water', tab: 'hubs', sub: 'canals_ro', en: '💧 10. Canals & Rio Grande', es: '💧 10. Canales y Río Bravo' },
+      { id: 'rail_9co', tab: 'hubs', sub: 'nine_counties', en: '🗺 11. All 9 MRGDC Counties', es: '🗺 11. Los 9 Condados MRGDC' },
+      { id: 'rail_buckets', tab: 'funding', sub: 'buckets', en: '🛡 12. Zero-Bank Math & 5 Buckets', es: '🛡 12. Cero Bancos y 5 Cuentas' },
+      { id: 'rail_ledger', tab: 'ledger', sub: 'ledger_hubs', en: '📊 13. 72-Hr Open Ledger', es: '📊 13. Libro Abierto 72-Hrs' },
+      { id: 'rail_grow', anchor: 'twf-civic-growth-hub', en: '⚡ 14. Cut Bills & Share', es: '⚡ 14. Bajar Luz y Compartir' },
+      { id: 'rail_links', anchor: 'twf-verified-links-directory', en: '🔗 15. 21 Official .gov Links', es: '🔗 15. 21 Enlaces .gov' }
     ];
 
     function getDykFallbackUrl(idx) {
@@ -8157,12 +8239,51 @@
       const isEs = state.lang === 'es';
       const activeTrack = state.selectedClarityTrack || 'all';
 
+      const sixSolutions = [
+        {
+          icon: '💧',
+          kEn: '1. SAVE CANAL, RIVER & LAKE WATER', kEs: '1. SALVAR AGUA DE CANALES, RÍO Y LAGO',
+          vEn: 'Stops ~29.2% dirt-canal water loss (15,000 LF 60-mil HDPE liner, 0% farm water rights touched), refills County Lake ($7K + 20-yr solar upkeep), and purifies brackish well water in Rosita Valley & Seco Mines (0% extra Rio Grande draw).',
+          vEs: 'Frena ~29.2% de pérdida en canales (15,000 pies HDPE 60-mil, 0% derechos agrícolas tocados), rellena el Lago ($7K + 20 años mantenimiento) y purifica pozos salobres en Rosita y Seco Mines (0% agua extra del río).'
+        },
+        {
+          icon: '🔧',
+          kEn: '2. BURST-PROOF PIPES & DIG-ONCE FIBER', kEs: '2. TUBERÍA SIN ROMPER CALLES + FIBRA',
+          vEn: 'Renews aging city water mains underground with heat-fused PE4710 DR-11 pipe (~42.2% lower unit cost without tearing up streets) while laying dual 2" SDR-11 broadband fiber conduits in every open trench.',
+          vEs: 'Renueva tuberías bajo tierra con PE4710 DR-11 termofusionada (~42.2% menor costo sin cerrar calles) e instala doble ducto de fibra óptica SDR-11 en cada zanja.'
+        },
+        {
+          icon: '⚡',
+          kEn: '3. CUT HOME LIGHT BILLS ~57%', kEs: '3. BAJAR ~57% EL RECIBO DE LUZ FAMILIAR',
+          vEn: 'Drops typical 1,600 kWh home bills from ~$278/mo to ~$209/mo in 90 days (§ 304.002 citizens’ bulk rate, $0 City build cost) and ~$120/mo with weatherization + non-bank 9.9 MW solar & ERCOT ADESR battery pods.',
+          vEs: 'Baja recibos típicos (1,600 kWh) de ~$278/mes a ~$209/mes en 90 días (tarifa grupal § 304.002, $0 obra municipal) y a ~$120/mes con climatización y módulos solares/baterías de 9.9 MW sin bancos.'
+        },
+        {
+          icon: '🏥',
+          kEn: '4. 48-HR LIFELINES & EPISD 12CP SHIELD', kEs: '4. RESPALDO 48-HRS Y AHORRO ESCOLAR 12CP',
+          vEn: 'Keeps MCHD Clinic (3406 Bob Rogers), City EMS (3295 Bob Rogers), and Police/911/Fire #1 running 48+ blackout hours (16 TAC § 25.513) and shaves ~$120.5K–$126.5K/yr off EPISD peaks under PUCT’s Jan. 6, 2027 12CP rule.',
+          vEs: 'Mantiene Clínica MCHD, EMS y Policía/911 operando 48+ hrs en apagones (16 TAC § 25.513) y recorta ~$120.5K–$126.5K/año en picos escolares de EPISD bajo la nueva regla 12CP (6 ene. 2027).'
+        },
+        {
+          icon: '🏡',
+          kEn: '5. $1,149–$1,480/MO HOMES & LIT STREETS', kEs: '5. CASAS $1,149–$1,480/MES Y CALLES CON LUZ',
+          vEn: 'Funds Loop 480 underground utilities & streets first (70%–80% grants) for 35 Phase-1 resident-owned starter homes (-23.1% vs. $1,640 lease; Ch. 373B bans investor buyouts) plus $0/mo off-grid solar streetlights.',
+          vEs: 'Paga primero agua, drenaje y calles en Loop 480 (70%–80% becas) para 35 casas iniciales de familias residentes (-23.1% vs renta de $1,640; Cap. 373B) más luminarias solares autónomas ($0/mes).'
+        },
+        {
+          icon: '👷',
+          kEn: '6. FRIDAY W-2 CAREERS & OPEN TREASURY', kEs: '6. EMPLEOS W-2 Y TESORERÍA 100% ABIERTA',
+          vEn: 'Pays $18–$45/hr Friday W-2 wages + $420/mo health coverage, caps any contractor at 35% so local shops share the work, and holds 100% of public grants in Official Public Treasury accounts with 72-hr GPS receipts.',
+          vEs: 'Paga sueldos W-2 de $18–$45/hr cada viernes + $420/mes en salud, limita a 35% por contratista y guarda 100% de las becas en Tesorería Pública Oficial con recibos GPS en 72 horas.'
+        }
+      ];
+
       el.innerHTML = `
         <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-3 border-b twf-border pb-4">
           <div class="space-y-1.5">
             <div class="inline-flex flex-wrap items-center gap-2">
               <span class="px-2.5 py-0.5 rounded-full text-[10.5px] font-black uppercase tracking-wider twf-badge">
-                ${isEs ? '🏛 LA BASE DEL PLAN • PRIMERO MRGDC (MODELO HOUSTON) → EAGLE PASS Y 9 CONDADOS' : '🏛 OUR MAIN ECONOMIC STRATEGY • FIRST STOP MRGDC (HOUSTON PLAYBOOK) → EAGLE PASS & 9 COUNTIES'}
+                ${isEs ? '🏛 EL PLAN INTEGRAL • EAGLE PASS + 9 CONDADOS MRGDC (MODELO REGIONAL DE HOUSTON)' : '🏛 COMPLETE MASTER STRATEGY • EAGLE PASS + 9 MRGDC COUNTIES (HOUSTON REGIONAL PLAYBOOK)'}
               </span>
               <span class="text-[11px] font-mono-tech font-bold text-emerald-500">
                 ${isEs ? '$0 Cuota Previa • $0 Alza Predial • $0 Bancos Comerciales' : '$0 Upfront LOI • $0 Tax-Rate Hike • $0 Commercial Banks'}
@@ -8170,51 +8291,31 @@
             </div>
             <h2 class="text-xl sm:text-2xl font-black leading-tight">
               ${isEs
-                ? '¿Con Quién Conviene Asociarse? Cómo Llevamos el Modelo Regional de Houston ($1.97B) a MRGDC Primero Para Traer Economía Real por 2 Vías'
-                : 'Who Should Eagle Pass Partner With? How We Bring Houston’s $1.97B Regional Playbook to MRGDC First & Grow Our Economy Two Ways'}
+                ? 'Soluciones Reales Para Agua, Luz, Calles y Vivienda — Y Las 2 Vías Con Que Levantamos Nuestra Economía Sin Gastar Impuestos Locales'
+                : 'Complete Water, Power, Street & Housing Solutions — And the 2 Ways We Grow Eagle Pass’s Economy Without Spending Local Tax Dollars'}
             </h2>
             <p class="text-xs sm:text-sm twf-sub max-w-4xl leading-relaxed">
               ${isEs
-                ? 'Asociarse con portales externos de cobro (como el portal de Virginia Neumo / Avenu Insights para registrar rentas cortas STR/Airbnb) solo recauda cuotas sobre propiedades ya existentes mientras escasea la vivienda para familias locales. En cambio, asociarse a $0 costo inicial con The Way Forward EP — entrando primero por MRGDC (nuestro consejo regional de 9 condados certificado en CDBG/EDA) — abre dos motores económicos reales sin subir impuestos ni usar bancos comerciales.'
-                : 'Partnering with out-of-state fee portals (such as Virginia-based Neumo / Avenu Insights for Short-Term Rental permitting) only collects compliance fees on existing buildings while scarce homes turn into Airbnbs. Partnering at $0 upfront with hometown-built The Way Forward EP — starting first at MRGDC (our 9-county COG & TDA-certified CDBG/EDA grant hub) — unlocks two real economic engines with zero tax-rate hikes and zero Wall Street banks.'}
+                ? 'Cuando los presupuestos municipales y del condado están ajustados, la solución no es subir impuestos ni endeudar al contribuyente: es unir a Eagle Pass, Maverick County, EPWWS, MCWCID #1, MCHD, EPISD y los 9 condados de MRGDC (aplicando el modelo regional con el que Houston financió su planta de agua de $1.97B ante TWDB) para traer capital externo y aliviar de inmediato tanto al gobierno local como a cada familia.'
+                : 'When City and County budgets are tight, the answer isn’t raising local taxes — it’s uniting Eagle Pass, Maverick County, EPWWS, MCWCID #1, MCHD, EPISD, and our 9 MRGDC counties (using the regional coalition model that funded Houston’s $1.97B water plant expansion at TWDB) to relieve both local government budgets and family bills at the exact same time.'}
             </p>
           </div>
           <div class="flex flex-wrap gap-1.5 shrink-0">
-            <button type="button" data-clarity-filter="all" class="px-3 py-1.5 rounded-full text-xs font-extrabold ${activeTrack === 'all' ? 'twf-btn' : 'twf-btn-ghost'}">${isEs ? 'Ver Estrategia Completa' : 'Show Full Strategy'}</button>
-            <button type="button" data-clarity-filter="mrgdc" class="px-3 py-1.5 rounded-full text-xs font-extrabold ${activeTrack === 'mrgdc' ? 'twf-btn' : 'twf-btn-ghost'}">${isEs ? '1. Puerta MRGDC (Modelo Houston)' : '1. First Stop: MRGDC Houston Plan'}</button>
+            <button type="button" data-clarity-filter="all" class="px-3 py-1.5 rounded-full text-xs font-extrabold ${activeTrack === 'all' ? 'twf-btn' : 'twf-btn-ghost'}">${isEs ? 'Ver Todo' : 'Full Picture'}</button>
+            <button type="button" data-clarity-filter="mrgdc" class="px-3 py-1.5 rounded-full text-xs font-extrabold ${activeTrack === 'mrgdc' ? 'twf-btn' : 'twf-btn-ghost'}">${isEs ? '1. Modelo Houston + MRGDC' : '1. Houston & MRGDC Scale'}</button>
             <button type="button" data-clarity-filter="way1" class="px-3 py-1.5 rounded-full text-xs font-extrabold ${activeTrack === 'way1' ? 'twf-btn' : 'twf-btn-ghost'}">${isEs ? '2. Vía #1: Bajar Luz y Casa' : '2. Economy Way #1: Keep Pay'}</button>
-            <button type="button" data-clarity-filter="way2" class="px-3 py-1.5 rounded-full text-xs font-extrabold ${activeTrack === 'way2' ? 'twf-btn' : 'twf-btn-ghost'}">${isEs ? '3. Vía #2: Capital y Empleos W-2' : '3. Economy Way #2: New Money & Jobs'}</button>
+            <button type="button" data-clarity-filter="way2" class="px-3 py-1.5 rounded-full text-xs font-extrabold ${activeTrack === 'way2' ? 'twf-btn' : 'twf-btn-ghost'}">${isEs ? '3. Vía #2: Agua, Becas y W-2' : '3. Economy Way #2: Capital & Jobs'}</button>
           </div>
         </div>
 
-        <!-- Side-by-Side Partnership Contrast Strip: Out-of-State Fee Vendor vs. Hometown MRGDC + Way Forward EP Partnership -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
-          <div class="p-3.5 rounded-xl border" style="background:rgba(239,68,68,0.06);border-color:rgba(239,68,68,0.32);">
-            <div class="font-mono-tech text-[10px] font-black uppercase text-red-500">
-              ${isEs ? '❌ ASOCIACIONES EXTERNAS DE COBRO (EJ. PORTAL STR NEUMO / VIRGINIA)' : '❌ STATUS-QUO OUT-OF-STATE VENDOR PORTALS (E.G., NEUMO / AVENU VIRGINIA STR PORTAL)'}
+        <!-- All 6 Everyday Eagle Pass & 9-County Solutions At a Glance -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 text-xs">
+          ${sixSolutions.map(s => `
+            <div class="twf-inset p-3.5 rounded-xl space-y-1">
+              <div class="font-mono-tech text-[10.5px] font-black uppercase twf-accent-label">${s.icon} ${isEs ? s.kEs : s.kEn}</div>
+              <p class="twf-sub leading-relaxed">${isEs ? s.vEs : s.vEn}</p>
             </div>
-            <div class="font-bold mt-1">
-              ${isEs ? 'Extraen Cuotas Locales • Cero Dólares Nuevos • Menos Casas para Jóvenes' : 'Extracts Fees From Existing Properties • $0 New Outside Grants • Shrinks Local Family Housing'}
-            </div>
-            <p class="twf-sub mt-0.5 leading-relaxed">
-              ${isEs
-                ? 'Un software foráneo en Centreville, VA procesa permisos de rentas cortas (STR), pero no baja un solo recibo de luz de $278/mes, no sella un solo canal agrícola, no trae $1 de becas federales y deja que inversionistas conviertan casas familiares en rentas turísticas.'
-                : 'A Centreville, VA software vendor processes Short-Term Rental permits, yet brings $0 in outside infrastructure grants, cuts $0 off $278/mo family light bills, fixes zero broken pipes, and watches scarce starter homes turn into investor short-term rentals.'}
-            </p>
-          </div>
-          <div class="p-3.5 rounded-xl border" style="background:rgba(16,185,129,0.08);border-color:rgba(16,185,129,0.42);">
-            <div class="font-mono-tech text-[10px] font-black uppercase text-emerald-500">
-              ${isEs ? '✅ ASOCIACIÓN EAGLE PASS + MRGDC + THE WAY FORWARD EP (C.C. WINN ’17)' : '✅ EAGLE PASS + MRGDC PARTNERING WITH THE WAY FORWARD EP (C.C. WINN ’17 NATIVE)'}
-            </div>
-            <div class="font-bold mt-1">
-              ${isEs ? 'Inyecta $15.91M–$25.38M+ Externos • Baja Luz ~57% • Bloquea STRs en Casas Nuevas' : 'Pulls $15.91M–$25.38M+ Outside Capital Home • Cuts Light Bills ~57% • Bans LLC/STR Buyouts'}
-            </div>
-            <p class="twf-sub mt-0.5 leading-relaxed">
-              ${isEs
-                ? 'Empieza con $0 cuota previa (LOI Exploratoria DOC-01), une a los 9 condados vía MRGDC como hizo Houston en su planta de $1.97B, mantiene 100% del dinero en Tesorería Pública Oficial y protege las casas nuevas de Loop 480 exclusivamente para familias residentes (Cap. 373B).'
-                : 'Starts with a $0-upfront Exploratory LOI (DOC-01), unites all 9 MRGDC counties using Houston’s $1.97B regional coalition model, keeps 100% of grant funds in Official Public Treasury accounts, and locks Loop 480 starter homes 100% for resident families (Ch. 373B bans STRs/LLCs).'}
-            </p>
-          </div>
+          `).join('')}
         </div>
 
         <div class="grid grid-cols-1 ${activeTrack === 'all' ? 'lg:grid-cols-3' : 'lg:grid-cols-1'} gap-4">
@@ -8223,22 +8324,21 @@
             <div class="space-y-2">
               <div class="flex items-center justify-between gap-2">
                 <span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono-tech font-black uppercase" style="background:rgba(245,158,11,0.16);color:#D97706;border:1px solid rgba(245,158,11,0.45);">
-                  ${isEs ? 'PASO 1 (LA PUERTA) • PRIMERO VAMOS A MRGDC' : 'STEP 1 FRONT DOOR • FIRST GO TO MRGDC'}
+                  ${isEs ? 'EL MULTIPLICADOR • EAGLE PASS + MRGDC' : 'REGIONAL MULTIPLIER • EAGLE PASS + MRGDC'}
                 </span>
-                <span class="text-xs font-mono-tech font-black twf-accent-label">9-County Ch. 791</span>
+                <span class="text-xs font-mono-tech font-black twf-accent-label">Ch. 791 Coalition</span>
               </div>
               <h3 class="text-base sm:text-lg font-black leading-snug">
-                ${isEs ? 'Proponer en MRGDC el “Modelo Regional de Houston ($1.97B NEWPP)” Para Abrir The Way Forward EP' : 'Propose the “Houston $1.97B Regional Coalition Plan” at MRGDC First to Open The Way Forward EP'}
+                ${isEs ? 'El “Modelo Regional de Houston ($1.97B NEWPP)”: Ciudad + Condado + 9 Condados MRGDC Juntos' : 'The “Houston $1.97B Regional Playbook”: Eagle Pass + Maverick County + MRGDC Teaming Up'}
               </h3>
               <ul class="text-xs twf-sub space-y-1.5 leading-relaxed list-disc pl-4">
-                <li><strong>${isEs ? 'Lo Que Probó Houston (2021–2023):' : 'What Houston Proved Firsthand (2021–2023):'}</strong> ${isEs ? 'En la expansión de $1.97B de la planta potabilizadora NEWPP de Houston (donde nuestro Director lideró cuadrillas), Houston no cargó el costo solo: se unió con 4 Autoridades Regionales de Agua vecinas (NHCRWA, WHCRWA, NFBWA, CHCRWA) ante TWDB para destrabar financiamiento estatal subsidiado para ~5 millones de texanos.' : 'On Houston’s $1.97B Northeast Water Purification Plant Expansion (where our Director led field crews), Houston didn’t carry the cost alone — the City teamed up with 4 neighboring Regional Water Authorities (NHCRWA, WHCRWA, NFBWA, CHCRWA) at TWDB to unlock subsidized state water capital at massive regional scale.'}</li>
-                <li><strong>${isEs ? 'Por Qué Entramos Primero por MRGDC:' : 'Why MRGDC Is Our First Stop:'}</strong> ${isEs ? 'MRGDC (presidido desde el 24 de dic. de 2026 por el exjuez de Maverick Ramsey English Cantú, previo a la sesión regional del 19 de enero en Uvalde) ya es administrador certificado TDA CDBG, EDA y 911 para nuestros 9 condados.' : 'MRGDC (chaired as of Dec. 24, 2026 by former Maverick County Judge Ramsey English Cantú, ahead of the Jan. 19, 2027 Uvalde regional session) is already our TDA-certified CDBG, EDA, workforce & 911 regional council across all 9 counties.'}</li>
-                <li><strong>${isEs ? 'Cómo Abre la Puerta en Eagle Pass:' : 'How It Opens Eagle Pass Partnerships:'}</strong> ${isEs ? 'Con el respaldo regional Ch. 791 de MRGDC, la Ciudad de Eagle Pass, Maverick County, EPWWS, MCWCID #1, MCHD y EPISD firman la Carta Exploratoria DOC-01 ($0 costo, $0 deuda en Voto #1) con puntaje multi-condado ganador.' : 'Once MRGDC anchors the opt-in 9-county Ch. 791 coalition, Eagle Pass City Council, Maverick County, EPWWS, MCWCID #1, MCHD & EPISD can sign the $0 Exploratory LOI (DOC-01) with multi-county grant scoring power no single small city gets alone.'}</li>
+                <li><strong>${isEs ? 'Cómo Construyó Houston Sin Quebrar su Presupuesto:' : 'How Houston Built $1.97B Without Breaking Its Budget:'}</strong> ${isEs ? 'En la expansión de $1.97B de la planta potabilizadora NEWPP de Houston (donde nuestro Director lideró cuadrillas 2021–2023), Houston se unió con 4 Autoridades Regionales de Agua vecinas ante TWDB para destrabar financiamiento estatal subsidiado para ~5 millones de texanos.' : 'On Houston’s $1.97B Northeast Water Purification Plant Expansion (where our Director led field crews 2021–2023), the City teamed up with 4 neighboring Regional Water Authorities at TWDB to unlock subsidized state water capital at massive regional scale.'}</li>
+                <li><strong>${isEs ? 'Empezar en Eagle Pass y Escalar con MRGDC:' : 'Start in Eagle Pass & Scale Across MRGDC:'}</strong> ${isEs ? 'La Ciudad y el Condado pueden revisar hoy la Carta Exploratoria DOC-01 ($0 efectivo, $0 deuda en Voto #1) y llevarla juntos como ciudad ancla a MRGDC (nuestro consejo de 9 condados certificado en CDBG/EDA, presidido por Ramsey English Cantú, previo a la sesión regional del 19 de enero en Uvalde).' : 'Eagle Pass and Maverick County can review our $0-upfront Exploratory LOI (DOC-01) right away and bring it together as the anchor city/county into MRGDC (our 9-county TDA-certified CDBG & EDA council chaired by Ramsey English Cantú, ahead of the Jan. 19, 2027 Uvalde regional session).'}</li>
               </ul>
             </div>
             <div class="pt-1 flex flex-wrap gap-2">
-              <button type="button" data-clarity-pitch="mrgdc_houston" class="px-3.5 py-1.5 rounded-full text-xs font-black twf-btn">${isEs ? 'Leer Discurso MRGDC / Houston →' : 'Read MRGDC Houston Pitch →'}</button>
-              <button type="button" data-clarity-jump-tab="hubs" data-clarity-jump-sub="nine_counties" class="px-3 py-1.5 rounded-full text-xs font-bold twf-btn-ghost">${isEs ? 'Ver 9 Condados →' : '9-County Map →'}</button>
+              <button type="button" data-clarity-pitch="mrgdc_houston" class="px-3.5 py-1.5 rounded-full text-xs font-black twf-btn">${isEs ? 'Leer Discurso Regional →' : 'Read Houston / MRGDC Pitch →'}</button>
+              <button type="button" data-clarity-jump-tab="overview" data-clarity-jump-sub="flashcards" class="px-3 py-1.5 rounded-full text-xs font-bold twf-btn-ghost">${isEs ? '🃏 15 Tarjetas Rápidas →' : '🃏 Flip 15 Flash Cards →'}</button>
             </div>
           </div>` : ''}
 
@@ -8247,21 +8347,21 @@
             <div class="space-y-2">
               <div class="flex items-center justify-between gap-2">
                 <span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono-tech font-black uppercase" style="background:rgba(16,185,129,0.16);color:#059669;border:1px solid rgba(16,185,129,0.45);">
-                  ${isEs ? 'VÍA ECONÓMICA #1 • DEJAR MILLONES EN BOLSILLOS LOCALES' : 'ECONOMY WAY #1 • KEEP MILLIONS IN LOCAL POCKETS'}
+                  ${isEs ? 'VÍA ECONÓMICA #1 • ALIVIO EN 90 DÍAS A FAMILIAS' : 'ECONOMY WAY #1 • 90-DAY FAMILY & MAIN ST. RELIEF'}
                 </span>
                 <span class="text-xs font-mono-tech font-black text-emerald-500">~$1,896/Yr Saved</span>
               </div>
               <h3 class="text-base sm:text-lg font-black leading-snug">
-                ${isEs ? 'Bajar ~57% el Recibo de Luz (~$278 → ~$120/Mes) y Casas Iniciales a $1,149–$1,480/Mes Para Que la Quincena Se Gaste en Eagle Pass' : 'Cut Existing Home Light Bills ~57% (~$278 → ~$120/Mo) & Unlock $1,149–$1,480/Mo Homes So Paychecks Stay on Main Street'}
+                ${isEs ? 'Bajar ~57% el Recibo de Luz (~$278 → ~$120/Mes) y Casas a $1,149–$1,480/Mes Para Mover el Comercio Local' : 'Cut Home Light Bills ~57% (~$278 → ~$120/Mo) & Unlock $1,149–$1,480/Mo Homes So Paychecks Stay on Main Street'}
               </h3>
               <ul class="text-xs twf-sub space-y-1.5 leading-relaxed list-disc pl-4">
-                <li><strong>${isEs ? '1) Luz en las ~18,000 Casas Actuales (~$278 → ~$120/Mes):' : '1) All ~18,000 Existing Homes (~$278 → ~$120/Mo):'}</strong> ${isEs ? 'Paso 1 (90 días, $0 obra): Agregación Ciudadana § 304.002 negocia tarifa grupal ~7.2¢/kWh (~$209/mes). Paso 2: Climatización por cuadra recorta ~25% el cobro de cables AEP (~$158/mes). Paso 3: Módulos solares locales de 9.9 MW AC + baterías LFP de 20 MWh (30%–40% efectivo IRS § 6417 + NADBank/USDA RUS + créditos ERCOT ADER Fase 4, Proyecto 53911) bajan el recibo a ~$120/mes—dejando $9.5M–$34M/año circulando en comercios de Eagle Pass (frenando la caída de -3.79% en ventas de dic. 2026).' : 'Step 1 (90 days, $0 CapEx): § 304.002 Citizens’ Bulk Aggregation drops a 1,600 kWh bill from ~$278 to ~$209/mo. Step 2: Block weatherization trims AEP 5.69¢/kWh wire fees ~25% (~$158/mo). Step 3: Non-bank 9.9 MW AC solar + 20 MWh LFP pods (30%–40% IRS § 6417 cash + NADBank/USDA RUS + ERCOT ADER Phase 4 credits, Project 53911) cut bills to ~$120/mo—keeping $9.5M–$34M/yr inside Eagle Pass shops (reversing Dec. 2026’s -3.79% monthly sales-tax dip).'}</li>
-                <li><strong>${isEs ? '2) Casas Loop 480 Sin Caseros LLC ni Airbnbs (HUB-11):' : '2) Loop 480 Starter Homes — Zero LLCs or Airbnbs (HUB-11):'}</strong> ${isEs ? '70%–80% en becas pagan agua, drenaje y calles primero para 35 lotes Fase-1 (→ 150 → 614 en 9 condados) a $1,480/mes ($0 DPA) o $1,261/mes ($35K DPA = -23.1% vs renta $1,640), y $1,368 / $1,149/mes con techo solar (luz ~$3.77/mes). El Cap. 373B prohíbe STRs/LLCs para siempre.' : '70%–80% grants lay underground pipes & streets first so 35 Phase-1 (→ 150 → 614 regional) families pay $1,480/mo ($0 DPA) or $1,261/mo ($35K DPA = -23.1% vs $1,640 lease), or $1,368 / $1,149/mo w/ solar (~$3.77/mo light bill), with Ch. 373B banning investor STRs/LLCs forever.'}</li>
+                <li><strong>${isEs ? '1) Luz en las ~18,000 Casas Actuales ($0 Deuda Municipal):' : '1) All ~18,000 Existing Homes ($0 City Debt):'}</strong> ${isEs ? 'Paso 1 (en 90 días, $0 costo de obra): Agregación Ciudadana § 304.002 negocia tarifa grupal ~7.2¢/kWh (~$278 → ~$209/mes). Paso 2: Climatización recorta ~25% cargos de cables AEP (~$158/mes). Paso 3: Módulos solares locales de 9.9 MW AC + baterías LFP de 20 MWh (30%–40% efectivo IRS § 6417 + NADBank/USDA RUS + créditos ERCOT ADER Fase 4, Proyecto 53911) bajan el recibo a ~$120/mes—dejando $9.5M–$34M/año en comercios locales.' : 'Step 1 (90 days, $0 build cost): § 304.002 Citizens’ Bulk Aggregation drops a 1,600 kWh bill from ~$278 to ~$209/mo. Step 2: Block weatherization trims AEP 5.69¢/kWh wire fees ~25% (~$158/mo). Step 3: Non-bank 9.9 MW AC solar + 20 MWh LFP pods (30%–40% IRS § 6417 cash + NADBank/USDA RUS + ERCOT ADER Phase 4 credits, Project 53911) cut bills to ~$120/mo—keeping $9.5M–$34M/yr circulating on Main Street.'}</li>
+                <li><strong>${isEs ? '2) Casas Iniciales Loop 480 + Base Fiscal (+$5.78M a +$25.6M):' : '2) Loop 480 Starter Homes + New City/County Tax Base:'}</strong> ${isEs ? '70%–80% en becas pagan tuberías y pavimento primero para 35 lotes Fase-1 a $1,480/mes ($0 DPA) o $1,261/mes ($35K DPA), y $1,368 / $1,149/mes con solar (luz ~$3.77/mes), sumando +$5.78M a +$25.6M a la base fiscal sin subir la tasa predial.' : '70%–80% grants pay underground utilities & streets first for 35 Phase-1 lots at $1,480/mo ($0 DPA) or $1,261/mo ($35K DPA), or $1,368 / $1,149/mo w/ solar (~$3.77/mo light bill), adding +$5.78M to +$25.6M in new unrestricted tax base without raising tax rates.'}</li>
               </ul>
             </div>
             <div class="pt-1 flex flex-wrap gap-2">
-              <button type="button" data-clarity-jump-tab="hubs" data-clarity-jump-sub="vets_homes" class="px-3.5 py-1.5 rounded-full text-xs font-black twf-btn">${isEs ? 'Calcular Pago de Casa →' : 'Home Payment Calculator →'}</button>
-              <a href="#twf-civic-growth-hub" class="px-3 py-1.5 rounded-full text-xs font-bold twf-btn-ghost">${isEs ? 'Compartir Plan de Luz →' : 'Share Light-Bill Plan →'}</a>
+              <button type="button" data-clarity-jump-tab="hubs" data-clarity-jump-sub="vets_homes" class="px-3.5 py-1.5 rounded-full text-xs font-black twf-btn">${isEs ? 'Calculadora de Vivienda →' : 'Home Payment Calculator →'}</button>
+              <button type="button" data-clarity-jump-tab="overview" data-clarity-jump-sub="dyk" class="px-3 py-1.5 rounded-full text-xs font-bold twf-btn-ghost">${isEs ? '💡 17 Datos Oficiales →' : '💡 17 Verified Facts →'}</button>
             </div>
           </div>` : ''}
 
@@ -8270,33 +8370,33 @@
             <div class="space-y-2">
               <div class="flex items-center justify-between gap-2">
                 <span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono-tech font-black uppercase" style="background:rgba(34,211,238,0.16);color:#0891B2;border:1px solid rgba(34,211,238,0.45);">
-                  ${isEs ? 'VÍA ECONÓMICA #2 • INYECTAR CAPITAL, AGUA Y EMPLEOS W-2' : 'ECONOMY WAY #2 • INJECT OUTSIDE CAPITAL & W-2 CAREERS'}
+                  ${isEs ? 'VÍA ECONÓMICA #2 • ALIVIO A PRESUPUESTOS PÚBLICOS' : 'ECONOMY WAY #2 • CITY/COUNTY BUDGET RELIEF & JOBS'}
                 </span>
                 <span class="text-xs font-mono-tech font-black twf-accent-label">$15.91M / $25.38M</span>
               </div>
               <h3 class="text-base sm:text-lg font-black leading-snug">
-                ${isEs ? 'Traer $15.91M–$25.38M+ en Obra Pública, Sueldos W-2 de $18–$45/Hr, Talleres Locales (Tope 35%) y Corredor Comercial Loop 480' : 'Bring $15.91M–$25.38M+ in Outside Build Capital, $18–$45/Hr W-2 Careers, Local Shop Contracts & Commercial Corridors'}
+                ${isEs ? 'Traer 81.4%–87.0% en Becas/IRS + Préstamos Estatales 0%–2.5% Para Quitarle Carga al Municipio y Crear Empleos W-2' : 'Pull 81.4%–87.0% Outside Grants/IRS Cash + 0%–2.5% State Loans to Relieve Local Budgets & Pay Friday W-2 Crews'}
               </h3>
               <ul class="text-xs twf-sub space-y-1.5 leading-relaxed list-disc pl-4">
-                <li><strong>${isEs ? '1) 28% Nómina Viernes W-2 + 14% Talleres Locales:' : '1) 28% Friday W-2 Payroll + 14% Local Shops (35% Cap):'}</strong> ${isEs ? 'Paga $18–$45/hr cada viernes + $420/mes de salud ICHRA y laboratorios CTE/O&M (HUB-03/04) para que nuestros jóvenes (+1,100 emigraron según el estudio municipal del 16 de dic.) se queden en Eagle Pass, repartiendo contratos entre talleres locales sin monopolios.' : 'Pays $18–$45/hr every Friday + $420/mo tax-free ICHRA health and builds hands-on CTE/O&M labs (HUB-03/04) so young adults (1,100+ lost per Dec. 16 City study) stay in Eagle Pass, splitting subcontracts across local shops (35% max cap per firm).'}</li>
-                <li><strong>${isEs ? '2) Agua Segura y Respaldo 48-Hrs Para Atraer Industria:' : '2) Water Security, 48-Hr Lifelines & Commercial Trunk:'}</strong> ${isEs ? 'Las empresas no invierten donde se va el agua o la luz: sellamos 15,000 pies de canales (HDPE 60-mil, 0% derechos quitados), renovamos tuberías con PE4710 DR-11 + fibra Dig-Once, respaldamos Clínica MCHD/EMS y 911 por 48+ hrs, ahorramos ~$120.5K–$126.5K/año en escuelas (12CP) y abrimos 3,200 pies de troncal comercial en Loop 480 (+$25.6M base fiscal).' : 'Employers expand where water, power & fiber don’t fail: lines 15,000 LF of canals (60-mil HDPE, 0% farm water taken), fuses PE4710 DR-11 mains + Dig-Once fiber, backs up MCHD Clinic/EMS & 911 for 48+ hrs, shaves ~$120.5K–$126.5K/yr off EPISD 12CP peaks, and lays 3,200 LF of Loop 480 commercial trunk (+$25.6M tax base).'}</li>
+                <li><strong>${isEs ? '1) Quita Presión Financiera a Ciudad, Condado y Escuelas:' : '1) Takes Infrastructure Pressure Off Tight Local Budgets:'}</strong> ${isEs ? 'Usa becas externas + préstamos públicos revolventes de 0.0% TWDB y 2.5% SECO (pagados con ahorro auditado, $0 bancos comerciales) para cubrir agua, canales, sendero iluminado TxDOT TA y ~$120.5K–$126.5K/año de ahorro escolar EPISD.' : 'Uses outside grants + 0.0% TWDB & 2.5% SECO public revolving loans (repaid from audited utility savings, $0 commercial banks) to fund water mains, canal lining, TxDOT TA safe trails, and ~$120.5K–$126.5K/yr in EPISD 12CP bill savings.'}</li>
+                <li><strong>${isEs ? '2) 28% Nómina Viernes W-2 + 14% Talleres Locales + Troncal Comercial:' : '2) 28% Friday W-2 Payroll + 14% Local Shops + Commercial Trunk:'}</strong> ${isEs ? 'Paga $18–$45/hr + $420/mes salud ICHRA, reparte obra entre talleres locales (tope 35%) e instala 3,200 pies de troncal comercial en Loop 480 + fibra Dig-Once para atraer nuevos empleadores.' : 'Pays $18–$45/hr + $420/mo ICHRA health, splits contracts across local shops (35% max cap), and lays 3,200 LF of Loop 480 commercial trunk + Dig-Once fiber so new employers build in Eagle Pass.'}</li>
               </ul>
             </div>
             <div class="pt-1 flex flex-wrap gap-2">
-              <button type="button" data-clarity-jump-tab="hubs" data-clarity-jump-sub="all_hubs" class="px-3.5 py-1.5 rounded-full text-xs font-black twf-btn">${isEs ? 'Inspeccionar los 11 Centros →' : 'Inspect All 11 Hubs →'}</button>
-              <button type="button" data-clarity-jump-tab="ledger" data-clarity-jump-sub="jobs_calc" class="px-3 py-1.5 rounded-full text-xs font-bold twf-btn-ghost">${isEs ? 'Calculadora Empleos W-2 →' : 'W-2 Jobs Calculator →'}</button>
+              <button type="button" data-clarity-jump-tab="hubs" data-clarity-jump-sub="all_hubs" class="px-3.5 py-1.5 rounded-full text-xs font-black twf-btn">${isEs ? 'Explorar los 11 Centros →' : 'Explore All 11 Hubs →'}</button>
+              <button type="button" data-clarity-jump-tab="overview" data-clarity-jump-sub="officials_brief" class="px-3 py-1.5 rounded-full text-xs font-bold twf-btn-ghost">${isEs ? 'Ver LOI $0 →' : 'Inspect $0 LOI →'}</button>
             </div>
           </div>` : ''}
         </div>
 
-        <!-- Live Dec. 26, 2026 Action Calendar & Open Grant Windows Strip (Including Jan. 19 MRGDC Uvalde Session!) -->
+        <!-- Live Dec. 26, 2026 Action Calendar & Open Grant Windows Strip -->
         <div class="twf-inset p-3.5 sm:p-4 rounded-xl border twf-border">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
             <span class="text-[11px] font-mono-tech font-black uppercase twf-accent-label">
-              ${isEs ? '🗓 RUTA DE EJECUCIÓN INMEDIATA (MRGDC + VENTANAS ABIERTAS AL 26 DE DIC. DE 2026):' : '🗓 IMMEDIATE LAUNCH SEQUENCE (MRGDC FRONT DOOR + VERIFIED WINDOWS AS OF DEC. 26, 2026):'}
+              ${isEs ? '🗓 CALENDARIO DE VENTANAS ABIERTAS VERIFICADAS (CORTE AL 26 DE DIC. DE 2026):' : '🗓 IMMEDIATE VERIFIED GRANT & REGULATORY WINDOWS (LIVE AS OF DEC. 26, 2026):'}
             </span>
             <span class="text-[11px] twf-muted font-semibold">
-              ${isEs ? 'Amistad 55.0% (1,071.55 pies) • Falcón 24.9% (263.34 pies) • Ventas EP Dic -3.79% ($648.6K)' : 'Amistad 55.0% (1,071.55 ft) • Falcon 24.9% (263.34 ft) • EP Dec Sales Tax -3.79% ($648.6K)'}
+              ${isEs ? 'Amistad 55.0% (1,071.55 pies) • Falcón 24.9% (263.34 pies) • Impuesto Ventas EP FY26 $7.96M' : 'Amistad 55.0% (1,071.55 ft) • Falcon 24.9% (263.34 ft) • EP FY26 Sales Tax $7.96M (+2.70%)'}
             </span>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-2 text-[11px]">
@@ -8313,7 +8413,7 @@
             <a href="https://themavericktimesnews.com/2026/12/24/ramsey-english-cantu-assumes-role-mrgdc-board-chairman/" target="_blank" rel="noopener" class="p-2 rounded-lg border twf-border block hover:border-amber-500 transition-colors" style="background:var(--surface);">
               <div class="font-mono-tech font-black text-amber-500">JAN 19, 2027</div>
               <div class="font-extrabold mt-0.5">${isEs ? 'Sesión Regional MRGDC (Uvalde)' : 'MRGDC 9-County Session'}</div>
-              <div class="twf-muted text-[10.5px]">${isEs ? 'Presentar Modelo Houston + Fibra Dig-Once' : 'Pitch Houston Ch. 791 Coalition + Dig-Once Brief'}</div>
+              <div class="twf-muted text-[10.5px]">${isEs ? 'Alianza regional Cap. 791 + Fibra Dig-Once' : 'Ch. 791 Regional Coalition + Dig-Once Brief'}</div>
             </a>
             <a href="https://comptroller.texas.gov/programs/broadband/outreach/news.php" target="_blank" rel="noopener" class="p-2 rounded-lg border twf-border block hover:border-amber-500 transition-colors" style="background:var(--surface);">
               <div class="font-mono-tech font-black text-sky-500">JAN 28, 2027</div>
@@ -8391,11 +8491,11 @@
             urlLblEn: 'Verify TX Citizens’ Electric Aggregation Law (§ 304.002)', urlLblEs: 'Verificar Ley de Agregación Ciudadana (§ 304.002)'
           },
           mrgdc: {
-            btnEn: '🏛 MRGDC Houston Plan vs. Fee Portals', btnEs: '🏛 Plan Houston en MRGDC vs. Portales Foráneos',
-            hEn: 'Why Partner With Out-of-State STR Fee Software When Eagle Pass & MRGDC Can Unlock $15.91M–$25.38M+ Using Houston’s Regional Playbook?',
-            hEs: '¿Por Qué Quedarnos Solo con Portales Foráneos de Cobro STR Cuando Eagle Pass y MRGDC Pueden Traer $15.91M–$25.38M+ con el Modelo de Houston?',
-            pEn: 'Out-of-state portals like Centreville, Virginia-based Neumo (Avenu Insights) only collect Short-Term Rental permit fees on existing properties while scarce homes leave the family market. By taking Houston’s proven $1.97B multi-authority TWDB coalition playbook FIRST to MRGDC (our 9-county COG chaired by Ramsey English Cantú), Eagle Pass and our 8 neighboring counties pool regional grant scoring power to pull outside water, energy, street, fiber, and starter-home capital home — banning corporate LLC/STR buyouts on Loop 480 under Ch. 373B and paying local Friday W-2 crews $18–$45/hr.',
-            pEs: 'Portales fuera del estado como Neumo (Avenu Insights, en Virginia) solo cobran permisos de rentas cortas STR sobre edificios existentes mientras faltan casas familiares. Al llevar primero a MRGDC (nuestro consejo de 9 condados presidido por Ramsey English Cantú) el modelo regional con el que Houston financió su planta de $1.97B ante TWDB, Eagle Pass y nuestros 8 condados vecinos unen fuerza regional para atraer capital externo real, prohibir acaparamiento LLC/STR en Loop 480 (Cap. 373B) y pagar sueldos locales W-2 de $18–$45/hr.',
+            btnEn: '🏛 Houston $1.97B Regional Model + MRGDC', btnEs: '🏛 Modelo Regional Houston ($1.97B) + MRGDC',
+            hEn: 'How Eagle Pass, Maverick County & Our 9 MRGDC Counties Unlock $15.91M–$25.38M+ Together Without Spending Local Tax Dollars',
+            hEs: 'Cómo Eagle Pass, Maverick County y los 9 Condados de MRGDC Destraban $15.91M–$25.38M+ Juntos Sin Gastar Impuestos Locales',
+            pEn: 'When Houston built its $1.97B Northeast Water Purification Plant Expansion, the City didn’t carry it alone on one property-tax rate — it teamed up with 4 neighboring Regional Water Authorities at TWDB. Uniting Eagle Pass and Maverick County with our 8 neighboring MRGDC counties under Tex. Gov’t Code Ch. 791 brings that exact regional grant-scoring power home for canal lining, burst-proof PE4710 water mains, Dig-Once broadband fiber, $1,149–$1,480/mo resident-owned Loop 480 homes, and Friday W-2 careers ($18–$45/hr).',
+            pEs: 'Cuando Houston construyó la expansión de $1.97B de su planta potabilizadora NEWPP, no la cargó a una sola tasa predial: se unió con 4 Autoridades Regionales de Agua vecinas ante TWDB. Unir a Eagle Pass y Maverick County con nuestros 8 condados vecinos de MRGDC bajo el Cap. 791 trae esa misma fuerza regional para sellar canales, renovar tuberías PE4710, instalar fibra Dig-Once, abrir casas iniciales de $1,149–$1,480/mes y pagar empleos W-2 ($18–$45/hr).',
             url: 'https://texaswaternewsroom.org/videos/houston_plant_expansion.html',
             urlLblEn: 'Verify Houston Multi-Authority TWDB Water Model', urlLblEs: 'Verificar Modelo Regional Houston + TWDB'
           },
@@ -8430,10 +8530,10 @@
 
         const shareCards = [
           {
-            labelEn: '0. MRGDC Houston Plan + ~$120 Light Bills',
-            labelEs: '0. Plan Houston MRGDC + Luz a ~$120/Mes',
-            msgEn: 'Eagle Pass & 9-County neighbors — instead of out-of-state Virginia portals that just collect Airbnb/STR fees while young families get priced out, check out how an Eagle Pass native (C.C. Winn ’17, crew lead on Houston’s $1.97B water plant) is bringing Houston’s regional coalition playbook to MRGDC first to grow our economy 2 ways: cutting existing home light bills from ~$278 to ~$120/mo (-57%, zero banks) + pulling $15.91M–$25.38M in outside water, home & W-2 job grants ($0 tax-rate hike): https://thewayforwardep.org',
-            msgEs: 'Vecinos de Eagle Pass y los 9 condados — en lugar de portales de Virginia que solo cobran permisos Airbnb/STR mientras faltan casas y la luz sube a ~$278/mes, vean cómo un egresado de C.C. Winn ’17 (líder en la planta de agua de $1.97B de Houston) lleva el modelo regional de Houston primero a MRGDC para mover la economía por 2 vías: bajar recibos de luz a ~$120/mes (-57%, cero bancos) y atraer $15.91M–$25.38M en becas de agua, casas y empleos W-2 ($0 alza predial): https://thewayforwardep.org'
+            labelEn: '0. Water, ~$120 Light Bills & Regional Plan',
+            labelEs: '0. Agua, Luz a ~$120/Mes y Plan Regional',
+            msgEn: 'Eagle Pass & 9-County neighbors — check out how an Eagle Pass native (C.C. Winn ’17, crew lead on Houston’s $1.97B water plant) built an open-book, $0-upfront roadmap teaming Eagle Pass, Maverick County & MRGDC to stop 29.2% canal water loss, renew bursting water lines underground, cut existing home light bills from ~$278 toward ~$209/mo in 90 days (§ 304.002) and ~$120/mo with non-bank solar/batteries, and unlock $1,149–$1,480/mo starter homes ($0 tax-rate hike): https://thewayforwardep.org',
+            msgEs: 'Vecinos de Eagle Pass y los 9 condados — vean cómo un egresado de C.C. Winn ’17 (líder en la planta de agua de $1.97B de Houston) armó una ruta de cuentas abiertas ($0 cuota inicial, $0 alza predial) uniendo a Eagle Pass, Maverick County y MRGDC para frenar 29.2% de pérdida en canales, renovar tuberías sin romper calles, bajar recibos de luz de ~$278 a ~$120/mes (-57%) y abrir casas iniciales de $1,149–$1,480/mes: https://thewayforwardep.org'
           },
           {
             labelEn: '1. Youth & Starter Homes (WhatsApp / FB)',
@@ -9699,11 +9799,20 @@ ${message}`
       if (glOrbitalBeaconEl) {
         glOrbitalBeaconEl.style.display = showPins ? 'none' : 'inline-flex';
       }
+      const showReadableHubNames = z >= 11.6;
+      const isEsPin = state.lang === 'es';
       EP_REAL_HUBS.forEach(h => {
         const mkObj = glHubMarkers[h.id];
         if (!mkObj) return;
         mkObj.wrap.style.display = showPins ? 'block' : 'none';
         mkObj.pin.classList.toggle('twf-hub-pin-active', h.id === activeMapHubId);
+        if (mkObj.chip) {
+          mkObj.chip.classList.toggle('twf-show-lbl', showReadableHubNames || h.id === activeMapHubId);
+        }
+        if (mkObj.lbl) {
+          const rawLbl = isEsPin ? h.pillEs : h.pillEn;
+          mkObj.lbl.textContent = rawLbl.replace(/^\d+\s*•\s*/, '');
+        }
       });
       EPISD_ANCHOR_SCHOOLS.forEach(sc => {
         const sm = glSchoolMarkers[sc.subId];
@@ -9883,9 +9992,10 @@ ${message}`
       if (bTerr) bTerr.textContent = isEs ? '🛰 Eagle Pass 3D (11 Hubs + EPISD)' : '🛰 Eagle Pass 3D Street (11 Hubs)';
       if (zLbl) zLbl.textContent = isEs ? 'Órbita → Calle' : 'Orbit → Street';
       if (bmBtn) {
-        bmBtn.textContent = epUsingSatellite
-          ? (isEs ? '🗺 Ver Calles / Topo' : '🗺 Switch to Street/Topo')
-          : (isEs ? '🛰 Ver Satélite 3D' : '🛰 Switch to 3D Satellite');
+        const bmMode = window.__twfBasemapMode || 0;
+        if (bmMode === 0) bmBtn.textContent = isEs ? '📷 Solo Foto Aérea HD' : '📷 Pure HD Aerial';
+        else if (bmMode === 1) bmBtn.textContent = isEs ? '🗺 Mapa Calles / Topo' : '🗺 Switch to Street/Topo';
+        else bmBtn.textContent = isEs ? '🛰 Satélite HD + Calles' : '🛰 HD Satellite + Streets';
       }
       if (pillEl) {
         pillEl.textContent = isEs
@@ -10091,17 +10201,36 @@ ${message}`
         });
       });
 
-      // Satellite <-> Street/Topo Toggle directly inside WebGL Style Layers
+      // 3-Mode High-Clarity Basemap Toggle: 0 = HD Satellite + Streets, 1 = Pure HD Aerial, 2 = High-Contrast Street/Topo
+      window.__twfBasemapMode = 0;
       if (bmBtn) {
         bmBtn.addEventListener('click', () => {
-          epUsingSatellite = !epUsingSatellite;
+          window.__twfBasemapMode = ((window.__twfBasemapMode || 0) + 1) % 3;
+          const m = window.__twfBasemapMode;
+          epUsingSatellite = (m !== 2);
           if (glMap && glMap.getLayer('layer-imagery')) {
-            glMap.setLayoutProperty('layer-topo', 'visibility', epUsingSatellite ? 'none' : 'visible');
-            glMap.setLayoutProperty('layer-imagery', 'visibility', epUsingSatellite ? 'visible' : 'none');
-            glMap.setLayoutProperty('layer-trans', 'visibility', epUsingSatellite ? 'visible' : 'none');
-            glMap.setLayoutProperty('layer-labels', 'visibility', epUsingSatellite ? 'visible' : 'none');
+            glMap.setLayoutProperty('layer-topo', 'visibility', m === 2 ? 'visible' : 'none');
+            glMap.setLayoutProperty('layer-imagery', 'visibility', m !== 2 ? 'visible' : 'none');
+            glMap.setLayoutProperty('layer-trans', 'visibility', m === 0 ? 'visible' : 'none');
+            glMap.setLayoutProperty('layer-labels', 'visibility', m === 0 ? 'visible' : 'none');
           }
           syncHeroEditorialAndLens();
+        });
+      }
+      const expBtn = document.getElementById('ep-expand-map-btn');
+      if (expBtn) {
+        expBtn.addEventListener('click', () => {
+          const vpEl = document.getElementById('twf-orbital-viewport');
+          if (!vpEl) return;
+          const expanded = vpEl.classList.toggle('twf-map-expanded');
+          const isEs = state.lang === 'es';
+          expBtn.textContent = expanded
+            ? (isEs ? '🗗 Tamaño Normal' : '🗗 Normal View')
+            : (isEs ? '⛶ Agrandar Mapa' : '⛶ Larger View');
+          setTimeout(() => {
+            if (glMap) glMap.resize();
+            window.dispatchEvent(new Event('resize'));
+          }, 340);
         });
       }
 
@@ -10200,42 +10329,48 @@ ${message}`
         try {
           const globeStyle = {
             version: 8,
-            projection: { type: 'globe' },
             sky: {
-              'sky-color': '#06101e',
-              'sky-horizon-blend': 0.36,
-              'horizon-color': '#38bdf8',
-              'horizon-fog-blend': 0.52,
+              'sky-color': '#030914',
+              'sky-horizon-blend': 0.32,
+              'horizon-color': '#60a5fa',
+              'horizon-fog-blend': 0.45,
               'fog-color': '#0b1d33',
-              'fog-ground-blend': 0.42,
-              'atmosphere-blend': ['interpolate', ['linear'], ['zoom'], 0, 0.88, 5.5, 0.48, 8.5, 0.0]
+              'fog-ground-blend': 0.35,
+              'atmosphere-blend': ['interpolate', ['linear'], ['zoom'], 0, 0.92, 5.5, 0.45, 8.5, 0.0]
             },
             sources: {
               'esri-imagery': {
                 type: 'raster',
                 tiles: ['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'],
                 tileSize: 256,
-                maxzoom: 18,
-                attribution: 'Esri World Imagery'
+                maxzoom: 19,
+                attribution: 'Esri World Imagery • NASA Blue Marble'
               },
               'esri-trans': {
                 type: 'raster',
                 tiles: ['https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Transportation/MapServer/tile/{z}/{y}/{x}'],
                 tileSize: 256,
-                maxzoom: 18
+                maxzoom: 19
               },
               'esri-labels': {
                 type: 'raster',
                 tiles: ['https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}'],
                 tileSize: 256,
-                maxzoom: 18
+                maxzoom: 19
               },
               'esri-topo': {
                 type: 'raster',
                 tiles: ['https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}'],
                 tileSize: 256,
-                maxzoom: 18,
+                maxzoom: 19,
                 attribution: 'Esri World Topo'
+              },
+              'aws-terrain': {
+                type: 'raster-dem',
+                tiles: ['https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png'],
+                tileSize: 256,
+                maxzoom: 15,
+                encoding: 'terrarium'
               },
               'ep-corridors': {
                 type: 'geojson',
@@ -10243,11 +10378,32 @@ ${message}`
               }
             },
             layers: [
-              { id: 'space-bg', type: 'background', paint: { 'background-color': 'rgba(4, 11, 22, 0)' } },
+              { id: 'space-bg', type: 'background', paint: { 'background-color': '#030814' } },
               { id: 'layer-topo', type: 'raster', source: 'esri-topo', layout: { visibility: 'none' } },
-              { id: 'layer-imagery', type: 'raster', source: 'esri-imagery', paint: { 'raster-fade-duration': 150 } },
-              { id: 'layer-trans', type: 'raster', source: 'esri-trans', minzoom: 6, paint: { 'raster-opacity': 0.88, 'raster-fade-duration': 150 } },
-              { id: 'layer-labels', type: 'raster', source: 'esri-labels', minzoom: 2, paint: { 'raster-opacity': 0.94, 'raster-fade-duration': 150 } },
+              {
+                id: 'layer-imagery',
+                type: 'raster',
+                source: 'esri-imagery',
+                paint: {
+                  'raster-fade-duration': 90,
+                  'raster-contrast': 0.08,
+                  'raster-saturation': 0.12,
+                  'raster-resampling': 'linear'
+                }
+              },
+              {
+                id: 'layer-hillshade',
+                type: 'hillshade',
+                source: 'aws-terrain',
+                minzoom: 8.5,
+                paint: {
+                  'hillshade-exaggeration': 0.28,
+                  'hillshade-shadow-color': 'rgba(2, 6, 23, 0.45)',
+                  'hillshade-highlight-color': 'rgba(255, 251, 235, 0.25)'
+                }
+              },
+              { id: 'layer-trans', type: 'raster', source: 'esri-trans', minzoom: 6, paint: { 'raster-opacity': 0.94, 'raster-fade-duration': 90 } },
+              { id: 'layer-labels', type: 'raster', source: 'esri-labels', minzoom: 2, paint: { 'raster-opacity': 0.98, 'raster-fade-duration': 90 } },
               {
                 id: 'corridor-glow',
                 type: 'line',
@@ -10256,8 +10412,8 @@ ${message}`
                 paint: {
                   'line-color': ['get', 'color'],
                   'line-width': ['interpolate', ['linear'], ['zoom'], 1.6, ['get', 'wOrbit'], 10, ['get', 'wCounty'], 15, ['get', 'wStreet']],
-                  'line-opacity': ['interpolate', ['linear'], ['zoom'], 1.6, ['get', 'opOrbit'], 8.5, 0.30, 13, 0.42],
-                  'line-blur': 3.5
+                  'line-opacity': ['interpolate', ['linear'], ['zoom'], 1.6, ['get', 'opOrbit'], 8.5, 0.24, 13, 0.34],
+                  'line-blur': 3.0
                 }
               },
               {
@@ -10267,8 +10423,8 @@ ${message}`
                 layout: { 'line-cap': 'round', 'line-join': 'round' },
                 paint: {
                   'line-color': ['get', 'color'],
-                  'line-width': ['interpolate', ['linear'], ['zoom'], 1.6, ['get', 'coreOrbit'], 10, 3.2, 15, 4.6],
-                  'line-opacity': ['interpolate', ['linear'], ['zoom'], 1.6, ['get', 'opCoreOrbit'], 8.5, 0.88, 15, 0.96]
+                  'line-width': ['interpolate', ['linear'], ['zoom'], 1.6, ['get', 'coreOrbit'], 10, 3.0, 15, 4.2],
+                  'line-opacity': ['interpolate', ['linear'], ['zoom'], 1.6, ['get', 'opCoreOrbit'], 8.5, 0.86, 15, 0.95]
                 }
               }
             ]
@@ -10277,25 +10433,31 @@ ${message}`
           glMap = new maplibregl.Map({
             container: container,
             style: globeStyle,
-            center: [-98.8, 26.8],
+            center: [-99.2, 27.5],
             zoom: ORBIT_MIN_ZOOM,
             minZoom: 1.35,
-            maxZoom: 18.8,
+            maxZoom: 19.2,
             pitch: 0,
-            maxPitch: 72,
+            maxPitch: 74,
             bearing: 0,
+            pixelRatio: Math.min(window.devicePixelRatio || 1, 2.5),
+            maxTileCacheSize: 240,
             attributionControl: { compact: true },
             dragRotate: true,
             touchZoomRotate: true,
             touchPitch: true,
             cooperativeGestures: false,
-            fadeDuration: 120
+            fadeDuration: 80
           });
+          window.__twfGlMapActive = true;
 
           let glTilesReady = false;
           const hideFrame0Underlay = () => {
             if (glTilesReady) return;
             glTilesReady = true;
+            window.__twfNativeGlobeLoaded = true;
+            const rStage = document.getElementById('ep-real-map-stage');
+            if (rStage) rStage.classList.add('hidden');
             const uStage = document.getElementById('earth-3d-stage');
             if (uStage) {
               uStage.style.opacity = '0';
@@ -10303,12 +10465,26 @@ ${message}`
               setTimeout(() => uStage.classList.add('hidden'), 360);
             }
           };
-          glMap.on('load', hideFrame0Underlay);
-          glMap.on('render', hideFrame0Underlay);
-          setTimeout(hideFrame0Underlay, 550);
           glMap.on('style.load', () => {
-            hideFrame0Underlay();
             try { glMap.setProjection({ type: 'globe' }); } catch (err) {}
+          });
+          glMap.on('load', () => {
+            hideFrame0Underlay();
+            try {
+              glMap.setProjection({ type: 'globe' });
+            } catch (err) {}
+          });
+          // Enable real 3D topographic elevation automatically when zoomed into regional/city hills (z >= 9.8)
+          let terrainEnabledNow = false;
+          glMap.on('zoom', () => {
+            if (!glMap || !glMap.getSource('aws-terrain')) return;
+            const wantTerrain = glMap.getZoom() >= 9.8;
+            if (wantTerrain !== terrainEnabledNow) {
+              terrainEnabledNow = wantTerrain;
+              try {
+                glMap.setTerrain(wantTerrain ? { source: 'aws-terrain', exaggeration: 1.3 } : null);
+              } catch (err) {}
+            }
           });
 
           // Stop idle orbital spin immediately on any user touch/mouse/wheel interaction
@@ -10374,26 +10550,33 @@ ${message}`
             .setLngLat(EP_CENTER_LNG_LAT)
             .addTo(glMap);
 
-          // 4B. 11 Upright Numbered Hub Pins (Automatically appear as you glide below regional altitude z >= 6.8)
+          // 4B. 11 Upright Numbered Hub Pins With Crisp Readable Name Labels (Easy to read at a glance!)
           EP_REAL_HUBS.forEach(h => {
             const wrap = document.createElement('div');
             wrap.className = 'twf-gl-marker-wrap';
             wrap.style.display = 'none';
+            const chip = document.createElement('div');
+            chip.className = 'twf-hub-pin-chip';
             const pin = document.createElement('div');
             pin.id = 'pin-dom-' + h.id;
             pin.className = 'twf-hub-pin' + (h.id === activeMapHubId ? ' twf-hub-pin-active' : '');
-            pin.style.width = '30px';
-            pin.style.height = '30px';
+            pin.style.width = '28px';
+            pin.style.height = '28px';
             pin.textContent = h.shortNum;
-            wrap.appendChild(pin);
+            const lbl = document.createElement('span');
+            lbl.className = 'twf-hub-pin-lbl';
+            lbl.textContent = h.pillEn.replace(/^\d+\s*•\s*/, '');
+            chip.appendChild(pin);
+            chip.appendChild(lbl);
+            wrap.appendChild(chip);
             wrap.addEventListener('click', (e) => {
               e.stopPropagation();
               selectRealHubDirectly(h.id, true);
             });
-            const mk = new maplibregl.Marker({ element: wrap, anchor: 'center' })
+            const mk = new maplibregl.Marker({ element: wrap, anchor: 'left' })
               .setLngLat([h.lon, h.lat])
               .addTo(glMap);
-            glHubMarkers[h.id] = { marker: mk, wrap, pin };
+            glHubMarkers[h.id] = { marker: mk, wrap, chip, pin, lbl };
           });
 
           // 4C. 3 EPISD Phase-1A "Bring Down the Light" School Anchor Sub-Pins (SAC, C.C. Winn, EPHS)
@@ -10440,8 +10623,8 @@ ${message}`
         }
       }
 
-      // 5. Instant Frame-0 Three.js 3D Earth Underlay (Eliminates any dark loading frame & powers offline/headless previews!)
-      (function initFrame0ThreeGlobeUnderlay() {
+      // 5. Photorealistic High-Resolution Three.js 3D NASA Blue Marble Satellite Earth (Zero Center Glare, Crisp Rim Halo, 4K NASA Satellite + 3D Relief!)
+      (function initPhotorealisticHighResThreeEarth() {
         const uStage = document.getElementById('earth-3d-stage');
         const canvas = document.getElementById('twf-horizon-canvas');
         const fPin = document.getElementById('webgl-floating-pin');
@@ -10451,84 +10634,248 @@ ${message}`
             if (glMap) {
               uStage.style.opacity = '0';
               uStage.style.pointerEvents = 'none';
-              glMap.flyTo({ center: EP_CENTER_LNG_LAT, zoom: 13.5, pitch: preferredStreetPitch, bearing: -12, duration: 1350, essential: true });
+              glMap.flyTo({ center: EP_CENTER_LNG_LAT, zoom: 13.8, pitch: preferredStreetPitch, bearing: -12, duration: 1350, essential: true });
             }
           });
         }
         try {
-          const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+          const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
           renderer.setClearColor(0x000000, 0);
-          renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-          const scene = new THREE.Scene();
-          const rect = uStage.getBoundingClientRect();
-          const w = Math.max(320, rect.width || 640);
-          const h = Math.max(320, rect.height || 455);
-          renderer.setSize(w, h, false);
-          const camera = new THREE.PerspectiveCamera(38, w / h, 0.1, 100);
-          camera.position.set(0, 0.08, 3.25);
+          renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2.5));
+          const maxAniso = (renderer.capabilities && renderer.capabilities.getMaxAnisotropy) ? renderer.capabilities.getMaxAnisotropy() : 8;
 
-          scene.add(new THREE.AmbientLight(0xffffff, 0.95));
-          const sun = new THREE.DirectionalLight(0xfff3c4, 1.35);
-          sun.position.set(4, 5, 5);
+          const scene = new THREE.Scene();
+          const getDims = () => {
+            const rect = uStage.getBoundingClientRect();
+            return { w: Math.max(320, rect.width || 640), h: Math.max(360, rect.height || 520) };
+          };
+          const d0 = getDims();
+          renderer.setSize(d0.w, d0.h, false);
+          const camera = new THREE.PerspectiveCamera(35, d0.w / d0.h, 0.1, 120);
+          camera.position.set(0, 0.05, 3.08);
+
+          window.addEventListener('resize', () => {
+            const d = getDims();
+            renderer.setSize(d.w, d.h, false);
+            camera.aspect = d.w / d.h;
+            camera.updateProjectionMatrix();
+            renderer.render(scene, camera);
+          }, { passive: true });
+
+          // Balanced Space Sunlight (Zero Blown-Out Specular Glare!)
+          scene.add(new THREE.AmbientLight(0xe2e8f0, 0.82));
+          const sun = new THREE.DirectionalLight(0xfffbeb, 1.12);
+          sun.position.set(5.2, 2.8, 4.2);
           scene.add(sun);
-          const rim = new THREE.DirectionalLight(0x38bdf8, 0.85);
-          rim.position.set(-4, -2, 3);
-          scene.add(rim);
+          const rimLight = new THREE.DirectionalLight(0x38bdf8, 0.45);
+          rimLight.position.set(-5, -1.5, -3);
+          scene.add(rimLight);
+
+          // Crisp Deep-Space Starfield
+          const starCoords = [];
+          for (let i = 0; i < 700; i++) {
+            const sr = 18 + Math.random() * 26;
+            const st = Math.random() * Math.PI * 2;
+            const sp = Math.acos(2 * Math.random() - 1);
+            starCoords.push(sr * Math.sin(sp) * Math.cos(st), sr * Math.cos(sp), -Math.abs(sr * Math.sin(sp) * Math.sin(st)) - 4);
+          }
+          const starGeo = new THREE.BufferGeometry();
+          starGeo.setAttribute('position', new THREE.Float32BufferAttribute(starCoords, 3));
+          scene.add(new THREE.Points(starGeo, new THREE.PointsMaterial({ color: 0xf8fafc, size: 0.065, transparent: true, opacity: 0.82 })));
+
+          // High-Detail 2048x1024 Multi-Biome Satellite Preload Texture (Renders at 0ms before NASA 4K JPG arrives!)
+          const texCanvas = document.createElement('canvas');
+          texCanvas.width = 2048;
+          texCanvas.height = 1024;
+          const tctx = texCanvas.getContext('2d');
+          const oceanGrad = tctx.createLinearGradient(0, 0, 0, 1024);
+          oceanGrad.addColorStop(0.0, '#071936');
+          oceanGrad.addColorStop(0.22, '#0a2852');
+          oceanGrad.addColorStop(0.50, '#0c3b6e');
+          oceanGrad.addColorStop(0.78, '#0a2852');
+          oceanGrad.addColorStop(1.0, '#071936');
+          tctx.fillStyle = oceanGrad;
+          tctx.fillRect(0, 0, 2048, 1024);
+
+          const llToXY = (lat, lon) => [((lon + 180) / 360) * 2048, ((90 - lat) / 180) * 1024];
+          const fillPoly = (pts, fillStyle, blurPx, blurClr) => {
+            tctx.save();
+            tctx.beginPath();
+            pts.forEach((p, idx) => {
+              const xy = llToXY(p[0], p[1]);
+              if (idx === 0) tctx.moveTo(xy[0], xy[1]); else tctx.lineTo(xy[0], xy[1]);
+            });
+            tctx.closePath();
+            if (blurPx) { tctx.shadowBlur = blurPx; tctx.shadowColor = blurClr || 'rgba(14,165,233,0.55)'; }
+            tctx.fillStyle = fillStyle;
+            tctx.fill();
+            tctx.restore();
+          };
+
+          // Detailed North & Central America Coastline (with Baja California, Gulf of Mexico, Florida, Yucatan, Great Lakes & Hudson Bay!)
+          const naCoast = [
+            [71,-166],[70,-160],[71,-156],[70,-148],[69,-137],[65,-139],[61,-141],[60,-147],[58,-152],[55,-162],[59,-158],[60,-145],
+            [57,-135],[54,-130],[50,-127],[48,-124.6],[45,-124],[41,-124],[38,-122.8],[35,-120.7],[33,-117.3],[30,-115.8],[27,-114.3],
+            [23,-109.9],[26,-111.3],[29,-113.5],[31.2,-114.5],[29,-112.2],[25.5,-109],[22,-105.6],[19,-104.3],[16.8,-100],[16,-95.2],
+            [14.5,-92.2],[13,-87.6],[10.5,-85.6],[8.3,-82.8],[8.8,-79.5],[9.4,-78.2],[8.5,-77.2],[11,-83.7],[14.8,-83.3],[16,-86],
+            [15.7,-88.5],[18.2,-88.1],[21.4,-86.8],[21.5,-88.5],[21.1,-90.3],[19.5,-90.7],[18.4,-92.5],[18.9,-96],[21.5,-97.4],
+            [24.2,-97.7],[26.0,-97.15],[27.8,-97.0],[29.3,-94.8],[29.7,-93.2],[29.1,-90.2],[29.0,-89.1],[30.3,-88.5],[30.4,-86.5],
+            [29.8,-85.2],[29.9,-84.0],[28.2,-82.8],[26.4,-82.0],[25.1,-80.9],[25.8,-80.1],[28.4,-80.6],[30.4,-81.4],[32.0,-80.8],
+            [33.8,-78.0],[35.2,-75.5],[36.9,-76.0],[38.9,-74.9],[40.5,-74.0],[41.2,-71.8],[41.7,-69.9],[42.8,-70.8],[44.4,-68.1],
+            [45.1,-66.9],[44.6,-63.6],[46.8,-60.4],[47.5,-64.8],[49.2,-68.0],[47.5,-70.5],[50.2,-64.0],[51.8,-55.8],[47.5,-52.7],
+            [53.5,-55.8],[58.5,-62.8],[61.0,-64.6],[62.5,-72.0],[58.8,-78.2],[54.5,-79.5],[51.3,-80.5],[54.8,-82.5],[57.2,-92.5],
+            [61.0,-94.0],[64.2,-88.0],[66.5,-85.0],[69.5,-92.0],[71.0,-97.0],[69.5,-106.0],[69.8,-118.0],[70.5,-128.0]
+          ];
+          const saCoast = [
+            [11.2,-74.2],[12.2,-71.6],[11.4,-69.5],[10.6,-66.9],[10.7,-62.0],[8.6,-60.0],[6.0,-55.0],[4.8,-52.0],[1.5,-50.0],
+            [-1.2,-46.0],[-2.9,-40.5],[-5.2,-35.3],[-8.2,-34.9],[-13.0,-38.5],[-18.0,-39.5],[-23.0,-43.2],[-25.5,-48.5],
+            [-30.0,-50.2],[-34.5,-53.8],[-35.0,-57.0],[-38.5,-58.0],[-41.0,-63.5],[-43.5,-65.2],[-47.5,-65.8],[-52.5,-68.5],
+            [-54.8,-66.5],[-55.2,-69.5],[-52.5,-74.8],[-46.8,-75.5],[-41.5,-73.8],[-35.0,-72.3],[-29.9,-71.4],[-23.5,-70.5],
+            [-18.3,-70.4],[-14.0,-76.2],[-8.0,-79.2],[-4.7,-81.3],[-0.9,-80.8],[2.0,-78.8],[5.5,-77.5],[8.5,-77.2],[9.5,-75.8]
+          ];
+          const caribCuba = [[21.8,-84.9],[23.1,-82.3],[22.5,-79.0],[20.8,-75.6],[19.9,-75.1],[19.8,-77.7],[21.5,-79.8],[22.1,-82.8]];
+          const caribHisp = [[19.9,-72.8],[19.7,-70.0],[18.6,-68.4],[18.0,-71.6],[18.4,-74.4]];
+          const baja = [[32.4,-117.1],[30.0,-115.8],[27.8,-114.9],[24.5,-112.0],[22.9,-109.9],[24.2,-110.3],[27.3,-112.3],[30.8,-114.7]];
+          const greenland = [[60.0,-44.0],[65.5,-37.5],[70.5,-22.0],[77.0,-18.5],[82.5,-28.0],[83.0,-44.0],[78.0,-68.0],[75.5,-59.0],[69.0,-53.5],[64.0,-51.8]];
+          const europeAfrica = [
+            [36.0,-5.6],[37.0,-8.9],[43.3,-9.2],[43.5,-1.6],[48.4,-4.7],[50.0,1.5],[53.5,8.2],[57.7,10.5],[55.0,12.8],[60.0,5.2],
+            [64.5,11.0],[70.5,24.0],[69.5,33.0],[68.0,48.0],[72.5,72.0],[75.5,98.0],[72.0,132.0],[66.5,170.0],[60.0,164.0],
+            [52.0,157.0],[54.5,138.0],[43.0,132.0],[38.0,125.0],[34.5,119.5],[29.5,122.0],[23.0,116.5],[20.5,106.8],[12.0,109.2],
+            [8.8,104.8],[13.5,100.5],[2.0,103.5],[6.0,99.8],[16.5,96.5],[22.0,90.5],[16.0,81.5],[8.1,77.5],[18.9,72.8],[24.8,67.0],
+            [25.5,57.0],[29.8,48.5],[24.5,54.5],[22.5,59.8],[12.8,45.0],[28.0,33.5],[11.8,43.5],[11.8,51.2],[2.0,45.5],[-6.8,39.5],
+            [-15.0,40.7],[-25.9,32.8],[-34.2,25.5],[-34.8,18.5],[-28.5,16.5],[-18.0,11.8],[-6.0,12.2],[4.0,9.5],[6.4,3.4],[4.8,-6.5],
+            [11.0,-15.5],[14.7,-17.5],[21.0,-17.0],[28.0,-13.0],[33.5,-7.6],[35.8,-5.5],[37.2,9.8],[32.8,13.2],[31.2,29.9],[36.8,36.0],
+            [36.5,28.0],[40.5,23.0],[38.0,23.8],[40.5,18.0],[38.2,15.6],[42.0,12.0],[44.4,8.9],[43.3,5.4],[41.4,2.2]
+          ];
+
+          // Paint natural emerald/olive land biome + turquoise coastal shoal glow
+          const landGrad = tctx.createLinearGradient(0, 120, 0, 880);
+          landGrad.addColorStop(0.0, '#4f6d5a');
+          landGrad.addColorStop(0.28, '#2d5a3c');
+          landGrad.addColorStop(0.45, '#3b6e44');
+          landGrad.addColorStop(0.62, '#245532');
+          landGrad.addColorStop(1.0, '#3d5a45');
+
+          fillPoly(naCoast, landGrad, 22, 'rgba(56, 189, 248, 0.45)');
+          fillPoly(saCoast, landGrad, 20, 'rgba(56, 189, 248, 0.42)');
+          fillPoly(baja, '#9c7c58', 8, 'rgba(56, 189, 248, 0.35)');
+          fillPoly(caribCuba, '#2f6e49', 14, 'rgba(56, 189, 248, 0.55)');
+          fillPoly(caribHisp, '#2f6e49', 14, 'rgba(56, 189, 248, 0.55)');
+          fillPoly(greenland, '#e2e8f0', 14, 'rgba(125, 211, 252, 0.4)');
+          fillPoly(europeAfrica, landGrad, 18, 'rgba(56, 189, 248, 0.38)');
+
+          // Chihuahuan / Sonoran / Western Sierra Madre & Rockies desert-mountain biome warmth
+          fillPoly([[46,-119],[42,-111],[37,-105],[31,-101.5],[24,-100.2],[20,-101.5],[23,-105.5],[29,-112],[34,-116.5],[40,-119]], 'rgba(166, 132, 92, 0.72)', 26, 'rgba(166, 132, 92, 0.55)');
+          //Sahara warmth
+          fillPoly([[32,-12],[31,32],[17,36],[16,-15]], 'rgba(184, 152, 106, 0.78)', 22, 'rgba(184, 152, 106, 0.5)');
+          // Great Lakes water cutouts
+          fillPoly([[49,-89],[47.5,-84.5],[46.5,-84.5],[46.8,-92.0]], '#0b3564', 0);
+          fillPoly([[46,-84.5],[42,-82.5],[41.5,-87.5],[45.8,-87.0]], '#0b3564', 0);
+          // Soft translucent atmospheric cloud wisps
+          tctx.fillStyle = 'rgba(255, 255, 255, 0.14)';
+          for (let c = 0; c < 38; c++) {
+            const cx = (c * 173) % 2048;
+            const cy = 140 + ((c * 227) % 740);
+            tctx.beginPath();
+            tctx.ellipse(cx, cy, 75 + (c % 5) * 28, 12 + (c % 3) * 7, (c % 4) * 0.18, 0, Math.PI * 2);
+            tctx.fill();
+          }
+
+          const preloadTex = new THREE.CanvasTexture(texCanvas);
+          preloadTex.anisotropy = maxAniso;
+
+          const R = 1.05;
+          const earthMat = new THREE.MeshPhongMaterial({
+            map: preloadTex,
+            specular: new THREE.Color(0x1e3a5f),
+            shininess: 26
+          });
+          const earthMesh = new THREE.Mesh(new THREE.SphereGeometry(R, 128, 128), earthMat);
 
           const g = new THREE.Group();
+          g.add(earthMesh);
+
+          // Glowing Golden Eagle Pass / Rio Grande Pinpoint on 3D Globe (28.709°N, 100.499°W)
+          const phi = (90 - 28.709) * Math.PI / 180;
+          const epLon = (-100.499 + 180) * Math.PI / 180;
+          const epDot = new THREE.Mesh(
+            new THREE.SphereGeometry(0.020, 16, 16),
+            new THREE.MeshBasicMaterial({ color: 0xfde047 })
+          );
+          epDot.position.set(
+            -(R * 1.006) * Math.sin(phi) * Math.cos(epLon),
+            (R * 1.006) * Math.cos(phi),
+            (R * 1.006) * Math.sin(phi) * Math.sin(epLon)
+          );
+          g.add(epDot);
+
+          // TRUE Outer-Limb Atmospheric Rim Halo (BackSide normal points -Z at center, so max(0.0, 0.58 + dot) is 0.0 at center and glows ONLY on Earth's outer space horizon!)
+          const atmoMat = new THREE.ShaderMaterial({
+            uniforms: {},
+            vertexShader: 'varying vec3 vNormal; void main(){ vNormal = normalize(normalMatrix * normal); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+            fragmentShader: 'varying vec3 vNormal; void main(){ float rim = max(0.0, 0.58 + dot(vNormal, vec3(0.0, 0.0, 1.0))); float intensity = pow(rim, 3.2); gl_FragColor = vec4(0.32, 0.70, 1.0, 1.0) * intensity * 1.35; }',
+            blending: THREE.AdditiveBlending,
+            side: THREE.BackSide,
+            transparent: true,
+            depthWrite: false
+          });
+          scene.add(new THREE.Mesh(new THREE.SphereGeometry(R * 1.095, 96, 96), atmoMat));
           scene.add(g);
-          const R = 1.02;
-          g.add(new THREE.Mesh(
-            new THREE.SphereGeometry(R, 56, 56),
-            new THREE.MeshPhongMaterial({ color: 0x102a4c, emissive: 0x061326, specular: 0x38bdf8, shininess: 16 })
-          ));
-          // Atmospheric halo ring
-          g.add(new THREE.Mesh(
-            new THREE.RingGeometry(R * 1.01, R * 1.085, 96),
-            new THREE.MeshBasicMaterial({ color: 0x38bdf8, side: THREE.DoubleSide, transparent: true, opacity: 0.28 })
-          ));
 
-          function isLandFast(lat, lon) {
-            if (lat >= 25 && lat <= 68 && lon >= -162 && lon <= -56) {
-              if (lat < 30.2 && lon > -97.5 && lon < -82.0) return false;
-              return lon >= (-124 - Math.max(0, lat - 48) * 1.3) && lon <= (-75 + (lat - 35) * 0.5);
-            }
-            if (lat >= 14 && lat <= 32 && lon >= (-115 + (32 - lat) * 1.1) && lon <= (-97 + (26 - lat) * 0.45)) return true;
-            if (lat >= -54 && lat <= 12 && lon >= -80 && lon <= -35) return true;
-            if (lat >= 36 && lat <= 70 && lon >= -10 && lon <= 142) return true;
-            if (lat >= -34 && lat <= 36 && lon >= -17 && lon <= 50) return !(lat < 5 && lon < 8);
-            return false;
-          }
-          function llVec(la, lo, rad) {
-            const p = (90 - la) * Math.PI / 180, t = (lo + 180) * Math.PI / 180;
-            return [-rad * Math.sin(p) * Math.cos(t), rad * Math.cos(p), rad * Math.sin(p) * Math.sin(t)];
-          }
-          const pts = [], cols = [];
-          const N = 4200, ga = Math.PI * (3 - Math.sqrt(5));
-          for (let i = 0; i < N; i++) {
-            const y = 1 - (i / (N - 1)) * 2, rr = Math.sqrt(1 - y * y), th = ga * i;
-            const la = Math.asin(y) * 180 / Math.PI;
-            const lo = ((Math.atan2(Math.sin(th) * rr, -Math.cos(th) * rr) * 180 / Math.PI) + 540) % 360 - 180;
-            if (isLandFast(la, lo)) {
-              const v = llVec(la, lo, R * 1.008);
-              pts.push(v[0], v[1], v[2]);
-              if (Math.hypot(la - 28.71, lo + 100.48) < 6.8) cols.push(0.98, 0.82, 0.32);
-              else cols.push(0.32, 0.72, 0.56);
-            }
-          }
-          const lg = new THREE.BufferGeometry();
-          lg.setAttribute('position', new THREE.Float32BufferAttribute(pts, 3));
-          lg.setAttribute('color', new THREE.Float32BufferAttribute(cols, 3));
-          g.add(new THREE.Points(lg, new THREE.PointsMaterial({ size: 0.032, vertexColors: true, transparent: true, opacity: 0.96 })));
-
-          g.rotation.y = 0.19;
+          // Center rotation facing Texas, Eagle Pass, Gulf of Mexico & the Americas!
+          g.rotation.y = 0.21;
           g.rotation.x = 0.34;
           renderer.render(scene, camera);
 
-          function spinUnderlay() {
-            if (uStage.classList.contains('hidden') || uStage.style.opacity === '0') return;
-            g.rotation.y += 0.0015;
+          // Upgrade in-place to NASA 4K Blue Marble Satellite Photograph + 3D Mountain Bump Relief + Ocean Specular Map!
+          const loader = new THREE.TextureLoader();
+          loader.setCrossOrigin('anonymous');
+          const CDN_IMG = 'https://cdn.jsdelivr.net/npm/three-globe@2.45.7/example/img/';
+          loader.load(CDN_IMG + 'earth-blue-marble.jpg', (satTex) => {
+            satTex.anisotropy = maxAniso;
+            earthMat.map = satTex;
+            earthMat.needsUpdate = true;
             renderer.render(scene, camera);
+          });
+          loader.load(CDN_IMG + 'earth-topology.png', (bumpTex) => {
+            bumpTex.anisotropy = maxAniso;
+            earthMat.bumpMap = bumpTex;
+            earthMat.bumpScale = 0.036;
+            earthMat.needsUpdate = true;
+            renderer.render(scene, camera);
+          });
+          loader.load(CDN_IMG + 'earth-water.png', (waterTex) => {
+            waterTex.anisotropy = maxAniso;
+            earthMat.specularMap = waterTex;
+            earthMat.specular = new THREE.Color(0x38bdf8);
+            earthMat.shininess = 28;
+            earthMat.needsUpdate = true;
+            renderer.render(scene, camera);
+          });
+
+          // Smooth Interactive Drag-to-Rotate on Three.js Globe
+          let draggingEarth = false, lx = 0, ly = 0, userDragged = false;
+          canvas.addEventListener('pointerdown', (e) => {
+            draggingEarth = true; userDragged = true; lx = e.clientX; ly = e.clientY;
+          });
+          window.addEventListener('pointermove', (e) => {
+            if (!draggingEarth) return;
+            g.rotation.y += (e.clientX - lx) * 0.005;
+            g.rotation.x = Math.max(-0.8, Math.min(0.9, g.rotation.x + (e.clientY - ly) * 0.004));
+            lx = e.clientX; ly = e.clientY;
+          }, { passive: true });
+          window.addEventListener('pointerup', () => { draggingEarth = false; });
+
+          let dir = 1;
+          function spinUnderlay() {
+            if (!uStage.classList.contains('hidden') && uStage.style.opacity !== '0') {
+              if (!userDragged) {
+                if (g.rotation.y > 0.50) dir = -1;
+                else if (g.rotation.y < -0.06) dir = 1;
+                g.rotation.y += dir * 0.00075;
+              }
+              renderer.render(scene, camera);
+            }
             requestAnimationFrame(spinUnderlay);
           }
           requestAnimationFrame(spinUnderlay);
@@ -10635,7 +10982,7 @@ ${message}`
 
     /* === v21.5 SPACE-EARTH -> ADVANCED TRON: LEGACY 3D EXTRUDED CITY -> 360° INTERACTIVE STREET VIEW === */
     (function initSpaceToTronAndStreetViewEngine() {
-      let neonHoloEnabled = true;
+      let neonHoloEnabled = false;
       let activeCrisisMode = 'drought';
       let holoLandmarkMarkers = [];
       let holoDashStep = 0;
@@ -11265,7 +11612,7 @@ ${message}`
         quickDiveBtn.addEventListener('click', () => {
           dismissEarthUnderlayNow();
           if (typeof orbitalAutoSpin !== 'undefined') orbitalAutoSpin = false;
-          if (!neonHoloEnabled) setNeonHoloMode(true);
+          /* clean satellite mode: keep neon off */
           if (typeof glMap !== 'undefined' && glMap) {
             const zNow = glMap.getZoom();
             if (zNow < 11.5) {
@@ -12072,7 +12419,7 @@ ${message}`
         if (shouldFly && typeof glMap !== 'undefined' && glMap) {
           dismissEarthUnderlayNow();
           closeStreetView360();
-          if (!neonHoloEnabled) setNeonHoloMode(true);
+          /* clean satellite mode: keep neon off */
           if (typeof orbitalAutoSpin !== 'undefined') orbitalAutoSpin = false;
           glMap.flyTo({
             center: d.fly.center,
@@ -12116,11 +12463,11 @@ ${message}`
           clearInterval(bootTimer);
           dismissEarthUnderlayNow();
           if (glMap.isStyleLoaded && glMap.isStyleLoaded()) {
-            setNeonHoloMode(true);
+            setNeonHoloMode(false);
             renderCrisisScenarioUI(false);
           } else {
             glMap.once('style.load', () => {
-              setNeonHoloMode(true);
+              setNeonHoloMode(false);
               renderCrisisScenarioUI(false);
             });
             setTimeout(() => {
@@ -12259,6 +12606,12 @@ ${message}`
 
     /* === v21.5 UNIVERSAL ZERO-WORKER SPACE-EARTH <-> TRON: LEGACY 3D SATELLITE CITY <-> 360° STREET VIEW BRIDGE === */
     (function initUniversalZeroWorkerTronCityBridge() {
+      // Only boot the 2D Leaflet fallback if MapLibre WebGL 3D Globe failed to initialize!
+      if (window.__twfGlMapActive && typeof glMap !== 'undefined' && glMap) {
+        const rStage = document.getElementById('ep-real-map-stage');
+        if (rStage) rStage.classList.add('hidden');
+        return;
+      }
       if (!window.L) return;
       const mapEl = document.getElementById('ep-leaflet-map');
       const earthStage = document.getElementById('earth-3d-stage');
@@ -12266,7 +12619,7 @@ ${message}`
       if (!mapEl || !projCanvas) return;
 
       let inEarthOrbit = true;
-      let tronEnabled = true;
+      let tronEnabled = false;
       let activeModeKey = 'drought';
       let usingSat = true;
       let lfHoloMarkers = [];
@@ -12302,9 +12655,10 @@ ${message}`
       });
 
       const vp = document.getElementById('twf-orbital-viewport');
-      if (vp) vp.classList.add('twf-neon-holo-active');
+      if (vp) vp.classList.remove('twf-neon-holo-active');
 
       function enterCityFromOrbit(lat, lon, z) {
+        if (window.__twfNativeGlobeLoaded && typeof glMap !== 'undefined' && glMap) return;
         inEarthOrbit = false;
         if (earthStage) {
           earthStage.classList.add('twf-earth-diving');
@@ -12317,6 +12671,7 @@ ${message}`
       }
 
       function returnToSpaceEarth() {
+        if (window.__twfNativeGlobeLoaded && typeof glMap !== 'undefined' && glMap) return;
         inEarthOrbit = true;
         if (earthStage) {
           earthStage.classList.remove('hidden');
@@ -12478,7 +12833,7 @@ ${message}`
         const altKm = 420 * Math.pow(2, 7.5 - z);
         const hud = document.getElementById('orbital-altitude-hud');
         if (hud) {
-          const stage = z >= 15.5 ? 'TRON STREET 3D' : (z >= 11.5 ? 'EAGLE PASS TRON 3D' : 'BORDER CORRIDOR 3D');
+          const stage = z >= 15.5 ? 'STREET SATELLITE' : (z >= 11.5 ? 'EAGLE PASS SATELLITE' : 'REGIONAL CORRIDOR');
           const altTxt = altKm >= 1.5 ? (altKm.toFixed(1) + ' KM') : (Math.max(80, Math.round(altKm * 1000)) + ' M');
           hud.textContent = 'ALT ' + altTxt + ' • ' + stage;
         }
@@ -12486,7 +12841,7 @@ ${message}`
         const stPill = document.getElementById('ep-street-threshold-pill');
         if (stPill) {
           const near = nearestLfSite();
-          const show = z >= 16.0;
+          const show = false;
           stPill.classList.toggle('hidden', !show);
           if (show) {
             stPill.textContent = isEs
