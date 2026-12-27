@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>9-County MRGDC Regional Skeleton, Land &amp; Dig-Once Map — The Way Forward EP (v21.5)</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <style>
+    :root, html[data-theme="light"] {
+      --bg: #f6f8fb;
+      --surface: #ffffff;
+      --inset: #eef2f7;
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --sub: #334155;
+      --muted: #475569;
+      --navy: #142840;
+      --gold: #b45309;
+      --gold-bg: #fef6e7;
+      --gold-border: #d97706;
+      --south: #d97706;
+      --north: #0284c7;
+      --ep: #059669;
+    }
+    html[data-theme="dark"] {
+      --bg: #0b1018;
+      --surface: #131b26;
+      --inset: #1b2535;
+      --border: #334155;
+      --text: #f8fafc;
+      --sub: #cbd5e1;
+      --muted: #94a3b8;
+      --navy: #0f1e32;
+      --gold: #f59e0b;
+      --gold-bg: rgba(245, 158, 11, 0.14);
+      --gold-border: #f59e0b;
+      --south: #f59e0b;
+      --north: #38bdf8;
+      --ep: #10b981;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0; height: 100%;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg); color: var(--text);
+    }
+    .app { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
+    .hazard-bar {
+      height: 4px;
+      background: linear-gradient(90deg, #94a3b8 0%, #d4af37 35%, #fef08a 50%, #d4af37 65%, #94a3b8 100%);
+      flex-shrink: 0;
+    }
+    header {
+      background: #142840; color: #ffffff; padding: 9px 14px;
+      border-bottom: 2px solid #d97706;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 8px; z-index: 1000; flex-shrink: 0;
+    }
+    .brand h1 { margin: 0; font-size: 15px; font-weight: 800; letter-spacing: -0.01em; }
+    .brand p { margin: 2px 0 0; font-size: 11px; color: #cbd5e1; }
+    .top-btns { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+    button.pill, a.pill {
+      border: 1px solid rgba(255,255,255,0.26); background: rgba(255,255,255,0.1);
+      color: #ffffff; padding: 5px 10px; border-radius: 999px; font-size: 11.5px;
+      font-weight: 700; cursor: pointer; text-decoration: none; white-space: nowrap;
+    }
+    button.pill:hover, a.pill:hover { background: rgba(255,255,255,0.2); }
+    button.pill.active { background: #d97706; border-color: #fcd34d; color: #ffffff; }
+    button.pill.portal-link { background: #059669; border-color: #34d399; }
+
+    .workspace { display: flex; flex: 1; min-height: 0; }
+    .map-col { flex: 1; display: flex; flex-direction: column; min-width: 0; min-height: 260px; position: relative; }
+    #map { flex: 1; width: 100%; background: #0f172a; }
+
+    .loop-bar {
+      background: var(--surface); border-top: 1px solid var(--border);
+      padding: 7px 10px; display: flex; gap: 6px; overflow-x: auto; flex-shrink: 0;
+    }
+    .loop-step {
+      flex: 1 0 145px; background: var(--inset); border: 1px solid var(--border);
+      border-top: 3px solid var(--ep); border-radius: 6px; padding: 6px 8px;
+      font-size: 10.5px; line-height: 1.3; cursor: pointer;
+    }
+    .loop-step.active { border-color: var(--gold-border); background: var(--gold-bg); }
+    .loop-step strong { display: block; color: var(--text); font-size: 11px; margin-bottom: 2px; }
+    .loop-step span { color: var(--muted); }
+
+    aside {
+      width: 410px; max-width: 100%; background: var(--surface);
+      border-left: 1px solid var(--border); display: flex; flex-direction: column;
+      overflow: hidden; z-index: 500;
+    }
+    .side-tabs {
+      display: grid; grid-template-columns: repeat(5, 1fr);
+      border-bottom: 1px solid var(--border); background: var(--inset); flex-shrink: 0;
+    }
+    .side-tab {
+      border: none; background: transparent; color: var(--sub);
+      padding: 8px 4px; font-size: 11px; font-weight: 800; cursor: pointer;
+      border-bottom: 3px solid transparent;
+    }
+    .side-tab.active { color: var(--gold); border-bottom-color: var(--gold-border); background: var(--surface); }
+
+    .side-body { padding: 12px; overflow-y: auto; flex: 1; }
+
+    .kpi-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px; margin-bottom: 10px; }
+    .kpi-box {
+      background: #142840; color: #ffffff; padding: 8px 10px;
+      border-radius: 6px; border-bottom: 3px solid #d97706;
+    }
+    .kpi-box .v { font-size: 14.5px; font-weight: 800; color: #fcd34d; font-variant-numeric: tabular-nums; }
+    .kpi-box .l { font-size: 9.8px; color: #cbd5e1; text-transform: uppercase; letter-spacing: 0.04em; margin-top: 1px; }
+
+    .preset-row { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 10px; }
+    .mini-btn {
+      border: 1px solid var(--border); background: var(--inset); color: var(--text);
+      padding: 5px 8px; border-radius: 5px; font-size: 11px; font-weight: 700; cursor: pointer;
+    }
+    .mini-btn.active, .mini-btn:hover { border-color: var(--gold-border); background: var(--gold-bg); }
+
+    .sec-h {
+      font-size: 10.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em;
+      color: var(--gold); border-bottom: 1.5px solid var(--border);
+      padding-bottom: 3px; margin: 10px 0 7px;
+    }
+    .sec-h:first-child { margin-top: 0; }
+
+    .layer-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; margin-bottom: 9px; }
+    label.chk {
+      display: flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 700;
+      background: var(--inset); border: 1px solid var(--border); padding: 5px 7px;
+      border-radius: 5px; cursor: pointer;
+    }
+
+    .item-card {
+      background: var(--inset); border: 1px solid var(--border);
+      border-left: 4px solid var(--navy); border-radius: 6px;
+      padding: 9px 10px; margin-bottom: 7px; font-size: 11.5px; line-height: 1.36;
+      cursor: pointer;
+    }
+    .item-card:hover { border-color: var(--gold-border); }
+    .item-card.south { border-left-color: var(--south); }
+    .item-card.north { border-left-color: var(--north); }
+    .item-card.ep { border-left-color: var(--ep); }
+    .row-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 3px; }
+    .title-sm { font-weight: 800; font-size: 12.5px; color: var(--text); }
+    .tag {
+      font-size: 10px; font-weight: 800; padding: 2px 6px; border-radius: 4px;
+      background: #142840; color: #ffffff; white-space: nowrap;
+    }
+    .tag.gold { background: #b45309; }
+    .tag.green { background: #059669; }
+    .tag.slate { background: #475569; }
+    .meta-line { font-size: 11px; color: var(--sub); margin: 2px 0; }
+
+    .pitch-box {
+      background: var(--inset); border: 1px solid var(--border); border-radius: 6px;
+      padding: 9px; font-size: 11.2px; line-height: 1.42; white-space: pre-wrap;
+      color: var(--text); max-height: 250px; overflow-y: auto; margin-bottom: 7px;
+    }
+    .copy-cta {
+      width: 100%; background: #d97706; color: #ffffff; border: none;
+      padding: 9px 12px; border-radius: 6px; font-weight: 800; font-size: 12px; cursor: pointer;
+    }
+    .copy-cta:hover { background: #b45309; }
+
+    .pin-dot {
+      display: flex; align-items: center; justify-content: center;
+      color: #ffffff; font-weight: 800; font-size: 10.5px;
+      border-radius: 50%; border: 2px solid #ffffff;
+      box-shadow: 0 2px 7px rgba(0,0,0,0.5);
+    }
+    .leaflet-popup-content { font-size: 12px; line-height: 1.38; min-width: 235px; color: #0f172a; }
+    .leaflet-popup-content h3 { margin: 0 0 4px; font-size: 13.5px; color: #142840; }
+
+    @media (max-width: 880px) {
+      .workspace { flex-direction: column; }
+      .map-col { flex: 1 1 50%; }
+      aside { width: 100%; flex: 1 1 50%; border-left: none; border-top: 2px solid var(--border); }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="hazard-bar"></div>
+    <header>
+      <div class="brand">
+        <h1 id="hdr-title">9-County MRGDC Skeleton, Land &amp; Dig-Once Map (v21.5)</h1>
+        <p id="hdr-sub">Verified FY27 EDCP (MO 117301) &middot; All 11 Eagle Pass Hubs ($25.38M) &middot; 9-County Spine ($121.88M) &middot; $11.50/LF Dig-Once Fiber</p>
+      </div>
+      <div class="top-btns">
+        <a class="pill portal-link" href="https://thewayforwardep.org" target="_blank" rel="noopener" id="btn-home">&nearr; Live 3D Portal</a>
+        <button class="pill active" id="btn-view-9" type="button">9 MRGDC Counties</button>
+        <button class="pill" id="btn-view-ep" type="button">Eagle Pass 11 Hubs</button>
+        <button class="pill" id="btn-base" type="button">Satellite / Street</button>
+        <button class="pill" id="btn-lang" type="button">ES / Español</button>
+        <button class="pill" id="btn-theme" type="button">Night Mode</button>
+      </div>
+    </header>
+
+    <div class="workspace">
+      <div class="map-col">
+        <div id="map"></div>
+        <div class="loop-bar" id="loop-bar"></div>
+      </div>
+
+      <aside>
+        <div class="side-tabs">
+          <button class="side-tab active" data-tab="sim" type="button" id="tab-lbl-sim">9-Co Sim</button>
+          <button class="side-tab" data-tab="ep" type="button" id="tab-lbl-ep">11 EP Hubs</button>
+          <button class="side-tab" data-tab="fiber" type="button" id="tab-lbl-fiber">Fiber &amp; $170B</button>
+          <button class="side-tab" data-tab="stress" type="button" id="tab-lbl-stress">16 Tests</button>
+          <button class="side-tab" data-tab="pitch" type="button" id="tab-lbl-pitch">Addy Pitch</button>
+        </div>
+        <div class="side-body" id="side-body"></div>
+      </aside>
+    </div>
+  </div>
+
+  <script>
+    const STATE = {
+      lang: 'en',
+      theme: 'light',
+      tab: 'sim',
+      preset: 'all9',
+      selectedCounties: new Set(['eagle_pass','del_rio','uvalde','carrizo','crystal_city','cotulla','leakey','brackettville','rocksprings']),
+      activeLoopIdx: 0,
+      satMode: true
+    };
+
+    const COUNTIES = [
+      {
+        id: 'eagle_pass', county: 'Maverick County', city: 'Eagle Pass, Quemado & El Indio',
+        lat: 28.7141, lng: -100.5073, edcp: '89%', edcpNote: '89% FY27 EDCP + 100% TA TDC ($0 Match)',
+        zone: 'south', capExM: 25.38, coreM: 15.91, skeletalM: 6.40, skeletalLf: 4500,
+        ph1Homes: 35, maxHomes: 140, pipeLf: 12800, pipeM: 1.51, solarKw: 3450, bessKwh: 7900, jobs: 102,
+        mhi: '$49,568 MHI (63.2% TX; 83.07% Seco Mines CDP)',
+        hospEn: 'MCHD Public Clinic (3406 Bob Rogers) + City EMS',
+        hospEs: 'Clínica Pública MCHD (3406 Bob Rogers) + EMS Municipal',
+        landEn: 'MCWCID #1 El Indio/Quemado canals, County Lake, MCHD/EMS/911/EPISD lots, 1100 Eidson & Loop 480 9–12 ac tract (0% farmland lost)',
+        landEs: 'Canales MCWCID #1, Lago del Condado, estacionamientos MCHD/EMS/911/EPISD, 1100 Eidson y predio Loop 480 de 9–12 ac',
+        specEn: 'Rio Grande Plain silt & expansive clay. 15,000 LF Solmax 60-mil HDPE, 12,800 LF fused PE4710 DR-11 (-42.2%), 2× 10K GPD solar RO & conditioned slabs.',
+        specEs: 'Limo aluvial y arcilla expansiva. 15,000 pies HDPE 60-mil, 12,800 pies PE4710 (-42.2%), 2 plantas RO solares y losas acondicionadas.'
+      },
+      {
+        id: 'del_rio', county: 'Val Verde County', city: 'Del Rio',
+        lat: 29.3627, lng: -100.8968, edcp: '68%', edcpNote: '68% FY27 EDCP',
+        zone: 'north', capExM: 18.80, coreM: 18.80, skeletalM: 4.30, skeletalLf: 3800,
+        ph1Homes: 24, maxHomes: 96, pipeLf: 9400, pipeM: 1.11, solarKw: 2480, bessKwh: 6200, jobs: 104,
+        mhi: '$66,100 MHI (84.2% TX — FFIEC/HUD LMI Tracts)',
+        hospEn: 'Val Verde Regional Hospital + 24 Ph-1 Concept Lots',
+        hospEs: 'Hospital Regional Val Verde + 24 Lotes Fase-1',
+        landEn: 'US 90 & Spur 239 public ROW, qualifying LMI census-tract mains & civic rooftops',
+        landEs: 'Derecho de vía US 90 y Spur 239, tuberías en secciones LMI y techos públicos',
+        specEn: '~1,082 ft limestone transition near Amistad. Rock-saw trenching, karst-safe drainage, 9,400 LF PE4710 & civic solar+LFP.',
+        specEs: 'Transición caliza (~1,082 pies). Zanjeo con sierra de roca, drenaje kárstico, 9,400 pies PE4710 y solar+LFP.'
+      },
+      {
+        id: 'uvalde', county: 'Uvalde County', city: 'Uvalde & Sabinal',
+        lat: 29.1875, lng: -99.7875, edcp: '50%', edcpNote: '50% FY27 EDCP',
+        zone: 'north', capExM: 15.30, coreM: 15.30, skeletalM: 3.50, skeletalLf: 3200,
+        ph1Homes: 20, maxHomes: 78, pipeLf: 7600, pipeM: 0.90, solarKw: 2000, bessKwh: 5000, jobs: 84,
+        mhi: '$53,801 MHI (68.6% TX — Countywide <75% DAC)',
+        hospEn: 'Uvalde Memorial Hospital + 20 Ph-1 Concept Lots',
+        hospEs: 'Hospital Uvalde Memorial + 20 Lotes Fase-1',
+        landEn: 'US 90 / US 83 trade junction pads, municipal water ROW & civic parking lots',
+        landEs: 'Cruce comercial US 90 / US 83, derecho de vía municipal y estacionamientos públicos',
+        specEn: 'Balcones fault karst north / plain south. Edwards recharge runoff protection, 7,600 LF PE4710 & flood-resilient streets.',
+        specEs: 'Falla de Balcones (caliza norte / planicie sur). Protección de recarga acuífera y 7,600 pies PE4710.'
+      },
+      {
+        id: 'carrizo', county: 'Dimmit County (#1 Poorest TX)', city: 'Carrizo Springs & Asherton',
+        lat: 28.4894, lng: -99.8733, edcp: '51%', edcpNote: '51% FY27 EDCP',
+        zone: 'south', capExM: 11.95, coreM: 11.95, skeletalM: 2.75, skeletalLf: 2500,
+        ph1Homes: 15, maxHomes: 60, pipeLf: 8500, pipeM: 1.00, solarKw: 1520, bessKwh: 3800, jobs: 65,
+        mhi: '$38,800 MHI (49.4% TX — <50% Very Disadvantaged)',
+        hospEn: 'Dimmit Regional Hospital + 15 Ph-1 Concept Lots',
+        hospEs: 'Hospital Regional Dimmit + 15 Lotes Fase-1',
+        landEn: 'US 83 / US 277 freight spine, municipal utility easements & hospital/school lots',
+        landEs: 'Corredor de carga US 83 / US 277, servidumbres municipales y lotes públicos',
+        specEn: '~614 ft Winter Garden Carrizo sand/clay. Heavy-truck subbase stabilization, 8,500 LF PE4710 & 48h medical backup.',
+        specEs: 'Planicie Winter Garden (~614 pies). Subbase para carga pesada, 8,500 pies PE4710 y respaldo médico 48h.'
+      },
+      {
+        id: 'crystal_city', county: 'Zavala County (#3 Poorest TX)', city: 'Crystal City & Batesville',
+        lat: 28.6875, lng: -99.8125, edcp: '29%', edcpNote: '29% FY27 EDCP',
+        zone: 'south', capExM: 11.20, coreM: 11.20, skeletalM: 2.60, skeletalLf: 2400,
+        ph1Homes: 14, maxHomes: 56, pipeLf: 14200, pipeM: 1.68, solarKw: 1360, bessKwh: 3400, jobs: 61,
+        mhi: '$36,749 MHI (46.8% TX — Lowest MHI in TX-23)',
+        hospEn: '0 Inpatient Hospitals (Solar EMS/Air-Evac Pad) + 14 Lots',
+        hospEs: '0 Hospitales (Helipuerto Solar Nocturno EMS) + 14 Lotes',
+        landEn: 'US 83 & SH 65 ag corridor, municipal water mains & public EMS landing pad',
+        landEs: 'Corredor agrícola US 83 y SH 65, red municipal de agua y helipuerto público EMS',
+        specEn: 'Expansive Winter Garden clay/silt. 14,200 LF trenchless PE4710, moisture-conditioned slabs & night-vision EMS pad.',
+        specEs: 'Arcilla expansiva Winter Garden. 14,200 pies PE4710 sin zanja, losas estabilizadas y plataforma EMS.'
+      },
+      {
+        id: 'cotulla', county: 'La Salle County', city: 'Cotulla & Encinal',
+        lat: 28.4400, lng: -99.2400, edcp: '41%', edcpNote: '41% FY27 EDCP',
+        zone: 'south', capExM: 10.65, coreM: 10.65, skeletalM: 2.45, skeletalLf: 2200,
+        ph1Homes: 13, maxHomes: 52, pipeLf: 6800, pipeM: 0.80, solarKw: 1320, bessKwh: 3300, jobs: 58,
+        mhi: '$57,716 MHI (73.5% TX — Countywide <75% DAC)',
+        hospEn: '0 Inpatient Hospitals (I-35 EMS/Air-Evac Pad) + 13 Lots',
+        hospEs: '0 Hospitales (Helipuerto EMS en I-35) + 13 Lotes',
+        landEn: 'I-35 & SH 97 commercial exit ROW, municipal water lines & outpatient EMS pad',
+        landEs: 'Salida comercial I-35 y SH 97, red de agua municipal y plataforma EMS',
+        specEn: 'Flat I-35 coastal-plain clays. Lime-treated road subgrade, 6,800 LF PE4710 & Dig-Once fiber conduit.',
+        specEs: 'Arcillas costeras en corredor I-35. Subrasante estabilizada con cal, 6,800 pies PE4710 y fibra.'
+      },
+      {
+        id: 'leakey', county: 'Real County', city: 'Leakey & Camp Wood',
+        lat: 29.8481, lng: -99.7675, edcp: '33%*', edcpNote: '33%* FY27 EDCP (Disaster)',
+        zone: 'north', capExM: 9.90, coreM: 9.90, skeletalM: 2.20, skeletalLf: 2000,
+        ph1Homes: 10, maxHomes: 46, pipeLf: 6400, pipeM: 0.76, solarKw: 1200, bessKwh: 3000, jobs: 54,
+        mhi: '$39,600 MHI (50.5% TX — <=10K Small/Rural DAC)',
+        hospEn: '0 Inpatient Hospitals (Canyon EMS Medevac Pad) + 10 Lots',
+        hospEs: '0 Hospitales (Helipuerto EMS de Cañón) + 10 Lotes',
+        landEn: 'US 83 & Frio Canyon municipal ROW, public clinic/EMS pad & town utility lines',
+        landEs: 'Corredor US 83 y Cañón del Frío, plataforma EMS y líneas municipales',
+        specEn: 'Steep Frio Canyon karst limestone. Erosion/flood hardening, 6,400 LF PE4710 & karst-safe wastewater.',
+        specEs: 'Cañones de caliza kárstica. Protección contra deslaves, 6,400 pies PE4710 y saneamiento seguro.'
+      },
+      {
+        id: 'brackettville', county: 'Kinney County', city: 'Brackettville & Fort Clark',
+        lat: 29.3181, lng: -100.4109, edcp: 'TDC', edcpNote: 'TA App. A 100% TDC + 69.7% LMI Survey',
+        zone: 'north', capExM: 9.55, coreM: 9.55, skeletalM: 2.15, skeletalLf: 1950,
+        ph1Homes: 10, maxHomes: 44, pipeLf: 5800, pipeM: 0.68, solarKw: 1160, bessKwh: 2900, jobs: 52,
+        mhi: '$70,000 MHI (89.2% TX — 69.7% Brackettville LMI Survey)',
+        hospEn: '0 Inpatient Hospitals (UMC #2 Outpatient FQHC + EMS Pad)',
+        hospEs: '0 Hospitales (Clínica FQHC UMC #2 + Plataforma EMS)',
+        landEn: 'US 90 corridor, 202 James St. outpatient FQHC/EMS backup zone & town water ROW',
+        landEs: 'Corredor US 90, respaldo EMS junto a clínica FQHC y derecho de vía municipal',
+        specEn: 'Faulted limestone bluffs & spring recharge. Shallow-rock trenching, 5,800 LF PE4710 & <=10K small-system DWSRF.',
+        specEs: 'Caliza fracturada y manantiales. Zanjeo en roca somera, 5,800 pies PE4710 y DWSRF <=10K hab.'
+      },
+      {
+        id: 'rocksprings', county: 'Edwards County (#7 Poorest TX)', city: 'Rocksprings & Barksdale',
+        lat: 30.0158, lng: -100.2050, edcp: 'DAC', edcpNote: 'Not on FY27 EDCP (51.4% AMHI DAC)',
+        zone: 'north', capExM: 9.15, coreM: 9.15, skeletalM: 2.05, skeletalLf: 1850,
+        ph1Homes: 9, maxHomes: 42, pipeLf: 6200, pipeM: 0.73, solarKw: 1120, bessKwh: 2800, jobs: 50,
+        mhi: '$40,313 MHI (51.4% TX — <=10K Small/Rural DAC)',
+        hospEn: '0 Inpatient Hospitals (Plateau EMS Medevac Pad) + 9 Lots',
+        hospEs: '0 Hospitales (Helipuerto EMS en Meseta) + 9 Lotes',
+        landEn: 'US 377 & SH 55 plateau hub ROW, municipal well/main easements & EMS pad',
+        landEs: 'Cruce US 377 y SH 55, servidumbres municipales de agua y helipuerto EMS',
+        specEn: '~2,500 ft karst limestone plateau & flash draws. Stormwater detention, 6,200 LF PE4710 & rooftop solar+LFP.',
+        specEs: 'Meseta caliza (~2,500 pies). Retención pluvial, 6,200 pies PE4710 y domos solares+LFP.'
+      }
+    ];
+
+    const EP_HUBS = [
+      { id: 'HUB-01', num: '01', nameEn: 'MCHD Public Clinic & City EMS Lifeline', nameEs: 'Clínica Pública MCHD y EMS Municipal', lat: 28.7136, lng: -100.4563, capExM: 1.60, tier: 'Tier-1', landEn: '3406 Bob Rogers Dr (MCHD Clinic) & 3295 Bob Rogers Dr (City ICT/EMS public lots)', scopeEn: '250 kW DC / 200 kW AC solar carports + 600 kWh LFP (11 cabinets) + 48h §25.513 island backup.' },
+      { id: 'HUB-02', num: '02', nameEn: 'Police HQ, 911 Dispatch & Central Fire #1', nameEs: 'Policía, 911 y Bomberos Estación #1', lat: 28.7078, lng: -100.5009, capExM: 1.65, tier: 'Tier-1', landEn: '100–110 S. Monroe St (City Hall/Police) & 580 Quarry St (Fire #1 parking lots)', scopeEn: '250 kW DC / 200 kW AC solar carports + 800 kWh LFP (14 cabinets) keeping 911 & Fire live 48+ hrs.' },
+      { id: 'HUB-03', num: '03', nameEn: 'EPISD Bill-Relief Carports & CTE Lab', nameEs: 'Domos Solares EPISD (SAC, Winn, EPHS) y CTE', lat: 28.7080, lng: -100.4360, capExM: 2.65, tier: 'Tier-1', landEn: '5021 E. US 277 (SAC), 265 N. Foster Maldonado (C.C. Winn) & 2020 2nd St (EPHS parking)', scopeEn: '500 kW DC / 400 kW AC carports + 1,100 kWh LFP (20 cabinets) + CTE lab; shaves year-round 12CP peaks.' },
+      { id: 'HUB-04', num: '04', nameEn: 'North US 277 Beacons & Crew Training Lab', nameEs: 'Balizas US 277 Norte y Centro de Oficios', lat: 28.7560, lng: -100.4780, capExM: 1.95, tier: 'Tier-2', landEn: 'North Loop 480 × US 277 North non-ALP public buffer pad', scopeEn: '400 kW DC / 320 kW AC canopy + 800 kWh LFP + PE4710 pipe-fusion & electrical training yard (contingent grant).' },
+      { id: 'HUB-05', num: '05', nameEn: '3.5-Mi Bridges-to-Clinic Solar Trail & Booster', nameEs: 'Sendero Solar 3.5 Mi Puentes–Clínica y Bombeo', lat: 28.7056, lng: -100.5115, capExM: 2.45, tier: 'Tier-1', landEn: 'Bridges I/II → Bob Rogers sidewalk ROW + 1100 Eidson Rd municipal yard (outside $4.8M PW cap)', scopeEn: '3.5-mi ADA trail (Jan 8 TxDOT TA $1.25M; 89% EDCP) + 18,480 LF Dig-Once conduit ($212.5K) + 400 kW/900 kWh pump backup.' },
+      { id: 'HUB-06', num: '06', nameEn: 'El Indio 60-Mil Canal Liner & FM 2644 Main', nameEs: 'Sellado Canal El Indio y Red FM 2644', lat: 28.5119, lng: -100.3112, capExM: 2.15, tier: 'Tier-1/2', landEn: 'MCWCID #1 El Indio canal prism (16-ft cleanout kept; 0% farm rows lost) & FM 1021/2644 ROW', scopeEn: '3,800 LF Solmax 60-mil HDPE liner + 5,200 LF PE4710 main & Dig-Once ($59.8K) + 350 kW/600 kWh pump microgrid.' },
+      { id: 'HUB-07', num: '07', nameEn: 'Quemado Canal Shade Liner & PWS Main', nameEs: 'Canal Sombreado Quemado y Red Potable', lat: 28.9480, lng: -100.6240, capExM: 2.38, tier: 'Tier-1/2', landEn: 'MCWCID #1 Quemado single-bank canal berm & US 277 N / Precinct 4 ROW (PIF #16789)', scopeEn: '7,000 LF 60-mil HDPE liner + 7,600 LF PE4710 main & Dig-Once ($87.4K) + 250 kW/500 kWh booster.' },
+      { id: 'HUB-08', num: '08', nameEn: 'Rosita Valley Brackish Solar RO & Cooling Pad', nameEs: 'Agua Solar RO y Clima Diurno Rosita Valley', lat: 28.6285, lng: -100.4150, capExM: 1.15, tier: 'Tier-1', landEn: '40×60 ft County Precinct public utility pad off FM 1021 South', scopeEn: '10,000 GPD brackish-well RO skid (0% Rio Grande draw) + 150 kW DC / 500 kWh LFP daytime cooling & medical charging.' },
+      { id: 'HUB-09', num: '09', nameEn: 'Seco Mines Brackish Solar RO & Streetlights', nameEs: 'Agua Solar RO e Iluminación Seco Mines', lat: 28.7506, lng: -100.5020, capExM: 1.15, tier: 'Tier-1', landEn: '40×60 ft County North public pad in 83.07% poverty colonia census tract', scopeEn: '10,000 GPD brackish RO skid (0% river draw) + 150 kW DC / 500 kWh LFP daytime cooling/medical outlets.' },
+      { id: 'HUB-10', num: '10', nameEn: 'Maverick County Lake Rescue & 100×100 Yard', nameEs: 'Rescate Lago del Condado y Corral 100×100', lat: 28.7070, lng: -100.4822, capExM: 1.85, tier: 'Tier-1', landEn: 'Maverick County Lake public parking lot, feeder lateral & back maintenance corner', scopeEn: '4.56M-gal refill ($7K water order), 4,200 LF 60-mil feeder liner, 250 kW canopy + 600 kWh LFP funding 20-yr park upkeep.' },
+      { id: 'HUB-11', num: '11', nameEn: 'Loop 480 Starter-Home Utility Spine (35 Lots)', nameEs: 'Espina de Servicios Loop 480 (35 Casas)', lat: 28.6890, lng: -100.4540, capExM: 6.40, tier: 'Tier-1/2', landEn: 'Single contiguous 9–12 gross-acre residential tract near EPWWS trunk (17-ac Mini Ind. Park excluded)', scopeEn: '3,200 LF comm. trunk (gated EDA) + 1,300 LF street/taps + 4,500 LF Dig-Once ($51.8K) for 35 Ch. 373B homes ($1,149–$1,480/mo).' }
+    ];
+
+    const LOOP_6 = [
+      { n: '① Canal & Lake Seal', es: '① Sellado de Canales', subEn: '15,000 LF 60-mil HDPE saves +2,421 AF/yr; lifts Falcon (24.9%) & Amistad (55.0%) buffer', subEs: '15,000 pies HDPE 60-mil salvan +2,421 AF/año sin tocar tierras agrícolas', focus: [28.7070, -100.4822, 13] },
+      { n: '② Public Solar Roofs', es: '② Domos Solares Públicos', subEn: '3.45 MW DC carports + ring-fenced 9.9 MW ADESR pods (<10 MW skips 4-yr ERCOT queue)', subEs: '3.45 MW DC en estacionamientos públicos + módulos 9.9 MW sin fila ERCOT', focus: [28.7080, -100.4360, 14] },
+      { n: '③ Brackish RO & PE4710', es: '③ Agua RO y PE4710 + Fibra', subEn: '0% river draw RO + fused PE4710 (-42.2%) + $11.50/LF Dig-Once dual 2" fiber conduit', subEs: '0% agua extra del río + tubería PE4710 (-42.2%) + fibra $11.50/pie', focus: [28.7506, -100.5020, 14] },
+      { n: '④ 48h LFP & 12CP Cut', es: '④ Baterías LFP 48h y 12CP', subEn: '137× UL 9540A LFP cabinets (7.9 MWh): 48h MCHD/911 (§25.513) + 80–100% 12CP peak cut', subEs: '48+ hrs en Clínica/911 (§25.513) y recorte anual de 12 picos mensuales (12CP)', focus: [28.7136, -100.4563, 15] },
+      { n: '⑤ Bills ~$120 & Homes', es: '⑤ Luz ~$120 y Casas CLT', subEn: '§304.002 cuts bills ~$278→~$209→~$120/mo; Loop 480 Ch. 373B homes $1,149–$1,480/mo', subEs: '§304.002 baja luz ~$278→~$209→~$120; casas Cap. 373B $1,149–$1,480/mes', focus: [28.6890, -100.4540, 14] },
+      { n: '⑥ 5-Bucket Treasury', es: '⑥ Tesorería Pública Ch. 791', subEn: '81.4–87.0% Gate-2 grants/§6417 (71.4% w/ TBPP ln) + 0–2.5% state loans; entity-isolated Ch. 791 ledgers & 72h GPS proof', subEs: '81.4–87% becas/§6417 + préstamos 0–2.5%; cuentas Ch. 791 aisladas y GPS 72h', focus: [28.7078, -100.5009, 15] }
+    ];
+
+    const map = L.map('map', { zoomControl: true }).setView([29.12, -100.05], 8);
+    const esriSat = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', { maxZoom: 19, attribution: 'Tiles &copy; Esri' }).addTo(map);
+    const esriRef = L.tileLayer('https://services.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}', { maxZoom: 19 }).addTo(map);
+    const osm = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}', { maxZoom: 19, attribution: 'Tiles &copy; Esri Topo' });
+
+    const grpZones = L.layerGroup().addTo(map);
+    const grpLines = L.layerGroup().addTo(map);
+    const grpCounties = L.layerGroup().addTo(map);
+    const grpEp = L.layerGroup().addTo(map);
+
+    const countyMarkers = {};
+    const epMarkers = {};
+
+    function initMapOverlays() {
+      L.polygon([
+        [29.18, -101.40], [30.30, -101.00], [30.30, -99.45],
+        [29.22, -99.45], [29.12, -100.10], [29.05, -100.75]
+      ], { color: '#0284c7', weight: 2, fillColor: '#0284c7', fillOpacity: 0.14, dashArray: '6,5' })
+        .bindPopup('<h3>North Zone: Edwards Plateau &amp; Balcones Karst</h3><p><b>Counties:</b> Val Verde, Uvalde (N), Real, Kinney &amp; Edwards (~1,082–2,500 ft limestone).<br><b>Engineering:</b> Rock-saw trenching, Edwards/Trinity karst recharge protection, detention swales &amp; rooftop solar+LFP.</p>')
+        .addTo(grpZones);
+
+      L.polygon([
+        [29.05, -100.75], [29.12, -100.10], [29.22, -99.45],
+        [28.10, -98.85], [28.10, -100.35], [28.75, -100.85]
+      ], { color: '#d97706', weight: 2, fillColor: '#d97706', fillOpacity: 0.14, dashArray: '6,5' })
+        .bindPopup('<h3>South Zone: Rio Grande Plain &amp; Winter Garden</h3><p><b>Counties:</b> Maverick, Dimmit, Zavala, La Salle &amp; S. Uvalde (~600–650 ft; ~3 ft/mi SE slope).<br><b>Engineering:</b> Alluvial silt &amp; expansive clay; 60-mil HDPE liners, heat-fused PE4710 DR-11 mains (-42.2%) &amp; moisture-conditioned slabs.</p>')
+        .addTo(grpZones);
+
+      const backbone = [
+        [[28.7141,-100.5073],[29.3627,-100.8968]],
+        [[28.7141,-100.5073],[28.4894,-99.8733]],
+        [[28.4894,-99.8733],[28.6875,-99.8125]],
+        [[28.6875,-99.8125],[29.1875,-99.7875]],
+        [[28.4894,-99.8733],[28.4400,-99.2400]],
+        [[29.3627,-100.8968],[29.3181,-100.4109]],
+        [[29.3181,-100.4109],[29.1875,-99.7875]],
+        [[29.1875,-99.7875],[29.8481,-99.7675]],
+        [[29.8481,-99.7675],[30.0158,-100.2050]]
+      ];
+      backbone.forEach(seg => {
+        L.polyline(seg, { color: '#fbbf24', weight: 3, opacity: 0.9, dashArray: '8,6' })
+          .bindTooltip('9-County Ch. 791 Backbone (Water / Dig-Once Fiber / TxDOT Corridor)', { sticky: true })
+          .addTo(grpLines);
+      });
+
+      L.polyline([[28.7056,-100.5115],[28.7078,-100.5009],[28.7070,-100.4822],[28.7136,-100.4563]], { color: '#38bdf8', weight: 4, opacity: 0.95 })
+        .bindPopup('<h3>HUB-05: 3.5-Mile Bridges-to-Bob Rogers Solar Trail &amp; Dig-Once Conduit</h3><p>TxDOT 2027 TA (opens Jan 8, 2027; $1.25M) + Maverick 89% EDCP + 18,480 LF dual 2" SDR-11 fiber conduit ($212.5K Schedule-B).</p>')
+        .addTo(grpEp);
+
+      L.polyline([[28.6890,-100.4540],[28.7080,-100.4360],[28.7560,-100.4780]], { color: '#10b981', weight: 4, opacity: 0.9 })
+        .bindPopup('<h3>Loop 480 Growth &amp; Utility Spine</h3><p>HUB-11 9–12 gross-acre 35-home Ch. 373B tract + 4,500 LF Dig-Once fiber sleeve ($51.8K) + EPISD &amp; North US 277 corridor.</p>')
+        .addTo(grpEp);
+
+      COUNTIES.forEach(c => {
+        const bg = c.zone === 'south' ? '#d97706' : '#0284c7';
+        const icon = L.divIcon({
+          className: '',
+          html: `<div class="pin-dot" style="width:30px;height:30px;background:${bg};">${c.edcp}</div>`,
+          iconSize: [30, 30], iconAnchor: [15, 15]
+        });
+        const m = L.marker([c.lat, c.lng], { icon })
+          .bindPopup(`<h3>${c.county} (${c.city})</h3><p><b>FY27 EDCP:</b> ${c.edcpNote}<br><b>Income Gate:</b> ${c.mhi}<br><b>CapEx:</b> $${c.capExM.toFixed(2)}M (${c.ph1Homes}&rarr;${c.maxHomes} lots)<br><b>Pipes &amp; Power:</b> ${c.pipeLf.toLocaleString()} LF PE4710 &middot; ${(c.solarKw/1000).toFixed(2)} MW / ${(c.bessKwh/1000).toFixed(1)} MWh<br><b>Lands:</b> ${c.landEn}<br><b>Civil Spec:</b> ${c.specEn}</p>`)
+          .addTo(grpCounties);
+        countyMarkers[c.id] = m;
+      });
+
+      EP_HUBS.forEach(h => {
+        const icon = L.divIcon({
+          className: '',
+          html: `<div class="pin-dot" style="width:26px;height:26px;background:#059669;">${h.num}</div>`,
+          iconSize: [26, 26], iconAnchor: [13, 13]
+        });
+        const m = L.marker([h.lat, h.lng], { icon })
+          .bindPopup(`<h3>${h.id}: ${h.nameEn} ($${h.capExM.toFixed(2)}M &middot; ${h.tier})</h3><p><b>Public Land / ROW:</b> ${h.landEn}<br><b>Hardware &amp; Civil Scope:</b> ${h.scopeEn}</p>`)
+          .addTo(grpEp);
+        epMarkers[h.id] = m;
+      });
+    }
+
+    function renderLoopBar() {
+      const bar = document.getElementById('loop-bar');
+      const isEs = STATE.lang === 'es';
+      bar.innerHTML = LOOP_6.map((s, idx) => `
+        <div class="loop-step ${STATE.activeLoopIdx === idx ? 'active' : ''}" data-loop="${idx}">
+          <strong>${isEs ? s.es : s.n}</strong>
+          <span>${isEs ? s.subEs : s.subEn}</span>
+        </div>
+      `).join('');
+      bar.querySelectorAll('.loop-step').forEach(el => {
+        el.addEventListener('click', () => {
+          const i = Number(el.getAttribute('data-loop'));
+          STATE.activeLoopIdx = i;
+          const f = LOOP_6[i].focus;
+          map.flyTo([f[0], f[1]], f[2], { duration: 0.8 });
+          renderLoopBar();
+        });
+      });
+    }
+
+    function calcTotals() {
+      if (STATE.preset === 'ep_core') {
+        return { capEx: 15.91, grants: 13.84, loan: 2.07, ph1Homes: 35, maxHomes: 140, pipeLf: 12800, skelLf: 4500, solarMw: 1.70, bessMwh: 4.40, jobs: 64 };
+      }
+      let capEx = 0, grants = 0, ph1Homes = 0, maxHomes = 0, pipeLf = 0, skelLf = 0, solarKw = 0, bessKwh = 0, jobs = 0;
+      COUNTIES.forEach(c => {
+        if (STATE.selectedCounties.has(c.id)) {
+          capEx += c.capExM;
+          grants += (c.id === 'eagle_pass' ? 20.67 : c.capExM * 0.82);
+          ph1Homes += c.ph1Homes; maxHomes += c.maxHomes;
+          pipeLf += c.pipeLf; skelLf += c.skeletalLf; solarKw += c.solarKw;
+          bessKwh += c.bessKwh; jobs += c.jobs;
+        }
+      });
+      return {
+        capEx, grants, loan: Math.max(0, capEx - grants),
+        ph1Homes, maxHomes, pipeLf, skelLf,
+        solarMw: solarKw / 1000, bessMwh: bessKwh / 1000, jobs
+      };
+    }
+
+    function renderSidebar() {
+      const isEs = STATE.lang === 'es';
+      const body = document.getElementById('side-body');
+      document.getElementById('hdr-title').textContent = isEs
+        ? 'Mapa Regional de 9 Condados MRGDC, Tierras Públicas y Fibra (v21.5)'
+        : '9-County MRGDC Skeleton, Land & Dig-Once Map (v21.5)';
+      document.getElementById('btn-home').innerHTML = isEs ? '&nearr; Portal 3D en Vivo' : '&nearr; Live 3D Portal';
+      document.getElementById('btn-view-9').textContent = isEs ? '9 Condados MRGDC' : '9 MRGDC Counties';
+      document.getElementById('btn-view-ep').textContent = isEs ? '11 Hubs Eagle Pass' : 'Eagle Pass 11 Hubs';
+      document.getElementById('btn-lang').textContent = isEs ? 'EN / English' : 'ES / Español';
+      document.getElementById('btn-theme').textContent = STATE.theme === 'light' ? (isEs ? 'Modo Noche' : 'Night Mode') : (isEs ? 'Blanco Perla' : 'Pearl White');
+
+      document.getElementById('tab-lbl-sim').textContent = isEs ? 'Sim 9-Cond' : '9-Co Sim';
+      document.getElementById('tab-lbl-ep').textContent = isEs ? '11 Hubs EP' : '11 EP Hubs';
+      document.getElementById('tab-lbl-fiber').textContent = isEs ? 'Fibra y $170B' : 'Fiber & $170B';
+      document.getElementById('tab-lbl-stress').textContent = isEs ? '16 Pruebas' : '16 Tests';
+      document.getElementById('tab-lbl-pitch').textContent = isEs ? 'Pitch Addy' : 'Addy Pitch';
+
+      document.querySelectorAll('.side-tab').forEach(b => {
+        b.classList.toggle('active', b.getAttribute('data-tab') === STATE.tab);
+      });
+
+      if (STATE.tab === 'sim') {
+        const t = calcTotals();
+        const trenchLf = t.pipeLf + t.skelLf;
+        const digOnceM = (trenchLf * 11.5) / 1e6;
+        const boreSavedM = (trenchLf * (48 - 11.5)) / 1e6;
+        body.innerHTML = `
+          <div class="preset-row">
+            <button type="button" class="mini-btn ${STATE.preset==='ep_core'?'active':''}" id="pre-core">${isEs?'★ EP Núcleo ($15.91M)':'★ EP Core ($15.91M)'}</button>
+            <button type="button" class="mini-btn ${STATE.preset==='ep_full'?'active':''}" id="pre-ep">${isEs?'EP 11-Hubs ($25.38M)':'EP 11-Hub ($25.38M)'}</button>
+            <button type="button" class="mini-btn ${STATE.preset==='all9'?'active':''}" id="pre-all9">${isEs?'9 Condados ($121.88M)':'All 9 Counties ($121.88M)'}</button>
+          </div>
+          <div class="kpi-grid">
+            <div class="kpi-box"><div class="v">$${t.capEx.toFixed(2)}M</div><div class="l">${isEs?'CapEx Seleccionado':'Selected CapEx'}</div></div>
+            <div class="kpi-box"><div class="v">$${t.grants.toFixed(2)}M</div><div class="l">${isEs?'Becas + §6417 (81.4–87% G2)':'Grants + §6417 (81.4–87% G2)'}</div></div>
+            <div class="kpi-box"><div class="v">$${t.loan.toFixed(2)}M</div><div class="l">${isEs?'Préstamos 0–2.5% Ahorro':'0–2.5% State Savings Slice'}</div></div>
+            <div class="kpi-box"><div class="v">${t.ph1Homes}&rarr;${t.maxHomes}</div><div class="l">${isEs?'Casas Cap. 373B + Empleos: '+t.jobs:'Ch. 373B Homes · '+t.jobs+' Jobs'}</div></div>
+            <div class="kpi-box"><div class="v">${t.pipeLf.toLocaleString()} LF</div><div class="l">${isEs?'Tubería PE4710 (-42.2%)':'PE4710 Water Mains (-42.2%)'}</div></div>
+            <div class="kpi-box"><div class="v">$${digOnceM.toFixed(2)}M</div><div class="l">${isEs?'Co-Zanjeo Fibra (Ahorra $'+boreSavedM.toFixed(2)+'M)':'Dig-Once Fiber (Saves $'+boreSavedM.toFixed(2)+'M)'}</div></div>
+          </div>
+
+          <div class="sec-h">${isEs?'Capas del Mapa':'Map Layers'}</div>
+          <div class="layer-grid">
+            <label class="chk"><input type="checkbox" id="chk-c" ${map.hasLayer(grpCounties)?'checked':''}/> ${isEs?'9 Condados':'9 County Hubs'}</label>
+            <label class="chk"><input type="checkbox" id="chk-e" ${map.hasLayer(grpEp)?'checked':''}/> ${isEs?'11 Hubs EP':'11 EP Hubs'}</label>
+            <label class="chk"><input type="checkbox" id="chk-z" ${map.hasLayer(grpZones)?'checked':''}/> ${isEs?'2 Zonas Suelo':'2 Soil Zones'}</label>
+            <label class="chk"><input type="checkbox" id="chk-l" ${map.hasLayer(grpLines)?'checked':''}/> ${isEs?'Red Regional':'Backbone Lines'}</label>
+          </div>
+
+          <div class="sec-h">${isEs?'9 Condados MRGDC (Marca o Toca Para Volar)':'9 MRGDC Counties (Check to Pool · Tap to Fly)'}</div>
+          ${COUNTIES.map(c => `
+            <div class="item-card ${c.zone}" data-fly-county="${c.id}">
+              <div class="row-top">
+                <label style="display:flex;align-items:center;gap:6px;cursor:pointer;" onclick="event.stopPropagation()">
+                  <input type="checkbox" data-tog-county="${c.id}" ${STATE.selectedCounties.has(c.id)?'checked':''} />
+                  <span class="title-sm">${c.city.split('&')[0].split(',')[0].trim()}</span>
+                </label>
+                <span class="tag ${c.id==='eagle_pass'?'gold':(c.edcp==='LMI'||c.edcp==='DAC'?'slate':'')}">EDCP: ${c.edcp}</span>
+              </div>
+              <div class="meta-line"><b>$${c.capExM.toFixed(2)}M</b> &middot; ${c.ph1Homes}&rarr;${c.maxHomes} lots &middot; ${c.pipeLf.toLocaleString()} LF PE4710 &middot; ${(c.solarKw/1000).toFixed(2)} MW DC</div>
+              <div class="meta-line">${c.mhi}</div>
+              <div class="meta-line"><b>${isEs?'Tierra/Suelo:':'Land/Soil:'}</b> ${isEs?c.specEs:c.specEn}</div>
+            </div>
+          `).join('')}
+        `;
+
+        document.getElementById('pre-core').onclick = () => { STATE.preset = 'ep_core'; STATE.selectedCounties = new Set(['eagle_pass']); zoomEp(); renderSidebar(); };
+        document.getElementById('pre-ep').onclick = () => { STATE.preset = 'ep_full'; STATE.selectedCounties = new Set(['eagle_pass']); zoomEp(); renderSidebar(); };
+        document.getElementById('pre-all9').onclick = () => { STATE.preset = 'all9'; STATE.selectedCounties = new Set(COUNTIES.map(x=>x.id)); zoom9(); renderSidebar(); };
+
+        document.getElementById('chk-c').onchange = e => e.target.checked ? map.addLayer(grpCounties) : map.removeLayer(grpCounties);
+        document.getElementById('chk-e').onchange = e => e.target.checked ? map.addLayer(grpEp) : map.removeLayer(grpEp);
+        document.getElementById('chk-z').onchange = e => e.target.checked ? map.addLayer(grpZones) : map.removeLayer(grpZones);
+        document.getElementById('chk-l').onchange = e => e.target.checked ? map.addLayer(grpLines) : map.removeLayer(grpLines);
+
+        body.querySelectorAll('[data-tog-county]').forEach(inp => {
+          inp.addEventListener('change', e => {
+            const id = e.target.getAttribute('data-tog-county');
+            STATE.preset = 'custom';
+            if (e.target.checked) STATE.selectedCounties.add(id);
+            else if (STATE.selectedCounties.size > 1) STATE.selectedCounties.delete(id);
+            renderSidebar();
+          });
+        });
+        body.querySelectorAll('[data-fly-county]').forEach(card => {
+          card.addEventListener('click', () => {
+            const id = card.getAttribute('data-fly-county');
+            const c = COUNTIES.find(x => x.id === id);
+            if (!c) return;
+            map.flyTo([c.lat, c.lng], id === 'eagle_pass' ? 13 : 11, { duration: 0.85 });
+            if (countyMarkers[id]) countyMarkers[id].openPopup();
+          });
+        });
+        return;
+      }
+
+      if (STATE.tab === 'ep') {
+        body.innerHTML = `
+          <div class="sec-h">${isEs?'11 Hubs Exactos en Eagle Pass ($25.38M Total / $15.91M Núcleo)':'All 11 Eagle Pass Hubs ($25.38M Full / $15.91M Tier-1 Core)'}</div>
+          <p class="meta-line" style="margin-bottom:8px;">${isEs?'100% sobre terrenos, canales y derechos de vía públicos existentes (0% tierras agrícolas privadas tomadas). Toca cualquier Hub para acercar el satélite:':'100% sited on existing public lots, canal prisms & municipal ROW (0% private cropland taken). Tap any Hub to zoom satellite:'}</p>
+          ${EP_HUBS.map(h => `
+            <div class="item-card ep" data-fly-hub="${h.id}">
+              <div class="row-top">
+                <span class="title-sm">${h.id} &middot; ${isEs?h.nameEs:h.nameEn}</span>
+                <span class="tag green">$${h.capExM.toFixed(2)}M</span>
+              </div>
+              <div class="meta-line"><b>${h.tier} Land:</b> ${h.landEn}</div>
+              <div class="meta-line"><b>Spec:</b> ${h.scopeEn}</div>
+            </div>
+          `).join('')}
+        `;
+        body.querySelectorAll('[data-fly-hub]').forEach(card => {
+          card.addEventListener('click', () => {
+            const id = card.getAttribute('data-fly-hub');
+            const h = EP_HUBS.find(x => x.id === id);
+            if (!h) return;
+            setTopActive('btn-view-ep');
+            map.flyTo([h.lat, h.lng], 15, { duration: 0.85 });
+            if (epMarkers[id]) epMarkers[id].openPopup();
+          });
+        });
+        return;
+      }
+
+      if (STATE.tab === 'fiber') {
+        body.innerHTML = `
+          <div class="sec-h">$11.50/LF Schedule-B Dig-Once Fiber BOM (76% Saved)</div>
+          <div class="item-card ep">
+            <div class="row-top"><span class="title-sm">Maverick 4-Trench Feeder Alternate</span><span class="tag green">$411.5K</span></div>
+            <div class="meta-line"><b>35,780 LF (6.78 mi) &amp; 72 Tier-22 vaults</b> vs. $1.72M (~$48/LF) standalone directional bore:</div>
+            <div class="meta-line">&bull; <b>HUB-05 Eidson / Bridges Trail:</b> 18,480 LF &middot; 37 vaults &middot; $212.5K<br>&bull; <b>HUB-07 Quemado US 277 N:</b> 7,600 LF &middot; 15 vaults &middot; $87.4K<br>&bull; <b>HUB-06 El Indio FM 1021/2644:</b> 5,200 LF &middot; 11 vaults &middot; $59.8K<br>&bull; <b>HUB-11 Loop 480 35-Lot Spine:</b> 4,500 LF &middot; 9 vaults &middot; $51.8K</div>
+            <div class="meta-line"><b>Exact $11.50/LF Breakdown:</b> Dual 2" SDR-11 pipe ($3.30) + tracer wire/tape/sand ($1.70) + co-lay/mandrel ($3.15) + vaults ($2.31) + 10% PE/TxDOT UIR ($1.04). ISP pre-funds/owns or leases dark-conduit IRU per <em>Tex. Util. Code &sect;54.202</em>.</div>
+          </div>
+
+          <div class="sec-h">Texas&rsquo;s $170B+ Approved Statewide Skeleton Funds</div>
+          <div class="item-card south">
+            <div class="row-top"><span class="title-sm">1. TxDOT 2027 UTP + FY27 EDCP</span><span class="tag gold">~$138.0B</span></div>
+            <div class="meta-line">$95B projects + $43B maint. ($1.7B TA opens Jan 8, 2027). Two distinct rules: <b>100% State TDCs ($0 cash match)</b> on TA trails (incl. Eagle Pass &amp; Brackettville/Ft Clark per TA App. A), and <b>89% EDCP</b> on 43 TAC &sect;15.55 roads (cutting 20% match to <b>2.2%</b>; TX Comptroller confirms EP levies 1.0% city tax &amp; 0% 4A/4B EDC tax).</div>
+          </div>
+          <div class="item-card north">
+            <div class="row-top"><span class="title-sm">2. Texas Water Fund (Prop 4 + HB 500)</span><span class="tag">~$22.5B</span></div>
+            <div class="meta-line">Up to $20B Prop 4 (Fall 2029+, sales tax &gt;$46.5B) + ~$2.5B HB 500 now, stacked on 70% EDAP, 70% DAC DWSRF forgiveness (up to 100% very-small rural), NADBank BEIF (72.7% Tornillo Dec 2026) &amp; $400M WRF.</div>
+          </div>
+          <div class="item-card ep">
+            <div class="row-top"><span class="title-sm">3. Texas BDO Broadband + TxEF + Parks</span><span class="tag green">~$11.3B+</span></div>
+            <div class="meta-line"><b>~$5.3B BDO</b> ($3.3B BEAD [Oct 15 $1.25B NTIA Post-Award + $179M match; Jan 4–8 $75M Pole Rd 3; Jan 28 removal-only challenge; early-2027 Rd 2 ~70K locs w/ 12.5% TMAP cap] + $1.5B Prop 8 BIF + $500.5M CPF) + <b>$5.0B+ PUCT TxEF</b> (&sect;25.513 48h backup) + <b>$1.0B Centennial Parks</b>.</div>
+          </div>
+        `;
+        return;
+      }
+
+      if (STATE.tab === 'stress') {
+        const tests = [
+          { t: '1. Comptroller Sales-Tax Check (Strict 89%, Never Overstated 94%)', b: 'TX Comptroller records confirm Eagle Pass sits at the 8.25% cap (6.25% State + 1.00% City General + 0.50% Maverick Co + 0.50% Maverick Co LFW/CDC = 0% Type A/B EDC tax). We cite strict 89% FY27 EDCP (20%->2.2% on 43 TAC §15.55 roads) and 100% State TDCs ($0 match) on TA trails.' },
+          { t: '2. TxDOT TA Local-Let Float, >30% PS&E Trap, TDLR RAS & UP Rail', b: 'Local-let TA forces 100% City invoice float and forfeits PS&E if >30% designed. Fix: keep HUB-05 <=30% pre-award, elect TxDOT State-Letting + 100% TDCs ($0 float), budget +3 mos for TDLR RAS (>=$50K ped rule), and clear 50/500-ft Union Pacific rail, Fort Duncan Sec. 106 & IBWC during PE.' },
+          { t: '3. MCWCID No. 1 Governance Litigation Freeze', b: 'If canal-board litigation delays signatures before Mar. 10, 2027, EPWWS (TX1620001), County PWS (TX1620003), City, MCHD & EPISD file independently under 31 TAC §367.2/DWSRF—zero single-board bottleneck.' },
+          { t: '4. Prop 4 Recession Test (State Sales Tax <$46.5B)', b: 'If Texas sales tax misses $46.5B in FY28 ($0 Prop 4 transfer), Phases 1–2 suffer 0% impact—they rely strictly on active SFY27/28 DWSRF/EDAP, HB 500, NADBank BEIF/WRF & statutory 30% IRC §6417 LFP cash.' },
+          { t: '5. +35% Cost Inflation or 40% Partial Grant Win Rate', b: 'Every hub is severable under DOC-01 Vote #2 ($0 cross-debt; build only awarded hubs). HUB-01/02 auto-right-size from $3.25M to $1.15M if PUCT TBPP loan terms are declined pre-closing.' },
+          { t: '6. Brackish RO Brine & Edwards Karst Protection', b: 'South Zone RO skids (HUB-08/09, 10K GPD) route concentrate to 30 TAC §217.203(d)(4) double-lined evap ponds (~1.2–1.5 ac, 0 creek discharge); North Zone Edwards karst bans unlined brine and prioritizes PE4710 leak fixes & 30 TAC Ch. 210 reuse.' },
+          { t: '7. Zero Committed Loop 480 Employers (0 ED-900P Letters)', b: 'Strict 13 CFR Part 305 firewall isolates $2.75M TxCDBG/HOME 35-lot starter-home utilities from the gated $2.50M commercial EDA trunk; Wave 2 waits until Wave 1 hits ~85% occupancy.' },
+          { t: '8. Neighboring County Audit Misconduct Isolation', b: 'Under Tex. Gov’t Code Ch. 791, every city, county & district holds its own Official Depository ledger (Ch. 105/116) with S.B. 1173 >$100K sealed bids, 35% shop cap & 72-hr GPS receipts—zero commingled liability.' },
+          { t: '9. TWDB HB 500 WSIG Closed-Solicitation Trap ($368.58M Brd12.pdf)', b: 'WSIG’s 120-day window closed July 30, 2026 (695 pending apps). Only existing July 30 Medium/Small/Extra-Small filers compete for the $368.58M/$30.49M canal balance (must close by May 1, 2027); new 2027 Phase-1 filings rely 0% on reopening WSIG and use open Mar. 10 Ag Water ($1.50M), DWSRF PIFs #17270/#16789, EDAP & NADBank.' },
+          { t: '10. PUCT 12CP Retroactive Window (Oct. 2026–Sept. 2027) & Meter Classes', b: 'ERCOT’s first 12CP report already counts Oct. 1, 2026–Sept. 30, 2027 monthly peaks (incl. Jan. 2027’s 3.20% 7–8 AM MORA winter ramp; AEP Texas TCRF filing due June 1, 2027). Non-TBPP LFP banks shave both 4CP/12CP IDR meters and secondary NCP-kW demand ratchets year-round.' },
+          { t: '11. PUCT TBPP 3-Source Mandate (16 TAC §25.513) & Dec. 29 MCHD Gate', b: 'Solar+battery alone fails TBPP’s 48-hr statute. HUB-01 (MCHD Clinic/EMS, Dec. 29 Board) & HUB-02 (911/Fire) pair NG/propane genset + solar PV + LFP storage (<=2.5 MW, $500/kW grant cap, 0% grid export, $0 private UHS/corporate meters).' },
+          { t: '12. TX BDO Removal-Only BEAD Challenge & §272.001(b)(5) Land Guardrail', b: 'BDO’s Dec. 14–Jan. 28 BEAD challenge is removal-only (0 added BSLs, 0 rebuttal; Pole Rd 3 runs Jan. 4–8; Rd 2 caps TMAP at 12.5%). And §272.001(b)(5) no-auction County–City land transfers apply strictly to public infrastructure with title reverters—never private developer pass-throughs.' },
+          { t: '13. TX Municipal Attorney >=$100K Void-Contract Checklist (Chs. 2252/2271/2274/2276, Form 1295 & CIQ)', b: 'Every post-Vote-#2 public contract embeds mandatory TX written verifications (Ch. 2252 Subch. F/G Iran/FTO & US Iron/Steel, Ch. 2271 Israel, Ch. 2274 Firearms, Ch. 2276 Energy, Penal Code §1.10(f) TWDB notice, TEC Form 1295 §2252.908 & Ch. 176 Form CIQ).' },
+          { t: '14. Lone Star Infrastructure Protection Act (Ch. 113 / §39.360 S.B. 2368) & FEOC Cybersecurity Lock', b: 'Blocks foreign-adversary cloud/BMS access to TX grid, water & 911 infrastructure: Sol-Ark (Allen/Plano TX) inverters & L3 HVR-60 LFP banks run local air-gapped Modbus/SCADA and meet IRS Notice 2026-15 non-PFE battery rules.' },
+          { t: '15. Finance Director Ch. 1502 Non-Tax Revenue Legend & Art. XI §§5–7 Shield', b: 'Any $1.00M 0% TWDB DWSRF utility loan is structured under Tex. Gov’t Code Ch. 1502 carrying §1502.052’s mandatory legend barring payment from property taxation—keeping Eagle Pass’s $0.480052/$100 tax rate untouched.' },
+          { t: '16. Electrical PE (<4–15 ms Static vs UL 1008 ATS) & TCEQ §290.110 RO Chlorine Gate', b: 'Sol-Ark solid-state static switching delivers <4–15 ms UPS islanding downstream of a UL 1008 isolation/bypass ATS (50–100 ms mechanical motor protection) + ANSI 32R zero-export relay; HUB-08/09 RO skids inject >=0.2 mg/L free chlorine residual (§290.110) under §290.39 PE plans & Class C operators.' }
+        ];
+        body.innerHTML = `<div class="sec-h">${isEs?'16 Pruebas Hostiles de Auditoría Resueltas':'16 Harsh Murder-Board Scenarios Solved'}</div>` +
+          tests.map(x => `<div class="item-card south"><div class="title-sm" style="margin-bottom:3px;">${x.t}</div><div class="meta-line">${x.b}</div></div>`).join('');
+        return;
+      }
+
+      const pitchText = `Monday Walk-In Brief — Adislada "Addy" Mendoza, MBA (Economic Development Director, 364 Main St · 830-757-8346 · amendoza@eaglepasstx.us)
+
+1. Zero Upfront City Risk (DOC-01): Commits $0 cash, $0 debt, and $0 land. Lets us register for TxDOT's Jan. 8, 2027 Transportation Alternatives call (<=30% concept design) and package Q1 water/housing grants for Council's separate Vote #2.
+2. Dual TxDOT Match Advantage (MO 117301 & TA App. A): On TxDOT Jan. 8, 2027 TA trails, Eagle Pass qualifies for 100% State TDCs ($0 cash match) + TxDOT State-Letting ($0 City reimbursement float). On 43 TAC §15.55 highway/bridge projects, Maverick's certified 89% FY27 EDCP cuts a 20% match to 2.2% (Comptroller confirms Eagle Pass's 8.25% cap is 6.25% State + 1.0% City + 0.5% County + 0.5% Maverick Co LFW/CDC, so we cite strict 89%, never an overstated 94%). Seven of 9 counties qualify on EDCP Exhibit A, plus Brackettville/Ft Clark on TA Appendix A.
+3. Tying Skeleton to Eagle Pass's Ch. 380 Policy (Res. 2019-60R): Grant-funded trunk lines + MUD/PID (Ch. 372) + Ch. 373B CLTs ($1,149–$1,480/mo Loop 480 starter homes in 35-lot gated waves) + $11.50/LF Dig-Once fiber pair directly with your Ch. 380 pay-after-performance credits so site selectors see shovel-ready water, 3-phase backup power, fiber, and worker housing—with zero ghost-town upkeep risk and isolated Ch. 791 ledgers.`;
+
+      body.innerHTML = `
+        <div class="sec-h">Monday Desk Brief &middot; Addy Mendoza, MBA (364 Main St)</div>
+        <div class="pitch-box" id="addy-pitch-txt">${pitchText}</div>
+        <button type="button" class="copy-cta" id="btn-copy-pitch">Copy Complete Monday Talking Points</button>
+        <div class="meta-line" id="copy-confirm" style="margin-top:6px;font-weight:700;color:#059669;"></div>
+        <div class="sec-h" style="margin-top:12px;">4-Way "No Upfront Blueprint Bill" Design/NEPA Fix</div>
+        <div class="meta-line">1) Statewide Jan 8 TxDOT TA requires &le;30% concept design + 89% EDCP/TDCs.<br>2) NADBank PDA, U.S. EDA &amp; TxCDBG planning grants pay surveys/NEPA.<br>3) TWDB EDAP/DWSRF bundle PE design into 70%–100% grant packages.<br>4) Loop 480 developers front PE design under MUD/PID (Ch. 372) or Ch. 380 and recover only after buildout.</div>
+      `;
+      document.getElementById('btn-copy-pitch').onclick = () => {
+        const showCopied = () => {
+          document.getElementById('copy-confirm').textContent = isEs
+            ? 'Puntos copiados al portapapeles.'
+            : 'Copied Monday talking points to clipboard.';
+        };
+        const fallbackCopy = (txt) => {
+          const ta = document.createElement('textarea');
+          ta.value = txt;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          try {
+            document.execCommand('copy');
+            showCopied();
+          } catch (e) {
+            document.getElementById('copy-confirm').textContent = 'Select text above to copy.';
+          }
+          document.body.removeChild(ta);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(pitchText).then(showCopied).catch(() => fallbackCopy(pitchText));
+        } else {
+          fallbackCopy(pitchText);
+        }
+      };
+    }
+
+    function setTopActive(id) {
+      document.getElementById('btn-view-9').classList.toggle('active', id === 'btn-view-9');
+      document.getElementById('btn-view-ep').classList.toggle('active', id === 'btn-view-ep');
+    }
+    function zoom9() { setTopActive('btn-view-9'); map.flyTo([29.12, -100.05], 8, { duration: 0.85 }); }
+    function zoomEp() { setTopActive('btn-view-ep'); map.flyTo([28.712, -100.478], 13, { duration: 0.85 }); }
+
+    document.getElementById('btn-view-9').onclick = zoom9;
+    document.getElementById('btn-view-ep').onclick = () => { STATE.tab = 'ep'; zoomEp(); renderSidebar(); };
+    document.getElementById('btn-base').onclick = () => {
+      STATE.satMode = !STATE.satMode;
+      if (STATE.satMode) { map.removeLayer(osm); esriSat.addTo(map); esriRef.addTo(map); }
+      else { map.removeLayer(esriSat); map.removeLayer(esriRef); osm.addTo(map); }
+    };
+    document.getElementById('btn-lang').onclick = () => { STATE.lang = STATE.lang === 'en' ? 'es' : 'en'; renderLoopBar(); renderSidebar(); };
+    document.getElementById('btn-theme').onclick = () => {
+      STATE.theme = STATE.theme === 'light' ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', STATE.theme);
+      renderSidebar();
+    };
+    document.querySelectorAll('.side-tab').forEach(btn => {
+      btn.addEventListener('click', () => { STATE.tab = btn.getAttribute('data-tab'); renderSidebar(); });
+    });
+
+    initMapOverlays();
+    renderLoopBar();
+    renderSidebar();
+  </script>
+</body>
+</html>
